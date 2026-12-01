@@ -1,0 +1,42 @@
+# .github/workflows/ci.yml
+# Runs on every pull request and on pushes to main/demo. All steps must pass before merging.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, demo]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Hard-coded colours (report only until M2)
+        run: npm run lint:tokens -- --report
