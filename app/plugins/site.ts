@@ -20,17 +20,32 @@ export default defineNuxtPlugin(async () => {
   const favicon = computed(() => site.value?.logo.favicon?.src)
 
   // Set here (not in app.vue) so the error page gets the same "<page> | <brand>" title.
+  // Site-wide structured data: the business and the website (pages add their own on top).
+  const siteJsonLd = computed(() => {
+    if (!site.value) return ''
+    const url = String(config.public.siteUrl)
+    const logo = site.value.logo.image
+    return jsonLdScript([organizationLd(site.value.settings, url, logo), websiteLd(site.value.settings, url)])
+  })
+  const noindex = computed(() => site.value?.preview || !isIndexable(config.public.indexable))
+  const verification = computed(() => site.value?.settings.seo?.googleVerification)
+
   useHead({
     titleTemplate: (chunk?: string) => (chunk ? `${chunk} | ${siteName.value}` : siteName.value),
     meta: computed(() => [
       { key: 'description', name: 'description', content: site.value?.settings.brand.description ?? '' },
-      ...(site.value?.preview ? [{ key: 'robots', name: 'robots', content: 'noindex, nofollow' }] : []),
+      // Preview links and staging must never be indexed.
+      ...(noindex.value ? [{ key: 'robots', name: 'robots', content: 'noindex, nofollow' }] : []),
+      ...(verification.value
+        ? [{ key: 'google-verification', name: 'google-site-verification', content: verification.value }]
+        : []),
     ]),
     htmlAttrs: {
       'data-motion': computed(() => theme.value?.motion),
       'data-btn': computed(() => theme.value?.buttonStyle),
     },
     style: [{ key: 'theme-tokens', innerHTML: css }],
+    script: [{ key: 'ld-site', type: 'application/ld+json', innerHTML: siteJsonLd }],
     link: computed(() => [
       ...(fontHref.value ? [{ key: 'theme-fonts', rel: 'stylesheet' as const, href: fontHref.value }] : []),
       // Seasonal or uploaded favicon; without one the browser uses /favicon.ico.

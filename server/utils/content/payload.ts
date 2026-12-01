@@ -3,7 +3,7 @@
 // Payload returns null for empty fields, `blockType` instead of `type`, and media as objects;
 // the mapper turns all of that into what the Vue blocks expect. The mapper is pure (no fetch),
 // so it is unit-tested against real API responses in tests/fixtures.
-import type { Campaign, NavbarOptions, Page, Preset, SiteSettings } from '#shared/types/site'
+import type { Campaign, NavbarOptions, Page, Preset, Redirect, SiteSettings } from '#shared/types/site'
 import type { ContentSource, Post } from './types'
 
 type Doc = Record<string, unknown>
@@ -101,6 +101,7 @@ export function createPayloadMapper(publicUrl: string) {
       },
       contact: s.contact as SiteSettings['contact'],
       socials: (s.socials as SiteSettings['socials']) ?? [],
+      seo: s.seo as SiteSettings['seo'],
     }
   }
 
@@ -131,10 +132,19 @@ export function createPayloadMapper(publicUrl: string) {
       publishedAt: String(p.publishedAt),
       html: String(p.html ?? ''),
       cover: p.cover as Post['cover'],
+      // normalize() drops timestamps (they are noise in blocks); the sitemap needs this one.
+      updatedAt: typeof d.updatedAt === 'string' ? d.updatedAt : undefined,
+      seo: p.seo as Post['seo'],
     }
   }
 
-  return { normalize, toBlocks, toPreset, toSettings, toCampaign, toPage, toPost }
+  const toRedirect = (d: Doc): Redirect => ({
+    from: String(d.from),
+    to: String(d.to),
+    permanent: d.type !== '302',
+  })
+
+  return { normalize, toBlocks, toPreset, toSettings, toCampaign, toPage, toPost, toRedirect }
 }
 
 export function createPayloadSource(opts: { apiUrl: string; publicUrl: string }): ContentSource {
@@ -167,5 +177,20 @@ export function createPayloadSource(opts: { apiUrl: string; publicUrl: string })
       const { docs } = await get<List>('/posts', { 'where[slug][equals]': slug, depth: 1, limit: 1 })
       return docs[0] ? map.toPost(docs[0]) : null
     },
+    listPages: async () => {
+      const { docs } = await get<List>('/pages', {
+        limit: 1000,
+        depth: 0,
+        'select[slug]': 'true',
+        'select[updatedAt]': 'true',
+        'select[seo][noindex]': 'true',
+      })
+      return docs.map((d) => ({
+        slug: String(d.slug),
+        updatedAt: typeof d.updatedAt === 'string' ? d.updatedAt : undefined,
+        noindex: Boolean((d.seo as Doc | null)?.noindex),
+      }))
+    },
+    getRedirects: async () => (await get<List>('/redirects', { limit: 1000, depth: 0 })).docs.map(map.toRedirect),
   }
 }

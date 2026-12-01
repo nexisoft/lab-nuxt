@@ -138,6 +138,32 @@ export interface SiteSettings {
   footerLinks: { company: Link[]; resources: Link[]; legal: Link[] }
   contact: { email: string; phone: string; address: string; hours: string }
   socials: { name: string; url: string }[]
+  seo?: SiteSeo
+}
+
+/** Site-wide SEO settings (CMS: Site settings → SEO). */
+export interface SiteSeo {
+  /** Share image when a page has none of its own (1200 × 630). */
+  shareImage?: Image
+  /** schema.org type for the business, e.g. LocalBusiness. */
+  organizationType?: string
+  /** Content of Google Search Console's verification meta tag. */
+  googleVerification?: string
+}
+
+/** Old address → new address. Created by editors, or automatically when a page slug changes. */
+export interface Redirect {
+  from: string
+  to: string
+  permanent: boolean
+}
+
+export interface PageSeo {
+  title?: string
+  description?: string
+  /** Share image (Facebook, WhatsApp, LinkedIn, X). */
+  image?: Image
+  noindex?: boolean
 }
 
 /** What /api/site returns: everything the layout needs, already merged. */
@@ -299,6 +325,6 @@ export type BlockType = Block['type']
 export interface Page {
   slug: string
   title: string
-  seo?: { title?: string; description?: string; noindex?: boolean }
+  seo?: PageSeo
   blocks: Block[]
 }

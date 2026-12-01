@@ -4,7 +4,7 @@
 import type { Page } from '#shared/types/site'
 
 const route = useRoute()
-const { site, siteName, siteUrl } = useSite()
+const { site, siteUrl } = useSite()
 
 const slug = computed(() => {
   const parts = route.params.slug
@@ -20,7 +20,14 @@ const { data: page, error } = await useFetch<Page>(() => `/api/pages/${slug.valu
   query: previewQuery,
 })
 
-if (error.value || !page.value) {
+// Old address (renamed page): follow the redirect instead of showing a 404.
+const redirect = (error.value?.data as { redirect?: { to: string; permanent: boolean } } | undefined)?.redirect
+if (redirect) {
+  await navigateTo(redirect.to, {
+    redirectCode: redirect.permanent ? 301 : 302,
+    external: /^https?:\/\//.test(redirect.to),
+  })
+} else if (error.value || !page.value) {
   throw createError({ statusCode: 404, statusMessage: 'Page not found', data: { path: route.path }, fatal: true })
 }
 
@@ -57,18 +64,16 @@ watchEffect(() => {
   heroOverlay.value = first?.type === 'hero' && (first.variant === 'banner' || first.variant === 'slider')
 })
 
-const title = computed(() => page.value?.seo?.title || page.value?.title)
-const description = computed(() => page.value?.seo?.description || site.value.settings.brand.description)
-
-useSeoMeta({
-  title,
-  description,
-  ogTitle: () => `${title.value} | ${siteName.value}`,
-  ogDescription: description,
-  ogUrl: () => `${siteUrl.value}${route.path}`,
-  robots: () => (page.value?.seo?.noindex ? 'noindex, nofollow' : undefined),
+usePageSeo(() => {
+  const p = page.value
+  if (!p) return { title: '' } // redirecting
+  return {
+    title: p.title,
+    seo: p.seo,
+    fallbackImage: firstBlockImage(blocks.value),
+    jsonLd: [breadcrumbLd(siteUrl.value, route.path, p.title), faqLd(blocks.value.filter((b) => b.type === 'faq'))],
+  }
 })
-useHead({ link: [{ rel: 'canonical', href: () => `${siteUrl.value}${route.path === '/' ? '' : route.path}` }] })
 </script>
 
 <template>

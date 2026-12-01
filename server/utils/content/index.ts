@@ -30,6 +30,8 @@ export function useContent(): ContentSource {
     }),
     listPosts: defineCachedFunction(source.listPosts, { ...opts('posts'), getKey: () => 'all' }),
     getPost: defineCachedFunction(source.getPost, { ...opts('post'), getKey: (slug: string) => slug }),
+    listPages: defineCachedFunction(source.listPages, { ...opts('pages'), getKey: () => 'all' }),
+    getRedirects: defineCachedFunction(source.getRedirects, { ...opts('redirects'), getKey: () => 'all' }),
   }
   return cached
 }

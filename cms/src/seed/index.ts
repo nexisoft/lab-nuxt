@@ -120,6 +120,16 @@ async function run() {
     data: { ...s, preset: presetIds[s.preset], header: 'preset', footer: 'preset' },
   })
 
+  // Redirects
+  for (const r of readJson<Doc[]>('server/data/redirects.json')) {
+    await upsert(
+      payload,
+      'redirects',
+      { from: { equals: r.from } },
+      { from: r.from, to: r.to, type: r.permanent ? '301' : '302' },
+    )
+  }
+
   // Pages
   for (const slug of ['home', 'about', 'services', 'contact', 'privacy', 'terms']) {
     const p = readJson<Doc>(`server/data/pages/${slug}.json`)

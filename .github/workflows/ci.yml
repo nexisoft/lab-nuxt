@@ -14,7 +14,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -40,6 +40,30 @@ jobs:
 
       - name: No hard-coded colours (theme tokens only)
         run: npm run lint:tokens
+
+      # The built site with the mock content (no CMS or database needed), as a visitor sees it.
+      - name: Start the built site
+        run: |
+          nohup node .output/server/index.mjs > /tmp/site.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:3000/ > /dev/null && exit 0; sleep 1; done
+          cat /tmp/site.log && exit 1
+        env:
+          NUXT_PUBLIC_SITE_URL: http://localhost:3000
+
+      - name: No broken links, every page has title, description, canonical and one h1
+        run: npm run check:links
+
+      # Free, runs on GitHub's machines. Reports are kept as a build artifact (not uploaded publicly).
+      - name: Lighthouse (SEO, accessibility, best practices; performance is a warning)
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            http://localhost:3000/
+            http://localhost:3000/services
+            http://localhost:3000/blog
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true
+          temporaryPublicStorage: false
 
   cms:
     runs-on: ubuntu-latest

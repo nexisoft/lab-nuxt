@@ -13,10 +13,22 @@ if (error.value || !post.value) {
   })
 }
 
-useSeoMeta({
-  title: () => post.value?.title,
-  description: () => post.value?.excerpt,
-  ogType: 'article',
+const { siteUrl } = useSite()
+usePageSeo(() => {
+  const p = post.value!
+  return {
+    title: p.title,
+    description: p.excerpt,
+    seo: p.seo,
+    fallbackImage: p.cover,
+    type: 'article',
+    publishedTime: p.publishedAt,
+    modifiedTime: p.updatedAt,
+    jsonLd: [
+      articleLd(siteUrl.value, p, pickShareImage(p.seo?.image, p.cover)),
+      breadcrumbLd(siteUrl.value, route.path, p.title),
+    ],
+  }
 })
 </script>
 

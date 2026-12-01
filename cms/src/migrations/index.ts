@@ -1,5 +1,6 @@
 import * as migration_20261201_084046_initial from './20261201_084046_initial';
 import * as migration_20261201_172424_campaign_logo_countdown from './20261201_172424_campaign_logo_countdown';
+import * as migration_20261201_181533_seo_redirects from './20261201_181533_seo_redirects';
 
 export const migrations = [
   {
@@ -10,6 +11,11 @@ export const migrations = [
   {
     up: migration_20261201_172424_campaign_logo_countdown.up,
     down: migration_20261201_172424_campaign_logo_countdown.down,
-    name: '20261201_172424_campaign_logo_countdown'
+    name: '20261201_172424_campaign_logo_countdown',
+  },
+  {
+    up: migration_20261201_181533_seo_redirects.up,
+    down: migration_20261201_181533_seo_redirects.down,
+    name: '20261201_181533_seo_redirects'
   },
 ];

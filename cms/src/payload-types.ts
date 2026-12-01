@@ -72,6 +72,7 @@ export interface Config {
     media: Media;
     campaigns: Campaign;
     presets: Preset;
+    redirects: Redirect;
     users: User;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
@@ -86,6 +87,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     campaigns: CampaignsSelect<false> | CampaignsSelect<true>;
     presets: PresetsSelect<false> | PresetsSelect<true>;
+    redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
@@ -577,12 +579,16 @@ export interface Page {
           }
       )[]
     | null;
+  /**
+   * How this page appears in Google and when shared on WhatsApp, Facebook, LinkedIn or X.
+   */
   seo?: {
-    /**
-     * Defaults to the page title.
-     */
     title?: string | null;
     description?: string | null;
+    /**
+     * Share image, 1200 × 630. Defaults to the first hero image.
+     */
+    image?: (number | null) | Media;
     noindex?: boolean | null;
   };
   updatedAt: string;
@@ -667,6 +673,18 @@ export interface Post {
     [k: string]: unknown;
   };
   html?: string | null;
+  /**
+   * How this page appears in Google and when shared on WhatsApp, Facebook, LinkedIn or X.
+   */
+  seo?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Share image, 1200 × 630. Defaults to the first hero image.
+     */
+    image?: (number | null) | Media;
+    noindex?: boolean | null;
+  };
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -892,6 +910,26 @@ export interface Preset {
   createdAt: string;
 }
 /**
+ * Send visitors (and Google) from an old address to a new one, so links and rankings are kept.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "redirects".
+ */
+export interface Redirect {
+  id: number;
+  /**
+   * Old path, e.g. /our-services
+   */
+  from: string;
+  /**
+   * New path (/services) or a full https:// address.
+   */
+  to: string;
+  type: '301' | '302';
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -1054,6 +1092,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'presets';
         value: number | Preset;
+      } | null)
+    | ({
+        relationTo: 'redirects';
+        value: number | Redirect;
       } | null)
     | ({
         relationTo: 'users';
@@ -1416,6 +1458,7 @@ export interface PagesSelect<T extends boolean = true> {
     | {
         title?: T;
         description?: T;
+        image?: T;
         noindex?: T;
       };
   updatedAt?: T;
@@ -1434,6 +1477,14 @@ export interface PostsSelect<T extends boolean = true> {
   cover?: T;
   content?: T;
   html?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        noindex?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -1655,6 +1706,17 @@ export interface PresetsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "redirects_select".
+ */
+export interface RedirectsSelect<T extends boolean = true> {
+  from?: T;
+  to?: T;
+  type?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
@@ -1862,6 +1924,18 @@ export interface SiteSetting {
     buttonStyle?: ('solid' | 'outline' | 'soft' | 'pill') | null;
     motion?: ('none' | 'subtle' | 'lively') | null;
   };
+  seo?: {
+    /**
+     * Shown when a page is shared and has no image of its own. 1200 × 630 px.
+     */
+    shareImage?: (number | null) | Media;
+    organizationType?:
+      ('Organization' | 'LocalBusiness' | 'ProfessionalService' | 'NGO' | 'EducationalOrganization') | null;
+    /**
+     * Only the content="…" value of the meta tag Google gives you.
+     */
+    googleVerification?: string | null;
+  };
   cta: {
     label: string;
     /**
@@ -2010,6 +2084,13 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         spacing?: T;
         buttonStyle?: T;
         motion?: T;
+      };
+  seo?:
+    | T
+    | {
+        shareImage?: T;
+        organizationType?: T;
+        googleVerification?: T;
       };
   cta?:
     | T

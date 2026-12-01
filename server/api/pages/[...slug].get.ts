@@ -12,7 +12,9 @@ export default defineEventHandler(async (event) => {
   const page = SLUG.test(slug) ? await content.getPage(slug) : null
 
   if (!page) {
-    throw createError({ statusCode: 404, statusMessage: 'Page not found', data: { path: `/${slug}` } })
+    // In-app navigation to an old address never reaches the redirect middleware: tell the page where to go.
+    const redirect = matchRedirect(await content.getRedirects().catch(() => []), `/${slug}`)
+    throw createError({ statusCode: 404, statusMessage: 'Page not found', data: { path: `/${slug}`, redirect } })
   }
 
   const preview = getPreviewParams(event)

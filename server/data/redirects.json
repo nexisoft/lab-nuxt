@@ -1,0 +1,4 @@
+[
+  { "from": "/our-services", "to": "/services", "permanent": true },
+  { "from": "/about-us", "to": "/about", "permanent": true }
+]

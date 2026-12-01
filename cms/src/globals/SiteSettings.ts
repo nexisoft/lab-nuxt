@@ -120,6 +120,38 @@ export const SiteSettings: GlobalConfig = {
           ],
         },
         {
+          label: 'SEO',
+          fields: [
+            {
+              name: 'seo',
+              type: 'group',
+              label: false,
+              fields: [
+                image('shareImage', false, 'Shown when a page is shared and has no image of its own. 1200 × 630 px.'),
+                {
+                  name: 'organizationType',
+                  label: 'Type of business (for Google)',
+                  type: 'select',
+                  defaultValue: 'Organization',
+                  options: [
+                    { label: 'Company / organisation', value: 'Organization' },
+                    { label: 'Local business (shop, restaurant, hotel, clinic)', value: 'LocalBusiness' },
+                    { label: 'Professional service (agency, law firm, consultancy)', value: 'ProfessionalService' },
+                    { label: 'Non-profit / NGO', value: 'NGO' },
+                    { label: 'School or training', value: 'EducationalOrganization' },
+                  ],
+                },
+                {
+                  name: 'googleVerification',
+                  label: 'Google Search Console verification code',
+                  type: 'text',
+                  admin: { description: 'Only the content="…" value of the meta tag Google gives you.' },
+                },
+              ],
+            },
+          ],
+        },
+        {
           label: 'Menus',
           fields: [
             link('cta', 'Navbar button', true),

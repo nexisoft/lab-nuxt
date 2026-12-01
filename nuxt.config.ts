@@ -35,6 +35,8 @@ export default defineNuxtConfig({
       siteName: '',
       siteUrl: 'http://localhost:3000',
       apiBase: '/api',
+      // false on staging (NUXT_PUBLIC_INDEXABLE=false): robots.txt, meta tags and headers all say "noindex".
+      indexable: true,
     },
   },
 

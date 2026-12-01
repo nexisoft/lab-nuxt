@@ -1,0 +1,94 @@
+// shared/utils/schema.ts
+// schema.org structured data (JSON-LD) so Google understands the business, pages, FAQs and posts.
+// Plain objects built from CMS content; pages print them with useHead. Pure (unit-tested).
+import type { FaqBlock, Image, SiteSettings } from '../types/site'
+import { absoluteUrl } from './seo'
+
+type Thing = Record<string, unknown>
+
+const ORG_TYPES = ['Organization', 'LocalBusiness', 'ProfessionalService', 'NGO', 'EducationalOrganization']
+
+export function organizationLd(settings: SiteSettings, siteUrl: string, logo?: Image): Thing {
+  const base = siteUrl.replace(/\/$/, '')
+  const type = settings.seo?.organizationType
+  const { contact } = settings
+  return {
+    '@type': type && ORG_TYPES.includes(type) ? type : 'Organization',
+    '@id': `${base}/#organization`,
+    name: settings.brand.name,
+    url: `${base}/`,
+    description: settings.brand.description,
+    ...(logo ? { logo: absoluteUrl(base, logo.src) } : {}),
+    ...(contact?.email ? { email: contact.email } : {}),
+    ...(contact?.phone ? { telephone: contact.phone } : {}),
+    ...(contact?.address ? { address: { '@type': 'PostalAddress', streetAddress: contact.address } } : {}),
+    ...(settings.socials?.length ? { sameAs: settings.socials.map((s) => s.url).filter(Boolean) } : {}),
+  }
+}
+
+export function websiteLd(settings: SiteSettings, siteUrl: string): Thing {
+  const base = siteUrl.replace(/\/$/, '')
+  return {
+    '@type': 'WebSite',
+    '@id': `${base}/#website`,
+    url: `${base}/`,
+    name: settings.brand.name,
+    publisher: { '@id': `${base}/#organization` },
+  }
+}
+
+/** Home › Services › … — one item per path segment, the last one named after the page. */
+export function breadcrumbLd(siteUrl: string, path: string, title: string, homeName = 'Home'): Thing | null {
+  const base = siteUrl.replace(/\/$/, '')
+  const parts = path.split('/').filter(Boolean)
+  if (!parts.length) return null
+  const items = [{ name: homeName, url: `${base}/` }]
+  parts.forEach((part, i) => {
+    const url = `${base}/${parts.slice(0, i + 1).join('/')}`
+    const name = i === parts.length - 1 ? title : part.replace(/-/g, ' ').replace(/^\w/, (c) => c.toUpperCase())
+    items.push({ name, url })
+  })
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: it.url })),
+  }
+}
+
+/** All FAQ blocks on a page as one FAQPage (Google allows one per page). */
+export function faqLd(blocks: FaqBlock[]): Thing | null {
+  const items = blocks.flatMap((b) => b.items)
+  if (!items.length) return null
+  return {
+    '@type': 'FAQPage',
+    mainEntity: items.map((i) => ({
+      '@type': 'Question',
+      name: i.q,
+      acceptedAnswer: { '@type': 'Answer', text: i.a },
+    })),
+  }
+}
+
+export function articleLd(
+  siteUrl: string,
+  post: { title: string; excerpt: string; publishedAt: string; updatedAt?: string; slug: string },
+  image?: Image,
+): Thing {
+  const base = siteUrl.replace(/\/$/, '')
+  return {
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt ?? post.publishedAt,
+    mainEntityOfPage: `${base}/blog/${post.slug}`,
+    author: { '@id': `${base}/#organization` },
+    publisher: { '@id': `${base}/#organization` },
+    ...(image ? { image: absoluteUrl(base, image.src) } : {}),
+  }
+}
+
+/** One <script type="application/ld+json">. `<` is escaped so content can never close the script tag. */
+export function jsonLdScript(things: (Thing | null)[]): string {
+  const graph = things.filter(Boolean)
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')
+}

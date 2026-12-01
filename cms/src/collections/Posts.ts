@@ -4,7 +4,9 @@ import { isAuthor, publishedOrLoggedIn } from '../access'
 import { image } from '../fields/image'
 import { richTextWithHtml } from '../fields/richText'
 import { slugField } from '../fields/slug'
+import { redirectOnSlugChange } from '../hooks/redirectOnSlugChange'
 import { revalidateHooks } from '../hooks/revalidate'
+import { seoField } from '../fields/seo'
 
 export const Posts: CollectionConfig = {
   slug: 'posts',
@@ -12,7 +14,7 @@ export const Posts: CollectionConfig = {
   access: { read: publishedOrLoggedIn, create: isAuthor, update: isAuthor, delete: isAuthor },
   versions: { drafts: { schedulePublish: true }, maxPerDoc: 30 },
   defaultSort: '-publishedAt',
-  hooks: revalidateHooks,
+  hooks: { ...revalidateHooks, afterChange: [redirectOnSlugChange('/blog'), ...revalidateHooks.afterChange] },
   fields: [
     { name: 'title', type: 'text', required: true },
     slugField(),
@@ -26,5 +28,6 @@ export const Posts: CollectionConfig = {
     { name: 'excerpt', type: 'textarea', required: true, maxLength: 300 },
     image('cover'),
     ...richTextWithHtml(),
+    seoField,
   ],
 }

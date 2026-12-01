@@ -1,9 +1,12 @@
 <script setup lang="ts">
 const { data: posts } = await useFetch('/api/posts', { key: 'posts', default: () => [] })
 
-useSeoMeta({
+const route = useRoute()
+const { siteUrl } = useSite()
+usePageSeo({
   title: 'Blog',
   description: 'Notes on Nuxt, full-stack builds, and shipping software.',
+  jsonLd: [breadcrumbLd(siteUrl.value, route.path, 'Blog')],
 })
 </script>
 

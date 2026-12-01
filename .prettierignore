@@ -7,3 +7,4 @@ cms/src/migrations
 cms/.next
 cms/node_modules
 tests/fixtures
+cms/src/app/(payload)/admin/importMap.js

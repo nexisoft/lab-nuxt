@@ -2,6 +2,7 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import { seoPlugin } from '@payloadcms/plugin-seo'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
@@ -10,6 +11,7 @@ import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
 import { Presets } from './collections/Presets'
+import { Redirects } from './collections/Redirects'
 import { Users } from './collections/Users'
 import { SiteSettings } from './globals/SiteSettings'
 import { migrations } from './migrations'
@@ -32,7 +34,7 @@ export default buildConfig({
     importMap: { baseDir: path.resolve(dirname) },
     meta: { titleSuffix: ' · Website CMS' },
   },
-  collections: [Pages, Posts, Media, Campaigns, Presets, Users],
+  collections: [Pages, Posts, Media, Campaigns, Presets, Redirects, Users],
   globals: [SiteSettings],
   editor: lexicalEditor(),
   secret: secret || 'dev-only-secret-change-me',
@@ -45,6 +47,22 @@ export default buildConfig({
     push: process.env.NODE_ENV !== 'production',
     prodMigrations: migrations,
   }),
+  plugins: [
+    // Only the SEO plugin's "auto-fill" and preview logic; the fields themselves are placed by
+    // fields/seo.ts, so the data stays in each document's `seo` group.
+    seoPlugin({
+      collections: [],
+      uploadsCollection: 'media',
+      generateTitle: ({ doc }) => String((doc as { title?: string }).title ?? ''),
+      generateDescription: ({ doc }) => String((doc as { excerpt?: string }).excerpt ?? ''),
+      generateURL: ({ doc, collectionSlug }) => {
+        const site = (process.env.SITE_PUBLIC_URL || process.env.SITE_URL || '').replace(/\/$/, '')
+        const slug = String((doc as { slug?: string }).slug ?? '')
+        if (collectionSlug === 'posts') return `${site}/blog/${slug}`
+        return slug === 'home' ? `${site}/` : `${site}/${slug}`
+      },
+    }),
+  ],
   sharp,
   graphQL: { disable: true },
   telemetry: false,

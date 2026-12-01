@@ -41,7 +41,7 @@ Sizes: S = a day or two, M = about a week, L = two weeks or more.
 - [x] GitHub Actions on every PR: install, lint, typecheck, test, build
 - [x] `docs/adr/` with the first decision records
 - [x] CONTRIBUTING guide (branches, commit style, PR checklist)
-- [ ] First green CI run on GitHub (needs `demo` pushed)
+- [x] First green CI run on GitHub (demo, 6f65a34)
 
 Done when: a fresh clone runs `npm ci && npm run dev` with no secrets, and PRs show green checks.
 
@@ -92,8 +92,12 @@ Try it: `/?preset=creative`, `/?preset=hospitality`, `/?campaign=jamhuri-day`,
     campaigns, and points at the colour that changed. Same maths as the site, checked by a test.
   - Preview: "Preview" button on campaigns and presets opens a signed link (HMAC, 24 h,
     tamper-proof). `PREVIEW_SECRET` in the CMS = `NUXT_PREVIEW_SECRET` on the site.
-- **M6 SEO automation**: `@nuxtjs/seo`, Payload SEO and redirects plugins, OG images,
+- [x] **M6 SEO automation**: sitemap, robots, redirects, share images, structured data,
   canonical URLs, link checker and Lighthouse CI.
+  - Built as: our own small, tested code instead of `@nuxtjs/seo`, no runtime share-image
+    rendering (RAM), Payload's official SEO plugin for the editor side. See ADR 0007.
+  - Redirects: a CMS collection plus an automatic 301 when a published page or post changes slug.
+  - Staging: `NUXT_PUBLIC_INDEXABLE=false` blocks indexing (robots.txt, meta tag, header).
 - **Gate B**: a non-developer changes colours, builds a page and schedules a campaign with no help.
 
 ### Phase 3: Production (L)
