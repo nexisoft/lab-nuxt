@@ -1,0 +1,38 @@
+{
+  "id": "hospitality",
+  "name": "Hospitality",
+  "description": "Warm earth tones, elegant serif type, outline buttons. Hotels, restaurants, tour firms.",
+  "header": "centered",
+  "footer": "columns",
+  "theme": {
+    "colors": {
+      "light": {
+        "primary": "#9a3412",
+        "primaryFg": "#ffffff",
+        "secondary": "#1c1917",
+        "accent": "#ca8a04",
+        "bg": "#fdfaf6",
+        "surface": "#f5ede3",
+        "fg": "#1c1917",
+        "muted": "#57534e",
+        "border": "#e7dccd"
+      },
+      "dark": {
+        "primary": "#fdba74",
+        "primaryFg": "#1c0f05",
+        "secondary": "#f5f0ea",
+        "accent": "#facc15",
+        "bg": "#120d09",
+        "surface": "#1f1813",
+        "fg": "#f5f0ea",
+        "muted": "#b5a898",
+        "border": "#2e241b"
+      }
+    },
+    "fonts": { "heading": "Playfair Display", "body": "Lora" },
+    "radius": "sm",
+    "spacing": "airy",
+    "buttonStyle": "outline",
+    "motion": "subtle"
+  }
+}

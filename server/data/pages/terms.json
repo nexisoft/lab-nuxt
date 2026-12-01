@@ -1,0 +1,14 @@
+{
+  "slug": "terms",
+  "title": "Terms of Service",
+  "seo": { "title": "Terms of Service", "description": "The terms that apply when you use the {{siteName}} website." },
+  "blocks": [
+    {
+      "id": "terms-body",
+      "type": "richText",
+      "variant": "narrow",
+      "heading": "Terms of Service",
+      "html": "<p>By using this website you agree to use it lawfully and not to misuse its forms or content.</p><p>This is a starter template. Replace it with terms reviewed for your organisation.</p>"
+    }
+  ]
+}

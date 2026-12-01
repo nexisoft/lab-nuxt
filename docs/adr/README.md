@@ -9,6 +9,7 @@ Write a new record instead of editing an old one; mark the old one "Superseded b
 | 0002 | [Repo layout: Nuxt at root, Payload in `cms/`](0002-repo-layout.md)    | Accepted |
 | 0003 | [Free and open-source tools only](0003-free-tools-only.md)             | Accepted |
 | 0004 | [Optional services must not crash the site](0004-optional-services.md) | Accepted |
+| 0005 | [Design tokens as CSS variables](0005-design-tokens.md)                | Accepted |
 
 Template:
 

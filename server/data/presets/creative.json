@@ -1,0 +1,38 @@
+{
+  "id": "creative",
+  "name": "Creative",
+  "description": "Bold colour, big type, pill buttons and lively motion. Agencies, studios, photographers.",
+  "header": "centered",
+  "footer": "minimal",
+  "theme": {
+    "colors": {
+      "light": {
+        "primary": "#e11d48",
+        "primaryFg": "#ffffff",
+        "secondary": "#18181b",
+        "accent": "#f59e0b",
+        "bg": "#fffbf5",
+        "surface": "#fff1e6",
+        "fg": "#18181b",
+        "muted": "#57534e",
+        "border": "#f1e4d8"
+      },
+      "dark": {
+        "primary": "#fb7185",
+        "primaryFg": "#1a0a0f",
+        "secondary": "#fafaf9",
+        "accent": "#fbbf24",
+        "bg": "#0c0a09",
+        "surface": "#1c1917",
+        "fg": "#fafaf9",
+        "muted": "#a8a29e",
+        "border": "#292524"
+      }
+    },
+    "fonts": { "heading": "Space Grotesk", "body": "DM Sans" },
+    "radius": "lg",
+    "spacing": "airy",
+    "buttonStyle": "pill",
+    "motion": "lively"
+  }
+}

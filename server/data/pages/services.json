@@ -1,0 +1,79 @@
+{
+  "slug": "services",
+  "title": "Services",
+  "seo": {
+    "title": "Services",
+    "description": "Explore web engineering, UI/UX design, backend APIs, and technical consulting from {{siteName}}."
+  },
+  "blocks": [
+    {
+      "id": "services-hero",
+      "type": "hero",
+      "variant": "centered",
+      "settings": { "spacing": "md" },
+      "eyebrow": "Services",
+      "heading": "Solutions tailored to your stage",
+      "text": "Starter packages with clear pricing. Every project starts with a free discovery call."
+    },
+    {
+      "id": "services-list",
+      "type": "features",
+      "variant": "cards",
+      "columns": 3,
+      "settings": { "spacing": "sm" },
+      "heading": "Packages",
+      "items": [
+        {
+          "title": "Marketing Websites & Landing Pages",
+          "text": "High-speed, SEO-ready websites tailored to explain your offer and convert visitors into leads.",
+          "meta": "From KSh 65,000",
+          "bullets": ["Responsive UI", "SEO metadata", "Fast SSR delivery"],
+          "link": { "label": "Enquire", "to": "/contact?service=marketing-websites" }
+        },
+        {
+          "title": "Custom Web Applications & SaaS",
+          "text": "Interactive dashboards, client portals, and operational tools built for everyday reliability.",
+          "meta": "From KSh 150,000",
+          "bullets": ["Role-based flows", "State management", "CSV / data workflows"],
+          "link": { "label": "Enquire", "to": "/contact?service=web-applications" }
+        },
+        {
+          "title": "APIs, Databases & Integrations",
+          "text": "Clean backend services, relational schemas, and payment or messaging integrations.",
+          "meta": "From KSh 85,000",
+          "bullets": ["REST endpoints", "Database design", "Webhook handling"],
+          "link": { "label": "Enquire", "to": "/contact?service=apis-and-integrations" }
+        }
+      ]
+    },
+    {
+      "id": "services-faq",
+      "type": "faq",
+      "variant": "accordion",
+      "heading": "Frequently asked questions",
+      "items": [
+        {
+          "q": "How long does a website take?",
+          "a": "A marketing site usually takes two to four weeks from the discovery call to launch."
+        },
+        {
+          "q": "Can I update the website myself?",
+          "a": "Yes. Every site comes with an admin panel where you can change text, images, colours and pages without a developer."
+        },
+        {
+          "q": "Do you offer support after launch?",
+          "a": "Yes. We offer monthly support plans covering updates, backups, monitoring and small changes."
+        }
+      ]
+    },
+    {
+      "id": "services-cta",
+      "type": "cta",
+      "variant": "centered",
+      "settings": { "background": "surface" },
+      "heading": "Not sure which package fits?",
+      "text": "Tell us about your goals and we will recommend the right starting point.",
+      "cta": { "label": "Talk to us", "to": "/contact" }
+    }
+  ]
+}

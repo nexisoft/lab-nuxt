@@ -1,0 +1,90 @@
+{
+  "brand": {
+    "name": "Acme Digital",
+    "tagline": "Building digital products that move the needle.",
+    "description": "We partner with ambitious brands to design, engineer, and scale high-converting web experiences."
+  },
+  "preset": "corporate",
+  "cta": {
+    "label": "Get Started",
+    "to": "/contact"
+  },
+  "nav": [
+    {
+      "label": "Home",
+      "to": "/"
+    },
+    {
+      "label": "Services",
+      "to": "/services"
+    },
+    {
+      "label": "Blog",
+      "to": "/blog"
+    },
+    {
+      "label": "About",
+      "to": "/about"
+    },
+    {
+      "label": "Contact",
+      "to": "/contact"
+    }
+  ],
+  "footerLinks": {
+    "company": [
+      {
+        "label": "About Us",
+        "to": "/about"
+      },
+      {
+        "label": "Services",
+        "to": "/services"
+      },
+      {
+        "label": "Contact",
+        "to": "/contact"
+      }
+    ],
+    "resources": [
+      {
+        "label": "Free Consultation",
+        "to": "/contact"
+      },
+      {
+        "label": "Pricing",
+        "to": "/services"
+      }
+    ],
+    "legal": [
+      {
+        "label": "Privacy Policy",
+        "to": "/privacy"
+      },
+      {
+        "label": "Terms of Service",
+        "to": "/terms"
+      }
+    ]
+  },
+  "contact": {
+    "email": "hello@example.com",
+    "phone": "+254 700 000 000",
+    "address": "Nyali Business Centre, Mombasa, Kenya",
+    "hours": "Mon – Fri, 8:00 AM – 5:00 PM EAT"
+  },
+  "socials": [
+    {
+      "name": "X (Twitter)",
+      "url": "https://x.com/yourhandle"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://linkedin.com/company/yourcompany"
+    },
+    {
+      "name": "Instagram",
+      "url": "https://instagram.com/yourhandle"
+    }
+  ]
+}

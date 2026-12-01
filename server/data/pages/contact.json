@@ -1,0 +1,18 @@
+{
+  "slug": "contact",
+  "title": "Contact",
+  "seo": {
+    "title": "Contact",
+    "description": "Get in touch with {{siteName}} for web development, design, and project inquiries."
+  },
+  "blocks": [
+    {
+      "id": "contact-main",
+      "type": "contact",
+      "variant": "split",
+      "eyebrow": "Contact",
+      "heading": "Let's talk about your project",
+      "text": "Send a message using the form or reach out directly via email, phone, or our office."
+    }
+  ]
+}

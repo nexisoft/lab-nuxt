@@ -1,19 +1,272 @@
-/* app/assets/css/main.css */
-@import "tailwindcss";
+/* app/assets/css/main.css
+ *
+ * Design tokens. The real values arrive from /api/site and are printed into <head>
+ * as --ds-* variables (see shared/utils/theme.ts). Tailwind classes point at those
+ * variables, so a colour change in the CMS restyles the site with no rebuild.
+ *
+ * RULE: components use semantic classes only (bg-primary, text-muted, border-border,
+ * rounded-card ...). Palette classes like bg-indigo-600 or raw hex colours fail
+ * `npm run lint:tokens`.
+ */
+@import 'tailwindcss';
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme inline {
+  --color-primary: var(--ds-primary);
+  --color-primary-fg: var(--ds-primary-fg);
+  --color-secondary: var(--ds-secondary);
+  --color-accent: var(--ds-accent);
+  --color-bg: var(--ds-bg);
+  --color-surface: var(--ds-surface);
+  --color-fg: var(--ds-fg);
+  --color-muted: var(--ds-muted);
+  --color-border: var(--ds-border);
+
+  --font-heading: var(--ds-font-heading);
+  --font-sans: var(--ds-font-body);
+
+  --radius-card: var(--ds-radius);
+  --radius-btn: var(--ds-radius-btn);
+}
+
 @layer base {
-  html {
-    scroll-behavior: smooth;
-    background-color: #ffffff;
-    color: #0f172a;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    transition: background-color 200ms, color 200ms;
+  /* Fallbacks so the page is readable even if /api/site fails. */
+  :root {
+    --ds-primary: #4f46e5;
+    --ds-primary-fg: #ffffff;
+    --ds-secondary: #0f172a;
+    --ds-accent: #0ea5e9;
+    --ds-bg: #ffffff;
+    --ds-surface: #f8fafc;
+    --ds-fg: #0f172a;
+    --ds-muted: #475569;
+    --ds-border: #e2e8f0;
+    --ds-font-heading: ui-sans-serif, system-ui, sans-serif;
+    --ds-font-body: ui-sans-serif, system-ui, sans-serif;
+    --ds-radius: 0.875rem;
+    --ds-radius-btn: 0.625rem;
+    --ds-section-y: 5.5rem;
   }
 
-  html.dark {
-    background-color: #020617;
-    color: #f8fafc;
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--ds-bg);
+    color: var(--ds-fg);
+    font-family: var(--ds-font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition:
+      background-color 200ms,
+      color 200ms;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--ds-font-heading);
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+    @media (width >= 40rem) {
+      padding-inline: 1.5rem;
+    }
+    @media (width >= 64rem) {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Section spacing follows the theme's spacing scale (compact / normal / airy). */
+  /* Two neighbouring sections add their paddings, so each side is a bit under one full step. */
+  .section-lg {
+    padding-block: calc(var(--ds-section-y) * 1.05);
+  }
+  .section-md {
+    padding-block: calc(var(--ds-section-y) * 0.8);
+  }
+  .section-sm {
+    padding-block: calc(var(--ds-section-y) * 0.5);
+  }
+
+  .eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ds-primary);
+  }
+
+  /* Buttons read the theme's button style from <html data-btn="..."> */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.4rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    border-radius: var(--ds-radius-btn);
+    border: 2px solid transparent;
+    transition:
+      background-color 150ms,
+      color 150ms,
+      border-color 150ms,
+      filter 150ms;
+    cursor: pointer;
+  }
+  .btn:focus-visible {
+    outline: 2px solid var(--ds-primary);
+    outline-offset: 2px;
+  }
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--ds-primary);
+    color: var(--ds-primary-fg);
+  }
+  .btn-primary:hover {
+    filter: brightness(1.08);
+  }
+  [data-btn='outline'] .btn-primary {
+    background: transparent;
+    color: var(--ds-primary);
+    border-color: var(--ds-primary);
+  }
+  [data-btn='outline'] .btn-primary:hover {
+    background: color-mix(in oklab, var(--ds-primary) 10%, transparent);
+    filter: none;
+  }
+  [data-btn='soft'] .btn-primary {
+    background: color-mix(in oklab, var(--ds-primary) 16%, var(--ds-bg));
+    color: var(--ds-fg);
+  }
+  [data-btn='soft'] .btn-primary:hover {
+    background: color-mix(in oklab, var(--ds-primary) 26%, var(--ds-bg));
+    filter: none;
+  }
+
+  .btn-secondary {
+    background: var(--ds-bg);
+    color: var(--ds-fg);
+    border-color: var(--ds-border);
+  }
+  .btn-secondary:hover {
+    background: var(--ds-surface);
+  }
+
+  /* On a primary-coloured background, invert the primary button. */
+  .on-primary .btn-primary,
+  [data-btn] .on-primary .btn-primary {
+    background: var(--ds-primary-fg);
+    color: var(--ds-primary);
+    border-color: transparent;
+  }
+
+  .card {
+    background: var(--ds-bg);
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius);
+  }
+
+  .field {
+    display: block;
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.65rem 1rem;
+    font-size: 0.875rem;
+    color: var(--ds-fg);
+    background: var(--ds-bg);
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius-btn);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--ds-primary);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ds-primary) 25%, transparent);
+  }
+
+  .prose-site p {
+    margin-top: 1rem;
+    line-height: 1.75;
+    color: var(--ds-muted);
+  }
+  .prose-site h2 {
+    margin-top: 2rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+  .prose-site a {
+    color: var(--ds-primary);
+    text-decoration: underline;
+  }
+  .prose-site ul {
+    margin-top: 1rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+    color: var(--ds-muted);
+  }
+}
+
+/* ---------- Scroll reveal (v-reveal) ----------
+ * Content is only hidden when JS is running (html.js) and motion is allowed.
+ * A fallback animation shows everything after 3s in case JS breaks.
+ */
+html.js:not([data-motion='none']) [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+  transform: var(--reveal-from, translateY(var(--reveal-distance, 16px)));
+  animation: reveal-fallback 0s 3s forwards;
+}
+[data-reveal] {
+  transition:
+    opacity var(--reveal-duration, 600ms) ease-out,
+    transform var(--reveal-duration, 600ms) ease-out;
+}
+[data-reveal='fade-in'] {
+  --reveal-from: none;
+}
+[data-reveal='slide-left'] {
+  --reveal-from: translateX(calc(var(--reveal-distance, 16px) * 2));
+}
+[data-reveal='slide-right'] {
+  --reveal-from: translateX(calc(var(--reveal-distance, 16px) * -2));
+}
+[data-reveal='zoom'] {
+  --reveal-from: scale(0.94);
+}
+html[data-motion='lively'] {
+  --reveal-distance: 36px;
+  --reveal-duration: 850ms;
+}
+html[data-motion='subtle'] {
+  --reveal-distance: 14px;
+  --reveal-duration: 550ms;
+}
+
+@keyframes reveal-fallback {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal]:not(.is-revealed) {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  [data-reveal] {
+    transition: none;
   }
 }

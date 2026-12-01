@@ -1,0 +1,38 @@
+{
+  "id": "community",
+  "name": "Community",
+  "description": "Friendly teal, rounded shapes, soft buttons. NGOs, churches, foundations.",
+  "header": "simple",
+  "footer": "columns",
+  "theme": {
+    "colors": {
+      "light": {
+        "primary": "#0f766e",
+        "primaryFg": "#ffffff",
+        "secondary": "#134e4a",
+        "accent": "#ea580c",
+        "bg": "#ffffff",
+        "surface": "#f0fdfa",
+        "fg": "#0f172a",
+        "muted": "#475569",
+        "border": "#d5ece8"
+      },
+      "dark": {
+        "primary": "#2dd4bf",
+        "primaryFg": "#042f2e",
+        "secondary": "#ccfbf1",
+        "accent": "#fb923c",
+        "bg": "#04110f",
+        "surface": "#0b1f1c",
+        "fg": "#ecfdf5",
+        "muted": "#94b8b2",
+        "border": "#163330"
+      }
+    },
+    "fonts": { "heading": "Nunito", "body": "Nunito" },
+    "radius": "full",
+    "spacing": "normal",
+    "buttonStyle": "soft",
+    "motion": "subtle"
+  }
+}

@@ -14,7 +14,8 @@ const ALLOW = ['app/components/decorations/']
 
 const PALETTE =
   /\b(?:bg|text|border|ring|from|via|to|fill|stroke|outline|divide|placeholder|decoration|shadow|accent|caret)-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}\b/g
-const HEX = /#[0-9a-fA-F]{3,8}\b/g
+// (?<!&) skips HTML entities such as &#10003;
+const HEX = /(?<!&)#[0-9a-fA-F]{3,8}\b/g
 
 const files = []
 const walk = (dir) => {

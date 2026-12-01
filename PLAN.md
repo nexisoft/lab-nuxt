@@ -50,15 +50,19 @@ Done when: a fresh clone runs `npm ci && npm run dev` with no secrets, and PRs s
 Data lives in `server/data/*.json`, served by the same API shapes Payload will use later.
 
 - **M1 Foundation and layout** (intern, in review)
-- **M2 Theme engine**: tokens → CSS variables in `<head>`, Tailwind `@theme inline`,
-  4 presets (Corporate, Creative, Hospitality, Community), approved fonts, button styles,
-  WCAG contrast tests. Done when changing `preset` in `site.json` restyles every page.
-- **M3 Page builder**: `[...slug].vue` + block registry, 9 blocks with variants,
-  `v-reveal`, header/footer variants, pages moved to JSON, dev-only `/_blocks` gallery.
-  Done when a new page is one JSON file and Home scores Lighthouse 95+ on mobile.
-- **Gate A**: the same content shown in four presets, switched by one value.
+- [x] **M2 Theme engine**: tokens → CSS variables in `<head>`, Tailwind `@theme inline`,
+      4 presets (Corporate, Creative, Hospitality, Community), approved fonts, button styles,
+      WCAG contrast tests. Done when changing `preset` in `site.json` restyles every page.
+- [x] **M3 Page builder**: `[...slug].vue` + block registry, 9 blocks with variants,
+      `v-reveal`, header/footer variants, pages moved to JSON, dev-only `/_blocks` gallery.
+      Done when a new page is one JSON file and Home scores Lighthouse 95+ on mobile.
+- [ ] **Gate A**: the same content shown in four presets, switched by one value.
+      Ready to demo: `npm run dev`, then open `/_blocks` or `/?preset=creative`.
+      Still to check: Lighthouse 95+ on mobile (run it in Chrome DevTools).
 
-A draft of most of M2 and M3 is parked in `git stash` on `demo` ("phase 1 draft").
+Try it: `/?preset=creative`, `/?preset=hospitality`, `/?campaign=jamhuri-day`,
+`/?at=2026-12-24T10:00:00%2B03:00` (Christmas). Previews work in dev; in production they need
+`?token=<NUXT_PREVIEW_TOKEN>`.
 
 ### Phase 2: CMS-driven (L)
 

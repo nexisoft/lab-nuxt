@@ -1,0 +1,38 @@
+{
+  "id": "corporate",
+  "name": "Corporate",
+  "description": "Calm indigo and neutrals, split layouts, subtle motion. Consultancies, SACCOs, law firms.",
+  "header": "simple",
+  "footer": "columns",
+  "theme": {
+    "colors": {
+      "light": {
+        "primary": "#4f46e5",
+        "primaryFg": "#ffffff",
+        "secondary": "#0f172a",
+        "accent": "#0ea5e9",
+        "bg": "#ffffff",
+        "surface": "#f8fafc",
+        "fg": "#0f172a",
+        "muted": "#475569",
+        "border": "#e2e8f0"
+      },
+      "dark": {
+        "primary": "#818cf8",
+        "primaryFg": "#0b1020",
+        "secondary": "#e2e8f0",
+        "accent": "#38bdf8",
+        "bg": "#020617",
+        "surface": "#0f172a",
+        "fg": "#f1f5f9",
+        "muted": "#94a3b8",
+        "border": "#1e293b"
+      }
+    },
+    "fonts": { "heading": "Inter", "body": "Inter" },
+    "radius": "md",
+    "spacing": "normal",
+    "buttonStyle": "solid",
+    "motion": "subtle"
+  }
+}

@@ -38,5 +38,5 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Hard-coded colours (report only until M2)
-        run: npm run lint:tokens -- --report
+      - name: No hard-coded colours (theme tokens only)
+        run: npm run lint:tokens

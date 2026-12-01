@@ -8,6 +8,10 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  // Components are named by file name only (blocks/BlockHero.vue → <BlockHero>), and only .vue files
+  // count, so helpers like blocks/registry.ts stay out of the component list.
+  components: [{ path: '~/components', extensions: ['.vue'], pathPrefix: false }],
+
   vite: {
     plugins: [tailwindcss()],
   },
@@ -17,8 +21,11 @@ export default defineNuxtConfig({
     // Optional. Without both, POST /api/contact returns 503 and the rest of the site works.
     supabaseUrl: '', // NUXT_SUPABASE_URL
     supabaseServiceKey: '', // NUXT_SUPABASE_SERVICE_KEY
+    // Unlocks ?preset= / ?campaign= / ?at= previews in production. Empty = previews off.
+    previewToken: '', // NUXT_PREVIEW_TOKEN
     public: {
-      siteName: 'Acme Digital',
+      // Empty = use the brand name from site settings. Set NUXT_PUBLIC_SITE_NAME only to override it.
+      siteName: '',
       siteUrl: 'http://localhost:3000',
       apiBase: '/api',
     },
@@ -26,35 +33,17 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      titleTemplate: '%s | Acme Digital',
-      title: 'Home',
-      htmlAttrs: {
-        lang: 'en',
-      },
-      meta: [
-        { charset: 'utf-8' },
-        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        {
-          name: 'description',
-          content: 'Modern web solutions and digital strategy built to scale your business.',
-        },
-      ],
+      // Title template and description come from site settings (app/plugins/site.ts), not from here.
+      htmlAttrs: { lang: 'en' },
+      meta: [{ charset: 'utf-8' }, { name: 'viewport', content: 'width=device-width, initial-scale=1' }],
+      link: [{ rel: 'preconnect', href: 'https://fonts.bunny.net' }],
       script: [
         {
+          // Runs before first paint on every page, including error pages:
+          // applies the saved/system colour scheme (no flash) and marks JS as available
+          // so scroll-reveal animations may hide content below the fold.
           tagPosition: 'head',
-          innerHTML: `
-            (function() {
-              try {
-                var saved = localStorage.getItem('theme');
-                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-                if (saved === 'dark' || (!saved && prefersDark)) {
-                  document.documentElement.classList.add('dark');
-                } else {
-                  document.documentElement.classList.remove('dark');
-                }
-              } catch (e) {}
-            })();
-          `,
+          innerHTML: `(function(){try{var d=document.documentElement;d.classList.add('js');var s=localStorage.getItem('theme');var p=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;d.classList.toggle('dark',s==='dark'||(!s&&p));}catch(e){}})();`,
         },
       ],
     },

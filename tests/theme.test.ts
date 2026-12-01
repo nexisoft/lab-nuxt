@@ -1,0 +1,78 @@
+import { describe, expect, it } from 'vitest'
+import community from '../server/data/presets/community.json'
+import corporate from '../server/data/presets/corporate.json'
+import creative from '../server/data/presets/creative.json'
+import hospitality from '../server/data/presets/hospitality.json'
+import campaigns from '../server/data/campaigns.json'
+import type { Campaign, Preset } from '../shared/types/site'
+import {
+  contrastProblems,
+  contrastRatio,
+  deepMerge,
+  fontStylesheetUrl,
+  themeToCss,
+  APPROVED_FONTS,
+} from '../shared/utils/theme'
+
+const presets = [corporate, creative, hospitality, community] as Preset[]
+
+describe('contrastRatio', () => {
+  it('matches known WCAG values', () => {
+    expect(contrastRatio('#000000', '#ffffff')).toBeCloseTo(21, 0)
+    expect(contrastRatio('#ffffff', '#ffffff')).toBeCloseTo(1, 5)
+    expect(contrastRatio('#fff', '#000')).toBeCloseTo(21, 0)
+  })
+})
+
+describe.each(presets)('preset $id', (preset) => {
+  it('passes WCAG AA contrast in light and dark mode', () => {
+    expect(contrastProblems(preset.theme.colors.light)).toEqual([])
+    expect(contrastProblems(preset.theme.colors.dark)).toEqual([])
+  })
+  it('only uses approved fonts', () => {
+    expect(APPROVED_FONTS[preset.theme.fonts.heading]).toBeDefined()
+    expect(APPROVED_FONTS[preset.theme.fonts.body]).toBeDefined()
+  })
+})
+
+describe('campaign overrides', () => {
+  it.each((campaigns as Campaign[]).filter((c) => c.theme))('$id stays readable on every preset', (campaign) => {
+    for (const preset of presets) {
+      const theme = deepMerge(preset.theme, campaign.theme)
+      expect(contrastProblems(theme.colors.light), `${campaign.id} on ${preset.id} (light)`).toEqual([])
+      expect(contrastProblems(theme.colors.dark), `${campaign.id} on ${preset.id} (dark)`).toEqual([])
+    }
+  })
+})
+
+describe('deepMerge', () => {
+  it('overrides only the given keys and does not mutate the base', () => {
+    const base = { a: { b: 1, c: 2 }, d: 3 }
+    const merged = deepMerge(base, { a: { b: 9 } })
+    expect(merged).toEqual({ a: { b: 9, c: 2 }, d: 3 })
+    expect(base.a.b).toBe(1)
+  })
+})
+
+describe('themeToCss', () => {
+  it('prints light and dark variables', () => {
+    const css = themeToCss(corporate.theme as Preset['theme'])
+    expect(css).toContain(':root{--ds-primary:#4f46e5;')
+    expect(css).toContain('--ds-primary-fg:#ffffff;')
+    expect(css).toContain('.dark{--ds-primary:#818cf8;')
+  })
+  it('uses a full radius for pill buttons', () => {
+    expect(themeToCss(creative.theme as Preset['theme'])).toContain('--ds-radius-btn:9999px')
+  })
+})
+
+describe('fontStylesheetUrl', () => {
+  it('loads each family once', () => {
+    expect(fontStylesheetUrl({ heading: 'Inter', body: 'Inter' })).toBe(
+      'https://fonts.bunny.net/css?family=inter:400,500,600,700,800&display=swap',
+    )
+  })
+  it('ignores fonts that are not approved', () => {
+    expect(fontStylesheetUrl({ heading: 'Comic Sans', body: 'Comic Sans' })).toBeNull()
+  })
+})

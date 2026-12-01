@@ -20,19 +20,14 @@ useSeoMeta({
 
 <template>
   <article class="mx-auto max-w-3xl px-4 py-16">
-    <NuxtLink
-      to="/blog"
-      class="text-sm font-medium text-sky-600 hover:underline dark:text-sky-400"
-    >
-      ← Back to Blog
-    </NuxtLink>
+    <NuxtLink to="/blog" class="text-sm font-medium text-primary hover:underline"> ← Back to Blog </NuxtLink>
 
-    <p class="mt-6 text-xs text-slate-500 dark:text-slate-400">{{ post.publishedAt }}</p>
-    <h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+    <p class="mt-6 text-xs text-muted">{{ post.publishedAt }}</p>
+    <h1 class="mt-2 text-3xl font-bold tracking-tight text-fg">
       {{ post.title }}
     </h1>
 
-    <div class="mt-8 space-y-4 text-slate-700 dark:text-slate-200">
+    <div class="mt-8 space-y-4 text-fg">
       <p v-for="(paragraph, index) in post.paragraphs" :key="index">
         {{ paragraph }}
       </p>

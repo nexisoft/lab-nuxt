@@ -1,0 +1,69 @@
+{
+  "slug": "about",
+  "title": "About Us",
+  "seo": {
+    "title": "About Us",
+    "description": "Learn about {{siteName}}, our story, core values, and the team behind our work."
+  },
+  "blocks": [
+    {
+      "id": "about-hero",
+      "type": "hero",
+      "variant": "split",
+      "eyebrow": "About {{siteName}}",
+      "heading": "Built to help ambitious teams ship better software",
+      "text": "{{siteName}} started with a straightforward goal: bridge the gap between a polished digital presence and dependable software engineering.",
+      "primaryCta": { "label": "Meet the team", "to": "#team" }
+    },
+    {
+      "id": "about-values",
+      "type": "features",
+      "variant": "minimal",
+      "columns": 3,
+      "eyebrow": "How we work",
+      "heading": "Core values",
+      "items": [
+        {
+          "title": "Clarity over complexity",
+          "text": "We favour clean, maintainable solutions that teams can understand and extend without friction."
+        },
+        {
+          "title": "Ownership and accountability",
+          "text": "We treat every client product like our own, flagging trade-offs early and following through."
+        },
+        {
+          "title": "Speed with quality",
+          "text": "Fast iteration cycles backed by strong fundamentals, responsive layouts, and reliable APIs."
+        }
+      ]
+    },
+    {
+      "id": "about-team",
+      "type": "team",
+      "variant": "grid",
+      "settings": { "background": "surface", "anchor": "team" },
+      "heading": "Meet the team",
+      "text": "A lean, hands-on crew working directly with you from discovery to launch.",
+      "items": [
+        {
+          "name": "Brian Kilel",
+          "role": "Lead Full-Stack Engineer",
+          "bio": "Focuses on modern web applications, clean UI architecture, and reliable backend APIs.",
+          "initials": "BK"
+        },
+        {
+          "name": "Wanjiku Kamau",
+          "role": "Product & UI Designer",
+          "bio": "Designs intuitive interfaces, component systems, and clear user journeys across devices.",
+          "initials": "WK"
+        },
+        {
+          "name": "Tariq Omar",
+          "role": "Backend & Cloud Specialist",
+          "bio": "Builds resilient data layers, integrations, and automated deployment workflows.",
+          "initials": "TO"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "privacy",
+  "title": "Privacy Policy",
+  "seo": { "title": "Privacy Policy", "description": "How {{siteName}} handles contact and inquiry data." },
+  "blocks": [
+    {
+      "id": "privacy-body",
+      "type": "richText",
+      "variant": "narrow",
+      "heading": "Privacy Policy",
+      "html": "<p>Information submitted through our contact form is used only to respond to your inquiry and is never sold to third parties.</p><p>This is a starter template. Replace it with a policy that reflects the Kenya Data Protection Act, 2019 and how your organisation handles personal data.</p>"
+    }
+  ]
+}

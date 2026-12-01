@@ -1,0 +1,112 @@
+{
+  "slug": "home",
+  "title": "Home",
+  "seo": {
+    "title": "Home",
+    "description": "We partner with ambitious brands to design, engineer, and scale high-converting web experiences."
+  },
+  "blocks": [
+    {
+      "id": "home-hero",
+      "type": "hero",
+      "variant": "centered",
+      "eyebrow": "{{siteName}} · Mombasa, Kenya",
+      "heading": "Building digital products that move the needle.",
+      "text": "We partner with ambitious brands to design, engineer, and scale high-converting web experiences.",
+      "primaryCta": { "label": "Start a Project", "to": "/contact" },
+      "secondaryCta": { "label": "Explore Services", "to": "/services" }
+    },
+    {
+      "id": "home-features",
+      "type": "features",
+      "variant": "cards",
+      "columns": 3,
+      "eyebrow": "What we do",
+      "heading": "Everything needed to launch and scale",
+      "text": "Practical engineering and sharp design focused on real business outcomes.",
+      "items": [
+        {
+          "tag": "Engineering",
+          "title": "Full-Stack Web Engineering",
+          "text": "Fast, resilient web apps and SaaS platforms engineered with clean architecture and modern TypeScript.",
+          "link": { "label": "Learn more", "to": "/services" }
+        },
+        {
+          "tag": "Design",
+          "title": "Conversion-Focused UI/UX",
+          "text": "Interfaces crafted for clarity, speed, and intuitive user flows across desktop and mobile.",
+          "link": { "label": "Learn more", "to": "/services" }
+        },
+        {
+          "tag": "Backend",
+          "title": "API & Backend Architecture",
+          "text": "Structured server endpoints, reliable relational databases, and smooth third-party integrations.",
+          "link": { "label": "Learn more", "to": "/services" }
+        },
+        {
+          "tag": "Growth",
+          "title": "SEO & Performance Tuning",
+          "text": "Server-rendered pages, semantic markup, and Core Web Vitals optimisation built for organic discovery.",
+          "link": { "label": "Learn more", "to": "/services" }
+        },
+        {
+          "tag": "Infrastructure",
+          "title": "Cloud & Deployment Pipelines",
+          "text": "Repeatable builds, environment-driven configs, and dependable hosting setups that scale smoothly.",
+          "link": { "label": "Learn more", "to": "/services" }
+        },
+        {
+          "tag": "Partnership",
+          "title": "Ongoing Product Iteration",
+          "text": "Clear roadmaps, rapid feature delivery, and practical technical support after launch.",
+          "link": { "label": "Learn more", "to": "/services" }
+        }
+      ]
+    },
+    {
+      "id": "home-stats",
+      "type": "stats",
+      "variant": "inline",
+      "settings": { "background": "surface", "spacing": "sm" },
+      "items": [
+        { "value": "45+", "label": "Projects shipped" },
+        { "value": "96%", "label": "Client retention" },
+        { "value": "98/100", "label": "Avg. Lighthouse score" },
+        { "value": "< 24h", "label": "Response turnaround" }
+      ]
+    },
+    {
+      "id": "home-testimonials",
+      "type": "testimonials",
+      "variant": "grid",
+      "eyebrow": "Client feedback",
+      "heading": "Trusted by teams building on the web",
+      "items": [
+        {
+          "quote": "They turned a clunky manual workflow into a fast, reliable web platform our team actually enjoys using every day.",
+          "author": "David Mwangi",
+          "role": "Operations Lead, Coastline Properties"
+        },
+        {
+          "quote": "Clean code, zero fluff, and every milestone landed on schedule. Our organic leads jumped within weeks of launch.",
+          "author": "Amina Hassan",
+          "role": "Founder, Kilindini Studio"
+        },
+        {
+          "quote": "One engineering partner handling both frontend polish and backend reliability saved us months of friction.",
+          "author": "Samuel Otieno",
+          "role": "Product Manager, RiftPay Systems"
+        }
+      ]
+    },
+    {
+      "id": "home-cta",
+      "type": "cta",
+      "variant": "banner",
+      "settings": { "spacing": "sm" },
+      "heading": "Ready to ship something sharp and dependable?",
+      "text": "Tell us what you are building and get a clear scope, timeline, and next steps.",
+      "cta": { "label": "Book a Discovery Call", "to": "/contact" }
+    }
+  ]
+}

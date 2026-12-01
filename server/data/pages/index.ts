@@ -1,0 +1,13 @@
+// server/data/pages/index.ts
+// Mock content store. In M4 this is replaced by a Payload query; the API shape stays the same.
+import type { Page } from '#shared/types/site'
+import about from './about.json'
+import contact from './contact.json'
+import home from './home.json'
+import privacy from './privacy.json'
+import services from './services.json'
+import terms from './terms.json'
+
+export const pages: Record<string, Page> = Object.fromEntries(
+  ([home, about, services, contact, privacy, terms] as Page[]).map((p) => [p.slug, p]),
+)
