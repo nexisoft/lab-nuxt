@@ -2,7 +2,7 @@
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineNuxtConfig({
-  modules: ['@nuxtjs/supabase'],
+  modules: ['@nuxt/eslint'],
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
 
@@ -10,20 +10,13 @@ export default defineNuxtConfig({
 
   vite: {
     plugins: [tailwindcss()],
-    build: {
-      rolldownOptions: {
-        external: ['h3'],
-      },
-    },
-  },
-
-  supabase: {
-    redirect: false,
   },
 
   runtimeConfig: {
     apiBaseUrl: 'http://vuelab-api:4000',
-    supabaseServiceKey: '',
+    // Optional. Without both, POST /api/contact returns 503 and the rest of the site works.
+    supabaseUrl: '', // NUXT_SUPABASE_URL
+    supabaseServiceKey: '', // NUXT_SUPABASE_SERVICE_KEY
     public: {
       siteName: 'Acme Digital',
       siteUrl: 'http://localhost:3000',

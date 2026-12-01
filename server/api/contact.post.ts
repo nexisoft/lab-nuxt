@@ -1,40 +1,31 @@
 // server/api/contact.post.ts
-import { serverSupabaseServiceRole } from '#supabase/server'
-import type { Database } from '~/types/database.types'
-
-interface LeadBody {
-  name: string
-  email: string
-  message?: string | null
-}
+// POST /api/contact → stores a lead in Supabase.
+// 422 = invalid fields, 503 = Supabase not configured, 500 = storage failed.
+import type { LeadInput } from '#shared/utils/lead'
 
 export default defineEventHandler(async (event) => {
-  const body = await readBody<LeadBody>(event)
+  const body = await readBody<Partial<LeadInput>>(event)
 
-  if (!body?.name || !body?.email) {
-    throw createError({
-      statusCode: 400,
-      statusMessage: 'Name and email are required.',
-    })
+  const errors = validateLead(body)
+  if (Object.keys(errors).length) {
+    throw createError({ statusCode: 422, statusMessage: 'Please check the highlighted fields.', data: { errors } })
   }
 
-  const client = serverSupabaseServiceRole<Database>(event)
+  const client = getSupabaseAdmin(event)
+  if (!client) {
+    throw createError({ statusCode: 503, statusMessage: 'The contact form is not configured yet.' })
+  }
 
   const { data, error } = await client
     .from('leads')
-    .insert({
-      name: body.name,
-      email: body.email,
-      message: body.message ?? null,
-    })
+    .insert({ name: body.name!.trim(), email: body.email!.trim(), message: body.message?.trim() || null })
     .select()
     .single()
 
   if (error) {
-    throw createError({
-      statusCode: 500,
-      statusMessage: error.message,
-    })
+    // Log the real reason on the server; never send database errors to visitors.
+    console.error('[contact] Supabase insert failed:', error.message)
+    throw createError({ statusCode: 500, statusMessage: 'Could not send your message. Please try again later.' })
   }
 
   return { ok: true, lead: data }
