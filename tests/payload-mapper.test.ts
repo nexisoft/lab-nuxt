@@ -1,0 +1,75 @@
+// Mapping tests against real Payload API responses (tests/fixtures, captured from the seeded CMS).
+// If a CMS field changes shape, these fail before a page breaks.
+import { describe, expect, it } from 'vitest'
+import { createPayloadMapper } from '../server/utils/content/payload'
+import campaignsRes from './fixtures/payload-campaigns.json'
+import homeRes from './fixtures/payload-page-home.json'
+import servicesRes from './fixtures/payload-page-services.json'
+import presetsRes from './fixtures/payload-presets.json'
+import settingsRes from './fixtures/payload-site-settings.json'
+import corporateJson from '../server/data/presets/corporate.json'
+import siteJson from '../server/data/site.json'
+import type { FeaturesBlock, HeroBlock } from '../shared/types/site'
+import { contrastProblems } from '../shared/utils/theme'
+
+const map = createPayloadMapper('https://cms.example.co.ke/')
+type Doc = Record<string, unknown>
+
+describe('Payload → site mapping', () => {
+  it('maps the home page: block types, slider slides and absolute media URLs', () => {
+    const page = map.toPage(homeRes.docs[0] as Doc)
+    expect(page.slug).toBe('home')
+    expect(page.blocks.map((b) => b.type)).toEqual(['hero', 'features', 'stats', 'testimonials', 'imageBanner', 'cta'])
+    const hero = page.blocks[0] as HeroBlock
+    expect(hero.variant).toBe('slider')
+    expect(hero.slides).toHaveLength(3)
+    expect(hero.slides![0]!.image.src).toMatch(/^https:\/\/cms\.example\.co\.ke\/api\/media\/file\/.+\.webp$/)
+    expect(hero.slides![1]!.showUntil).toBe('2026-12-23T21:00:00.000Z')
+  })
+
+  it('drops nulls and Payload-only keys so blocks look like the mock data', () => {
+    const json = JSON.stringify(map.toPage(homeRes.docs[0] as Doc))
+    expect(json).not.toContain('null')
+    expect(json).not.toContain('blockType')
+    expect(json).not.toContain('blockName')
+  })
+
+  it('turns feature columns into numbers and bullets into strings', () => {
+    const page = map.toPage(servicesRes.docs[0] as Doc)
+    const features = page.blocks.find((b) => b.type === 'features') as FeaturesBlock
+    expect(features.columns).toBe(3)
+    expect(features.items[0]!.bullets).toEqual(['Responsive UI', 'SEO metadata', 'Fast SSR delivery'])
+    expect(features.settings?.anchor).toBe('packages')
+  })
+
+  it('maps presets identically to the Phase 1 JSON', () => {
+    const corporate = map.toPreset(presetsRes.docs.find((d) => d.key === 'corporate') as Doc)
+    expect(corporate).toEqual(corporateJson)
+    expect(contrastProblems(corporate.theme.colors.light)).toEqual([])
+  })
+
+  it('maps site settings: preset key, "As preset" overrides removed, menus kept', () => {
+    const s = map.toSettings(settingsRes as Doc)
+    expect(s.preset).toBe('corporate')
+    expect(s.header).toBeUndefined()
+    expect(s.navbar).toEqual({})
+    // Payload adds an id to every list row; compare the content only.
+    const stripIds = (v: unknown) => JSON.parse(JSON.stringify(v, (k, val) => (k === 'id' ? undefined : val)))
+    expect(stripIds(s.nav)).toEqual(siteJson.nav)
+    expect(stripIds(s.footerLinks)).toEqual(siteJson.footerLinks)
+  })
+
+  it('maps campaigns with string ids and keeps their theme overrides', () => {
+    const campaigns = campaignsRes.docs.map((d) => map.toCampaign(d as Doc))
+    const jamhuri = campaigns.find((c) => c.name === 'Jamhuri Day')!
+    expect(typeof jamhuri.id).toBe('string')
+    expect(jamhuri.recurringYearly).toBe(true)
+    expect(jamhuri.theme?.colors?.light?.primary).toBe('#006600')
+    expect(campaigns.find((c) => c.status === 'draft')).toBeDefined()
+  })
+
+  it('treats a half-filled link as no link, but keeps other label-only objects', () => {
+    expect(map.normalize({ cta: { label: 'Go', to: null } })).toBeUndefined()
+    expect(map.normalize({ value: '45+', label: 'Projects' })).toEqual({ value: '45+', label: 'Projects' })
+  })
+})

@@ -78,7 +78,7 @@ Try it: `/?preset=creative`, `/?preset=hospitality`, `/?campaign=jamhuri-day`,
   - Per-slide show-from / show-until dates; image banner block for offers
   - Done when every navbar variant works on mobile and desktop in all presets and Home with a
     slider still scores Lighthouse 95+ on mobile
-- **M4 Payload CMS**: `cms/` app, collections (Users, Media, Pages, Posts, Presets,
+- [x] **M4 Payload CMS**: `cms/` app, collections (Users, Media, Pages, Posts, Presets,
   Campaigns), Site settings global, content source layer (`CONTENT_SOURCE=mock|payload`),
   Redis cache + `POST /api/_revalidate`, migrations, seed script.
 - **M5 Seasonal campaigns**: scheduling in Africa/Nairobi time, priority, yearly repeat,

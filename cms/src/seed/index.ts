@@ -1,0 +1,168 @@
+// cms/src/seed/index.ts
+// npm run seed → loads the Phase 1 content (server/data/*.json and the intern's blog posts)
+// into Payload. Safe to run again: documents are matched by key/slug/name and updated.
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import type { Payload } from 'payload'
+import { getPayload } from 'payload'
+import sharp from 'sharp'
+import config from '../payload.config'
+import { htmlToParagraphs, paragraphsToLexical } from './lexical'
+
+const dirname = path.dirname(fileURLToPath(import.meta.url))
+const ROOT = path.resolve(dirname, '../../..')
+const readJson = <T>(rel: string): T => JSON.parse(readFileSync(path.join(ROOT, rel), 'utf8')) as T
+
+type Doc = Record<string, any>
+
+async function upsert(payload: Payload, collection: any, where: Doc, data: Doc) {
+  const found = await payload.find({ collection, where, limit: 1, depth: 0 })
+  const existing = found.docs[0]
+  if (existing) return payload.update({ collection, id: existing.id, data, depth: 0 })
+  return payload.create({ collection, data, depth: 0 })
+}
+
+async function seedAdmin(payload: Payload) {
+  const email = process.env.SEED_ADMIN_EMAIL || 'admin@example.com'
+  const password = process.env.SEED_ADMIN_PASSWORD
+  const { totalDocs } = await payload.count({ collection: 'users' })
+  if (totalDocs > 0) return payload.logger.info('Users exist, skipping admin user')
+  if (!password) throw new Error('Set SEED_ADMIN_PASSWORD in cms/.env to create the first admin user')
+  await payload.create({ collection: 'users', data: { email, password, name: 'Admin', role: 'admin' } })
+  payload.logger.info(`Created admin user ${email}`)
+}
+
+/** Sample SVG artwork → WebP uploads. Returns a map of "/samples/x.svg" → media id. */
+async function seedMedia(payload: Payload) {
+  const ids: Record<string, number> = {}
+  for (const name of ['coast', 'city', 'savanna']) {
+    const src = `/samples/${name}.svg`
+    const filename = `sample-${name}.webp`
+    const found = await payload.find({ collection: 'media', where: { filename: { equals: filename } }, limit: 1 })
+    if (found.docs[0]) {
+      ids[src] = found.docs[0].id as number
+      continue
+    }
+    const data = await sharp(readFileSync(path.join(ROOT, 'public', src)))
+      .resize(1920, 1080)
+      .webp({ quality: 80 })
+      .toBuffer()
+    const doc = await payload.create({
+      collection: 'media',
+      data: { alt: `Decorative ${name} artwork` },
+      file: { data, mimetype: 'image/webp', name: filename, size: data.length },
+    })
+    ids[src] = doc.id as number
+  }
+  return ids
+}
+
+/** Phase 1 block JSON → Payload block data. */
+function toPayloadBlock(block: Doc, media: Record<string, number>): Doc {
+  const image = (img?: { src: string }) => (img ? media[img.src] : undefined)
+  const { id: _id, type, ...rest } = block
+  const out: Doc = { blockType: type, ...rest }
+  if (block.image) out.image = image(block.image)
+  if (type === 'hero' && block.slides) {
+    out.slides = block.slides.map(({ id: _sid, ...s }: Doc) => ({ ...s, image: image(s.image) }))
+  }
+  if (type === 'features') {
+    out.columns = String(block.columns ?? 3)
+    out.items = block.items.map((i: Doc) => ({ ...i, bullets: i.bullets?.map((t: string) => ({ text: t })) }))
+  }
+  if (type === 'richText') {
+    out.content = paragraphsToLexical(htmlToParagraphs(block.html))
+    delete out.html
+  }
+  return out
+}
+
+async function run() {
+  // Seeding writes many documents; skip the per-save "clear the site cache" call.
+  delete process.env.SITE_URL
+  const payload = await getPayload({ config })
+
+  await seedAdmin(payload)
+  const media = await seedMedia(payload)
+
+  // Presets
+  const presetIds: Record<string, number> = {}
+  for (const key of ['corporate', 'creative', 'hospitality', 'community']) {
+    const p = readJson<Doc>(`server/data/presets/${key}.json`)
+    const doc = await upsert(
+      payload,
+      'presets',
+      { key: { equals: key } },
+      {
+        key: p.id,
+        name: p.name,
+        description: p.description,
+        header: p.header,
+        footer: p.footer,
+        navbar: p.navbar,
+        theme: p.theme,
+      },
+    )
+    presetIds[key] = doc.id as number
+  }
+
+  // Campaigns
+  for (const c of readJson<Doc[]>('server/data/campaigns.json')) {
+    const { id: _id, ...data } = c
+    await upsert(payload, 'campaigns', { name: { equals: c.name } }, data)
+  }
+
+  // Site settings
+  const s = readJson<Doc>('server/data/site.json')
+  await payload.updateGlobal({
+    slug: 'site-settings',
+    data: { ...s, preset: presetIds[s.preset], header: 'preset', footer: 'preset' },
+  })
+
+  // Pages
+  for (const slug of ['home', 'about', 'services', 'contact', 'privacy', 'terms']) {
+    const p = readJson<Doc>(`server/data/pages/${slug}.json`)
+    await upsert(
+      payload,
+      'pages',
+      { slug: { equals: slug } },
+      {
+        title: p.title,
+        slug: p.slug,
+        seo: p.seo,
+        blocks: p.blocks.map((b: Doc) => toPayloadBlock(b, media)),
+        _status: 'published',
+      },
+    )
+  }
+
+  // Blog posts (from the intern's app/data/posts.ts)
+  const { posts } = (await import(path.join(ROOT, 'app/data/posts.ts'))) as { posts: Doc[] }
+  for (const [i, post] of posts.entries()) {
+    await upsert(
+      payload,
+      'posts',
+      { slug: { equals: post.slug } },
+      {
+        title: post.title,
+        slug: post.slug,
+        excerpt: post.excerpt,
+        publishedAt: new Date(Date.now() - i * 7 * 864e5).toISOString(),
+        content: paragraphsToLexical(post.paragraphs),
+        _status: 'published',
+      },
+    )
+  }
+
+  payload.logger.info('Seed complete')
+  process.exit(0)
+}
+
+// `payload run` exits when the module finishes evaluating, so the seed must be awaited at top level.
+try {
+  await run()
+} catch (err) {
+  console.error(err)
+  process.exit(1)
+}

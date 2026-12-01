@@ -1,0 +1,51 @@
+// cms/src/payload.config.ts
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { postgresAdapter } from '@payloadcms/db-postgres'
+import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { buildConfig } from 'payload'
+import sharp from 'sharp'
+import { Campaigns } from './collections/Campaigns'
+import { Media } from './collections/Media'
+import { Pages } from './collections/Pages'
+import { Posts } from './collections/Posts'
+import { Presets } from './collections/Presets'
+import { Users } from './collections/Users'
+import { SiteSettings } from './globals/SiteSettings'
+import { migrations } from './migrations'
+
+const dirname = path.dirname(fileURLToPath(import.meta.url))
+
+const secret = process.env.PAYLOAD_SECRET
+// Required when the server runs in production; not during `next build` (no secrets in images).
+const building = process.env.NEXT_PHASE === 'phase-production-build'
+if (!secret && process.env.NODE_ENV === 'production' && !building) {
+  throw new Error('PAYLOAD_SECRET is required in production')
+}
+
+export default buildConfig({
+  serverURL: process.env.PAYLOAD_PUBLIC_URL || 'http://localhost:3200',
+  // The Nuxt site may call the API from the browser (e.g. previews); allow it explicitly.
+  cors: [process.env.SITE_URL || 'http://localhost:3000'].filter(Boolean),
+  admin: {
+    user: Users.slug,
+    importMap: { baseDir: path.resolve(dirname) },
+    meta: { titleSuffix: ' · Website CMS' },
+  },
+  collections: [Pages, Posts, Media, Campaigns, Presets, Users],
+  globals: [SiteSettings],
+  editor: lexicalEditor(),
+  secret: secret || 'dev-only-secret-change-me',
+  typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
+  db: postgresAdapter({
+    pool: { connectionString: process.env.DATABASE_URI || '' },
+    migrationDir: path.resolve(dirname, 'migrations'),
+    // In development the schema follows the config automatically; production uses migrations only,
+    // applied on startup (the slim Docker image has no Payload CLI).
+    push: process.env.NODE_ENV !== 'production',
+    prodMigrations: migrations,
+  }),
+  sharp,
+  graphQL: { disable: true },
+  telemetry: false,
+})

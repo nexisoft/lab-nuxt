@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { posts } from '~/data/posts'
+const { data: posts } = await useFetch('/api/posts', { key: 'posts', default: () => [] })
 
 useSeoMeta({
   title: 'Blog',
@@ -14,7 +14,7 @@ useSeoMeta({
 
     <div class="mt-8 space-y-6">
       <article v-for="post in posts" :key="post.slug" class="border-b border-border pb-6">
-        <p class="text-xs text-muted">{{ post.publishedAt }}</p>
+        <p class="text-xs text-muted">{{ formatPostDate(post.publishedAt) }}</p>
         <h2 class="mt-1 text-xl font-semibold text-fg">
           <NuxtLink :to="`/blog/${post.slug}`" class="hover:underline">
             {{ post.title }}

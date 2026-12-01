@@ -1,17 +1,18 @@
 // server/api/site.get.ts
 // GET /api/site → settings + merged theme + live campaign for this moment.
-import type { Campaign, SiteSettings } from '#shared/types/site'
-import campaigns from '../data/campaigns.json'
-import { presets } from '../data/presets'
-import settings from '../data/site.json'
-
-export default defineEventHandler((event) => {
+export default defineEventHandler(async (event) => {
   const preview = getPreviewParams(event)
+  const content = useContent()
+  const [settings, presets, campaigns] = await Promise.all([
+    content.getSettings(),
+    content.getPresets(),
+    content.getCampaigns(),
+  ])
 
   const site = resolveSite({
-    settings: settings as SiteSettings,
+    settings,
     presets,
-    campaigns: campaigns as Campaign[],
+    campaigns,
     now: preview.at ?? Date.now(),
     presetId: preview.preset,
     forceCampaignId: preview.campaign,

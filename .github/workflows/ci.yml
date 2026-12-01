@@ -40,3 +40,35 @@ jobs:
 
       - name: No hard-coded colours (theme tokens only)
         run: npm run lint:tokens
+
+  cms:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: cms
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: cms/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Generated types are up to date
+        run: |
+          npm run generate:types
+          git diff --exit-code src/payload-types.ts || (echo "Run 'npm run generate:types' in cms/ and commit the result." && exit 1)
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+        env:
+          PAYLOAD_SECRET: ci-only-secret
+          DATABASE_URI: postgres://unused:unused@127.0.0.1:5432/unused

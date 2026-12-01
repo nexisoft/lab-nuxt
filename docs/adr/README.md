@@ -10,6 +10,7 @@ Write a new record instead of editing an old one; mark the old one "Superseded b
 | 0003 | [Free and open-source tools only](0003-free-tools-only.md)             | Accepted |
 | 0004 | [Optional services must not crash the site](0004-optional-services.md) | Accepted |
 | 0005 | [Design tokens as CSS variables](0005-design-tokens.md)                | Accepted |
+| 0006 | [Content source layer (mock or Payload)](0006-content-source-layer.md) | Accepted |
 
 Template:
 

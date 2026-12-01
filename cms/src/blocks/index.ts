@@ -1,0 +1,302 @@
+// cms/src/blocks/index.ts
+// Page-builder blocks. Each slug and field name matches a block type in shared/types/site.ts,
+// so the Nuxt side can render them without guessing. Adding a block = a config here + a Vue
+// component in app/components/blocks + one line in the block registry.
+import type { Block, Field } from 'payload'
+import { blockSettings } from '../fields/blockSettings'
+import { image } from '../fields/image'
+import { link } from '../fields/link'
+import { richTextWithHtml } from '../fields/richText'
+
+const variant = (options: [string, string][], defaultValue: string): Field => ({
+  name: 'variant',
+  type: 'select',
+  required: true,
+  defaultValue,
+  options: options.map(([value, label]) => ({ value, label })),
+  admin: { description: 'Layout of this section.' },
+})
+
+const heading = (required = true): Field[] => [
+  { name: 'eyebrow', type: 'text', admin: { description: 'Small label above the heading (optional).' } },
+  { name: 'heading', type: 'text', required },
+  { name: 'text', type: 'textarea' },
+]
+
+export const Hero: Block = {
+  slug: 'hero',
+  labels: { singular: 'Hero', plural: 'Heroes' },
+  fields: [
+    variant(
+      [
+        ['centered', 'Centered text'],
+        ['split', 'Text + image side by side'],
+        ['banner', 'Full-width image with text on top'],
+        ['slider', 'Slider (2–5 slides)'],
+      ],
+      'centered',
+    ),
+    ...heading(),
+    { type: 'row', fields: [link('primaryCta', 'Main button'), link('secondaryCta', 'Second button')] },
+    image('image', false, 'Used by the "side by side" and "full-width image" layouts.'),
+    {
+      type: 'row',
+      admin: { condition: (_, s) => s?.variant === 'banner' || s?.variant === 'slider' },
+      fields: [
+        {
+          name: 'overlay',
+          type: 'number',
+          min: 0,
+          max: 80,
+          defaultValue: 45,
+          admin: { description: 'Darken the image, 0–80 %.' },
+        },
+        { name: 'textPosition', type: 'select', defaultValue: 'center', options: ['left', 'center'] },
+        { name: 'height', type: 'select', defaultValue: 'tall', options: ['medium', 'tall', 'full'] },
+        {
+          name: 'autoplaySeconds',
+          type: 'number',
+          min: 0,
+          max: 20,
+          defaultValue: 6,
+          admin: { description: 'Slider only. 0 = no autoplay.', condition: (_, s) => s?.variant === 'slider' },
+        },
+      ],
+    },
+    {
+      name: 'slides',
+      type: 'array',
+      minRows: 1,
+      maxRows: 5,
+      admin: { condition: (_, s) => s?.variant === 'slider', description: 'Shown in this order.' },
+      fields: [
+        ...heading(),
+        link('cta', 'Button'),
+        image('image', true),
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'showFrom',
+              type: 'date',
+              admin: { date: { pickerAppearance: 'dayAndTime' }, description: 'Optional' },
+            },
+            {
+              name: 'showUntil',
+              type: 'date',
+              admin: { date: { pickerAppearance: 'dayAndTime' }, description: 'Optional' },
+            },
+          ],
+        },
+      ],
+    },
+    blockSettings,
+  ],
+}
+
+export const Features: Block = {
+  slug: 'features',
+  fields: [
+    variant(
+      [
+        ['cards', 'Cards'],
+        ['minimal', 'Minimal'],
+      ],
+      'cards',
+    ),
+    ...heading(),
+    { name: 'columns', type: 'select', defaultValue: '3', options: ['2', '3', '4'] },
+    {
+      name: 'items',
+      type: 'array',
+      minRows: 1,
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'title', type: 'text', required: true },
+            { name: 'tag', type: 'text' },
+            { name: 'meta', type: 'text', admin: { description: 'e.g. "From KSh 65,000"' } },
+          ],
+        },
+        { name: 'text', type: 'textarea', required: true },
+        { name: 'bullets', type: 'array', fields: [{ name: 'text', type: 'text', required: true }] },
+        link('link', 'Link'),
+      ],
+    },
+    blockSettings,
+  ],
+}
+
+export const Stats: Block = {
+  slug: 'stats',
+  fields: [
+    variant(
+      [
+        ['inline', 'Inline'],
+        ['cards', 'Cards'],
+      ],
+      'inline',
+    ),
+    {
+      name: 'items',
+      type: 'array',
+      minRows: 1,
+      maxRows: 8,
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'value', type: 'text', required: true },
+            { name: 'label', type: 'text', required: true },
+          ],
+        },
+      ],
+    },
+    blockSettings,
+  ],
+}
+
+export const Testimonials: Block = {
+  slug: 'testimonials',
+  fields: [
+    variant(
+      [
+        ['grid', 'Grid'],
+        ['single', 'One featured quote'],
+      ],
+      'grid',
+    ),
+    { name: 'eyebrow', type: 'text' },
+    { name: 'heading', type: 'text', required: true },
+    {
+      name: 'items',
+      type: 'array',
+      minRows: 1,
+      fields: [
+        { name: 'quote', type: 'textarea', required: true },
+        {
+          type: 'row',
+          fields: [
+            { name: 'author', type: 'text', required: true },
+            { name: 'role', type: 'text' },
+          ],
+        },
+      ],
+    },
+    blockSettings,
+  ],
+}
+
+export const Cta: Block = {
+  slug: 'cta',
+  labels: { singular: 'Call to action', plural: 'Calls to action' },
+  fields: [
+    variant(
+      [
+        ['banner', 'Banner'],
+        ['centered', 'Centered'],
+      ],
+      'banner',
+    ),
+    { name: 'heading', type: 'text', required: true },
+    { name: 'text', type: 'textarea' },
+    link('cta', 'Button', true),
+    blockSettings,
+  ],
+}
+
+export const RichText: Block = {
+  slug: 'richText',
+  labels: { singular: 'Text', plural: 'Text' },
+  fields: [
+    variant(
+      [
+        ['narrow', 'Narrow'],
+        ['wide', 'Wide'],
+      ],
+      'narrow',
+    ),
+    { name: 'heading', type: 'text' },
+    ...richTextWithHtml(),
+    blockSettings,
+  ],
+}
+
+export const Team: Block = {
+  slug: 'team',
+  fields: [
+    variant([['grid', 'Grid']], 'grid'),
+    { name: 'heading', type: 'text', required: true },
+    { name: 'text', type: 'textarea' },
+    {
+      name: 'items',
+      type: 'array',
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'name', type: 'text', required: true },
+            { name: 'role', type: 'text', required: true },
+            { name: 'initials', type: 'text', required: true, maxLength: 3 },
+          ],
+        },
+        { name: 'bio', type: 'textarea' },
+      ],
+    },
+    blockSettings,
+  ],
+}
+
+export const Faq: Block = {
+  slug: 'faq',
+  labels: { singular: 'FAQ', plural: 'FAQs' },
+  fields: [
+    variant(
+      [
+        ['accordion', 'Accordion'],
+        ['two-column', 'Two columns'],
+      ],
+      'accordion',
+    ),
+    { name: 'heading', type: 'text', required: true },
+    {
+      name: 'items',
+      type: 'array',
+      minRows: 1,
+      fields: [
+        { name: 'q', label: 'Question', type: 'text', required: true },
+        { name: 'a', label: 'Answer', type: 'textarea', required: true },
+      ],
+    },
+    blockSettings,
+  ],
+}
+
+export const Contact: Block = {
+  slug: 'contact',
+  labels: { singular: 'Contact form', plural: 'Contact forms' },
+  fields: [variant([['split', 'Details + form']], 'split'), ...heading(), blockSettings],
+}
+
+export const ImageBanner: Block = {
+  slug: 'imageBanner',
+  labels: { singular: 'Image banner', plural: 'Image banners' },
+  fields: [
+    variant(
+      [
+        ['full', 'Full width'],
+        ['contained', 'Inside the page width'],
+      ],
+      'full',
+    ),
+    image('image', true),
+    { name: 'heading', type: 'text' },
+    { name: 'text', type: 'textarea' },
+    link('link', 'Link'),
+    { name: 'overlay', type: 'number', min: 0, max: 80, defaultValue: 40 },
+    blockSettings,
+  ],
+}
+
+export const pageBlocks: Block[] = [Hero, Features, Stats, Testimonials, Cta, RichText, Team, Faq, Contact, ImageBanner]

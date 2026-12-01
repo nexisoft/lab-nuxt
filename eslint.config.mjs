@@ -3,7 +3,8 @@
 import withNuxt from './.nuxt/eslint.config.mjs'
 
 export default withNuxt(
-  { ignores: ['.output/**', '.nuxt/**', 'node_modules/**'] },
+  // cms/ is a separate Next.js app with its own type check.
+  { ignores: ['.output/**', '.nuxt/**', 'node_modules/**', 'cms/**'] },
   {
     rules: {
       // Prettier decides how void elements like <input /> are written.

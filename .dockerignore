@@ -7,3 +7,5 @@ node_modules
 .env.*
 !.env.example
 dist
+# The CMS has its own image (cms/Dockerfile)
+cms

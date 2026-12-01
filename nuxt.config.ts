@@ -23,6 +23,12 @@ export default defineNuxtConfig({
     supabaseServiceKey: '', // NUXT_SUPABASE_SERVICE_KEY
     // Unlocks ?preset= / ?campaign= / ?at= previews in production. Empty = previews off.
     previewToken: '', // NUXT_PREVIEW_TOKEN
+    // Where content comes from: 'mock' (server/data JSON) or 'payload' (the CMS).
+    contentSource: 'mock', // NUXT_CONTENT_SOURCE
+    cmsUrl: '', // NUXT_CMS_URL — how this server reaches Payload, e.g. http://cms:3200
+    cmsPublicUrl: '', // NUXT_CMS_PUBLIC_URL — how browsers reach media, e.g. https://cms.example.co.ke
+    revalidateSecret: '', // NUXT_REVALIDATE_SECRET — must match REVALIDATE_SECRET in cms/.env
+    redisUrl: '', // NUXT_REDIS_URL — shared cache, e.g. redis://127.0.0.1:6381
     public: {
       // Empty = use the brand name from site settings. Set NUXT_PUBLIC_SITE_NAME only to override it.
       siteName: '',

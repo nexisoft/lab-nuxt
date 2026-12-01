@@ -2,3 +2,8 @@
 .nuxt
 node_modules
 package-lock.json
+cms/src/payload-types.ts
+cms/src/migrations
+cms/.next
+cms/node_modules
+tests/fixtures

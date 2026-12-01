@@ -32,11 +32,7 @@
           "title": "Marketing Websites & Landing Pages",
           "text": "High-speed, SEO-ready websites tailored to explain your offer and convert visitors into leads.",
           "meta": "From KSh 65,000",
-          "bullets": [
-            "Responsive UI",
-            "SEO metadata",
-            "Fast SSR delivery"
-          ],
+          "bullets": ["Responsive UI", "SEO metadata", "Fast SSR delivery"],
           "link": {
             "label": "Enquire",
             "to": "/contact?service=marketing-websites"
@@ -46,11 +42,7 @@
           "title": "Custom Web Applications & SaaS",
           "text": "Interactive dashboards, client portals, and operational tools built for everyday reliability.",
           "meta": "From KSh 150,000",
-          "bullets": [
-            "Role-based flows",
-            "State management",
-            "CSV / data workflows"
-          ],
+          "bullets": ["Role-based flows", "State management", "CSV / data workflows"],
           "link": {
             "label": "Enquire",
             "to": "/contact?service=web-applications"
@@ -60,11 +52,7 @@
           "title": "APIs, Databases & Integrations",
           "text": "Clean backend services, relational schemas, and payment or messaging integrations.",
           "meta": "From KSh 85,000",
-          "bullets": [
-            "REST endpoints",
-            "Database design",
-            "Webhook handling"
-          ],
+          "bullets": ["REST endpoints", "Database design", "Webhook handling"],
           "link": {
             "label": "Enquire",
             "to": "/contact?service=apis-and-integrations"

@@ -22,5 +22,5 @@ Use **Payload 3** (MIT licence), self-hosted on PostgreSQL.
 ## Consequences
 
 - Payload runs on Next.js, so the CMS is a second app with its own Docker image (see 0002).
-- Its build needs 2–4 GB RAM: always built in CI, never on the server.
+- Its build peaked at about 860 MB RAM when measured (Payload 3.94, Next 16); still built in CI, never on the server.
 - Schema changes need migration files in production; CI must check for them.

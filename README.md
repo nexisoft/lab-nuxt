@@ -18,6 +18,9 @@ npm run dev          # http://localhost:3000
 
 No secrets are needed to run the site. Copy `.env.example` to `.env` only to override values.
 
+By default content comes from the JSON files in `server/data/`. To run with the CMS
+(Payload, in `cms/`), see [cms/README.md](cms/README.md).
+
 ## Scripts
 
 | Command               | What it does                               |

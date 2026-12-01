@@ -1,0 +1,38 @@
+# docker-compose.dev.yml
+# Local services for development: PostgreSQL (for Payload) and Redis (shared cache).
+# Ports avoid the defaults (5432, 6379) so they don't clash with other projects on this machine.
+#
+#   docker compose -f docker-compose.dev.yml up -d
+#   cd cms && npm run dev        # admin at http://localhost:3200/admin
+#   CONTENT_SOURCE=payload npm run dev   # site at http://localhost:3000 reading from Payload
+name: website-dev
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: payload
+      POSTGRES_PASSWORD: payload
+      POSTGRES_DB: website
+    ports:
+      - '127.0.0.1:5434:5432'
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    mem_limit: 512m
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U payload -d website']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ['redis-server', '--maxmemory', '96mb', '--maxmemory-policy', 'allkeys-lru', '--save', '']
+    ports:
+      - '127.0.0.1:6381:6379'
+    mem_limit: 128m
+    restart: unless-stopped
+
+volumes:
+  db-data:

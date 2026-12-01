@@ -1,36 +1,38 @@
 <script setup lang="ts">
-import { posts } from '~/data/posts'
-
 const route = useRoute()
 const slug = String(route.params.slug || '')
-const post = posts.find((item) => item.slug === slug)
 
-if (!post) {
+const { data: post, error } = await useFetch(`/api/posts/${slug}`, { key: `post:${slug}` })
+
+if (error.value || !post.value) {
   throw createError({
     statusCode: 404,
     statusMessage: 'Post not found',
+    data: { path: route.path },
+    fatal: true,
   })
 }
 
 useSeoMeta({
-  title: post.title,
-  description: post.excerpt,
+  title: () => post.value?.title,
+  description: () => post.value?.excerpt,
+  ogType: 'article',
 })
 </script>
 
 <template>
-  <article class="mx-auto max-w-3xl px-4 py-16">
+  <article v-if="post" class="mx-auto max-w-3xl px-4 py-16">
     <NuxtLink to="/blog" class="text-sm font-medium text-primary hover:underline"> ← Back to Blog </NuxtLink>
 
-    <p class="mt-6 text-xs text-muted">{{ post.publishedAt }}</p>
+    <p class="mt-6 text-xs text-muted">{{ formatPostDate(post.publishedAt) }}</p>
     <h1 class="mt-2 text-3xl font-bold tracking-tight text-fg">
       {{ post.title }}
     </h1>
 
-    <div class="mt-8 space-y-4 text-fg">
-      <p v-for="(paragraph, index) in post.paragraphs" :key="index">
-        {{ paragraph }}
-      </p>
-    </div>
+    <img v-if="post.cover" :src="post.cover.src" :alt="post.cover.alt" class="mt-8 w-full rounded-card" />
+
+    <!-- HTML from the CMS editor (trusted editors only). -->
+    <!-- eslint-disable-next-line vue/no-v-html -->
+    <div class="prose-site mt-8" v-html="post.html" />
   </article>
 </template>
