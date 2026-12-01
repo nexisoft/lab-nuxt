@@ -1,0 +1,95 @@
+# Website Boilerplate: Phase Plan
+
+The full plan, with architecture, reasons and diagrams, is in the shared doc
+**Nuxt Website Boilerplate: Architecture & Roadmap** (Phase plan tab). This file is the
+short version that lives next to the code. If the two disagree, the doc wins: update this file.
+
+## Goal
+
+One Nuxt 4 codebase plus Payload CMS (PostgreSQL) that can launch any company website in
+a day. Editors change colours, layouts, images, animations and seasonal looks
+(Jamhuri Day, Christmas) in the admin, with no code changes and no redeploys.
+Free and open-source tools only; the only costs are the server and the domain.
+
+## Branches
+
+- `main`: the intern's milestone work.
+- `demo`: the fast build. `main` is merged into `demo` at the start of every milestone.
+- Each milestone on `demo` ends with a pull request into `main`. The intern reviews it,
+  runs it and answers the review questions in `next.txt` before it is merged.
+
+## Decisions to confirm before Phase 0
+
+| # | Decision | Recommendation |
+| - | -------- | -------------- |
+| 1 | Repo layout | Nuxt at the repo root, Payload in `cms/` |
+| 2 | Supabase contact form | Site must start without Supabase keys; replace with Payload forms in M7 |
+| 3 | Reverse proxy | Reuse the Nginx Proxy Manager already on the server |
+| 4 | Staging address | `demo.<company-domain>` behind basic auth |
+| 5 | First real client | Pick one to aim Gate C at |
+| 6 | Package manager | npm |
+
+## Phases
+
+Sizes: S = a day or two, M = about a week, L = two weeks or more.
+
+### Phase 0: Groundwork (S)
+
+- [ ] Merge `main` into `demo`
+- [ ] Site boots without Supabase keys (contact endpoint returns 503 instead of crashing)
+- [ ] ESLint + Prettier, Vitest, `npm run typecheck`, token lint
+- [ ] GitHub Actions on every PR: install, lint, typecheck, test, build
+- [ ] `docs/adr/` with the first decision records
+- [ ] CONTRIBUTING guide (branches, commit style, PR checklist)
+
+Done when: a fresh clone runs `npm ci && npm run dev` with no secrets, and PRs show green checks.
+
+### Phase 1: Foundation on mock data (M)
+
+Data lives in `server/data/*.json`, served by the same API shapes Payload will use later.
+
+- **M1 Foundation and layout** (intern, in review)
+- **M2 Theme engine**: tokens → CSS variables in `<head>`, Tailwind `@theme inline`,
+  4 presets (Corporate, Creative, Hospitality, Community), approved fonts, button styles,
+  WCAG contrast tests. Done when changing `preset` in `site.json` restyles every page.
+- **M3 Page builder**: `[...slug].vue` + block registry, 9 blocks with variants,
+  `v-reveal`, header/footer variants, pages moved to JSON, dev-only `/_blocks` gallery.
+  Done when a new page is one JSON file and Home scores Lighthouse 95+ on mobile.
+- **Gate A**: the same content shown in four presets, switched by one value.
+
+A draft of most of M2 and M3 is parked in `git stash` on `demo` ("phase 1 draft").
+
+### Phase 2: CMS-driven (L)
+
+- **M4 Payload CMS**: `cms/` app, collections (Users, Media, Pages, Posts, Presets,
+  Campaigns), Site settings global, content source layer (`CONTENT_SOURCE=mock|payload`),
+  Redis cache + `POST /api/_revalidate`, migrations, seed script.
+- **M5 Seasonal campaigns**: scheduling in Africa/Nairobi time, priority, yearly repeat,
+  contrast validation, signed preview links, cache capped at the next campaign boundary,
+  decorations (flag ribbon, snow, confetti).
+- **M6 SEO automation**: `@nuxtjs/seo`, Payload SEO and redirects plugins, OG images,
+  canonical URLs, link checker and Lighthouse CI.
+- **Gate B**: a non-developer changes colours, builds a page and schedules a campaign with no help.
+
+### Phase 3: Production (L)
+
+- **M7 Forms, newsletter, consent**: Payload form builder, SMTP email, Turnstile,
+  Listmonk newsletter, cookie consent + Umami, privacy page aligned with the Kenya DPA 2019.
+- **M8 CI/CD and operations**: images to GHCR, staging on merge, production on tag with
+  health check and rollback, memory limits, nightly backups + a restore drill, Uptime Kuma.
+- **M9 New-client kit**: `create-site`, `cms:bootstrap`, go-live checklist, editor guide.
+- **Gate C**: two different sites from one image on the 8 GB server, both deployed by CI.
+
+### Phase 4: Optional modules (after the first client)
+
+Events, careers, downloads, Swahili, M-Pesa, Property and Education presets,
+Meilisearch, gallery/pricing/video blocks. Built only when a client needs them.
+
+## Definition of done (every milestone)
+
+- [ ] Build passes with 0 errors; lint, typecheck, token check and tests are green
+- [ ] Works in light and dark mode, mobile and desktop, at least two presets
+- [ ] View Page Source shows full HTML, `<title>` and meta tags
+- [ ] No secrets in the repo; the site starts without optional services
+- [ ] Memory stays within container limits (`docker stats`)
+- [ ] Plan doc and this file updated if a decision changed
