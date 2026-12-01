@@ -66,12 +66,26 @@ Try it: `/?preset=creative`, `/?preset=hospitality`, `/?campaign=jamhuri-day`,
 
 ### Phase 2: CMS-driven (L)
 
+- [ ] **M3.1 Navbar variants, hero banner and slider** (built first, because M4's Payload
+      block configs mirror these layouts):
+  - Navbar variants: simple, centered, split (logo in the middle), minimal (menu button only),
+    transparent over the hero (solid on scroll), optional top bar (phone, email, socials)
+  - Navbar options: sticky, shrink on scroll, dropdown sub-menus, mobile menu style
+    (dropdown, side drawer, full screen)
+  - Hero **banner** (full-width image + text, text position, overlay strength) and hero
+    **slider** (2–5 slides, autoplay, arrows, dots, swipe, pause button, no autoplay with
+    reduced motion, only slide 1 loads immediately, fixed ratio)
+  - Per-slide show-from / show-until dates; image banner block for offers
+  - Done when every navbar variant works on mobile and desktop in all presets and Home with a
+    slider still scores Lighthouse 95+ on mobile
 - **M4 Payload CMS**: `cms/` app, collections (Users, Media, Pages, Posts, Presets,
   Campaigns), Site settings global, content source layer (`CONTENT_SOURCE=mock|payload`),
   Redis cache + `POST /api/_revalidate`, migrations, seed script.
 - **M5 Seasonal campaigns**: scheduling in Africa/Nairobi time, priority, yearly repeat,
   contrast validation, signed preview links, cache capped at the next campaign boundary,
-  decorations (flag ribbon, snow, confetti).
+  decorations (flag ribbon, snow, confetti). Campaign extras: seasonal logo + favicon upload,
+  logo accessory (Santa hat, snow cap, flag pin, party hat, crescent; corner, size, tilt,
+  offset), campaign slides added to the hero slider, countdown block.
 - **M6 SEO automation**: `@nuxtjs/seo`, Payload SEO and redirects plugins, OG images,
   canonical URLs, link checker and Lighthouse CI.
 - **Gate B**: a non-developer changes colours, builds a page and schedules a campaign with no help.
@@ -89,6 +103,7 @@ Try it: `/?preset=creative`, `/?preset=hospitality`, `/?campaign=jamhuri-day`,
 
 Events, careers, downloads, Swahili, M-Pesa, Property and Education presets,
 Meilisearch, gallery/pricing/video blocks. Built only when a client needs them.
+Promo popup: left out until a client asks (popups annoy visitors and can hurt mobile SEO).
 
 ## Definition of done (every milestone)
 
