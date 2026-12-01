@@ -3,7 +3,9 @@ import type { GlobalConfig } from 'payload'
 import { anyone, isEditor } from '../access'
 import { link, linkFields } from '../fields/link'
 import { navbarFields } from '../fields/navbar'
+import { image } from '../fields/image'
 import { themeFields } from '../fields/theme'
+import { readableSiteSettings } from '../hooks/readableTheme'
 import { revalidateGlobal } from '../hooks/revalidate'
 
 export const SiteSettings: GlobalConfig = {
@@ -11,7 +13,7 @@ export const SiteSettings: GlobalConfig = {
   label: 'Site settings',
   admin: { group: 'Settings' },
   access: { read: anyone, update: isEditor },
-  hooks: { afterChange: [revalidateGlobal] },
+  hooks: { beforeChange: [readableSiteSettings], afterChange: [revalidateGlobal] },
   fields: [
     {
       type: 'tabs',
@@ -26,6 +28,20 @@ export const SiteSettings: GlobalConfig = {
                 { name: 'name', type: 'text', required: true },
                 { name: 'tagline', type: 'text', required: true },
                 { name: 'description', type: 'textarea', required: true },
+                {
+                  type: 'row',
+                  fields: [
+                    image('logo', false, 'Optional. Without a logo, the first letter of the name is shown.'),
+                    image('logoOnDark', false, 'Light version for dark mode and transparent menus over photos.'),
+                    image('favicon', false, 'Browser tab icon: a square PNG or SVG, at least 512 px.'),
+                  ],
+                },
+                {
+                  name: 'showName',
+                  label: 'Show the name next to the logo',
+                  type: 'checkbox',
+                  defaultValue: true,
+                },
               ],
             },
             {

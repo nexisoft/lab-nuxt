@@ -299,4 +299,56 @@ export const ImageBanner: Block = {
   ],
 }
 
-export const pageBlocks: Block[] = [Hero, Features, Stats, Testimonials, Cta, RichText, Team, Faq, Contact, ImageBanner]
+export const Countdown: Block = {
+  slug: 'countdown',
+  labels: { singular: 'Countdown', plural: 'Countdowns' },
+  fields: [
+    variant(
+      [
+        ['banner', 'Banner on the brand colour'],
+        ['inline', 'Plain'],
+      ],
+      'banner',
+    ),
+    ...heading(),
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'target',
+          label: 'Count down to',
+          type: 'date',
+          required: true,
+          admin: { date: { pickerAppearance: 'dayAndTime' } },
+        },
+        {
+          name: 'hideWhenEnded',
+          label: 'Hide this section once the date passes',
+          type: 'checkbox',
+          defaultValue: false,
+        },
+      ],
+    },
+    {
+      name: 'endedText',
+      type: 'text',
+      admin: { description: 'Shown instead of the clock afterwards, e.g. "We are open!"' },
+    },
+    link('cta', 'Button'),
+    blockSettings,
+  ],
+}
+
+export const pageBlocks: Block[] = [
+  Hero,
+  Features,
+  Stats,
+  Testimonials,
+  Cta,
+  RichText,
+  Team,
+  Faq,
+  Contact,
+  ImageBanner,
+  Countdown,
+]

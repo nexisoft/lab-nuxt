@@ -68,6 +68,19 @@ describe('Payload → site mapping', () => {
     expect(campaigns.find((c) => c.status === 'draft')).toBeDefined()
   })
 
+  it('maps logo accessories, and treats "None" as no accessory', () => {
+    const campaigns = campaignsRes.docs.map((d) => map.toCampaign(d as Doc))
+    expect(campaigns.find((c) => c.name === 'Christmas')!.accessory).toEqual({
+      kind: 'santa-hat',
+      corner: 'top-left',
+      size: 'md',
+      tilt: -20,
+      offsetX: 2,
+      offsetY: 2,
+    })
+    expect(campaigns.find((c) => c.name === 'Mashujaa Day')!.accessory).toBeUndefined()
+  })
+
   it('treats a half-filled link as no link, but keeps other label-only objects', () => {
     expect(map.normalize({ cta: { label: 'Go', to: null } })).toBeUndefined()
     expect(map.normalize({ value: '45+', label: 'Projects' })).toEqual({ value: '45+', label: 'Projects' })

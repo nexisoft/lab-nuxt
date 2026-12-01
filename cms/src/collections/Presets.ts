@@ -5,12 +5,20 @@ import { anyone, isAdmin } from '../access'
 import { themeFields } from '../fields/theme'
 import { revalidateHooks } from '../hooks/revalidate'
 import { navbarFields } from '../fields/navbar'
+import { readablePreset } from '../hooks/readableTheme'
+import { signedPreviewUrl } from '../lib/preview'
 
 export const Presets: CollectionConfig = {
   slug: 'presets',
-  admin: { useAsTitle: 'name', defaultColumns: ['name', 'key', 'header'], group: 'Design' },
+  admin: {
+    useAsTitle: 'name',
+    defaultColumns: ['name', 'key', 'header'],
+    group: 'Design',
+    // "Preview" button: the site with this preset, via a signed link valid for 24 hours.
+    preview: (doc) => (doc.key ? signedPreviewUrl('/', { preset: String(doc.key) }) : null),
+  },
   access: { read: anyone, create: isAdmin, update: isAdmin, delete: isAdmin },
-  hooks: revalidateHooks,
+  hooks: { ...revalidateHooks, beforeChange: [readablePreset] },
   fields: [
     {
       type: 'row',

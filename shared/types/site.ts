@@ -46,6 +46,29 @@ export interface NavbarOptions {
 export type FooterVariant = 'columns' | 'minimal'
 export type Decoration = 'none' | 'flag-ribbon' | 'snow' | 'confetti'
 
+/** Small seasonal item drawn on top of the logo (a Santa hat at Christmas ...). */
+export interface LogoAccessory {
+  kind: 'santa-hat' | 'snow-cap' | 'flag-pin' | 'party-hat' | 'crescent'
+  corner: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'
+  size: 'sm' | 'md' | 'lg'
+  /** Degrees, -45 to 45. */
+  tilt: number
+  /** Nudge in pixels, -24 to 24. */
+  offsetX: number
+  offsetY: number
+}
+
+/** The logo the header and footer draw right now (site logo, or a campaign's seasonal one). */
+export interface ResolvedLogo {
+  image?: Image
+  /** Light version for dark mode and transparent navbars over photos. */
+  imageOnDark?: Image
+  /** Show the brand name next to an uploaded logo. Always shown with the letter mark. */
+  showName: boolean
+  favicon?: Image
+  accessory?: LogoAccessory
+}
+
 /** A preset = a complete starting look. Editors pick one, then tweak. */
 export interface Preset {
   id: string
@@ -81,12 +104,29 @@ export interface Campaign {
   theme?: DeepPartial<ThemeTokens>
   announcement?: { text: string; link?: Link }
   decoration?: Decoration
-  /** Replaces copy of the first hero block on the home page while active. */
-  hero?: { eyebrow?: string; heading?: string; text?: string }
+  /**
+   * Home page hero while live: a slider gets this as an extra first slide, other heroes
+   * get this copy (and image) instead of their own.
+   */
+  hero?: { eyebrow?: string; heading?: string; text?: string; image?: Image; cta?: Link }
+  /** Seasonal logo and favicon, replacing the normal ones while live. */
+  logo?: Image
+  logoOnDark?: Image
+  favicon?: Image
+  accessory?: LogoAccessory
 }
 
 export interface SiteSettings {
-  brand: { name: string; tagline: string; description: string }
+  brand: {
+    name: string
+    tagline: string
+    description: string
+    logo?: Image
+    logoOnDark?: Image
+    /** Show the name next to an uploaded logo (default true). */
+    showName?: boolean
+    favicon?: Image
+  }
   preset: string
   /** Optional overrides on top of the preset. */
   header?: HeaderVariant
@@ -111,6 +151,7 @@ export interface ResolvedSite {
   campaign: Pick<Campaign, 'id' | 'name' | 'hero'> | null
   announcement: (Campaign['announcement'] & { id: string }) | null
   decoration: Decoration
+  logo: ResolvedLogo
   /** True when preview params changed the result; the page must not be indexed. */
   preview: boolean
   /** Seconds this result stays valid (capped at the next campaign start/end). */
@@ -220,6 +261,20 @@ export interface FaqBlock extends BlockBase<'faq', 'accordion' | 'two-column'> {
   items: { q: string; a: string }[]
 }
 
+/** Live countdown to a date (a launch, a sale, New Year). */
+export interface CountdownBlock extends BlockBase<'countdown', 'banner' | 'inline'> {
+  eyebrow?: string
+  heading: string
+  text?: string
+  /** ISO date-time. */
+  target: string
+  /** Shown instead of the clock once the date has passed. */
+  endedText?: string
+  /** Remove the whole section once the date has passed. */
+  hideWhenEnded?: boolean
+  cta?: Link
+}
+
 export interface ContactBlock extends BlockBase<'contact', 'split'> {
   eyebrow?: string
   heading: string
@@ -237,6 +292,7 @@ export type Block =
   | FaqBlock
   | ContactBlock
   | ImageBannerBlock
+  | CountdownBlock
 
 export type BlockType = Block['type']
 

@@ -106,7 +106,13 @@ export function createPayloadMapper(publicUrl: string) {
 
   const toCampaign = (d: Doc): Campaign => {
     const c = normalize(d) as Doc
-    return { ...c, id: String(c.id) } as unknown as Campaign
+    const acc = c.accessory as Doc | undefined
+    // "None" is a real option in the admin; the site treats it as no accessory.
+    const accessory =
+      acc?.kind && acc.kind !== 'none'
+        ? { corner: 'top-left', size: 'md', tilt: 0, offsetX: 0, offsetY: 0, ...acc }
+        : undefined
+    return { ...c, id: String(c.id), accessory } as unknown as Campaign
   }
 
   const toPage = (d: Doc): Page => ({
@@ -144,7 +150,8 @@ export function createPayloadSource(opts: { apiUrl: string; publicUrl: string })
       const { docs } = await get<List>('/presets', { limit: 100, depth: 0 })
       return Object.fromEntries(docs.map((d) => [String(d.key), map.toPreset(d)]))
     },
-    getCampaigns: async () => (await get<List>('/campaigns', { limit: 200, depth: 0 })).docs.map(map.toCampaign),
+    // depth 1: seasonal logos and hero images come back as media objects, not ids.
+    getCampaigns: async () => (await get<List>('/campaigns', { limit: 200, depth: 1 })).docs.map(map.toCampaign),
     getPage: async (slug) => {
       const { docs } = await get<List>('/pages', { 'where[slug][equals]': slug, depth: 2, limit: 1 })
       return docs[0] ? map.toPage(docs[0]) : null

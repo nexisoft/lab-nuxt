@@ -17,7 +17,7 @@ export const FONT_OPTIONS = [
 ]
 
 const HEX = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/
-const COLOR_ROLES: [string, string][] = [
+export const COLOR_ROLES: [string, string][] = [
   ['primary', 'Brand colour (buttons, links)'],
   ['primaryFg', 'Text on the brand colour'],
   ['secondary', 'Secondary'],

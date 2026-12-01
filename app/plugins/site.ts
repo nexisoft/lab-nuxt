@@ -7,13 +7,8 @@ export default defineNuxtPlugin(async () => {
   const site = useState<ResolvedSite | null>('site', () => null)
 
   if (!site.value) {
-    // Pass preview params through (?preset=, ?campaign=, ?at=, ?token=). The API decides if they are allowed.
-    const url = useRequestURL()
-    const query: Record<string, string> = {}
-    for (const key of ['preset', 'campaign', 'at', 'header', 'token']) {
-      const value = url.searchParams.get(key)
-      if (value) query[key] = value
-    }
+    // Pass preview params through (?preset=, ?campaign=, ?at=, signed links ...). The API decides if they are allowed.
+    const query = pickPreviewQuery(Object.fromEntries(useRequestURL().searchParams))
     site.value = await useRequestFetch()<ResolvedSite>('/api/site', { query })
   }
 
@@ -22,6 +17,7 @@ export default defineNuxtPlugin(async () => {
   const theme = computed(() => site.value?.theme)
   const css = computed(() => (theme.value ? themeToCss(theme.value) : ''))
   const fontHref = computed(() => (theme.value ? fontStylesheetUrl(theme.value.fonts) : null))
+  const favicon = computed(() => site.value?.logo.favicon?.src)
 
   // Set here (not in app.vue) so the error page gets the same "<page> | <brand>" title.
   useHead({
@@ -35,6 +31,10 @@ export default defineNuxtPlugin(async () => {
       'data-btn': computed(() => theme.value?.buttonStyle),
     },
     style: [{ key: 'theme-tokens', innerHTML: css }],
-    link: computed(() => (fontHref.value ? [{ key: 'theme-fonts', rel: 'stylesheet', href: fontHref.value }] : [])),
+    link: computed(() => [
+      ...(fontHref.value ? [{ key: 'theme-fonts', rel: 'stylesheet' as const, href: fontHref.value }] : []),
+      // Seasonal or uploaded favicon; without one the browser uses /favicon.ico.
+      ...(favicon.value ? [{ key: 'favicon', rel: 'icon' as const, href: favicon.value }] : []),
+    ]),
   })
 })

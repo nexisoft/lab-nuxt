@@ -23,6 +23,7 @@ export default defineNuxtConfig({
     supabaseServiceKey: '', // NUXT_SUPABASE_SERVICE_KEY
     // Unlocks ?preset= / ?campaign= / ?at= previews in production. Empty = previews off.
     previewToken: '', // NUXT_PREVIEW_TOKEN
+    previewSecret: '', // NUXT_PREVIEW_SECRET: verifies signed preview links from the CMS
     // Where content comes from: 'mock' (server/data JSON) or 'payload' (the CMS).
     contentSource: 'mock', // NUXT_CONTENT_SOURCE
     cmsUrl: '', // NUXT_CMS_URL — how this server reaches Payload, e.g. http://cms:3200

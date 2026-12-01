@@ -1,6 +1,7 @@
 // server/utils/preview.ts
 // Preview lets an editor see a preset, a campaign or a future date before it goes live.
-// Allowed in dev, or in production with the secret NUXT_PREVIEW_TOKEN.
+// Allowed in dev, in production with a signed link from the CMS (NUXT_PREVIEW_SECRET, see
+// previewSignature.ts), or with the shared NUXT_PREVIEW_TOKEN.
 import type { H3Event } from 'h3'
 
 import type { HeaderVariant } from '#shared/types/site'
@@ -18,8 +19,12 @@ export interface PreviewParams {
 
 export function getPreviewParams(event: H3Event): PreviewParams {
   const query = getQuery(event)
-  const token = useRuntimeConfig(event).previewToken
-  const allowed = import.meta.dev || (typeof token === 'string' && token.length > 0 && query.token === token)
+  const config = useRuntimeConfig(event)
+  const token = config.previewToken
+  const allowed =
+    import.meta.dev ||
+    (typeof token === 'string' && token.length > 0 && query.token === token) ||
+    verifyPreview(query, config.previewSecret)
 
   const str = (v: unknown) => (typeof v === 'string' && v.length > 0 && v.length < 100 ? v : undefined)
   const preset = str(query.preset)

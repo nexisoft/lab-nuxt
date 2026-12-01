@@ -1,1 +1,457 @@
-{"docs":[{"id":6,"name":"Black Friday sale (draft)","status":"draft","priority":30,"startsAt":"2026-11-26T21:00:00.000Z","endsAt":"2026-11-29T21:00:00.000Z","recurringYearly":true,"decoration":"none","announcement":{"text":"Draft campaigns never go live.","link":{"label":null,"to":null}},"hero":{"eyebrow":null,"heading":null,"text":null},"theme":{"colors":{"light":{"primary":null,"primaryFg":null,"secondary":null,"accent":null,"bg":null,"surface":null,"fg":null,"muted":null,"border":null},"dark":{"primary":null,"primaryFg":null,"secondary":null,"accent":null,"bg":null,"surface":null,"fg":null,"muted":null,"border":null}},"fonts":{"heading":null,"body":null},"radius":null,"spacing":null,"buttonStyle":null,"motion":null},"updatedAt":"2026-12-01T08:36:30.328Z","createdAt":"2026-12-01T08:36:30.327Z"},{"id":5,"name":"New Year","status":"published","priority":15,"startsAt":"2026-12-31T15:00:00.000Z","endsAt":"2027-01-01T21:00:00.000Z","recurringYearly":true,"decoration":"confetti","announcement":{"text":"Happy New Year! Here's to building great things together.","link":{"label":null,"to":null}},"hero":{"eyebrow":null,"heading":null,"text":null},"theme":{"colors":{"light":{"primary":null,"primaryFg":null,"secondary":null,"accent":null,"bg":null,"surface":null,"fg":null,"muted":null,"border":null},"dark":{"primary":null,"primaryFg":null,"secondary":null,"accent":null,"bg":null,"surface":null,"fg":null,"muted":null,"border":null}},"fonts":{"heading":null,"body":null},"radius":null,"spacing":null,"buttonStyle":null,"motion":null},"updatedAt":"2026-12-01T08:36:30.287Z","createdAt":"2026-12-01T08:36:30.286Z"},{"id":4,"name":"Christmas","status":"published","priority":10,"startsAt":"2026-12-19T21:00:00.000Z","endsAt":"2026-12-26T21:00:00.000Z","recurringYearly":true,"decoration":"snow","announcement":{"text":"Season's greetings! Our office is closed on 25 and 26 December.","link":{"label":null,"to":null}},"hero":{"eyebrow":"Season's greetings","heading":"Wishing you a joyful Christmas and a bold new year.","text":null},"theme":{"colors":{"light":{"primary":"#b91c1c","primaryFg":"#ffffff","secondary":null,"accent":"#15803d","bg":null,"surface":null,"fg":null,"muted":null,"border":null},"dark":{"primary":"#f87171","primaryFg":"#1f0606","secondary":null,"accent":"#4ade80","bg":null,"surface":null,"fg":null,"muted":null,"border":null}},"fonts":{"heading":null,"body":null},"radius":null,"spacing":null,"buttonStyle":null,"motion":null},"updatedAt":"2026-12-01T08:36:30.245Z","createdAt":"2026-12-01T08:36:30.245Z"},{"id":3,"name":"Mashujaa Day","status":"published","priority":20,"startsAt":"2026-10-19T21:00:00.000Z","endsAt":"2026-10-20T21:00:00.000Z","recurringYearly":true,"decoration":"flag-ribbon","announcement":{"text":"Happy Mashujaa Day. Honouring our heroes.","link":{"label":null,"to":null}},"hero":{"eyebrow":null,"heading":null,"text":null},"theme":{"colors":{"light":{"primary":null,"primaryFg":null,"secondary":null,"accent":null,"bg":null,"surface":null,"fg":null,"muted":null,"border":null},"dark":{"primary":null,"primaryFg":null,"secondary":null,"accent":null,"bg":null,"surface":null,"fg":null,"muted":null,"border":null}},"fonts":{"heading":null,"body":null},"radius":null,"spacing":null,"buttonStyle":null,"motion":null},"updatedAt":"2026-12-01T08:36:30.216Z","createdAt":"2026-12-01T08:36:30.216Z"},{"id":2,"name":"Madaraka Day","status":"published","priority":20,"startsAt":"2026-05-31T21:00:00.000Z","endsAt":"2026-06-01T21:00:00.000Z","recurringYearly":true,"decoration":"flag-ribbon","announcement":{"text":"Happy Madaraka Day from all of us.","link":{"label":null,"to":null}},"hero":{"eyebrow":null,"heading":null,"text":null},"theme":{"colors":{"light":{"primary":null,"primaryFg":null,"secondary":null,"accent":null,"bg":null,"surface":null,"fg":null,"muted":null,"border":null},"dark":{"primary":null,"primaryFg":null,"secondary":null,"accent":null,"bg":null,"surface":null,"fg":null,"muted":null,"border":null}},"fonts":{"heading":null,"body":null},"radius":null,"spacing":null,"buttonStyle":null,"motion":null},"updatedAt":"2026-12-01T08:36:30.181Z","createdAt":"2026-12-01T08:36:30.180Z"},{"id":1,"name":"Jamhuri Day","status":"published","priority":20,"startsAt":"2026-12-11T21:00:00.000Z","endsAt":"2026-12-12T21:00:00.000Z","recurringYearly":true,"decoration":"flag-ribbon","announcement":{"text":"Happy Jamhuri Day! Celebrating Kenya's independence with pride.","link":{"label":"Work with us","to":"/contact"}},"hero":{"eyebrow":"Jamhuri Day","heading":"Proudly Kenyan. Building for the world.","text":null},"theme":{"colors":{"light":{"primary":"#006600","primaryFg":"#ffffff","secondary":"#000000","accent":"#bb0000","bg":null,"surface":null,"fg":null,"muted":null,"border":null},"dark":{"primary":"#3fbf5f","primaryFg":"#03140a","secondary":null,"accent":"#ff4d4d","bg":null,"surface":null,"fg":null,"muted":null,"border":null}},"fonts":{"heading":null,"body":null},"radius":null,"spacing":null,"buttonStyle":null,"motion":null},"updatedAt":"2026-12-01T08:36:30.134Z","createdAt":"2026-12-01T08:36:30.134Z"}],"hasNextPage":false,"hasPrevPage":false,"limit":200,"nextPage":null,"page":1,"pagingCounter":1,"prevPage":null,"totalDocs":6,"totalPages":1}
+{
+  "docs": [
+    {
+      "id": 6,
+      "name": "Black Friday sale (draft)",
+      "status": "draft",
+      "priority": 30,
+      "startsAt": "2026-11-26T21:00:00.000Z",
+      "endsAt": "2026-11-29T21:00:00.000Z",
+      "recurringYearly": true,
+      "decoration": "none",
+      "announcement": {
+        "text": "Draft campaigns never go live.",
+        "link": {
+          "label": null,
+          "to": null
+        }
+      },
+      "hero": {
+        "eyebrow": null,
+        "heading": null,
+        "text": null,
+        "image": null,
+        "cta": {
+          "label": null,
+          "to": null
+        }
+      },
+      "accessory": {
+        "kind": "none",
+        "corner": "top-left",
+        "size": "md",
+        "tilt": -15,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "logo": null,
+      "logoOnDark": null,
+      "favicon": null,
+      "theme": {
+        "colors": {
+          "light": {
+            "primary": null,
+            "primaryFg": null,
+            "secondary": null,
+            "accent": null,
+            "bg": null,
+            "surface": null,
+            "fg": null,
+            "muted": null,
+            "border": null
+          },
+          "dark": {
+            "primary": null,
+            "primaryFg": null,
+            "secondary": null,
+            "accent": null,
+            "bg": null,
+            "surface": null,
+            "fg": null,
+            "muted": null,
+            "border": null
+          }
+        },
+        "fonts": {
+          "heading": null,
+          "body": null
+        },
+        "radius": null,
+        "spacing": null,
+        "buttonStyle": null,
+        "motion": null
+      },
+      "updatedAt": "2026-12-01T17:26:07.637Z",
+      "createdAt": "2026-12-01T08:36:30.327Z"
+    },
+    {
+      "id": 5,
+      "name": "New Year",
+      "status": "published",
+      "priority": 15,
+      "startsAt": "2026-12-31T15:00:00.000Z",
+      "endsAt": "2027-01-01T21:00:00.000Z",
+      "recurringYearly": true,
+      "decoration": "confetti",
+      "announcement": {
+        "text": "Happy New Year! Here's to building great things together.",
+        "link": {
+          "label": null,
+          "to": null
+        }
+      },
+      "hero": {
+        "eyebrow": null,
+        "heading": null,
+        "text": null,
+        "image": null,
+        "cta": {
+          "label": null,
+          "to": null
+        }
+      },
+      "accessory": {
+        "kind": "party-hat",
+        "corner": "top-right",
+        "size": "sm",
+        "tilt": 18,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "logo": null,
+      "logoOnDark": null,
+      "favicon": null,
+      "theme": {
+        "colors": {
+          "light": {
+            "primary": null,
+            "primaryFg": null,
+            "secondary": null,
+            "accent": null,
+            "bg": null,
+            "surface": null,
+            "fg": null,
+            "muted": null,
+            "border": null
+          },
+          "dark": {
+            "primary": null,
+            "primaryFg": null,
+            "secondary": null,
+            "accent": null,
+            "bg": null,
+            "surface": null,
+            "fg": null,
+            "muted": null,
+            "border": null
+          }
+        },
+        "fonts": {
+          "heading": null,
+          "body": null
+        },
+        "radius": null,
+        "spacing": null,
+        "buttonStyle": null,
+        "motion": null
+      },
+      "updatedAt": "2026-12-01T17:26:07.578Z",
+      "createdAt": "2026-12-01T08:36:30.286Z"
+    },
+    {
+      "id": 4,
+      "name": "Christmas",
+      "status": "published",
+      "priority": 10,
+      "startsAt": "2026-12-19T21:00:00.000Z",
+      "endsAt": "2026-12-26T21:00:00.000Z",
+      "recurringYearly": true,
+      "decoration": "snow",
+      "announcement": {
+        "text": "Season's greetings! Our office is closed on 25 and 26 December.",
+        "link": {
+          "label": null,
+          "to": null
+        }
+      },
+      "hero": {
+        "eyebrow": "Season's greetings",
+        "heading": "Wishing you a joyful Christmas and a bold new year.",
+        "text": null,
+        "image": null,
+        "cta": {
+          "label": null,
+          "to": null
+        }
+      },
+      "accessory": {
+        "kind": "santa-hat",
+        "corner": "top-left",
+        "size": "md",
+        "tilt": -20,
+        "offsetX": 2,
+        "offsetY": 2
+      },
+      "logo": null,
+      "logoOnDark": null,
+      "favicon": null,
+      "theme": {
+        "colors": {
+          "light": {
+            "primary": "#b91c1c",
+            "primaryFg": "#ffffff",
+            "secondary": null,
+            "accent": "#15803d",
+            "bg": null,
+            "surface": null,
+            "fg": null,
+            "muted": null,
+            "border": null
+          },
+          "dark": {
+            "primary": "#f87171",
+            "primaryFg": "#1f0606",
+            "secondary": null,
+            "accent": "#4ade80",
+            "bg": null,
+            "surface": null,
+            "fg": null,
+            "muted": null,
+            "border": null
+          }
+        },
+        "fonts": {
+          "heading": null,
+          "body": null
+        },
+        "radius": null,
+        "spacing": null,
+        "buttonStyle": null,
+        "motion": null
+      },
+      "updatedAt": "2026-12-01T17:26:07.515Z",
+      "createdAt": "2026-12-01T08:36:30.245Z"
+    },
+    {
+      "id": 3,
+      "name": "Mashujaa Day",
+      "status": "published",
+      "priority": 20,
+      "startsAt": "2026-10-19T21:00:00.000Z",
+      "endsAt": "2026-10-20T21:00:00.000Z",
+      "recurringYearly": true,
+      "decoration": "flag-ribbon",
+      "announcement": {
+        "text": "Happy Mashujaa Day. Honouring our heroes.",
+        "link": {
+          "label": null,
+          "to": null
+        }
+      },
+      "hero": {
+        "eyebrow": null,
+        "heading": null,
+        "text": null,
+        "image": null,
+        "cta": {
+          "label": null,
+          "to": null
+        }
+      },
+      "accessory": {
+        "kind": "none",
+        "corner": "top-left",
+        "size": "md",
+        "tilt": -15,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "logo": null,
+      "logoOnDark": null,
+      "favicon": null,
+      "theme": {
+        "colors": {
+          "light": {
+            "primary": null,
+            "primaryFg": null,
+            "secondary": null,
+            "accent": null,
+            "bg": null,
+            "surface": null,
+            "fg": null,
+            "muted": null,
+            "border": null
+          },
+          "dark": {
+            "primary": null,
+            "primaryFg": null,
+            "secondary": null,
+            "accent": null,
+            "bg": null,
+            "surface": null,
+            "fg": null,
+            "muted": null,
+            "border": null
+          }
+        },
+        "fonts": {
+          "heading": null,
+          "body": null
+        },
+        "radius": null,
+        "spacing": null,
+        "buttonStyle": null,
+        "motion": null
+      },
+      "updatedAt": "2026-12-01T17:26:07.456Z",
+      "createdAt": "2026-12-01T08:36:30.216Z"
+    },
+    {
+      "id": 2,
+      "name": "Madaraka Day",
+      "status": "published",
+      "priority": 20,
+      "startsAt": "2026-05-31T21:00:00.000Z",
+      "endsAt": "2026-06-01T21:00:00.000Z",
+      "recurringYearly": true,
+      "decoration": "flag-ribbon",
+      "announcement": {
+        "text": "Happy Madaraka Day from all of us.",
+        "link": {
+          "label": null,
+          "to": null
+        }
+      },
+      "hero": {
+        "eyebrow": null,
+        "heading": null,
+        "text": null,
+        "image": null,
+        "cta": {
+          "label": null,
+          "to": null
+        }
+      },
+      "accessory": {
+        "kind": "none",
+        "corner": "top-left",
+        "size": "md",
+        "tilt": -15,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "logo": null,
+      "logoOnDark": null,
+      "favicon": null,
+      "theme": {
+        "colors": {
+          "light": {
+            "primary": null,
+            "primaryFg": null,
+            "secondary": null,
+            "accent": null,
+            "bg": null,
+            "surface": null,
+            "fg": null,
+            "muted": null,
+            "border": null
+          },
+          "dark": {
+            "primary": null,
+            "primaryFg": null,
+            "secondary": null,
+            "accent": null,
+            "bg": null,
+            "surface": null,
+            "fg": null,
+            "muted": null,
+            "border": null
+          }
+        },
+        "fonts": {
+          "heading": null,
+          "body": null
+        },
+        "radius": null,
+        "spacing": null,
+        "buttonStyle": null,
+        "motion": null
+      },
+      "updatedAt": "2026-12-01T17:26:07.389Z",
+      "createdAt": "2026-12-01T08:36:30.180Z"
+    },
+    {
+      "id": 1,
+      "name": "Jamhuri Day",
+      "status": "published",
+      "priority": 20,
+      "startsAt": "2026-12-11T21:00:00.000Z",
+      "endsAt": "2026-12-12T21:00:00.000Z",
+      "recurringYearly": true,
+      "decoration": "flag-ribbon",
+      "announcement": {
+        "text": "Happy Jamhuri Day! Celebrating Kenya's independence with pride.",
+        "link": {
+          "label": "Work with us",
+          "to": "/contact"
+        }
+      },
+      "hero": {
+        "eyebrow": "Jamhuri Day",
+        "heading": "Proudly Kenyan. Building for the world.",
+        "text": null,
+        "image": null,
+        "cta": {
+          "label": null,
+          "to": null
+        }
+      },
+      "accessory": {
+        "kind": "flag-pin",
+        "corner": "bottom-right",
+        "size": "sm",
+        "tilt": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "logo": null,
+      "logoOnDark": null,
+      "favicon": null,
+      "theme": {
+        "colors": {
+          "light": {
+            "primary": "#006600",
+            "primaryFg": "#ffffff",
+            "secondary": "#000000",
+            "accent": "#bb0000",
+            "bg": null,
+            "surface": null,
+            "fg": null,
+            "muted": null,
+            "border": null
+          },
+          "dark": {
+            "primary": "#3fbf5f",
+            "primaryFg": "#03140a",
+            "secondary": null,
+            "accent": "#ff4d4d",
+            "bg": null,
+            "surface": null,
+            "fg": null,
+            "muted": null,
+            "border": null
+          }
+        },
+        "fonts": {
+          "heading": null,
+          "body": null
+        },
+        "radius": null,
+        "spacing": null,
+        "buttonStyle": null,
+        "motion": null
+      },
+      "updatedAt": "2026-12-01T17:26:07.328Z",
+      "createdAt": "2026-12-01T08:36:30.134Z"
+    }
+  ],
+  "hasNextPage": false,
+  "hasPrevPage": false,
+  "limit": 200,
+  "nextPage": null,
+  "page": 1,
+  "pagingCounter": 1,
+  "prevPage": null,
+  "totalDocs": 6,
+  "totalPages": 1
+}

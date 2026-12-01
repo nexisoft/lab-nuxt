@@ -535,6 +535,46 @@ export interface Page {
             blockName?: string | null;
             blockType: 'imageBanner';
           }
+        | {
+            /**
+             * Layout of this section.
+             */
+            variant: 'banner' | 'inline';
+            /**
+             * Small label above the heading (optional).
+             */
+            eyebrow?: string | null;
+            heading: string;
+            text?: string | null;
+            target: string;
+            hideWhenEnded?: boolean | null;
+            /**
+             * Shown instead of the clock afterwards, e.g. "We are open!"
+             */
+            endedText?: string | null;
+            cta?: {
+              label?: string | null;
+              /**
+               * A page path like /contact or /services#packages, or a full https:// URL.
+               */
+              to?: string | null;
+            };
+            /**
+             * Background, spacing and animation for this section.
+             */
+            settings?: {
+              background?: ('none' | 'surface' | 'primary') | null;
+              spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+              animation?: ('none' | 'fade-up' | 'fade-in' | 'slide-left' | 'slide-right' | 'zoom') | null;
+              /**
+               * Optional id for links like /about#team (letters, numbers, dashes).
+               */
+              anchor?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'countdown';
+          }
       )[]
     | null;
   seo?: {
@@ -663,13 +703,50 @@ export interface Campaign {
     };
   };
   /**
-   * Optional: replaces the home page hero text (or adds a first slide).
+   * Optional. On a slider this becomes an extra first slide; on other heroes it replaces the text (and image).
    */
   hero?: {
     eyebrow?: string | null;
     heading?: string | null;
     text?: string | null;
+    /**
+     * Optional. Without one, the first slide's image is reused.
+     */
+    image?: (number | null) | Media;
+    cta?: {
+      label?: string | null;
+      /**
+       * A page path like /contact or /services#packages, or a full https:// URL.
+       */
+      to?: string | null;
+    };
   };
+  /**
+   * Something seasonal on the logo. Use Preview to check how it sits, then nudge it.
+   */
+  accessory?: {
+    kind?: ('none' | 'santa-hat' | 'snow-cap' | 'flag-pin' | 'party-hat' | 'crescent') | null;
+    corner?: ('top-left' | 'top-right' | 'bottom-left' | 'bottom-right') | null;
+    size?: ('sm' | 'md' | 'lg') | null;
+    /**
+     * Degrees
+     */
+    tilt?: number | null;
+    offsetX?: number | null;
+    offsetY?: number | null;
+  };
+  /**
+   * Optional: a seasonal version of the logo.
+   */
+  logo?: (number | null) | Media;
+  /**
+   * Light version for dark mode and photos.
+   */
+  logoOnDark?: (number | null) | Media;
+  /**
+   * Optional: browser tab icon (square PNG or SVG).
+   */
+  favicon?: (number | null) | Media;
   /**
    * Only fill the colours that should change. Empty fields keep the normal look.
    */
@@ -1306,6 +1383,33 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        countdown?:
+          | T
+          | {
+              variant?: T;
+              eyebrow?: T;
+              heading?: T;
+              text?: T;
+              target?: T;
+              hideWhenEnded?: T;
+              endedText?: T;
+              cta?:
+                | T
+                | {
+                    label?: T;
+                    to?: T;
+                  };
+              settings?:
+                | T
+                | {
+                    background?: T;
+                    spacing?: T;
+                    animation?: T;
+                    anchor?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
       };
   seo?:
     | T
@@ -1415,7 +1519,27 @@ export interface CampaignsSelect<T extends boolean = true> {
         eyebrow?: T;
         heading?: T;
         text?: T;
+        image?: T;
+        cta?:
+          | T
+          | {
+              label?: T;
+              to?: T;
+            };
       };
+  accessory?:
+    | T
+    | {
+        kind?: T;
+        corner?: T;
+        size?: T;
+        tilt?: T;
+        offsetX?: T;
+        offsetY?: T;
+      };
+  logo?: T;
+  logoOnDark?: T;
+  favicon?: T;
   theme?:
     | T
     | {
@@ -1635,6 +1759,19 @@ export interface SiteSetting {
     name: string;
     tagline: string;
     description: string;
+    /**
+     * Optional. Without a logo, the first letter of the name is shown.
+     */
+    logo?: (number | null) | Media;
+    /**
+     * Light version for dark mode and transparent menus over photos.
+     */
+    logoOnDark?: (number | null) | Media;
+    /**
+     * Browser tab icon: a square PNG or SVG, at least 512 px.
+     */
+    favicon?: (number | null) | Media;
+    showName?: boolean | null;
   };
   contact: {
     email: string;
@@ -1798,6 +1935,10 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         name?: T;
         tagline?: T;
         description?: T;
+        logo?: T;
+        logoOnDark?: T;
+        favicon?: T;
+        showName?: T;
       };
   contact?:
     | T

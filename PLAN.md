@@ -81,11 +81,17 @@ Try it: `/?preset=creative`, `/?preset=hospitality`, `/?campaign=jamhuri-day`,
 - [x] **M4 Payload CMS**: `cms/` app, collections (Users, Media, Pages, Posts, Presets,
   Campaigns), Site settings global, content source layer (`CONTENT_SOURCE=mock|payload`),
   Redis cache + `POST /api/_revalidate`, migrations, seed script.
-- **M5 Seasonal campaigns**: scheduling in Africa/Nairobi time, priority, yearly repeat,
+- [x] **M5 Seasonal campaigns**: scheduling in Africa/Nairobi time, priority, yearly repeat,
   contrast validation, signed preview links, cache capped at the next campaign boundary,
   decorations (flag ribbon, snow, confetti). Campaign extras: seasonal logo + favicon upload,
   logo accessory (Santa hat, snow cap, flag pin, party hat, crescent; corner, size, tilt,
   offset), campaign slides added to the hero slider, countdown block.
+  - Built as: one campaign "home page hero" (text, image, button) instead of a list of slides:
+    simpler for editors. On a slider it becomes the first slide; on other heroes it replaces the copy.
+  - Contrast: the CMS refuses unreadable colours (WCAG AA 4.5:1) on presets, site overrides and
+    campaigns, and points at the colour that changed. Same maths as the site, checked by a test.
+  - Preview: "Preview" button on campaigns and presets opens a signed link (HMAC, 24 h,
+    tamper-proof). `PREVIEW_SECRET` in the CMS = `NUXT_PREVIEW_SECRET` on the site.
 - **M6 SEO automation**: `@nuxtjs/seo`, Payload SEO and redirects plugins, OG images,
   canonical URLs, link checker and Lighthouse CI.
 - **Gate B**: a non-developer changes colours, builds a page and schedules a campaign with no help.

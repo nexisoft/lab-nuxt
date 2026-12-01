@@ -1,10 +1,15 @@
 // cms/src/collections/Campaigns.ts
-// Seasonal looks (Jamhuri Day, Christmas ...). M5 adds contrast validation, preview links and logo extras.
+// Seasonal looks (Jamhuri Day, Christmas ...): colours, banner, decoration, hero, seasonal logo.
+// Unreadable colours are refused on save; "Preview" opens the site with the campaign forced on.
 import type { CollectionConfig } from 'payload'
 import { anyone, isEditor } from '../access'
+import { accessoryField } from '../fields/accessory'
+import { image } from '../fields/image'
 import { link } from '../fields/link'
 import { themeFields } from '../fields/theme'
+import { readableCampaign } from '../hooks/readableTheme'
 import { revalidateHooks } from '../hooks/revalidate'
+import { signedPreviewUrl } from '../lib/preview'
 
 const dateTime = { date: { pickerAppearance: 'dayAndTime' as const } }
 
@@ -15,9 +20,11 @@ export const Campaigns: CollectionConfig = {
     defaultColumns: ['name', 'status', 'startsAt', 'endsAt', 'priority'],
     group: 'Design',
     description: 'Seasonal looks that switch on and off by themselves. Times are shown in your local time zone.',
+    // Works for drafts and future dates too: the link forces this campaign on. Valid for 24 hours.
+    preview: (doc) => (doc.id ? signedPreviewUrl('/', { campaign: String(doc.id) }) : null),
   },
   access: { read: anyone, create: isEditor, update: isEditor, delete: isEditor },
-  hooks: revalidateHooks,
+  hooks: { ...revalidateHooks, beforeChange: [readableCampaign] },
   fields: [
     {
       type: 'row',
@@ -70,11 +77,33 @@ export const Campaigns: CollectionConfig = {
     {
       name: 'hero',
       type: 'group',
-      admin: { description: 'Optional: replaces the home page hero text (or adds a first slide).' },
+      label: 'Home page hero',
+      admin: {
+        description:
+          'Optional. On a slider this becomes an extra first slide; on other heroes it replaces the text (and image).',
+      },
       fields: [
         { name: 'eyebrow', type: 'text' },
         { name: 'heading', type: 'text' },
         { name: 'text', type: 'textarea' },
+        image('image', false, "Optional. Without one, the first slide's image is reused."),
+        link('cta', 'Button'),
+      ],
+    },
+    {
+      type: 'collapsible',
+      label: 'Seasonal logo',
+      admin: { initCollapsed: false },
+      fields: [
+        accessoryField,
+        {
+          type: 'row',
+          fields: [
+            image('logo', false, 'Optional: a seasonal version of the logo.'),
+            image('logoOnDark', false, 'Light version for dark mode and photos.'),
+            image('favicon', false, 'Optional: browser tab icon (square PNG or SVG).'),
+          ],
+        },
       ],
     },
     {
