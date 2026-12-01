@@ -1,75 +1,39 @@
-# Nuxt Minimal Starter
+# Nuxt Website Boilerplate
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+One Nuxt 4 codebase that will launch any company website in a day: CMS-driven colours,
+layouts and seasonal campaigns, full SEO, automated deployment. Free and open-source tools only.
 
-## Setup
+- **Plan and phases:** [PLAN.md](PLAN.md)
+- **Decisions:** [docs/adr](docs/adr/README.md)
+- **How to contribute:** [CONTRIBUTING.md](CONTRIBUTING.md)
 
-Make sure to install dependencies:
+## Quick start
 
-```bash
-# npm
-npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
+Requires Node 22+.
 
 ```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
+npm ci
+npm run dev          # http://localhost:3000
 ```
 
-## Production
+No secrets are needed to run the site. Copy `.env.example` to `.env` only to override values.
 
-Build the application for production:
+## Scripts
+
+| Command               | What it does                               |
+| --------------------- | ------------------------------------------ |
+| `npm run dev`         | Dev server with hot reload                 |
+| `npm run build`       | Production build into `.output/`           |
+| `npm run preview`     | Run the production build locally           |
+| `npm run lint`        | ESLint (Nuxt rules)                        |
+| `npm run typecheck`   | Type-check app and server code             |
+| `npm test`            | Unit tests (Vitest)                        |
+| `npm run lint:tokens` | Find hard-coded colours (enforced from M2) |
+| `npm run format`      | Format with Prettier                       |
+
+## Docker
 
 ```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+docker network create app-net   # once per server
+docker compose up -d --build
 ```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.

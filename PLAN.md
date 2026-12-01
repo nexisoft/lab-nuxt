@@ -20,14 +20,14 @@ Free and open-source tools only; the only costs are the server and the domain.
 
 ## Decisions to confirm before Phase 0
 
-| # | Decision | Recommendation |
-| - | -------- | -------------- |
-| 1 | Repo layout | Nuxt at the repo root, Payload in `cms/` |
-| 2 | Supabase contact form | Site must start without Supabase keys; replace with Payload forms in M7 |
-| 3 | Reverse proxy | Reuse the Nginx Proxy Manager already on the server |
-| 4 | Staging address | `demo.<company-domain>` behind basic auth |
-| 5 | First real client | Pick one to aim Gate C at |
-| 6 | Package manager | npm |
+| #   | Decision              | Recommendation                                                          |
+| --- | --------------------- | ----------------------------------------------------------------------- |
+| 1   | Repo layout           | Nuxt at the repo root, Payload in `cms/`                                |
+| 2   | Supabase contact form | Site must start without Supabase keys; replace with Payload forms in M7 |
+| 3   | Reverse proxy         | Reuse the Nginx Proxy Manager already on the server                     |
+| 4   | Staging address       | `demo.<company-domain>` behind basic auth                               |
+| 5   | First real client     | Pick one to aim Gate C at                                               |
+| 6   | Package manager       | npm                                                                     |
 
 ## Phases
 
@@ -35,12 +35,13 @@ Sizes: S = a day or two, M = about a week, L = two weeks or more.
 
 ### Phase 0: Groundwork (S)
 
-- [ ] Merge `main` into `demo`
-- [ ] Site boots without Supabase keys (contact endpoint returns 503 instead of crashing)
-- [ ] ESLint + Prettier, Vitest, `npm run typecheck`, token lint
-- [ ] GitHub Actions on every PR: install, lint, typecheck, test, build
-- [ ] `docs/adr/` with the first decision records
-- [ ] CONTRIBUTING guide (branches, commit style, PR checklist)
+- [x] Merge `main` into `demo` (already up to date)
+- [x] Site boots without Supabase keys (contact endpoint returns 503 instead of crashing)
+- [x] ESLint + Prettier, Vitest, `npm run typecheck`, token lint (report-only until M2)
+- [x] GitHub Actions on every PR: install, lint, typecheck, test, build
+- [x] `docs/adr/` with the first decision records
+- [x] CONTRIBUTING guide (branches, commit style, PR checklist)
+- [ ] First green CI run on GitHub (needs `demo` pushed)
 
 Done when: a fresh clone runs `npm ci && npm run dev` with no secrets, and PRs show green checks.
 
