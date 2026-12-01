@@ -34,7 +34,8 @@ const color = (name: string, label: string, required: boolean): Field => ({
   label,
   type: 'text',
   required,
-  admin: { placeholder: '#4f46e5', width: '33%' },
+  // Swatch + colour picker + hex text box (src/components/ColorField.tsx).
+  admin: { placeholder: '#4f46e5', width: '33%', components: { Field: '/components/ColorField#ColorField' } },
   validate: (v: unknown) => (!v && !required) || HEX.test(String(v ?? '')) || 'Use a hex colour like #4f46e5.',
 })
 
