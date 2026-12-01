@@ -3,6 +3,13 @@
   "name": "Corporate",
   "description": "Calm indigo and neutrals, split layouts, subtle motion. Consultancies, SACCOs, law firms.",
   "header": "simple",
+  "navbar": {
+    "transparent": false,
+    "sticky": true,
+    "shrinkOnScroll": false,
+    "mobileMenu": "dropdown",
+    "topBar": true
+  },
   "footer": "columns",
   "theme": {
     "colors": {
@@ -29,7 +36,10 @@
         "border": "#1e293b"
       }
     },
-    "fonts": { "heading": "Inter", "body": "Inter" },
+    "fonts": {
+      "heading": "Inter",
+      "body": "Inter"
+    },
     "radius": "md",
     "spacing": "normal",
     "buttonStyle": "solid",

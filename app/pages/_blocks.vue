@@ -13,6 +13,7 @@ const { site } = useSite()
 
 const presets = ['corporate', 'creative', 'hospitality', 'community']
 const campaigns = ['', 'jamhuri-day', 'christmas', 'new-year']
+const headers = ['simple', 'centered', 'split', 'minimal']
 
 const items = [
   {
@@ -31,7 +32,45 @@ const items = [
   { title: 'Feature three', text: 'A third benefit, kept to one or two lines.', tag: 'Tag' },
 ]
 
+const slides = [
+  {
+    id: 'gs1',
+    eyebrow: 'Slide 1',
+    heading: 'Slider with autoplay and a pause button',
+    text: 'Swipe, arrow keys, dots and prev/next all work.',
+    cta: { label: 'Primary', to: '#' },
+    image: { src: '/samples/coast.svg', alt: '' },
+  },
+  {
+    id: 'gs2',
+    eyebrow: 'Slide 2',
+    heading: 'Each slide has its own image and button',
+    image: { src: '/samples/savanna.svg', alt: '' },
+  },
+  {
+    id: 'gs3',
+    eyebrow: 'Slide 3',
+    heading: 'Slides can have show-from and show-until dates',
+    image: { src: '/samples/city.svg', alt: '' },
+  },
+]
+
 const blocks: Block[] = [
+  { id: 'g-hero-slider', type: 'hero', variant: 'slider', height: 'medium', heading: 'Gallery slider', slides },
+  {
+    id: 'g-hero-banner',
+    type: 'hero',
+    variant: 'banner',
+    height: 'medium',
+    textPosition: 'left',
+    overlay: 50,
+    eyebrow: 'Hero · banner',
+    heading: 'Full-width image, text on the left',
+    text: 'Editors pick text position, overlay strength and height.',
+    image: { src: '/samples/savanna.svg', alt: '' },
+    primaryCta: { label: 'Primary', to: '#' },
+    secondaryCta: { label: 'Secondary', to: '#' },
+  },
   {
     id: 'g-hero-c',
     type: 'hero',
@@ -181,6 +220,15 @@ const blocks: Block[] = [
             :href="`/_blocks?preset=${p}`"
             class="rounded-btn border border-border px-2.5 py-1 text-muted hover:text-fg"
             >{{ p }}</a
+          >
+        </span>
+        <span class="flex flex-wrap gap-2">
+          <a
+            v-for="h in headers"
+            :key="h"
+            :href="`/_blocks?header=${h}`"
+            class="rounded-btn border border-border px-2.5 py-1 text-muted hover:text-fg"
+            >navbar: {{ h }}</a
           >
         </span>
         <span class="flex flex-wrap gap-2">

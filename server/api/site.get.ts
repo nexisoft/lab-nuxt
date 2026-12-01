@@ -15,6 +15,7 @@ export default defineEventHandler((event) => {
     now: preview.at ?? Date.now(),
     presetId: preview.preset,
     forceCampaignId: preview.campaign,
+    headerVariant: preview.header,
     preview: preview.enabled,
   })
 

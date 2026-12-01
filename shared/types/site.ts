@@ -32,7 +32,17 @@ export interface ThemeTokens {
   motion: MotionLevel
 }
 
-export type HeaderVariant = 'simple' | 'centered'
+export type HeaderVariant = 'simple' | 'centered' | 'split' | 'minimal'
+
+export interface NavbarOptions {
+  /** Transparent over a banner/slider hero, solid once the page scrolls. */
+  transparent: boolean
+  sticky: boolean
+  shrinkOnScroll: boolean
+  mobileMenu: 'dropdown' | 'drawer' | 'fullscreen'
+  /** Thin bar above the navbar with phone, email and socials. */
+  topBar: boolean
+}
 export type FooterVariant = 'columns' | 'minimal'
 export type Decoration = 'none' | 'flag-ribbon' | 'snow' | 'confetti'
 
@@ -43,12 +53,18 @@ export interface Preset {
   description: string
   theme: ThemeTokens
   header: HeaderVariant
+  navbar: NavbarOptions
   footer: FooterVariant
 }
 
 export interface Link {
   label: string
   to: string
+}
+
+/** Menu item; `children` become a dropdown on desktop and a nested list on mobile. */
+export interface NavItem extends Link {
+  children?: Link[]
 }
 
 export interface Campaign {
@@ -74,10 +90,11 @@ export interface SiteSettings {
   preset: string
   /** Optional overrides on top of the preset. */
   header?: HeaderVariant
+  navbar?: Partial<NavbarOptions>
   footer?: FooterVariant
   themeOverrides?: DeepPartial<ThemeTokens>
   cta: Link
-  nav: Link[]
+  nav: NavItem[]
   footerLinks: { company: Link[]; resources: Link[]; legal: Link[] }
   contact: { email: string; phone: string; address: string; hours: string }
   socials: { name: string; url: string }[]
@@ -89,6 +106,7 @@ export interface ResolvedSite {
   preset: { id: string; name: string }
   theme: ThemeTokens
   header: HeaderVariant
+  navbar: NavbarOptions
   footer: FooterVariant
   campaign: Pick<Campaign, 'id' | 'name' | 'hero'> | null
   announcement: (Campaign['announcement'] & { id: string }) | null
@@ -117,13 +135,48 @@ interface BlockBase<T extends string, V extends string = string> {
   settings?: BlockSettings
 }
 
-export interface HeroBlock extends BlockBase<'hero', 'centered' | 'split'> {
+export interface Image {
+  src: string
+  alt: string
+}
+
+export interface HeroSlide {
+  id: string
+  eyebrow?: string
+  heading: string
+  text?: string
+  cta?: Link
+  image: Image
+  /** ISO date-times; the slide only shows between them. */
+  showFrom?: string
+  showUntil?: string
+}
+
+export interface HeroBlock extends BlockBase<'hero', 'centered' | 'split' | 'banner' | 'slider'> {
   eyebrow?: string
   heading: string
   text?: string
   primaryCta?: Link
   secondaryCta?: Link
-  image?: { src: string; alt: string }
+  image?: Image
+  /** banner/slider: darkening over the image, 0–80 (%). */
+  overlay?: number
+  /** banner/slider: where the text sits. */
+  textPosition?: 'left' | 'center'
+  /** banner/slider: section height. */
+  height?: 'medium' | 'tall' | 'full'
+  /** slider only. */
+  slides?: HeroSlide[]
+  /** slider only: seconds per slide, 0 = no autoplay. */
+  autoplaySeconds?: number
+}
+
+export interface ImageBannerBlock extends BlockBase<'imageBanner', 'full' | 'contained'> {
+  image: Image
+  heading?: string
+  text?: string
+  link?: Link
+  overlay?: number
 }
 
 export interface FeaturesBlock extends BlockBase<'features', 'cards' | 'minimal'> {
@@ -183,6 +236,7 @@ export type Block =
   | TeamBlock
   | FaqBlock
   | ContactBlock
+  | ImageBannerBlock
 
 export type BlockType = Block['type']
 

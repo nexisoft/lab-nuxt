@@ -9,12 +9,58 @@
     {
       "id": "home-hero",
       "type": "hero",
-      "variant": "centered",
-      "eyebrow": "{{siteName}} · Mombasa, Kenya",
-      "heading": "Building digital products that move the needle.",
-      "text": "We partner with ambitious brands to design, engineer, and scale high-converting web experiences.",
-      "primaryCta": { "label": "Start a Project", "to": "/contact" },
-      "secondaryCta": { "label": "Explore Services", "to": "/services" }
+      "variant": "slider",
+      "height": "tall",
+      "overlay": 45,
+      "textPosition": "center",
+      "autoplaySeconds": 6,
+      "heading": "{{siteName}} highlights",
+      "slides": [
+        {
+          "id": "s-main",
+          "eyebrow": "{{siteName}} · Mombasa, Kenya",
+          "heading": "Building digital products that move the needle.",
+          "text": "We partner with ambitious brands to design, engineer, and scale high-converting web experiences.",
+          "cta": {
+            "label": "Start a Project",
+            "to": "/contact"
+          },
+          "image": {
+            "src": "/samples/coast.svg",
+            "alt": ""
+          }
+        },
+        {
+          "id": "s-december",
+          "eyebrow": "December offer",
+          "heading": "Launch before the holidays: 15% off websites",
+          "text": "Book a discovery call before 24 December.",
+          "cta": {
+            "label": "Claim the offer",
+            "to": "/contact?service=december-offer"
+          },
+          "image": {
+            "src": "/samples/savanna.svg",
+            "alt": ""
+          },
+          "showFrom": "2026-12-01T00:00:00+03:00",
+          "showUntil": "2026-12-24T00:00:00+03:00"
+        },
+        {
+          "id": "s-apps",
+          "eyebrow": "Web applications",
+          "heading": "Dashboards and portals your team will enjoy using",
+          "text": "Fast, reliable tools built around your real workflow.",
+          "cta": {
+            "label": "See packages",
+            "to": "/services"
+          },
+          "image": {
+            "src": "/samples/city.svg",
+            "alt": ""
+          }
+        }
+      ]
     },
     {
       "id": "home-features",
@@ -29,37 +75,55 @@
           "tag": "Engineering",
           "title": "Full-Stack Web Engineering",
           "text": "Fast, resilient web apps and SaaS platforms engineered with clean architecture and modern TypeScript.",
-          "link": { "label": "Learn more", "to": "/services" }
+          "link": {
+            "label": "Learn more",
+            "to": "/services"
+          }
         },
         {
           "tag": "Design",
           "title": "Conversion-Focused UI/UX",
           "text": "Interfaces crafted for clarity, speed, and intuitive user flows across desktop and mobile.",
-          "link": { "label": "Learn more", "to": "/services" }
+          "link": {
+            "label": "Learn more",
+            "to": "/services"
+          }
         },
         {
           "tag": "Backend",
           "title": "API & Backend Architecture",
           "text": "Structured server endpoints, reliable relational databases, and smooth third-party integrations.",
-          "link": { "label": "Learn more", "to": "/services" }
+          "link": {
+            "label": "Learn more",
+            "to": "/services"
+          }
         },
         {
           "tag": "Growth",
           "title": "SEO & Performance Tuning",
           "text": "Server-rendered pages, semantic markup, and Core Web Vitals optimisation built for organic discovery.",
-          "link": { "label": "Learn more", "to": "/services" }
+          "link": {
+            "label": "Learn more",
+            "to": "/services"
+          }
         },
         {
           "tag": "Infrastructure",
           "title": "Cloud & Deployment Pipelines",
           "text": "Repeatable builds, environment-driven configs, and dependable hosting setups that scale smoothly.",
-          "link": { "label": "Learn more", "to": "/services" }
+          "link": {
+            "label": "Learn more",
+            "to": "/services"
+          }
         },
         {
           "tag": "Partnership",
           "title": "Ongoing Product Iteration",
           "text": "Clear roadmaps, rapid feature delivery, and practical technical support after launch.",
-          "link": { "label": "Learn more", "to": "/services" }
+          "link": {
+            "label": "Learn more",
+            "to": "/services"
+          }
         }
       ]
     },
@@ -67,12 +131,27 @@
       "id": "home-stats",
       "type": "stats",
       "variant": "inline",
-      "settings": { "background": "surface", "spacing": "sm" },
+      "settings": {
+        "background": "surface",
+        "spacing": "sm"
+      },
       "items": [
-        { "value": "45+", "label": "Projects shipped" },
-        { "value": "96%", "label": "Client retention" },
-        { "value": "98/100", "label": "Avg. Lighthouse score" },
-        { "value": "< 24h", "label": "Response turnaround" }
+        {
+          "value": "45+",
+          "label": "Projects shipped"
+        },
+        {
+          "value": "96%",
+          "label": "Client retention"
+        },
+        {
+          "value": "98/100",
+          "label": "Avg. Lighthouse score"
+        },
+        {
+          "value": "< 24h",
+          "label": "Response turnaround"
+        }
       ]
     },
     {
@@ -100,13 +179,34 @@
       ]
     },
     {
+      "id": "home-banner",
+      "type": "imageBanner",
+      "variant": "full",
+      "overlay": 45,
+      "image": {
+        "src": "/samples/city.svg",
+        "alt": ""
+      },
+      "heading": "Free website audit this month",
+      "text": "We will review speed, SEO and mobile experience and send you a short report.",
+      "link": {
+        "label": "Request an audit",
+        "to": "/contact?service=website-audit"
+      }
+    },
+    {
       "id": "home-cta",
       "type": "cta",
       "variant": "banner",
-      "settings": { "spacing": "sm" },
+      "settings": {
+        "spacing": "sm"
+      },
       "heading": "Ready to ship something sharp and dependable?",
       "text": "Tell us what you are building and get a clear scope, timeline, and next steps.",
-      "cta": { "label": "Book a Discovery Call", "to": "/contact" }
+      "cta": {
+        "label": "Book a Discovery Call",
+        "to": "/contact"
+      }
     }
   ]
 }

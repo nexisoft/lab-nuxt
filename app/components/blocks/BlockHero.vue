@@ -6,7 +6,9 @@ defineProps<{ block: HeroBlock; first?: boolean }>()
 </script>
 
 <template>
-  <BlockSection :settings="block.settings" default-spacing="lg" :first="first">
+  <BlockHeroSlider v-if="block.variant === 'slider'" :block="block" :first="first" />
+  <BlockHeroBanner v-else-if="block.variant === 'banner'" :block="block" :first="first" />
+  <BlockSection v-else :settings="block.settings" default-spacing="lg" :first="first">
     <!-- centered -->
     <div v-if="block.variant !== 'split'" class="mx-auto max-w-3xl text-center">
       <span

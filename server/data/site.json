@@ -16,7 +16,21 @@
     },
     {
       "label": "Services",
-      "to": "/services"
+      "to": "/services",
+      "children": [
+        {
+          "label": "Marketing websites",
+          "to": "/services#packages"
+        },
+        {
+          "label": "Web applications",
+          "to": "/services#packages"
+        },
+        {
+          "label": "APIs and integrations",
+          "to": "/services#packages"
+        }
+      ]
     },
     {
       "label": "Blog",

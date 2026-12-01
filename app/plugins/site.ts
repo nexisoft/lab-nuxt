@@ -10,7 +10,7 @@ export default defineNuxtPlugin(async () => {
     // Pass preview params through (?preset=, ?campaign=, ?at=, ?token=). The API decides if they are allowed.
     const url = useRequestURL()
     const query: Record<string, string> = {}
-    for (const key of ['preset', 'campaign', 'at', 'token']) {
+    for (const key of ['preset', 'campaign', 'at', 'header', 'token']) {
       const value = url.searchParams.get(key)
       if (value) query[key] = value
     }

@@ -3,9 +3,14 @@
 // Allowed in dev, or in production with the secret NUXT_PREVIEW_TOKEN.
 import type { H3Event } from 'h3'
 
+import type { HeaderVariant } from '#shared/types/site'
+
+const HEADERS: HeaderVariant[] = ['simple', 'centered', 'split', 'minimal']
+
 export interface PreviewParams {
   enabled: boolean
   preset?: string
+  header?: HeaderVariant
   campaign?: string
   /** Simulated "now" (epoch ms). */
   at?: number
@@ -19,11 +24,12 @@ export function getPreviewParams(event: H3Event): PreviewParams {
   const str = (v: unknown) => (typeof v === 'string' && v.length > 0 && v.length < 100 ? v : undefined)
   const preset = str(query.preset)
   const campaign = str(query.campaign)
+  const header = HEADERS.find((h) => h === query.header)
   const atRaw = str(query.at)
   const at = atRaw && !Number.isNaN(Date.parse(atRaw)) ? Date.parse(atRaw) : undefined
 
-  const enabled = allowed && Boolean(preset || campaign || at)
-  return enabled ? { enabled, preset, campaign, at } : { enabled: false }
+  const enabled = allowed && Boolean(preset || campaign || at || header)
+  return enabled ? { enabled, preset, campaign, at, header } : { enabled: false }
 }
 
 /** Preview responses must never be cached or indexed. */

@@ -14,4 +14,5 @@ export const blockRegistry = {
   team: defineAsyncComponent(() => import('./BlockTeam.vue')),
   faq: defineAsyncComponent(() => import('./BlockFaq.vue')),
   contact: defineAsyncComponent(() => import('./BlockContact.vue')),
+  imageBanner: defineAsyncComponent(() => import('./BlockImageBanner.vue')),
 } satisfies Record<BlockType, Component>

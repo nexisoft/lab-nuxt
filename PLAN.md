@@ -66,7 +66,7 @@ Try it: `/?preset=creative`, `/?preset=hospitality`, `/?campaign=jamhuri-day`,
 
 ### Phase 2: CMS-driven (L)
 
-- [ ] **M3.1 Navbar variants, hero banner and slider** (built first, because M4's Payload
+- [x] **M3.1 Navbar variants, hero banner and slider** (built first, because M4's Payload
       block configs mirror these layouts):
   - Navbar variants: simple, centered, split (logo in the middle), minimal (menu button only),
     transparent over the hero (solid on scroll), optional top bar (phone, email, socials)

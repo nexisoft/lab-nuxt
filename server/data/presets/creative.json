@@ -2,7 +2,14 @@
   "id": "creative",
   "name": "Creative",
   "description": "Bold colour, big type, pill buttons and lively motion. Agencies, studios, photographers.",
-  "header": "centered",
+  "header": "minimal",
+  "navbar": {
+    "transparent": true,
+    "sticky": true,
+    "shrinkOnScroll": true,
+    "mobileMenu": "fullscreen",
+    "topBar": false
+  },
   "footer": "minimal",
   "theme": {
     "colors": {
@@ -29,7 +36,10 @@
         "border": "#292524"
       }
     },
-    "fonts": { "heading": "Space Grotesk", "body": "DM Sans" },
+    "fonts": {
+      "heading": "Space Grotesk",
+      "body": "DM Sans"
+    },
     "radius": "lg",
     "spacing": "airy",
     "buttonStyle": "pill",

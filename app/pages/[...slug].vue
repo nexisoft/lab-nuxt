@@ -12,21 +12,52 @@ const slug = computed(() => {
   return path || 'home'
 })
 
+// Preview params (?at=, ?token=) let editors see dated content, such as a future slide.
+const previewQuery = computed(() => {
+  const q: Record<string, string> = {}
+  for (const key of ['at', 'token']) if (typeof route.query[key] === 'string') q[key] = route.query[key] as string
+  return q
+})
+
 const { data: page, error } = await useFetch<Page>(() => `/api/pages/${slug.value}`, {
-  key: () => `page:${slug.value}`,
+  key: () => `page:${slug.value}:${previewQuery.value.at ?? ''}`,
+  query: previewQuery,
 })
 
 if (error.value || !page.value) {
   throw createError({ statusCode: 404, statusMessage: 'Page not found', data: { path: route.path }, fatal: true })
 }
 
-// While a campaign is live, its hero copy replaces the home page's first hero.
+// While a campaign is live, its hero copy takes over the home page's first hero:
+// a slider gets an extra first slide (reusing slide 1's image), other heroes get new copy.
 const blocks = computed(() => {
   const list = page.value?.blocks ?? []
   const hero = site.value.campaign?.hero
-  if (slug.value !== 'home' || !hero || list[0]?.type !== 'hero') return list
-  const [first, ...rest] = list as [HeroBlock, ...Page['blocks']]
-  return [{ ...first, ...Object.fromEntries(Object.entries(hero).filter(([, v]) => v)) }, ...rest]
+  const first = list[0]
+  if (slug.value !== 'home' || !hero || first?.type !== 'hero') return list
+  const copy = Object.fromEntries(Object.entries(hero).filter(([, v]) => v)) as Partial<HeroBlock>
+  const rest = list.slice(1)
+
+  if (first.variant === 'slider' && first.slides?.length) {
+    const base = first.slides[0]!
+    const campaignSlide = {
+      id: `campaign-${site.value.campaign!.id}`,
+      image: base.image,
+      cta: base.cta,
+      heading: copy.heading ?? base.heading,
+      eyebrow: copy.eyebrow ?? site.value.campaign!.name,
+      text: copy.text ?? base.text,
+    }
+    return [{ ...first, slides: [campaignSlide, ...first.slides] }, ...rest]
+  }
+  return [{ ...first, ...copy }, ...rest]
+})
+
+// A banner or slider at the top lets a "transparent" navbar sit on top of the image.
+const heroOverlay = useState('hero-overlay', () => false)
+watchEffect(() => {
+  const first = blocks.value[0]
+  heroOverlay.value = first?.type === 'hero' && (first.variant === 'banner' || first.variant === 'slider')
 })
 
 const title = computed(() => page.value?.seo?.title || page.value?.title)

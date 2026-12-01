@@ -1,6 +1,6 @@
 // server/utils/resolveSite.ts
 // Builds the final look for one request: preset → site overrides → live campaigns.
-import type { Campaign, Preset, ResolvedSite, SiteSettings } from '#shared/types/site'
+import type { Campaign, HeaderVariant, Preset, ResolvedSite, SiteSettings } from '#shared/types/site'
 import { cacheSecondsUntil, resolveCampaigns } from '#shared/utils/campaigns'
 import { deepMerge } from '#shared/utils/theme'
 
@@ -13,6 +13,8 @@ export interface ResolveSiteInput {
   presetId?: string
   /** Preview only: force one campaign live (even a draft) regardless of dates. */
   forceCampaignId?: string
+  /** Preview only: show another navbar layout. */
+  headerVariant?: HeaderVariant
   preview?: boolean
 }
 
@@ -38,7 +40,8 @@ export function resolveSite(input: ResolveSiteInput): ResolvedSite {
     settings,
     preset: { id: preset.id, name: preset.name },
     theme,
-    header: settings.header ?? preset.header,
+    header: input.headerVariant ?? settings.header ?? preset.header,
+    navbar: { ...preset.navbar, ...settings.navbar },
     footer: settings.footer ?? preset.footer,
     campaign: top ? { id: top.id, name: top.name, hero: [...active].reverse().find((c) => c.hero)?.hero } : null,
     announcement: withBanner?.announcement ? { id: withBanner.id, ...withBanner.announcement } : null,

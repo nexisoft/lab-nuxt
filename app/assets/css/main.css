@@ -173,6 +173,14 @@
     border-color: transparent;
   }
 
+  /* On photos (banner, slider, image banner) outline/soft buttons would vanish: always solid. */
+  .on-image .btn-primary,
+  [data-btn] .on-image .btn-primary {
+    background: var(--ds-primary);
+    color: var(--ds-primary-fg);
+    border-color: transparent;
+  }
+
   .card {
     background: var(--ds-bg);
     border: 1px solid var(--ds-border);
