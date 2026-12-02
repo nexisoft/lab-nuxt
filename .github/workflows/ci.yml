@@ -6,6 +6,8 @@ on:
   pull_request:
   push:
     branches: [main, demo]
+    # A release tag (v1.2.0) builds the production images (M8).
+    tags: ['v*']
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -96,3 +98,55 @@ jobs:
         env:
           PAYLOAD_SECRET: ci-only-secret
           DATABASE_URI: postgres://unused:unused@127.0.0.1:5432/unused
+
+  # Publishes the two images to GitHub's container registry (free for public repos) once every check
+  # passed. Never on pull requests. One pair of images serves every client site.
+  #   ghcr.io/nexisoft/lab-nuxt-web  ghcr.io/nexisoft/lab-nuxt-cms
+  #   tags: sha-<commit>, the branch name (demo / main), and the version for release tags (1.2.0)
+  images:
+    needs: [check, cms]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      matrix:
+        include:
+          - name: web
+            context: .
+          - name: cms
+            context: cms
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Image tags
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/lab-nuxt-${{ matrix.name }}
+          tags: |
+            type=sha,prefix=sha-
+            type=ref,event=branch
+            type=semver,pattern={{version}}
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: APP_VERSION=${{ steps.meta.outputs.version }}
+          # Reuse layers between runs: a push that changes only content-free files builds in seconds.
+          cache-from: type=gha,scope=${{ matrix.name }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.name }}

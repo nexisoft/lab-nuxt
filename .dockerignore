@@ -9,3 +9,10 @@ node_modules
 dist
 # The CMS has its own image (cms/Dockerfile)
 cms
+# Not needed to build the website
+tests
+docs
+coverage
+*.md
+docker-compose*.yml
+lighthouserc.json

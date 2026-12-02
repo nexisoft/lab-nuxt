@@ -113,7 +113,7 @@ Try it: `/?preset=creative`, `/?preset=hospitality`, `/?campaign=jamhuri-day`,
     Meta Pixel) are configured; those load only after "Accept".
   - Privacy page template aligned with the Kenya Data Protection Act 2019, filled from Site settings.
 - **M8 CI/CD and operations** (plan agreed 2026-12-02):
-  - M8.1 Images: hardened site Dockerfile (non-root, health check, `/api/health`); CI publishes the
+  - [x] M8.1 Images: hardened site Dockerfile (non-root, health check, `/api/health`); CI publishes the
     web and CMS images to GHCR, tagged by commit and release version. One image for every client.
   - M8.2 Server layout (`deploy/`): shared Postgres + Redis (memory-limited, never exposed), a per-site
     template (web 256 MB, CMS 512 MB, Listmonk 64 MB if used), settings template, add-a-site script.
