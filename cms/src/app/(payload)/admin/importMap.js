@@ -27,6 +27,7 @@ import { MetaDescriptionComponent as MetaDescriptionComponent_a8a977ebc872c5d5ea
 import { PreviewComponent as PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { ColorField as ColorField_b786b405fcd9412302ce8d29e6c441af } from '../../../components/ColorField'
 import { ExportSubscribers as ExportSubscribers_d289846f81a749ad9b02d828e91632a1 } from '../../../components/ExportSubscribers'
+import { ListmonkNavLink as ListmonkNavLink_ccdc5924ac508518c79e4c25ec9130d7 } from '../../../components/ListmonkNavLink'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -60,5 +61,6 @@ export const importMap = {
   "@payloadcms/plugin-seo/client#PreviewComponent": PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "/components/ColorField#ColorField": ColorField_b786b405fcd9412302ce8d29e6c441af,
   "/components/ExportSubscribers#ExportSubscribers": ExportSubscribers_d289846f81a749ad9b02d828e91632a1,
+  "/components/ListmonkNavLink#ListmonkNavLink": ListmonkNavLink_ccdc5924ac508518c79e4c25ec9130d7,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

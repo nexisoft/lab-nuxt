@@ -54,6 +54,8 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
     meta: { titleSuffix: ' · Website CMS' },
+    // "Send a newsletter ↗" (only when LISTMONK_PUBLIC_URL is set).
+    components: { afterNavLinks: ['/components/ListmonkNavLink#ListmonkNavLink'] },
   },
   collections: [Pages, Posts, Media, Campaigns, Presets, Redirects, Subscribers, Users],
   globals: [SiteSettings],
