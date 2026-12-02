@@ -1,11 +1,28 @@
 # Nuxt Website Boilerplate
 
-One Nuxt 4 codebase that will launch any company website in a day: CMS-driven colours,
-layouts and seasonal campaigns, full SEO, automated deployment. Free and open-source tools only.
+One codebase that launches any company website in a day. Editors change colours, layouts,
+images and seasonal looks (Jamhuri Day, Christmas, New Year) in the CMS, with no code changes
+and no redeploys. Built only on free, open-source tools; the only costs are a server and a domain.
 
-- **Plan and phases:** [PLAN.md](PLAN.md)
-- **Decisions:** [docs/adr](docs/adr/README.md)
-- **How to contribute:** [CONTRIBUTING.md](CONTRIBUTING.md)
+**Stack:** Nuxt 4 · Payload CMS 3 · PostgreSQL 17 · Redis · Tailwind CSS 4 · Docker
+
+## Features
+
+- **Theme engine**: 4 presets (Corporate, Creative, Hospitality, Community), colour pickers,
+  fonts and button styles, with automatic WCAG contrast checks so editors can't pick unreadable colours.
+- **Page builder**: pages are stacks of blocks (hero, slider, features, stats, testimonials,
+  team, FAQ, CTA, countdown, forms, newsletter, contact, rich text), each with variants.
+- **Seasonal campaigns**: scheduled, yearly-repeating looks with their own colours, logo
+  accessories, hero and banner. Signed preview links let editors check one before it goes live.
+- **SEO**: sitemap, robots.txt, canonical links, Open Graph, JSON-LD, redirects (added
+  automatically when a page's address changes), staging kept out of search engines.
+- **Forms and newsletter**: forms built in the CMS with email notifications, spam protection
+  (rate limit, honeypot, optional Turnstile), newsletter with optional double opt-in, CSV export and
+  two-way sync with [Listmonk](https://listmonk.app) for sending campaigns.
+- **Privacy**: cookie consent (Google Analytics and Meta Pixel load only after "Accept"),
+  privacy page template, optional cookie-free [Umami](https://umami.is) analytics.
+- **Production-ready**: small Docker images (~175 MB site, ~230 MB CMS) with memory limits,
+  health checks and CI that tests, audits (Lighthouse, link check) and publishes them.
 
 ## Quick start
 
@@ -16,27 +33,45 @@ npm ci
 npm run dev          # http://localhost:3000
 ```
 
-No secrets are needed to run the site. Copy `.env.example` to `.env` only to override values.
+No secrets or database are needed: content comes from the JSON files in `server/data/`.
+To run with the CMS (PostgreSQL, Redis and Mailpit in Docker), see [cms/README.md](cms/README.md).
 
-By default content comes from the JSON files in `server/data/`. To run with the CMS
-(Payload, in `cms/`), see [cms/README.md](cms/README.md).
+Optional services for development, started with Docker Compose profiles:
+
+```bash
+docker compose -f docker-compose.dev.yml up -d                          # PostgreSQL, Redis, Mailpit
+docker compose -f docker-compose.dev.yml --profile newsletter up -d     # + Listmonk  (:9100)
+docker compose -f docker-compose.dev.yml --profile analytics up -d      # + Umami     (:3300)
+```
 
 ## Scripts
 
-| Command               | What it does                               |
-| --------------------- | ------------------------------------------ |
-| `npm run dev`         | Dev server with hot reload                 |
-| `npm run build`       | Production build into `.output/`           |
-| `npm run preview`     | Run the production build locally           |
-| `npm run lint`        | ESLint (Nuxt rules)                        |
-| `npm run typecheck`   | Type-check app and server code             |
-| `npm test`            | Unit tests (Vitest)                        |
-| `npm run lint:tokens` | Find hard-coded colours (enforced from M2) |
-| `npm run format`      | Format with Prettier                       |
+| Command               | What it does                                         |
+| --------------------- | ---------------------------------------------------- |
+| `npm run dev`         | Dev server with hot reload                           |
+| `npm run build`       | Production build into `.output/`                     |
+| `npm run preview`     | Run the production build locally                     |
+| `npm run lint`        | ESLint                                               |
+| `npm run typecheck`   | Type-check app and server code                       |
+| `npm test`            | Unit tests (Vitest)                                  |
+| `npm run lint:tokens` | Find hard-coded colours                              |
+| `npm run check:links` | Crawl a running site for broken links and SEO basics |
+| `npm run format`      | Format with Prettier                                 |
 
-## Docker
+## Repository layout
 
-```bash
-docker network create app-net   # once per server
-docker compose up -d --build
 ```
+app/        Nuxt pages, components (blocks, site chrome, forms), composables
+server/     API routes, content layer (mock JSON or Payload), SEO routes, health check
+shared/     Types and logic used by both the site and the server (theme, SEO, forms)
+cms/        Payload CMS: collections, globals, blocks, hooks, migrations
+docs/       Decision records (adr/) and deployment guide
+```
+
+## Documentation
+
+- **Plan and milestones:** [PLAN.md](PLAN.md)
+- **Running the CMS:** [cms/README.md](cms/README.md)
+- **Deploying a client site:** [docs/deployment.md](docs/deployment.md)
+- **Design decisions:** [docs/adr](docs/adr/README.md)
+- **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md)
