@@ -5,13 +5,14 @@
 //   email → site /newsletter/confirm?token=…  → POST /api/subscribers/confirm     { token }
 //   email → site /newsletter/unsubscribe?token=… → POST /api/subscribers/unsubscribe { token }
 //   admin → GET /api/subscribers/export        → CSV of confirmed subscribers
+//   admin → POST /api/subscribers/sync-listmonk → copy all confirmed subscribers to Listmonk
 //
 // Subscribe answers the same whether or not the address exists, so the form can't be used to
 // find out who is on the list. Confirmed subscribers sync to Listmonk when it is configured.
 import { randomBytes } from 'node:crypto'
 import type { CollectionConfig, PayloadRequest } from 'payload'
 import { isEditor } from '../access'
-import { listmonkEnabled, syncToListmonk } from '../lib/listmonk'
+import { listmonkEnabled, syncAllToListmonk, syncToListmonk } from '../lib/listmonk'
 import { fromSite } from '../lib/siteSecret'
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
@@ -158,6 +159,29 @@ export const Subscribers: CollectionConfig = {
         return json({ status })
       },
     })),
+    {
+      path: '/sync-listmonk',
+      method: 'post',
+      handler: async (req) => {
+        const role = (req.user as { role?: string } | null)?.role
+        if (!role || !['admin', 'editor'].includes(role)) return json({ error: 'Log in as an editor' }, 403)
+        if (!listmonkEnabled()) return json({ error: 'Listmonk is not set up (LISTMONK_* in .env)' }, 400)
+        const { docs } = await req.payload.find({
+          collection: 'subscribers',
+          where: { status: { equals: 'confirmed' } },
+          limit: 0,
+          pagination: false,
+          depth: 0,
+          req,
+        })
+        return json(
+          await syncAllToListmonk(
+            docs.map((d) => d.email),
+            req.payload.logger,
+          ),
+        )
+      },
+    },
     {
       path: '/export',
       method: 'get',

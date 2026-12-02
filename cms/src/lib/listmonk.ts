@@ -39,9 +39,13 @@ async function findId(email: string): Promise<number | null> {
   return json.data?.results?.[0]?.id ?? null
 }
 
-export async function syncToListmonk(email: string, status: 'confirmed' | 'unsubscribed', logger: Logger) {
+export async function syncToListmonk(
+  email: string,
+  status: 'confirmed' | 'unsubscribed',
+  logger: Logger,
+): Promise<boolean> {
   const c = config()
-  if (!c) return
+  if (!c) return false
   try {
     if (status === 'confirmed') {
       const res = await call('/subscribers', 'POST', {
@@ -70,7 +74,23 @@ export async function syncToListmonk(email: string, status: 'confirmed' | 'unsub
       if (id) await call('/subscribers/lists', 'PUT', { ids: [id], action: 'unsubscribe', target_list_ids: [c.listId] })
     }
     logger.info(`[listmonk] ${email} → ${status}`)
+    return true
   } catch (err) {
     logger.warn(`[listmonk] could not sync ${email}: ${(err as Error).message}`)
+    return false
   }
+}
+
+/**
+ * Copies every confirmed subscriber to Listmonk. For clients who switch Listmonk on later, or after
+ * Listmonk was down: the live sync only runs when someone confirms or unsubscribes. Safe to re-run.
+ */
+export async function syncAllToListmonk(emails: string[], logger: Logger) {
+  let copied = 0
+  // Five at a time: quick for a few thousand people, gentle on Listmonk.
+  for (let i = 0; i < emails.length; i += 5) {
+    const results = await Promise.all(emails.slice(i, i + 5).map((e) => syncToListmonk(e, 'confirmed', logger)))
+    copied += results.filter(Boolean).length
+  }
+  return { total: emails.length, copied, failed: emails.length - copied }
 }
