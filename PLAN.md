@@ -79,13 +79,13 @@ Try it: `/?preset=creative`, `/?preset=hospitality`, `/?campaign=jamhuri-day`,
   - Done when every navbar variant works on mobile and desktop in all presets and Home with a
     slider still scores Lighthouse 95+ on mobile
 - [x] **M4 Payload CMS**: `cms/` app, collections (Users, Media, Pages, Posts, Presets,
-  Campaigns), Site settings global, content source layer (`CONTENT_SOURCE=mock|payload`),
-  Redis cache + `POST /api/_revalidate`, migrations, seed script.
+      Campaigns), Site settings global, content source layer (`CONTENT_SOURCE=mock|payload`),
+      Redis cache + `POST /api/_revalidate`, migrations, seed script.
 - [x] **M5 Seasonal campaigns**: scheduling in Africa/Nairobi time, priority, yearly repeat,
-  contrast validation, signed preview links, cache capped at the next campaign boundary,
-  decorations (flag ribbon, snow, confetti). Campaign extras: seasonal logo + favicon upload,
-  logo accessory (Santa hat, snow cap, flag pin, party hat, crescent; corner, size, tilt,
-  offset), campaign slides added to the hero slider, countdown block.
+      contrast validation, signed preview links, cache capped at the next campaign boundary,
+      decorations (flag ribbon, snow, confetti). Campaign extras: seasonal logo + favicon upload,
+      logo accessory (Santa hat, snow cap, flag pin, party hat, crescent; corner, size, tilt,
+      offset), campaign slides added to the hero slider, countdown block.
   - Built as: one campaign "home page hero" (text, image, button) instead of a list of slides:
     simpler for editors. On a slider it becomes the first slide; on other heroes it replaces the copy.
   - Contrast: the CMS refuses unreadable colours (WCAG AA 4.5:1) on presets, site overrides and
@@ -93,7 +93,7 @@ Try it: `/?preset=creative`, `/?preset=hospitality`, `/?campaign=jamhuri-day`,
   - Preview: "Preview" button on campaigns and presets opens a signed link (HMAC, 24 h,
     tamper-proof). `PREVIEW_SECRET` in the CMS = `NUXT_PREVIEW_SECRET` on the site.
 - [x] **M6 SEO automation**: sitemap, robots, redirects, share images, structured data,
-  canonical URLs, link checker and Lighthouse CI.
+      canonical URLs, link checker and Lighthouse CI.
   - Built as: our own small, tested code instead of `@nuxtjs/seo`, no runtime share-image
     rendering (RAM), Payload's official SEO plugin for the editor side. See ADR 0007.
   - Redirects: a CMS collection plus an automatic 301 when a published page or post changes slug.
@@ -112,8 +112,21 @@ Try it: `/?preset=creative`, `/?preset=hospitality`, `/?campaign=jamhuri-day`,
   - Umami analytics (no cookies). Consent banner only when tracking scripts (Google Analytics,
     Meta Pixel) are configured; those load only after "Accept".
   - Privacy page template aligned with the Kenya Data Protection Act 2019, filled from Site settings.
-- **M8 CI/CD and operations**: images to GHCR, staging on merge, production on tag with
-  health check and rollback, memory limits, nightly backups + a restore drill, Uptime Kuma.
+- **M8 CI/CD and operations** (plan agreed 2026-12-02):
+  - M8.1 Images: hardened site Dockerfile (non-root, health check, `/api/health`); CI publishes the
+    web and CMS images to GHCR, tagged by commit and release version. One image for every client.
+  - M8.2 Server layout (`deploy/`): shared Postgres + Redis (memory-limited, never exposed), a per-site
+    template (web 256 MB, CMS 512 MB, Listmonk 64 MB if used), settings template, add-a-site script.
+    Secrets only on the server. Domains: site, `cms.` and `news.` via Nginx Proxy Manager.
+    Staging at `demo.<domain>` from the `demo` branch, password-protected and not indexable.
+  - M8.3 `deploy.sh <site> <version>`: pull, start, wait for health checks, automatic rollback.
+    GitHub Actions over SSH (deploy-only key): staging on every push to `demo`, production on a
+    `v*` tag. One deploy at a time. Proven with a deliberately broken deploy.
+  - M8.4 Operations: log size limits, firewall (22/80/443 only), automatic security updates,
+    `OPERATIONS.md` runbook (deploy, roll back, add a client, change a secret).
+  - Not now (decided): backups (risk accepted until real clients; add before go-live), Uptime Kuma
+    (the server's existing email monitoring watches the health endpoints), Umami.
+  - Gate: staging live and updating on push, broken deploy rolls back, containers within limits.
 - **M9 New-client kit**: `create-site`, `cms:bootstrap`, go-live checklist, editor guide.
 - **Gate C**: two different sites from one image on the 8 GB server, both deployed by CI.
 
