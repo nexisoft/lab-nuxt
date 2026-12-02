@@ -1,0 +1,71 @@
+[
+  {
+    "id": "contact",
+    "title": "Contact",
+    "submitLabel": "Send message",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Your name",
+        "type": "text",
+        "required": true,
+        "width": 50
+      },
+      {
+        "name": "email",
+        "label": "Email",
+        "type": "email",
+        "required": true,
+        "width": 50
+      },
+      {
+        "name": "phone",
+        "label": "Phone (optional)",
+        "type": "text",
+        "width": 50
+      },
+      {
+        "name": "service",
+        "label": "What do you need?",
+        "type": "select",
+        "width": 50,
+        "options": [
+          {
+            "label": "Marketing website",
+            "value": "marketing-websites"
+          },
+          {
+            "label": "Web application",
+            "value": "web-applications"
+          },
+          {
+            "label": "APIs and integrations",
+            "value": "apis-and-integrations"
+          },
+          {
+            "label": "Website audit",
+            "value": "website-audit"
+          },
+          {
+            "label": "December offer",
+            "value": "december-offer"
+          },
+          {
+            "label": "Something else",
+            "value": "other"
+          }
+        ]
+      },
+      {
+        "name": "message",
+        "label": "Message",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "confirmation": {
+      "type": "message",
+      "html": "<p><strong>Thanks for reaching out!</strong> We usually reply within one working day.</p>"
+    }
+  }
+]

@@ -139,6 +139,33 @@ export interface SiteSettings {
   contact: { email: string; phone: string; address: string; hours: string }
   socials: { name: string; url: string }[]
   seo?: SiteSeo
+  newsletter?: { footerSignup?: boolean; heading?: string; text?: string }
+  /** Third-party tracking: setting any of these turns on the consent banner. */
+  tracking?: { googleAnalyticsId?: string; metaPixelId?: string }
+}
+
+// ---------- Forms (built by editors in the CMS) ----------
+
+export type FormFieldType = 'text' | 'email' | 'textarea' | 'number' | 'select' | 'radio' | 'checkbox' | 'date'
+
+export interface FormField {
+  name: string
+  label?: string
+  type: FormFieldType
+  required?: boolean
+  /** Percent of the row, e.g. 50 for two fields side by side. */
+  width?: number
+  placeholder?: string
+  defaultValue?: string | number | boolean
+  options?: { label: string; value: string }[]
+}
+
+export interface SiteForm {
+  id: string
+  title: string
+  submitLabel?: string
+  fields: FormField[]
+  confirmation: { type: 'message'; html: string } | { type: 'redirect'; url: string }
 }
 
 /** Site-wide SEO settings (CMS: Site settings → SEO). */
@@ -305,6 +332,22 @@ export interface ContactBlock extends BlockBase<'contact', 'split'> {
   eyebrow?: string
   heading: string
   text?: string
+  /** Optional form next to the contact details. */
+  form?: SiteForm
+}
+
+export interface FormBlock extends BlockBase<'form', 'card' | 'plain'> {
+  eyebrow?: string
+  heading?: string
+  text?: string
+  form: SiteForm
+}
+
+export interface NewsletterBlock extends BlockBase<'newsletter', 'banner' | 'inline'> {
+  eyebrow?: string
+  heading: string
+  text?: string
+  buttonLabel?: string
 }
 
 export type Block =
@@ -319,6 +362,8 @@ export type Block =
   | ContactBlock
   | ImageBannerBlock
   | CountdownBlock
+  | FormBlock
+  | NewsletterBlock
 
 export type BlockType = Block['type']
 

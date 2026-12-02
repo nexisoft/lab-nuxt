@@ -2,6 +2,8 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
+import { formBuilderPlugin } from '@payloadcms/plugin-form-builder'
 import { seoPlugin } from '@payloadcms/plugin-seo'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { buildConfig } from 'payload'
@@ -12,6 +14,8 @@ import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
 import { Presets } from './collections/Presets'
 import { Redirects } from './collections/Redirects'
+import { Subscribers } from './collections/Subscribers'
+import { formBuilderConfig } from './fields/forms'
 import { Users } from './collections/Users'
 import { SiteSettings } from './globals/SiteSettings'
 import { migrations } from './migrations'
@@ -25,6 +29,23 @@ if (!secret && process.env.NODE_ENV === 'production' && !building) {
   throw new Error('PAYLOAD_SECRET is required in production')
 }
 
+// Email over any SMTP provider (Brevo, Zoho, the domain's mailbox ...), chosen per client.
+// Development: Mailpit (docker-compose.dev.yml) catches everything at http://localhost:8025.
+// Without SMTP_HOST, Payload prints emails to the console instead of sending them.
+const smtpPort = Number(process.env.SMTP_PORT || 587)
+const email = process.env.SMTP_HOST
+  ? nodemailerAdapter({
+      defaultFromAddress: process.env.SMTP_FROM || 'no-reply@example.com',
+      defaultFromName: process.env.SMTP_FROM_NAME || 'Website',
+      transportOptions: {
+        host: process.env.SMTP_HOST,
+        port: smtpPort,
+        secure: smtpPort === 465,
+        auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } : undefined,
+      },
+    })
+  : undefined
+
 export default buildConfig({
   serverURL: process.env.PAYLOAD_PUBLIC_URL || 'http://localhost:3200',
   // The Nuxt site may call the API from the browser (e.g. previews); allow it explicitly.
@@ -34,7 +55,7 @@ export default buildConfig({
     importMap: { baseDir: path.resolve(dirname) },
     meta: { titleSuffix: ' · Website CMS' },
   },
-  collections: [Pages, Posts, Media, Campaigns, Presets, Redirects, Users],
+  collections: [Pages, Posts, Media, Campaigns, Presets, Redirects, Subscribers, Users],
   globals: [SiteSettings],
   editor: lexicalEditor(),
   secret: secret || 'dev-only-secret-change-me',
@@ -47,7 +68,9 @@ export default buildConfig({
     push: process.env.NODE_ENV !== 'production',
     prodMigrations: migrations,
   }),
+  email,
   plugins: [
+    formBuilderPlugin(formBuilderConfig),
     // Only the SEO plugin's "auto-fill" and preview logic; the fields themselves are placed by
     // fields/seo.ts, so the data stays in each document's `seo` group.
     seoPlugin({

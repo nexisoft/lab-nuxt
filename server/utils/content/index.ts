@@ -17,9 +17,14 @@ export function useContent(): ContentSource {
   if (config.contentSource !== 'payload') return (cached = mockSource)
   if (!config.cmsUrl) throw new Error('NUXT_CONTENT_SOURCE=payload needs NUXT_CMS_URL')
 
-  const source = createPayloadSource({ apiUrl: config.cmsUrl, publicUrl: config.cmsPublicUrl || config.cmsUrl })
+  const source = createPayloadSource({
+    apiUrl: config.cmsUrl,
+    publicUrl: config.cmsPublicUrl || config.cmsUrl,
+    apiSecret: config.cmsApiSecret,
+  })
   const opts = (name: string) => ({ name: `content-${name}`, maxAge: MAX_AGE, swr: false })
   cached = {
+    ...source, // writes (forms, newsletter) are never cached
     name: 'payload',
     getSettings: defineCachedFunction(source.getSettings, { ...opts('settings'), getKey: () => 'all' }),
     getPresets: defineCachedFunction(source.getPresets, { ...opts('presets'), getKey: () => 'all' }),
@@ -32,6 +37,7 @@ export function useContent(): ContentSource {
     getPost: defineCachedFunction(source.getPost, { ...opts('post'), getKey: (slug: string) => slug }),
     listPages: defineCachedFunction(source.listPages, { ...opts('pages'), getKey: () => 'all' }),
     getRedirects: defineCachedFunction(source.getRedirects, { ...opts('redirects'), getKey: () => 'all' }),
+    getForm: defineCachedFunction(source.getForm, { ...opts('form'), getKey: (id: string) => id }),
   }
   return cached
 }

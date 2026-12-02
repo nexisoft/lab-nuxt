@@ -120,6 +120,61 @@ export const SiteSettings: GlobalConfig = {
           ],
         },
         {
+          label: 'Marketing',
+          fields: [
+            {
+              name: 'newsletter',
+              type: 'group',
+              fields: [
+                {
+                  name: 'footerSignup',
+                  label: 'Newsletter signup in the footer',
+                  type: 'checkbox',
+                  defaultValue: false,
+                },
+                {
+                  type: 'row',
+                  admin: { condition: (_, s) => Boolean(s?.footerSignup) },
+                  fields: [
+                    { name: 'heading', type: 'text', defaultValue: 'Get our news' },
+                    { name: 'text', type: 'text', defaultValue: 'Occasional updates. No spam, unsubscribe any time.' },
+                  ],
+                },
+              ],
+            },
+            {
+              name: 'tracking',
+              type: 'group',
+              label: 'Tracking (needs visitor consent)',
+              admin: {
+                description:
+                  'Adding any of these shows a cookie banner automatically; the scripts load only after a visitor accepts. ' +
+                  'Visit counts without cookies (Umami) are set up by your developer and need no banner.',
+              },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'googleAnalyticsId',
+                      label: 'Google Analytics ID',
+                      type: 'text',
+                      admin: { placeholder: 'G-XXXXXXXXXX' },
+                      validate: (v: unknown) => !v || /^G-[A-Z0-9]{4,}$/.test(String(v)) || 'Looks like G-XXXXXXXXXX',
+                    },
+                    {
+                      name: 'metaPixelId',
+                      label: 'Meta (Facebook) Pixel ID',
+                      type: 'text',
+                      validate: (v: unknown) => !v || /^\d{6,20}$/.test(String(v)) || 'Numbers only',
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        {
           label: 'SEO',
           fields: [
             {

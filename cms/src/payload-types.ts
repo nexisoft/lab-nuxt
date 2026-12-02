@@ -73,7 +73,10 @@ export interface Config {
     campaigns: Campaign;
     presets: Preset;
     redirects: Redirect;
+    subscribers: Subscriber;
     users: User;
+    forms: Form;
+    'form-submissions': FormSubmission;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
@@ -88,7 +91,10 @@ export interface Config {
     campaigns: CampaignsSelect<false> | CampaignsSelect<true>;
     presets: PresetsSelect<false> | PresetsSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
+    subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    forms: FormsSelect<false> | FormsSelect<true>;
+    'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -490,6 +496,10 @@ export interface Page {
             heading: string;
             text?: string | null;
             /**
+             * The form shown next to the contact details (Content → Forms). Leave empty for details only.
+             */
+            form?: (number | null) | Form;
+            /**
              * Background, spacing and animation for this section.
              */
             settings?: {
@@ -577,6 +587,68 @@ export interface Page {
             blockName?: string | null;
             blockType: 'countdown';
           }
+        | {
+            /**
+             * Layout of this section.
+             */
+            variant: 'card' | 'plain';
+            /**
+             * Small label above the heading (optional).
+             */
+            eyebrow?: string | null;
+            heading?: string | null;
+            text?: string | null;
+            /**
+             * Which form to show. Build forms under Content → Forms.
+             */
+            form: number | Form;
+            /**
+             * Background, spacing and animation for this section.
+             */
+            settings?: {
+              background?: ('none' | 'surface' | 'primary') | null;
+              spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+              animation?: ('none' | 'fade-up' | 'fade-in' | 'slide-left' | 'slide-right' | 'zoom') | null;
+              /**
+               * Optional id for links like /about#team (letters, numbers, dashes).
+               */
+              anchor?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'form';
+          }
+        | {
+            /**
+             * Layout of this section.
+             */
+            variant: 'banner' | 'inline';
+            /**
+             * Small label above the heading (optional).
+             */
+            eyebrow?: string | null;
+            heading: string;
+            text?: string | null;
+            /**
+             * People get an email to confirm before they are added.
+             */
+            buttonLabel?: string | null;
+            /**
+             * Background, spacing and animation for this section.
+             */
+            settings?: {
+              background?: ('none' | 'surface' | 'primary') | null;
+              spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+              animation?: ('none' | 'fade-up' | 'fade-in' | 'slide-left' | 'slide-right' | 'zoom') | null;
+              /**
+               * Optional id for links like /about#team (letters, numbers, dashes).
+               */
+              anchor?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'newsletter';
+          }
       )[]
     | null;
   /**
@@ -642,6 +714,163 @@ export interface Media {
       filename?: string | null;
     };
   };
+}
+/**
+ * Contact, quote and booking forms. Place one on a page with a Form section.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "forms".
+ */
+export interface Form {
+  id: number;
+  title: string;
+  fields?:
+    | (
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            required?: boolean | null;
+            defaultValue?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'checkbox';
+          }
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            required?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'email';
+          }
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            defaultValue?: number | null;
+            required?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'number';
+          }
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            defaultValue?: string | null;
+            placeholder?: string | null;
+            options?:
+              | {
+                  label: string;
+                  value: string;
+                  id?: string | null;
+                }[]
+              | null;
+            required?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'select';
+          }
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            defaultValue?: string | null;
+            required?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'text';
+          }
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            defaultValue?: string | null;
+            required?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'textarea';
+          }
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            defaultValue?: string | null;
+            options?:
+              | {
+                  label: string;
+                  value: string;
+                  id?: string | null;
+                }[]
+              | null;
+            required?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'radio';
+          }
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            required?: boolean | null;
+            defaultValue?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'date';
+          }
+      )[]
+    | null;
+  submitButtonLabel?: string | null;
+  confirmationType?: ('message' | 'redirect') | null;
+  confirmationMessage?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  redirect?: {
+    url: string;
+  };
+  emails?:
+    | {
+        emailTo?: string | null;
+        cc?: string | null;
+        bcc?: string | null;
+        replyTo?: string | null;
+        emailFrom?: string | null;
+        subject: string;
+        message?: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        } | null;
+        id?: string | null;
+      }[]
+    | null;
+  confirmationHtml?: string | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -930,6 +1159,25 @@ export interface Redirect {
   createdAt: string;
 }
 /**
+ * Newsletter signups. Only "Confirmed" people clicked the link in their confirmation email.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "subscribers".
+ */
+export interface Subscriber {
+  id: number;
+  email: string;
+  status: 'pending' | 'confirmed' | 'unsubscribed';
+  /**
+   * Where they signed up, e.g. footer, /blog
+   */
+  source?: string | null;
+  confirmedAt?: string | null;
+  token?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -956,6 +1204,23 @@ export interface User {
     | null;
   password?: string | null;
   collection: 'users';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-submissions".
+ */
+export interface FormSubmission {
+  id: number;
+  form: number | Form;
+  submissionData?:
+    | {
+        field: string;
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1098,8 +1363,20 @@ export interface PayloadLockedDocument {
         value: number | Redirect;
       } | null)
     | ({
+        relationTo: 'subscribers';
+        value: number | Subscriber;
+      } | null)
+    | ({
         relationTo: 'users';
         value: number | User;
+      } | null)
+    | ({
+        relationTo: 'forms';
+        value: number | Form;
+      } | null)
+    | ({
+        relationTo: 'form-submissions';
+        value: number | FormSubmission;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1389,6 +1666,7 @@ export interface PagesSelect<T extends boolean = true> {
               eyebrow?: T;
               heading?: T;
               text?: T;
+              form?: T;
               settings?:
                 | T
                 | {
@@ -1441,6 +1719,44 @@ export interface PagesSelect<T extends boolean = true> {
                     label?: T;
                     to?: T;
                   };
+              settings?:
+                | T
+                | {
+                    background?: T;
+                    spacing?: T;
+                    animation?: T;
+                    anchor?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        form?:
+          | T
+          | {
+              variant?: T;
+              eyebrow?: T;
+              heading?: T;
+              text?: T;
+              form?: T;
+              settings?:
+                | T
+                | {
+                    background?: T;
+                    spacing?: T;
+                    animation?: T;
+                    anchor?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        newsletter?:
+          | T
+          | {
+              variant?: T;
+              eyebrow?: T;
+              heading?: T;
+              text?: T;
+              buttonLabel?: T;
               settings?:
                 | T
                 | {
@@ -1717,6 +2033,19 @@ export interface RedirectsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "subscribers_select".
+ */
+export interface SubscribersSelect<T extends boolean = true> {
+  email?: T;
+  status?: T;
+  source?: T;
+  confirmedAt?: T;
+  token?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
@@ -1739,6 +2068,158 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "forms_select".
+ */
+export interface FormsSelect<T extends boolean = true> {
+  title?: T;
+  fields?:
+    | T
+    | {
+        checkbox?:
+          | T
+          | {
+              name?: T;
+              label?: T;
+              width?: T;
+              required?: T;
+              defaultValue?: T;
+              id?: T;
+              blockName?: T;
+            };
+        email?:
+          | T
+          | {
+              name?: T;
+              label?: T;
+              width?: T;
+              required?: T;
+              id?: T;
+              blockName?: T;
+            };
+        number?:
+          | T
+          | {
+              name?: T;
+              label?: T;
+              width?: T;
+              defaultValue?: T;
+              required?: T;
+              id?: T;
+              blockName?: T;
+            };
+        select?:
+          | T
+          | {
+              name?: T;
+              label?: T;
+              width?: T;
+              defaultValue?: T;
+              placeholder?: T;
+              options?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    id?: T;
+                  };
+              required?: T;
+              id?: T;
+              blockName?: T;
+            };
+        text?:
+          | T
+          | {
+              name?: T;
+              label?: T;
+              width?: T;
+              defaultValue?: T;
+              required?: T;
+              id?: T;
+              blockName?: T;
+            };
+        textarea?:
+          | T
+          | {
+              name?: T;
+              label?: T;
+              width?: T;
+              defaultValue?: T;
+              required?: T;
+              id?: T;
+              blockName?: T;
+            };
+        radio?:
+          | T
+          | {
+              name?: T;
+              label?: T;
+              width?: T;
+              defaultValue?: T;
+              options?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    id?: T;
+                  };
+              required?: T;
+              id?: T;
+              blockName?: T;
+            };
+        date?:
+          | T
+          | {
+              name?: T;
+              label?: T;
+              width?: T;
+              required?: T;
+              defaultValue?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  submitButtonLabel?: T;
+  confirmationType?: T;
+  confirmationMessage?: T;
+  redirect?:
+    | T
+    | {
+        url?: T;
+      };
+  emails?:
+    | T
+    | {
+        emailTo?: T;
+        cc?: T;
+        bcc?: T;
+        replyTo?: T;
+        emailFrom?: T;
+        subject?: T;
+        message?: T;
+        id?: T;
+      };
+  confirmationHtml?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-submissions_select".
+ */
+export interface FormSubmissionsSelect<T extends boolean = true> {
+  form?: T;
+  submissionData?:
+    | T
+    | {
+        field?: T;
+        value?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1924,6 +2405,18 @@ export interface SiteSetting {
     buttonStyle?: ('solid' | 'outline' | 'soft' | 'pill') | null;
     motion?: ('none' | 'subtle' | 'lively') | null;
   };
+  newsletter?: {
+    footerSignup?: boolean | null;
+    heading?: string | null;
+    text?: string | null;
+  };
+  /**
+   * Adding any of these shows a cookie banner automatically; the scripts load only after a visitor accepts. Visit counts without cookies (Umami) are set up by your developer and need no banner.
+   */
+  tracking?: {
+    googleAnalyticsId?: string | null;
+    metaPixelId?: string | null;
+  };
   seo?: {
     /**
      * Shown when a page is shared and has no image of its own. 1200 × 630 px.
@@ -2084,6 +2577,19 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         spacing?: T;
         buttonStyle?: T;
         motion?: T;
+      };
+  newsletter?:
+    | T
+    | {
+        footerSignup?: T;
+        heading?: T;
+        text?: T;
+      };
+  tracking?:
+    | T
+    | {
+        googleAnalyticsId?: T;
+        metaPixelId?: T;
       };
   seo?:
     | T

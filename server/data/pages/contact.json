@@ -12,7 +12,8 @@
       "variant": "split",
       "eyebrow": "Contact",
       "heading": "Let's talk about your project",
-      "text": "Send a message using the form or reach out directly via email, phone, or our office."
+      "text": "Send a message using the form or reach out directly via email, phone, or our office.",
+      "form": "contact"
     }
   ]
 }

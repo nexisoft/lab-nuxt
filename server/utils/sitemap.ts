@@ -46,6 +46,7 @@ export function robotsTxt(siteUrl: string, indexable: boolean): string {
     'Allow: /',
     'Disallow: /api/',
     'Disallow: /_blocks',
+    'Disallow: /newsletter/',
     '',
     `Sitemap: ${siteUrl.replace(/\/$/, '')}/sitemap.xml`,
     '',

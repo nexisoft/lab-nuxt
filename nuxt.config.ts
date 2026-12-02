@@ -18,9 +18,6 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     apiBaseUrl: 'http://vuelab-api:4000',
-    // Optional. Without both, POST /api/contact returns 503 and the rest of the site works.
-    supabaseUrl: '', // NUXT_SUPABASE_URL
-    supabaseServiceKey: '', // NUXT_SUPABASE_SERVICE_KEY
     // Unlocks ?preset= / ?campaign= / ?at= previews in production. Empty = previews off.
     previewToken: '', // NUXT_PREVIEW_TOKEN
     previewSecret: '', // NUXT_PREVIEW_SECRET: verifies signed preview links from the CMS
@@ -29,6 +26,8 @@ export default defineNuxtConfig({
     cmsUrl: '', // NUXT_CMS_URL — how this server reaches Payload, e.g. http://cms:3200
     cmsPublicUrl: '', // NUXT_CMS_PUBLIC_URL — how browsers reach media, e.g. https://cms.example.co.ke
     revalidateSecret: '', // NUXT_REVALIDATE_SECRET — must match REVALIDATE_SECRET in cms/.env
+    cmsApiSecret: '', // NUXT_CMS_API_SECRET — must match SITE_API_SECRET in cms/.env (form posts, signups)
+    turnstileSecret: '', // NUXT_TURNSTILE_SECRET — optional Cloudflare Turnstile spam check
     redisUrl: '', // NUXT_REDIS_URL — shared cache, e.g. redis://127.0.0.1:6381
     public: {
       // Empty = use the brand name from site settings. Set NUXT_PUBLIC_SITE_NAME only to override it.
@@ -37,6 +36,10 @@ export default defineNuxtConfig({
       apiBase: '/api',
       // false on staging (NUXT_PUBLIC_INDEXABLE=false): robots.txt, meta tags and headers all say "noindex".
       indexable: true,
+      turnstileSiteKey: '', // NUXT_PUBLIC_TURNSTILE_SITE_KEY — shows the Turnstile widget on forms
+      // Visit counts without cookies (no consent banner needed). Both empty = off.
+      umamiSrc: '', // NUXT_PUBLIC_UMAMI_SRC, e.g. https://stats.example.co.ke/script.js
+      umamiWebsiteId: '', // NUXT_PUBLIC_UMAMI_WEBSITE_ID
     },
   },
 

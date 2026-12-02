@@ -10,7 +10,7 @@ site settings here; the Nuxt site reads them through its content layer (see ../d
 docker compose -f docker-compose.dev.yml up -d
 
 cd cms
-cp .env.example .env        # then set PAYLOAD_SECRET, REVALIDATE_SECRET, SEED_ADMIN_PASSWORD
+cp .env.example .env        # then set PAYLOAD_SECRET, REVALIDATE_SECRET, PREVIEW_SECRET, SITE_API_SECRET, SEED_ADMIN_PASSWORD
 npm ci
 npm run seed                # creates the admin user and loads the demo content
 npm run dev                 # admin: http://localhost:3200/admin
@@ -21,11 +21,30 @@ Then run the site against the CMS (repo root):
 ```bash
 NUXT_CONTENT_SOURCE=payload NUXT_CMS_URL=http://localhost:3200 \
 NUXT_CMS_PUBLIC_URL=http://localhost:3200 NUXT_REDIS_URL=redis://127.0.0.1:6381 \
-NUXT_REVALIDATE_SECRET=<same as cms/.env> npm run dev -- --port 3100
+NUXT_REVALIDATE_SECRET=<same as cms/.env> NUXT_CMS_API_SECRET=<SITE_API_SECRET in cms/.env> \
+npm run dev -- --port 3100
 ```
 
 Set `SITE_URL` in `cms/.env` to the site's address (http://localhost:3100 above) so saves clear
-the site cache.
+the site cache. Restart `npm run dev` after changing `.env` or the Payload config.
+
+## Email, forms and newsletter
+
+- **Email in development:** Mailpit (started by `docker-compose.dev.yml`) catches every email.
+  Read them at http://localhost:8025. In production set the `SMTP_*` variables for the client's
+  provider (Brevo, Zoho, the domain's mailbox ...). Without `SMTP_HOST`, emails go to the console.
+- **Forms:** Content → Forms. Each form chooses its fields, button text, confirmation message and
+  who gets an email (`{{name}}`, `{{email}}` and `{{*:table}}` fill in what the visitor wrote).
+  Put it on a page with a "Form" or "Contact details + form" section. Submissions: Content → Form Submissions.
+- **Newsletter:** signups land in Content → Subscribers after the person confirms by email.
+  "Download confirmed subscribers (CSV)" exports them.
+- **Listmonk (optional, for sending newsletters):**
+  1. `docker compose -f docker-compose.dev.yml --profile newsletter up -d` → http://localhost:9100
+     (dev login `admin` / `listmonk-dev-only`).
+  2. In Listmonk: Admin → Users → New, type **API**, and copy the token. Note a list's ID under Lists.
+     Use a single opt-in list: people already confirmed with us.
+  3. Set `LISTMONK_URL`, `LISTMONK_API_USER`, `LISTMONK_API_TOKEN`, `LISTMONK_LIST_ID` in `cms/.env`
+     and restart. Confirmed subscribers then appear in Listmonk; unsubscribes follow.
 
 ## Changing the content structure
 
@@ -42,11 +61,11 @@ the site cache.
 
 ## Roles
 
-| Role   | Can do                                              |
-| ------ | --------------------------------------------------- |
-| admin  | Everything, including users and presets             |
-| editor | Pages, media, campaigns, site settings              |
-| author | Blog posts and media                                |
+| Role   | Can do                                  |
+| ------ | --------------------------------------- |
+| admin  | Everything, including users and presets |
+| editor | Pages, media, campaigns, site settings  |
+| author | Blog posts and media                    |
 
 ## Docker
 

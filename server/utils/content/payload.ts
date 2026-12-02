@@ -3,7 +3,16 @@
 // Payload returns null for empty fields, `blockType` instead of `type`, and media as objects;
 // the mapper turns all of that into what the Vue blocks expect. The mapper is pure (no fetch),
 // so it is unit-tested against real API responses in tests/fixtures.
-import type { Campaign, NavbarOptions, Page, Preset, Redirect, SiteSettings } from '#shared/types/site'
+import type {
+  Campaign,
+  FormField,
+  NavbarOptions,
+  Page,
+  Preset,
+  Redirect,
+  SiteForm,
+  SiteSettings,
+} from '#shared/types/site'
 import type { ContentSource, Post } from './types'
 
 type Doc = Record<string, unknown>
@@ -45,8 +54,36 @@ export function createPayloadMapper(publicUrl: string) {
     return out
   }
 
+  /** Form builder document → SiteForm. Accepts raw or already-normalized documents. */
+  const toForm = (d: Doc): SiteForm => {
+    const f = normalize(d) as Doc
+    const fields = ((f.fields as Doc[] | undefined) ?? []).map((field) => {
+      const { id: _id, type, blockType, options, ...rest } = field
+      const choices = (options as Doc[] | undefined)?.map((o) => ({ label: String(o.label), value: String(o.value) }))
+      return {
+        ...rest,
+        type: (type ?? blockType) as FormField['type'],
+        ...(choices ? { options: choices } : {}),
+      } as FormField
+    })
+    const confirmation: SiteForm['confirmation'] =
+      f.confirmationType === 'redirect' && (f.redirect as Doc | undefined)?.url
+        ? { type: 'redirect', url: String((f.redirect as Doc).url) }
+        : { type: 'message', html: String(f.confirmationHtml ?? '') }
+    return {
+      id: String(f.id),
+      title: String(f.title ?? ''),
+      submitLabel: f.submitButtonLabel ? String(f.submitButtonLabel) : undefined,
+      fields,
+      confirmation,
+    }
+  }
+
   const toBlocks = (blocks: unknown): Page['blocks'] =>
     ((normalize(blocks) as Doc[] | undefined) ?? []).map((b) => {
+      if ((b.type === 'contact' || b.type === 'form') && b.form && typeof b.form === 'object') {
+        return { ...b, form: toForm(b.form as Doc) } as unknown as Page['blocks'][number]
+      }
       if (b.type === 'features') {
         const items = (b.items as Doc[] | undefined)?.map((i) => ({
           ...i,
@@ -102,6 +139,8 @@ export function createPayloadMapper(publicUrl: string) {
       contact: s.contact as SiteSettings['contact'],
       socials: (s.socials as SiteSettings['socials']) ?? [],
       seo: s.seo as SiteSettings['seo'],
+      newsletter: s.newsletter as SiteSettings['newsletter'],
+      tracking: s.tracking as SiteSettings['tracking'],
     }
   }
 
@@ -144,14 +183,33 @@ export function createPayloadMapper(publicUrl: string) {
     permanent: d.type !== '302',
   })
 
-  return { normalize, toBlocks, toPreset, toSettings, toCampaign, toPage, toPost, toRedirect }
+  return { normalize, toBlocks, toForm, toPreset, toSettings, toCampaign, toPage, toPost, toRedirect }
 }
 
-export function createPayloadSource(opts: { apiUrl: string; publicUrl: string }): ContentSource {
+export function createPayloadSource(opts: { apiUrl: string; publicUrl: string; apiSecret?: string }): ContentSource {
   const api = opts.apiUrl.replace(/\/$/, '')
   const map = createPayloadMapper(opts.publicUrl)
   const get = <T>(path: string, query: Record<string, string | number> = {}) =>
     $fetch<T>(`${api}/api${path}`, { query, timeout: 5000 })
+  // Writes on behalf of visitors (after the site's spam checks) carry the shared secret.
+  const post = <T>(path: string, body: Record<string, unknown>) => {
+    if (!opts.apiSecret) throw createError({ statusCode: 503, statusMessage: 'NUXT_CMS_API_SECRET is not set' })
+    return $fetch<T>(`${api}/api${path}`, {
+      method: 'POST',
+      body,
+      timeout: 10000,
+      headers: { 'x-site-secret': opts.apiSecret },
+    })
+  }
+  const tokenAction = async <S extends string>(action: string, token: string, ok: S): Promise<S | 'invalid'> => {
+    try {
+      const res = await post<{ status: string }>(`/subscribers/${action}`, { token })
+      return res.status === ok ? ok : 'invalid'
+    } catch (err) {
+      if ((err as { statusCode?: number }).statusCode === 404) return 'invalid'
+      throw err
+    }
+  }
 
   return {
     name: 'payload',
@@ -192,5 +250,24 @@ export function createPayloadSource(opts: { apiUrl: string; publicUrl: string })
       }))
     },
     getRedirects: async () => (await get<List>('/redirects', { limit: 1000, depth: 0 })).docs.map(map.toRedirect),
+    getForm: async (id) => {
+      if (!/^\d+$/.test(id)) return null
+      try {
+        return map.toForm(await get<Doc>(`/forms/${id}`, { depth: 0 }))
+      } catch (err) {
+        if ((err as { statusCode?: number }).statusCode === 404) return null
+        throw err
+      }
+    },
+    submitForm: async (id, values) => {
+      // Payload stores values as text and fills {{field}} placeholders in the form's emails.
+      const submissionData = values.map((v) => ({ field: v.field, value: String(v.value) }))
+      await post('/form-submissions', { form: Number(id), submissionData })
+    },
+    subscribe: async (email, source) => {
+      await post('/subscribers/subscribe', { email, source })
+    },
+    confirmSubscription: (token) => tokenAction('confirm', token, 'confirmed'),
+    unsubscribe: (token) => tokenAction('unsubscribe', token, 'unsubscribed'),
   }
 }

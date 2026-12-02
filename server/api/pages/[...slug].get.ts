@@ -22,9 +22,18 @@ export default defineEventHandler(async (event) => {
   if (preview.enabled) markPreview(event)
   else setResponseHeader(event, 'Cache-Control', 'public, max-age=0, s-maxage=60')
 
-  // Simple placeholders so copy can mention the brand without hard-coding it.
-  const siteName = useRuntimeConfig(event).public.siteName || (await content.getSettings()).brand.name
-  const resolved = JSON.parse(JSON.stringify(page).replaceAll('{{siteName}}', jsonEscape(siteName))) as Page
+  // Placeholders, so copy (e.g. the privacy policy template) uses the business's own details.
+  const settings = await content.getSettings()
+  const vars: Record<string, string> = {
+    siteName: useRuntimeConfig(event).public.siteName || settings.brand.name,
+    email: settings.contact.email,
+    phone: settings.contact.phone,
+    address: settings.contact.address,
+  }
+  const json = JSON.stringify(page).replace(/\{\{(\w+)\}\}/g, (match, key: string) =>
+    key in vars ? jsonEscape(vars[key]!) : match,
+  )
+  const resolved = JSON.parse(json) as Page
   return { ...resolved, blocks: resolved.blocks.map((block) => filterDated(block, now)) }
 })
 

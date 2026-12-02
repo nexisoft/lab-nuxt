@@ -2,7 +2,8 @@
 // Where pages, settings, presets, campaigns and posts come from.
 // Two implementations: `mock` (JSON files in server/data, used by tests and offline work)
 // and `payload` (the CMS). Chosen with NUXT_CONTENT_SOURCE.
-import type { Campaign, Page, PageSeo, Preset, Redirect, SiteSettings } from '#shared/types/site'
+import type { Campaign, Page, PageSeo, Preset, Redirect, SiteForm, SiteSettings } from '#shared/types/site'
+import type { FormValue } from '#shared/utils/forms'
 
 export interface Post {
   slug: string
@@ -33,4 +34,11 @@ export interface ContentSource {
   getPost(slug: string): Promise<Post | null>
   listPages(): Promise<PageSummary[]>
   getRedirects(): Promise<Redirect[]>
+  getForm(id: string): Promise<SiteForm | null>
+  /** Values already validated against the form. */
+  submitForm(id: string, values: { field: string; value: FormValue }[]): Promise<void>
+  /** Starts double opt-in: the person gets a "please confirm" email. */
+  subscribe(email: string, source: string): Promise<void>
+  confirmSubscription(token: string): Promise<'confirmed' | 'invalid'>
+  unsubscribe(token: string): Promise<'unsubscribed' | 'invalid'>
 }

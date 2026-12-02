@@ -16,6 +16,9 @@ Applied first to Supabase: the module was removed; `server/utils/supabase.ts` cr
 only when `NUXT_SUPABASE_URL` and `NUXT_SUPABASE_SERVICE_KEY` are set, and `POST /api/contact`
 returns 503 otherwise. Supabase itself is replaced by Payload forms in M7.
 
+Update (M7): Supabase is gone. The same rule now covers SMTP (console without it), Turnstile,
+Listmonk and Umami: each is off until its settings are present, and the site works without them.
+
 ## Consequences
 
 - `npm ci && npm run dev` works with no secrets.

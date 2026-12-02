@@ -1,10 +1,12 @@
 // server/utils/content/mock.ts
 // Phase 1 data: JSON files in server/data. Same shapes the Payload source returns.
-import type { Campaign, Redirect, SiteSettings } from '#shared/types/site'
+import { randomBytes } from 'node:crypto'
+import type { Campaign, Page, Redirect, SiteForm, SiteSettings } from '#shared/types/site'
 import { posts } from '~/data/posts'
 import campaigns from '../../data/campaigns.json'
 import { pages } from '../../data/pages'
 import { presets } from '../../data/presets'
+import forms from '../../data/forms.json'
 import redirects from '../../data/redirects.json'
 import settings from '../../data/site.json'
 import type { ContentSource, Post } from './types'
@@ -20,12 +22,28 @@ const toPost = (p: (typeof posts)[number]): Post => ({
   html: p.paragraphs.map((para) => `<p>${escape(para)}</p>`).join(''),
 })
 
+const formsById = Object.fromEntries((forms as SiteForm[]).map((f) => [f.id, f]))
+
+/** Mock pages refer to forms by id ("form": "contact"); the CMS returns the whole form. Do the same. */
+const withForms = (page: Page): Page => ({
+  ...page,
+  blocks: page.blocks.map((b) =>
+    (b.type === 'contact' || b.type === 'form') && typeof b.form === 'string'
+      ? ({ ...b, form: formsById[b.form as string] } as typeof b)
+      : b,
+  ),
+})
+
+// Offline stand-ins for the CMS: submissions and signups are kept in memory and logged,
+// so forms and the newsletter can be tried without Payload. Confirmation links go to the console.
+const subscribers = new Map<string, { email: string; status: 'pending' | 'confirmed' | 'unsubscribed' }>()
+
 export const mockSource: ContentSource = {
   name: 'mock',
   getSettings: async () => settings as SiteSettings,
   getPresets: async () => presets,
   getCampaigns: async () => campaigns as Campaign[],
-  getPage: async (slug) => pages[slug] ?? null,
+  getPage: async (slug) => (pages[slug] ? withForms(pages[slug]) : null),
   listPosts: async () => posts.map(({ paragraphs: _p, ...rest }) => rest),
   getPost: async (slug) => {
     const post = posts.find((p) => p.slug === slug)
@@ -33,4 +51,25 @@ export const mockSource: ContentSource = {
   },
   listPages: async () => Object.values(pages).map((p) => ({ slug: p.slug, noindex: p.seo?.noindex })),
   getRedirects: async () => redirects as Redirect[],
+  getForm: async (id) => formsById[id] ?? null,
+  submitForm: async (id, values) => {
+    console.info(`[mock] form "${id}" submitted:`, Object.fromEntries(values.map((v) => [v.field, v.value])))
+  },
+  subscribe: async (email) => {
+    const token = randomBytes(24).toString('base64url')
+    subscribers.set(token, { email, status: 'pending' })
+    console.info(`[mock] confirm ${email}: /newsletter/confirm?token=${token}`)
+  },
+  confirmSubscription: async (token) => {
+    const sub = subscribers.get(token)
+    if (!sub || sub.status === 'unsubscribed') return 'invalid'
+    sub.status = 'confirmed'
+    return 'confirmed'
+  },
+  unsubscribe: async (token) => {
+    const sub = subscribers.get(token)
+    if (!sub) return 'invalid'
+    sub.status = 'unsubscribed'
+    return 'unsubscribed'
+  },
 }

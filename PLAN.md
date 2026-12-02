@@ -102,8 +102,16 @@ Try it: `/?preset=creative`, `/?preset=hospitality`, `/?campaign=jamhuri-day`,
 
 ### Phase 3: Production (L)
 
-- **M7 Forms, newsletter, consent**: Payload form builder, SMTP email, Turnstile,
-  Listmonk newsletter, cookie consent + Umami, privacy page aligned with the Kenya DPA 2019.
+- [x] **M7 Forms, newsletter, consent** (agreed 2026-12-02):
+  - Email over any SMTP provider (chosen per client at go-live); Mailpit catches emails in dev.
+  - Payload form builder: editors build any form; a Form section and the Contact section render it.
+    Submissions saved in Payload, emails per form. Spam: honeypot + rate limit, Turnstile if keys set.
+  - Supabase removed (the contact endpoint was its only use).
+  - Newsletter, Listmonk optional: signups stored in Payload with double opt-in, unsubscribe link
+    and CSV export. Listmonk only for clients who send newsletters; confirmed subscribers sync to it.
+  - Umami analytics (no cookies). Consent banner only when tracking scripts (Google Analytics,
+    Meta Pixel) are configured; those load only after "Accept".
+  - Privacy page template aligned with the Kenya Data Protection Act 2019, filled from Site settings.
 - **M8 CI/CD and operations**: images to GHCR, staging on merge, production on tag with
   health check and rollback, memory limits, nightly backups + a restore drill, Uptime Kuma.
 - **M9 New-client kit**: `create-site`, `cms:bootstrap`, go-live checklist, editor guide.

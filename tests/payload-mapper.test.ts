@@ -3,6 +3,8 @@
 import { describe, expect, it } from 'vitest'
 import { createPayloadMapper } from '../server/utils/content/payload'
 import campaignsRes from './fixtures/payload-campaigns.json'
+import contactFormRes from './fixtures/payload-form-contact.json'
+import formsJson from '../server/data/forms.json'
 import homeRes from './fixtures/payload-page-home.json'
 import servicesRes from './fixtures/payload-page-services.json'
 import presetsRes from './fixtures/payload-presets.json'
@@ -79,6 +81,18 @@ describe('Payload → site mapping', () => {
       offsetY: 2,
     })
     expect(campaigns.find((c) => c.name === 'Mashujaa Day')!.accessory).toBeUndefined()
+  })
+
+  it('maps a form builder form to the same shape as the mock form', () => {
+    const form = map.toForm(contactFormRes as Doc)
+    const mock = formsJson[0]!
+    expect(form.id).toBe('1')
+    expect(form.submitLabel).toBe(mock.submitLabel)
+    expect(form.fields).toEqual(mock.fields)
+    expect(form.confirmation.type).toBe('message')
+    expect(form.confirmation.type === 'message' && form.confirmation.html).toContain('Thanks for reaching out!')
+    // Who receives the emails is never exposed to the public API.
+    expect((contactFormRes as Doc).emails).toEqual([])
   })
 
   it('treats a half-filled link as no link, but keeps other label-only objects', () => {

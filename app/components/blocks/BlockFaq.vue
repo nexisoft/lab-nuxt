@@ -2,26 +2,8 @@
 <script setup lang="ts">
 import type { FaqBlock } from '#shared/types/site'
 
-const props = defineProps<{ block: FaqBlock; first?: boolean }>()
-
-// FAQ rich results in Google: emitted automatically from the editor's questions.
-useHead({
-  script: [
-    {
-      key: `faq-${props.block.id}`,
-      type: 'application/ld+json',
-      innerHTML: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: props.block.items.map((i) => ({
-          '@type': 'Question',
-          name: i.q,
-          acceptedAnswer: { '@type': 'Answer', text: i.a },
-        })),
-      }),
-    },
-  ],
-})
+// FAQ rich results: the page adds one FAQPage for all its FAQ sections (usePageSeo + faqLd).
+defineProps<{ block: FaqBlock; first?: boolean }>()
 </script>
 
 <template>

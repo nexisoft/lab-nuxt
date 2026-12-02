@@ -58,12 +58,43 @@ async function seedMedia(payload: Payload) {
   return ids
 }
 
+/** Forms (server/data/forms.json) → Payload form builder documents. Returns "contact" → id. */
+async function seedForms(payload: Payload, businessEmail: string) {
+  const ids: Record<string, number> = {}
+  for (const f of readJson<Doc[]>('server/data/forms.json')) {
+    const doc = await upsert(
+      payload,
+      'forms',
+      { title: { equals: f.title } },
+      {
+        title: f.title,
+        submitButtonLabel: f.submitLabel,
+        fields: f.fields.map(({ type, ...field }: Doc) => ({ blockType: type, ...field })),
+        confirmationType: 'message',
+        confirmationMessage: paragraphsToLexical(htmlToParagraphs(f.confirmation.html)),
+        emails: [
+          {
+            emailTo: businessEmail,
+            replyTo: '{{email}}',
+            subject: `New message from {{name}} (${f.title} form)`,
+            // {{*:table}} = every field the visitor filled in, as a table.
+            message: paragraphsToLexical(['New message from the website:', '{{*:table}}']),
+          },
+        ],
+      },
+    )
+    ids[f.id] = doc.id as number
+  }
+  return ids
+}
+
 /** Phase 1 block JSON → Payload block data. */
-function toPayloadBlock(block: Doc, media: Record<string, number>): Doc {
+function toPayloadBlock(block: Doc, media: Record<string, number>, forms: Record<string, number> = {}): Doc {
   const image = (img?: { src: string }) => (img ? media[img.src] : undefined)
   const { id: _id, type, ...rest } = block
   const out: Doc = { blockType: type, ...rest }
   if (block.image) out.image = image(block.image)
+  if (typeof block.form === 'string') out.form = forms[block.form]
   if (type === 'hero' && block.slides) {
     out.slides = block.slides.map(({ id: _sid, ...s }: Doc) => ({ ...s, image: image(s.image) }))
   }
@@ -115,6 +146,7 @@ async function run() {
 
   // Site settings
   const s = readJson<Doc>('server/data/site.json')
+  const forms = await seedForms(payload, s.contact.email)
   await payload.updateGlobal({
     slug: 'site-settings',
     data: { ...s, preset: presetIds[s.preset], header: 'preset', footer: 'preset' },
@@ -141,7 +173,7 @@ async function run() {
         title: p.title,
         slug: p.slug,
         seo: p.seo,
-        blocks: p.blocks.map((b: Doc) => toPayloadBlock(b, media)),
+        blocks: p.blocks.map((b: Doc) => toPayloadBlock(b, media, forms)),
         _status: 'published',
       },
     )

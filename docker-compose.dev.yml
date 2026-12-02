@@ -1,8 +1,11 @@
 # docker-compose.dev.yml
-# Local services for development: PostgreSQL (for Payload) and Redis (shared cache).
+# Local services for development: PostgreSQL (for Payload), Redis (shared cache) and Mailpit
+# (catches every email the CMS sends: read them at http://localhost:8025).
 # Ports avoid the defaults (5432, 6379) so they don't clash with other projects on this machine.
 #
 #   docker compose -f docker-compose.dev.yml up -d
+#   docker compose -f docker-compose.dev.yml --profile newsletter up -d   # + Listmonk  :9100
+#   docker compose -f docker-compose.dev.yml --profile analytics up -d    # + Umami     :3300
 #   cd cms && npm run dev        # admin at http://localhost:3200/admin
 #   CONTENT_SOURCE=payload npm run dev   # site at http://localhost:3000 reading from Payload
 name: website-dev
@@ -32,6 +35,73 @@ services:
     ports:
       - '127.0.0.1:6381:6379'
     mem_limit: 128m
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit:v1.34.1
+    ports:
+      - '127.0.0.1:1025:1025' # SMTP: SMTP_HOST=127.0.0.1 SMTP_PORT=1025 in cms/.env
+      - '127.0.0.1:8025:8025' # web inbox
+    mem_limit: 64m
+    restart: unless-stopped
+
+  # Optional tools share the Postgres server but get their own databases
+  # (Listmonk has a "subscribers" table, like Payload). Created once, safe to re-run.
+  db-init:
+    image: postgres:17-alpine
+    profiles: [newsletter, analytics]
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      PGPASSWORD: payload
+    entrypoint:
+      - sh
+      - -c
+      - |
+        for name in listmonk umami; do
+          psql -h db -U payload -d website -tc "SELECT 1 FROM pg_database WHERE datname='$$name'" | grep -q 1 \
+            || psql -h db -U payload -d website -c "CREATE DATABASE $$name"
+        done
+    restart: 'no'
+
+  listmonk:
+    image: listmonk/listmonk:v6.2.0
+    profiles: [newsletter]
+    depends_on:
+      db-init: { condition: service_completed_successfully }
+    # Creates its tables on first start, upgrades them on later starts.
+    command:
+      [
+        sh,
+        -c,
+        "./listmonk --install --idempotent --yes --config '' && ./listmonk --upgrade --yes --config '' && ./listmonk --config ''",
+      ]
+    environment:
+      LISTMONK_app__address: 0.0.0.0:9000
+      LISTMONK_db__host: db
+      LISTMONK_db__port: 5432
+      LISTMONK_db__user: payload
+      LISTMONK_db__password: payload
+      LISTMONK_db__database: listmonk
+      LISTMONK_db__ssl_mode: disable
+      LISTMONK_ADMIN_USER: admin
+      LISTMONK_ADMIN_PASSWORD: listmonk-dev-only
+    ports:
+      - '127.0.0.1:9100:9000'
+    mem_limit: 128m
+    restart: unless-stopped
+
+  umami:
+    image: ghcr.io/umami-software/umami:3.5.0
+    profiles: [analytics]
+    depends_on:
+      db-init: { condition: service_completed_successfully }
+    environment:
+      DATABASE_URL: postgresql://payload:payload@db:5432/umami
+      APP_SECRET: umami-dev-only-secret
+    ports:
+      - '127.0.0.1:3300:3000'
+    mem_limit: 384m
     restart: unless-stopped
 
 volumes:

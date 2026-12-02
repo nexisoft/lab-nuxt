@@ -45,7 +45,21 @@ export default defineNuxtPlugin(async () => {
       'data-btn': computed(() => theme.value?.buttonStyle),
     },
     style: [{ key: 'theme-tokens', innerHTML: css }],
-    script: [{ key: 'ld-site', type: 'application/ld+json', innerHTML: siteJsonLd }],
+    script: computed(() => [
+      { key: 'ld-site', type: 'application/ld+json', innerHTML: siteJsonLd.value },
+      // Umami: visit counts without cookies, so no consent banner is needed. Off for previews.
+      ...(config.public.umamiSrc && config.public.umamiWebsiteId && !site.value?.preview
+        ? [
+            {
+              key: 'umami',
+              src: String(config.public.umamiSrc),
+              defer: true,
+              'data-website-id': String(config.public.umamiWebsiteId),
+              'data-do-not-track': 'true',
+            },
+          ]
+        : []),
+    ]),
     link: computed(() => [
       ...(fontHref.value ? [{ key: 'theme-fonts', rel: 'stylesheet' as const, href: fontHref.value }] : []),
       // Seasonal or uploaded favicon; without one the browser uses /favicon.ico.

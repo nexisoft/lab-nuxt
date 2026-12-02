@@ -100,5 +100,10 @@
       "name": "Instagram",
       "url": "https://instagram.com/yourhandle"
     }
-  ]
+  ],
+  "newsletter": {
+    "footerSignup": true,
+    "heading": "Get our news",
+    "text": "Occasional updates. No spam, unsubscribe any time."
+  }
 }

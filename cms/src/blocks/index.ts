@@ -273,10 +273,62 @@ export const Faq: Block = {
   ],
 }
 
+const formField = (required: boolean, description: string): Field => ({
+  name: 'form',
+  type: 'relationship',
+  relationTo: 'forms',
+  required,
+  admin: { description },
+})
+
 export const Contact: Block = {
   slug: 'contact',
-  labels: { singular: 'Contact form', plural: 'Contact forms' },
-  fields: [variant([['split', 'Details + form']], 'split'), ...heading(), blockSettings],
+  labels: { singular: 'Contact details + form', plural: 'Contact details + forms' },
+  fields: [
+    variant([['split', 'Details + form']], 'split'),
+    ...heading(),
+    formField(false, 'The form shown next to the contact details (Content → Forms). Leave empty for details only.'),
+    blockSettings,
+  ],
+}
+
+export const FormSection: Block = {
+  slug: 'form',
+  labels: { singular: 'Form', plural: 'Forms' },
+  fields: [
+    variant(
+      [
+        ['card', 'Form in a card'],
+        ['plain', 'Plain'],
+      ],
+      'card',
+    ),
+    ...heading(false),
+    formField(true, 'Which form to show. Build forms under Content → Forms.'),
+    blockSettings,
+  ],
+}
+
+export const Newsletter: Block = {
+  slug: 'newsletter',
+  labels: { singular: 'Newsletter signup', plural: 'Newsletter signups' },
+  fields: [
+    variant(
+      [
+        ['banner', 'Banner on the brand colour'],
+        ['inline', 'Plain'],
+      ],
+      'banner',
+    ),
+    ...heading(),
+    {
+      name: 'buttonLabel',
+      type: 'text',
+      defaultValue: 'Subscribe',
+      admin: { description: 'People get an email to confirm before they are added.' },
+    },
+    blockSettings,
+  ],
 }
 
 export const ImageBanner: Block = {
@@ -351,4 +403,6 @@ export const pageBlocks: Block[] = [
   Contact,
   ImageBanner,
   Countdown,
+  FormSection,
+  Newsletter,
 ]

@@ -1,7 +1,10 @@
 <!-- app/components/site/SiteFooter.vue -->
 <script setup lang="ts">
 // Two layouts chosen in the CMS: "columns" (full footer) and "minimal" (one line).
-const { site, brand, siteName, footerLinks, contact, socials } = useSite()
+const { site, settings, brand, siteName, footerLinks, contact, socials } = useSite()
+const newsletter = computed(() => (settings.value.newsletter?.footerSignup ? settings.value.newsletter : null))
+// "Cookie settings" only exists when the site uses tracking that needs consent.
+const { needsConsent, reopen } = useConsent()
 const variant = computed(() => site.value.footer)
 const year = new Date().getFullYear()
 
@@ -14,6 +17,15 @@ const columns = computed(() => [
 
 <template>
   <footer class="border-t border-border bg-surface">
+    <div v-if="newsletter" class="border-b border-border">
+      <div class="container-site flex flex-col gap-6 py-10 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-md">
+          <h2 class="text-lg font-bold text-fg">{{ newsletter.heading || 'Get our news' }}</h2>
+          <p v-if="newsletter.text" class="mt-1 text-sm text-muted">{{ newsletter.text }}</p>
+        </div>
+        <div class="w-full lg:max-w-md"><NewsletterSignup source="footer" /></div>
+      </div>
+    </div>
     <div v-if="variant === 'columns'" class="container-site py-14">
       <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
         <div class="lg:col-span-5">
@@ -44,6 +56,7 @@ const columns = computed(() => [
       >
         <p>&copy; {{ year }} {{ siteName }}. All rights reserved.</p>
         <div class="flex flex-wrap gap-4">
+          <button v-if="needsConsent" type="button" class="hover:text-primary" @click="reopen">Cookie settings</button>
           <a
             v-for="s in socials"
             :key="s.name"
@@ -63,6 +76,7 @@ const columns = computed(() => [
     >
       <p>&copy; {{ year }} {{ siteName }} · {{ contact.address }}</p>
       <div class="flex flex-wrap gap-5">
+        <button v-if="needsConsent" type="button" class="hover:text-primary" @click="reopen">Cookie settings</button>
         <NuxtLink v-for="link in footerLinks.legal" :key="link.label" :to="link.to" class="hover:text-primary">{{
           link.label
         }}</NuxtLink>

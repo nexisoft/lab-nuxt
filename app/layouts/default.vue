@@ -9,5 +9,6 @@
       <slot />
     </main>
     <SiteFooter />
+    <SiteConsent />
   </div>
 </template>

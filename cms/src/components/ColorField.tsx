@@ -4,6 +4,7 @@
 // Editors who don't know colour codes use the picker; designers paste exact brand codes.
 // Stores the same hex text as before, so validation, contrast checks and the site are unchanged.
 import { FieldDescription, FieldError, FieldLabel, fieldBaseClass, useField } from '@payloadcms/ui'
+import { mergeFieldStyles } from '@payloadcms/ui/shared'
 import type { TextFieldClientComponent } from 'payload'
 import { useId } from 'react'
 
@@ -23,7 +24,8 @@ export const ColorField: TextFieldClientComponent = ({ field, path: pathFromProp
   return (
     <div
       className={[fieldBaseClass, 'text', showError && 'error'].filter(Boolean).join(' ')}
-      style={{ width: field.admin?.width, flex: field.admin?.width ? undefined : '1 1 auto' }}
+      // Payload's own width handling (--field-width), so rows of colours line up like other fields.
+      style={mergeFieldStyles(field)}
     >
       <FieldLabel htmlFor={id} label={field.label} path={path} required={field.required} />
       <div className={`${fieldBaseClass}__wrap`} style={{ position: 'relative' }}>
