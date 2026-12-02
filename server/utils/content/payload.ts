@@ -265,7 +265,8 @@ export function createPayloadSource(opts: { apiUrl: string; publicUrl: string; a
       await post('/form-submissions', { form: Number(id), submissionData })
     },
     subscribe: async (email, source) => {
-      await post('/subscribers/subscribe', { email, source })
+      const res = await post<{ status?: string }>('/subscribers/subscribe', { email, source })
+      return res.status === 'confirmed' ? 'confirmed' : 'pending'
     },
     confirmSubscription: (token) => tokenAction('confirm', token, 'confirmed'),
     unsubscribe: (token) => tokenAction('unsubscribe', token, 'unsubscribed'),

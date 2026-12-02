@@ -57,8 +57,10 @@ export const mockSource: ContentSource = {
   },
   subscribe: async (email) => {
     const token = randomBytes(24).toString('base64url')
-    subscribers.set(token, { email, status: 'pending' })
-    console.info(`[mock] confirm ${email}: /newsletter/confirm?token=${token}`)
+    const confirm = (settings as SiteSettings).newsletter?.requireConfirmation !== false
+    subscribers.set(token, { email, status: confirm ? 'pending' : 'confirmed' })
+    console.info(`[mock] ${confirm ? 'confirm' : 'subscribed'} ${email}: /newsletter/confirm?token=${token}`)
+    return confirm ? 'pending' : 'confirmed'
   },
   confirmSubscription: async (token) => {
     const sub = subscribers.get(token)

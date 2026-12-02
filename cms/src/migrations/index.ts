@@ -2,6 +2,7 @@ import * as migration_20261201_084046_initial from './20261201_084046_initial';
 import * as migration_20261201_172424_campaign_logo_countdown from './20261201_172424_campaign_logo_countdown';
 import * as migration_20261201_181533_seo_redirects from './20261201_181533_seo_redirects';
 import * as migration_20261202_084451_forms_newsletter from './20261202_084451_forms_newsletter';
+import * as migration_20261202_113505_newsletter_jobs from './20261202_113505_newsletter_jobs';
 
 export const migrations = [
   {
@@ -22,6 +23,11 @@ export const migrations = [
   {
     up: migration_20261202_084451_forms_newsletter.up,
     down: migration_20261202_084451_forms_newsletter.down,
-    name: '20261202_084451_forms_newsletter'
+    name: '20261202_084451_forms_newsletter',
+  },
+  {
+    up: migration_20261202_113505_newsletter_jobs.up,
+    down: migration_20261202_113505_newsletter_jobs.down,
+    name: '20261202_113505_newsletter_jobs'
   },
 ];

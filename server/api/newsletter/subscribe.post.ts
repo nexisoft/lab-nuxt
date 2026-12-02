@@ -1,5 +1,6 @@
 // POST /api/newsletter/subscribe  { email, source?, website?: honeypot, turnstileToken? }
-// Starts double opt-in. Always answers the same way, so it can't reveal who is subscribed.
+// Starts double opt-in ("pending"), or subscribes at once when confirmation is switched off ("confirmed").
+// The answer never depends on whether the address was already on the list.
 export default defineEventHandler(async (event) => {
   const body = (await readBody(event).catch(() => null)) as {
     email?: unknown
@@ -7,7 +8,7 @@ export default defineEventHandler(async (event) => {
     website?: string
     turnstileToken?: string
   } | null
-  if (body?.website) return { ok: true }
+  if (body?.website) return { ok: true, status: 'pending' as const }
 
   const email = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : ''
   if (!EMAIL_PATTERN.test(email) || email.length > 254) {
@@ -19,11 +20,12 @@ export default defineEventHandler(async (event) => {
   }
 
   const source = typeof body?.source === 'string' ? body.source.slice(0, 100) : ''
+  let status: 'pending' | 'confirmed'
   try {
-    await useContent().subscribe(email, source)
+    status = await useContent().subscribe(email, source)
   } catch (err) {
     console.error('[newsletter] could not subscribe', err)
     throw createError({ statusCode: 502, statusMessage: 'Could not subscribe you right now. Please try again later.' })
   }
-  return { ok: true }
+  return { ok: true, status }
 })

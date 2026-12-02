@@ -81,16 +81,38 @@ export async function syncToListmonk(
   }
 }
 
-/**
- * Copies every confirmed subscriber to Listmonk. For clients who switch Listmonk on later, or after
- * Listmonk was down: the live sync only runs when someone confirms or unsubscribes. Safe to re-run.
- */
-export async function syncAllToListmonk(emails: string[], logger: Logger) {
-  let copied = 0
-  // Five at a time: quick for a few thousand people, gentle on Listmonk.
-  for (let i = 0; i < emails.length; i += 5) {
-    const results = await Promise.all(emails.slice(i, i + 5).map((e) => syncToListmonk(e, 'confirmed', logger)))
-    copied += results.filter(Boolean).length
+export interface RemoteSubscriber {
+  email: string
+  /** Unsubscribed from our list, or blocklisted (e.g. after bounces or spam complaints). */
+  off: boolean
+}
+
+/** Everyone in our Listmonk list, page by page. Throws when Listmonk can't be reached. */
+export async function listmonkSubscribers(): Promise<RemoteSubscriber[]> {
+  const c = config()
+  if (!c) return []
+  const out: RemoteSubscriber[] = []
+  for (let page = 1; ; page++) {
+    const res = await call(`/subscribers?list_id=${c.listId}&per_page=500&page=${page}`, 'GET')
+    if (!res.ok) throw new Error(`Listmonk answered ${res.status}`)
+    const json = (await res.json()) as {
+      data: {
+        results: {
+          email: string
+          status: string
+          lists: { id: number; subscription_status: string }[]
+        }[]
+        total: number
+      }
+    }
+    for (const s of json.data.results) {
+      const membership = s.lists.find((l) => l.id === c.listId)
+      out.push({
+        email: s.email.toLowerCase(),
+        off: s.status === 'blocklisted' || membership?.subscription_status === 'unsubscribed',
+      })
+    }
+    if (page * 500 >= json.data.total || json.data.results.length === 0) break
   }
-  return { total: emails.length, copied, failed: emails.length - copied }
+  return out
 }

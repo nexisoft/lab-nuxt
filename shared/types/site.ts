@@ -139,7 +139,7 @@ export interface SiteSettings {
   contact: { email: string; phone: string; address: string; hours: string }
   socials: { name: string; url: string }[]
   seo?: SiteSeo
-  newsletter?: { footerSignup?: boolean; heading?: string; text?: string }
+  newsletter?: { requireConfirmation?: boolean; footerSignup?: boolean; heading?: string; text?: string }
   /** Third-party tracking: setting any of these turns on the consent banner. */
   tracking?: { googleAnalyticsId?: string; metaPixelId?: string }
 }

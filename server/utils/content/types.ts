@@ -37,8 +37,8 @@ export interface ContentSource {
   getForm(id: string): Promise<SiteForm | null>
   /** Values already validated against the form. */
   submitForm(id: string, values: { field: string; value: FormValue }[]): Promise<void>
-  /** Starts double opt-in: the person gets a "please confirm" email. */
-  subscribe(email: string, source: string): Promise<void>
+  /** "pending" = a "please confirm" email went out; "confirmed" = confirmation is switched off. */
+  subscribe(email: string, source: string): Promise<'pending' | 'confirmed'>
   confirmSubscription(token: string): Promise<'confirmed' | 'invalid'>
   unsubscribe(token: string): Promise<'unsubscribed' | 'invalid'>
 }

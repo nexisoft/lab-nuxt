@@ -16,6 +16,8 @@ import { Presets } from './collections/Presets'
 import { Redirects } from './collections/Redirects'
 import { Subscribers } from './collections/Subscribers'
 import { formBuilderConfig } from './fields/forms'
+import { listmonkEnabled } from './lib/listmonk'
+import { syncWithListmonk } from './lib/newsletterSync'
 import { Users } from './collections/Users'
 import { SiteSettings } from './globals/SiteSettings'
 import { migrations } from './migrations'
@@ -71,6 +73,24 @@ export default buildConfig({
     prodMigrations: migrations,
   }),
   email,
+  // Background jobs (Payload's built-in queue). Only runs when Listmonk is configured.
+  jobs: {
+    tasks: [
+      {
+        slug: 'syncListmonk',
+        label: 'Sync newsletter subscribers with Listmonk',
+        // Picks up unsubscribes and blocklisting done in Listmonk (CMS → Listmonk is instant already).
+        schedule: [{ cron: '0 */5 * * * *', queue: 'newsletter' }],
+        retries: 0,
+        handler: async ({ req }) => {
+          await syncWithListmonk(req.payload, req)
+          return { output: {} }
+        },
+      },
+    ],
+    autoRun: [{ cron: '0 * * * * *', queue: 'newsletter' }],
+    shouldAutoRun: () => listmonkEnabled(),
+  },
   plugins: [
     formBuilderPlugin(formBuilderConfig),
     // Only the SEO plugin's "auto-fill" and preview logic; the fields themselves are placed by

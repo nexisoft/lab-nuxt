@@ -102,6 +102,7 @@
     }
   ],
   "newsletter": {
+    "requireConfirmation": true,
     "footerSignup": true,
     "heading": "Get our news",
     "text": "Occasional updates. No spam, unsubscribe any time."

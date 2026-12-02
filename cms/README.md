@@ -43,8 +43,18 @@ the site cache. Restart `npm run dev` after changing `.env` or the Payload confi
      (dev login `admin` / `listmonk-dev-only`).
   2. In Listmonk: Admin → Users → New, type **API**, and copy the token. Note a list's ID under Lists.
      Use a single opt-in list: people already confirmed with us.
-  3. Set `LISTMONK_URL`, `LISTMONK_API_USER`, `LISTMONK_API_TOKEN`, `LISTMONK_LIST_ID` in `cms/.env`
-     and restart. Confirmed subscribers then appear in Listmonk; unsubscribes follow.
+  3. Set `LISTMONK_URL`, `LISTMONK_PUBLIC_URL`, `LISTMONK_API_USER`, `LISTMONK_API_TOKEN` and
+     `LISTMONK_LIST_ID` in `cms/.env` and restart.
+  4. In Listmonk, Settings → SMTP: the client's mail provider, then **Save**. Only enabled servers send,
+     and Listmonk rotates between all enabled ones.
+
+  The two lists then behave as one: confirms and unsubscribes in the CMS reach Listmonk at once, and
+  every 5 minutes the CMS picks up unsubscribes, blocklisting and new people from Listmonk
+  (`lib/newsletterSync.ts`; "unsubscribed" wins when they disagree). "Sync with Listmonk now" on the
+  Subscribers screen runs it on demand, e.g. right after connecting Listmonk to an existing list.
+
+- **Confirmation email:** on by default. Site settings → Marketing → "Ask new subscribers to confirm by
+  email" switches it off; people are then added at once and get a welcome email with an unsubscribe link.
 
 ## Changing the content structure
 

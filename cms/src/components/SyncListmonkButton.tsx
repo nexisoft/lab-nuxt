@@ -1,6 +1,6 @@
 'use client'
 // cms/src/components/SyncListmonkButton.tsx
-// "Copy existing subscribers to Listmonk": for people who confirmed before Listmonk was connected.
+// "Sync with Listmonk now": the same two-way sync that runs every 5 minutes, on demand.
 import { useState } from 'react'
 
 export const SyncListmonkButton = () => {
@@ -11,13 +11,23 @@ export const SyncListmonkButton = () => {
     setState('working')
     try {
       const res = await fetch('/api/subscribers/sync-listmonk', { method: 'POST', credentials: 'include' })
-      const body = (await res.json()) as { total?: number; copied?: number; failed?: number; error?: string }
+      const body = (await res.json()) as {
+        copiedToListmonk?: number
+        unsubscribedInCms?: number
+        unsubscribedInListmonk?: number
+        importedFromListmonk?: number
+        failed?: number
+        error?: string
+      }
       if (!res.ok) throw new Error(body.error ?? `Error ${res.status}`)
-      setMessage(
-        body.failed
-          ? `Copied ${body.copied} of ${body.total}. ${body.failed} failed: check that Listmonk is running.`
-          : `Done: ${body.copied} confirmed subscriber${body.copied === 1 ? '' : 's'} in Listmonk.`,
-      )
+      const parts = [
+        body.copiedToListmonk && `${body.copiedToListmonk} copied to Listmonk`,
+        body.importedFromListmonk && `${body.importedFromListmonk} added from Listmonk`,
+        body.unsubscribedInCms && `${body.unsubscribedInCms} unsubscribed here (they left in Listmonk)`,
+        body.unsubscribedInListmonk && `${body.unsubscribedInListmonk} unsubscribed in Listmonk`,
+        body.failed && `${body.failed} failed: is Listmonk running?`,
+      ].filter(Boolean)
+      setMessage(parts.length ? `${parts.join(' · ')}. Reload to see changes.` : 'Already in sync.')
       setState('done')
     } catch (err) {
       setMessage((err as Error).message)
@@ -34,7 +44,7 @@ export const SyncListmonkButton = () => {
         disabled={state === 'working'}
         onClick={sync}
       >
-        {state === 'working' ? 'Copying…' : 'Copy existing subscribers to Listmonk'}
+        {state === 'working' ? 'Syncing…' : 'Sync with Listmonk now'}
       </button>
       {message && (
         <span style={{ fontSize: '0.8125rem', color: state === 'failed' ? 'var(--theme-error-500)' : 'inherit' }}>

@@ -127,6 +127,18 @@ export const SiteSettings: GlobalConfig = {
               type: 'group',
               fields: [
                 {
+                  name: 'requireConfirmation',
+                  label: 'Ask new subscribers to confirm by email (recommended)',
+                  type: 'checkbox',
+                  defaultValue: true,
+                  admin: {
+                    description:
+                      'On: people get a link and are added only after clicking it. That keeps out typos, bots and ' +
+                      'people signed up by someone else, and proves consent. Off: added at once, with a welcome email ' +
+                      'that has an unsubscribe link.',
+                  },
+                },
+                {
                   name: 'footerSignup',
                   label: 'Newsletter signup in the footer',
                   type: 'checkbox',

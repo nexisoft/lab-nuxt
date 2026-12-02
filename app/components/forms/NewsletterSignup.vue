@@ -11,6 +11,7 @@ const email = ref('')
 const honeypot = ref('')
 const turnstileToken = ref('')
 const status = ref<'idle' | 'sending' | 'sent' | 'failed'>('idle')
+const needsConfirmation = ref(true)
 const message = ref('')
 const uid = useId()
 
@@ -22,7 +23,7 @@ async function submit() {
   }
   status.value = 'sending'
   try {
-    await $fetch('/api/newsletter/subscribe', {
+    const res = await $fetch<{ status?: 'pending' | 'confirmed' }>('/api/newsletter/subscribe', {
       method: 'POST',
       body: {
         email: email.value,
@@ -31,6 +32,7 @@ async function submit() {
         turnstileToken: turnstileToken.value,
       },
     })
+    needsConfirmation.value = res.status !== 'confirmed'
     status.value = 'sent'
   } catch (err) {
     status.value = 'failed'
@@ -41,7 +43,11 @@ async function submit() {
 
 <template>
   <p v-if="status === 'sent'" role="status" class="text-sm font-medium" :class="onPrimary ? '' : 'text-fg'">
-    Almost done: check your inbox and click the link to confirm.
+    {{
+      needsConfirmation
+        ? 'Almost done: check your inbox and click the link to confirm.'
+        : "You're subscribed. Thank you! A welcome email is on its way."
+    }}
   </p>
   <form v-else novalidate @submit.prevent="submit">
     <div class="flex flex-col gap-2 sm:flex-row">
