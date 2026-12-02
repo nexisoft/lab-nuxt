@@ -63,7 +63,13 @@ export default defineNuxtPlugin(async () => {
     link: computed(() => [
       ...(fontHref.value ? [{ key: 'theme-fonts', rel: 'stylesheet' as const, href: fontHref.value }] : []),
       // Seasonal or uploaded favicon; without one the browser uses /favicon.ico.
-      ...(favicon.value ? [{ key: 'favicon', rel: 'icon' as const, href: favicon.value }] : []),
+      // The same icon for "Add to Home Screen" on iPhone and iPad.
+      ...(favicon.value
+        ? [
+            { key: 'favicon', rel: 'icon' as const, href: favicon.value },
+            { key: 'apple-touch-icon', rel: 'apple-touch-icon' as const, href: favicon.value },
+          ]
+        : []),
     ]),
   })
 })
