@@ -1,8 +1,17 @@
 <!-- app/components/decorations/FlagRibbon.vue -->
 <!-- Kenyan flag stripe across the top of the page (Madaraka, Mashujaa, Jamhuri Day).
-     Flag colours are fixed by law, so this is the one place raw colours are allowed. -->
+     Flag colours are fixed by law, so this is the one place raw colours are allowed.
+     Editors only choose the thickness. -->
+<script setup lang="ts">
+import type { DecorationOptions } from '#shared/types/site'
+import { ribbonHeight } from '#shared/utils/decoration'
+
+const props = defineProps<{ options?: DecorationOptions }>()
+const height = computed(() => `${ribbonHeight(props.options)}px`)
+</script>
+
 <template>
-  <div class="flag-ribbon" aria-hidden="true">
+  <div class="flag-ribbon" :style="{ height }" aria-hidden="true">
     <span style="background: #000000" />
     <span style="background: #ffffff" />
     <span style="background: #bb0000" />

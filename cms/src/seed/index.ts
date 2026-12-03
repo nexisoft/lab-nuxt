@@ -140,7 +140,17 @@ async function run() {
 
   // Campaigns
   for (const c of readJson<Doc[]>('server/data/campaigns.json')) {
-    const { id: _id, ...data } = c
+    const { id: _id, decorationOptions, ...rest } = c
+    // The JSON has a plain colour list; the admin stores rows ({ color }).
+    const data = decorationOptions
+      ? {
+          ...rest,
+          decorationOptions: {
+            ...decorationOptions,
+            colors: (decorationOptions.colors ?? []).map((color: string) => ({ color })),
+          },
+        }
+      : rest
     await upsert(payload, 'campaigns', { name: { equals: c.name } }, data)
   }
 

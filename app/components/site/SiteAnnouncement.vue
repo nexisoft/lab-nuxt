@@ -1,8 +1,12 @@
 <!-- app/components/site/SiteAnnouncement.vue -->
 <script setup lang="ts">
 // Campaign banner. Dismissal is remembered per campaign, so next year's banner shows again.
+// Colours: the campaign's own, or the brand colour.
+import { announcementColors } from '#shared/utils/decoration'
+
 const { site } = useSite()
 const announcement = computed(() => site.value.announcement)
+const colors = computed(() => (announcement.value ? announcementColors(announcement.value) : null))
 const dismissed = ref(false)
 const storageKey = computed(() => `announcement-dismissed:${announcement.value?.id}`)
 
@@ -19,7 +23,8 @@ function dismiss() {
 <template>
   <div
     v-if="announcement && !dismissed"
-    class="on-primary bg-primary text-primary-fg"
+    :class="colors ? undefined : 'on-primary bg-primary text-primary-fg'"
+    :style="colors ?? undefined"
     role="region"
     aria-label="Announcement"
   >

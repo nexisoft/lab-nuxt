@@ -41,6 +41,9 @@
           "accent": "#ff4d4d"
         }
       }
+    },
+    "decorationOptions": {
+      "thickness": "normal"
     }
   },
   {
@@ -106,6 +109,11 @@
           "accent": "#4ade80"
         }
       }
+    },
+    "decorationOptions": {
+      "amount": "normal",
+      "speed": "slow",
+      "size": "md"
     }
   },
   {
@@ -126,7 +134,14 @@
       "offsetY": 0
     },
     "announcement": {
-      "text": "Happy New Year! Here's to building great things together."
+      "text": "Happy New Year! Here's to building great things together.",
+      "background": "#111827"
+    },
+    "decorationOptions": {
+      "colors": ["#d4af37", "#c0c0c0", "#e11d48", "#2563eb"],
+      "amount": "lots",
+      "speed": "normal",
+      "loop": false
     }
   },
   {

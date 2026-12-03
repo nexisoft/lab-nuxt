@@ -14,5 +14,5 @@ const component = computed(() => {
 </script>
 
 <template>
-  <component :is="component" v-if="component" />
+  <component :is="component" v-if="component" :options="site.decorationOptions" />
 </template>

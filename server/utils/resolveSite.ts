@@ -47,6 +47,7 @@ export function resolveSite(input: ResolveSiteInput): ResolvedSite {
     campaign: top ? { id: top.id, name: top.name, hero: [...active].reverse().find((c) => c.hero)?.hero } : null,
     announcement: withBanner?.announcement ? { id: withBanner.id, ...withBanner.announcement } : null,
     decoration: withDecoration?.decoration ?? 'none',
+    decorationOptions: withDecoration?.decorationOptions ?? {},
     logo: resolveLogo(settings, byPriority),
     preview: Boolean(input.preview),
     cacheSeconds: input.preview ? 0 : cacheSecondsUntil(resolution.nextBoundary, now),

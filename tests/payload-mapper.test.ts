@@ -83,6 +83,31 @@ describe('Payload → site mapping', () => {
     expect(campaigns.find((c) => c.name === 'Mashujaa Day')!.accessory).toBeUndefined()
   })
 
+  it('removes extra spaces from the brand name, even when saved before the CMS tidied them', () => {
+    const doc = structuredClone(settingsRes) as Doc
+    ;(doc.brand as Doc).name = '  Nexify   Solutions '
+    expect(map.toSettings(doc).brand.name).toBe('Nexify Solutions')
+  })
+
+  it('turns decoration colour rows into a plain list, and keeps campaigns without options working', () => {
+    const doc = structuredClone(campaignsRes.docs.find((d) => d.name === 'New Year')) as Doc
+    doc.decorationOptions = {
+      colors: [
+        { id: 'a1', color: '#d4af37' },
+        { id: 'a2', color: '#c0c0c0' },
+      ],
+      amount: 'lots',
+      speed: 'fast',
+      loop: true,
+    }
+    doc.announcement = { text: 'Hi', background: '#111827', textColor: null }
+    const c = map.toCampaign(doc)
+    expect(c.decorationOptions).toEqual({ colors: ['#d4af37', '#c0c0c0'], amount: 'lots', speed: 'fast', loop: true })
+    expect(c.announcement?.background).toBe('#111827')
+    const old = map.toCampaign(campaignsRes.docs.find((d) => d.name === 'Christmas') as Doc)
+    expect(old.decorationOptions).toBeUndefined()
+  })
+
   it('maps a form builder form to the same shape as the mock form', () => {
     const form = map.toForm(contactFormRes as Doc)
     const mock = formsJson[0]!

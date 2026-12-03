@@ -107,6 +107,10 @@ export function createPayloadMapper(publicUrl: string) {
     }
   }
 
+  const tidySpaces = (v: unknown) =>
+    String(v ?? '')
+      .replace(/\s+/g, ' ')
+      .trim()
   const tri = (v: unknown) => (v === 'on' ? true : v === 'off' ? false : undefined)
 
   const toSettings = (doc: Doc): SiteSettings => {
@@ -122,8 +126,10 @@ export function createPayloadMapper(publicUrl: string) {
       }).filter(([, v]) => v !== undefined),
     )
     const footerLinks = (s.footerLinks ?? {}) as Partial<SiteSettings['footerLinks']>
+    const brand = s.brand as SiteSettings['brand']
     return {
-      brand: s.brand as SiteSettings['brand'],
+      // Names saved before the CMS tidied spaces ("Nexify  Solutions") still show tidily.
+      brand: { ...brand, name: tidySpaces(brand.name), tagline: tidySpaces(brand.tagline) },
       preset: String((s.preset as Doc | undefined)?.key ?? 'corporate'),
       header: s.header === 'preset' ? undefined : (s.header as SiteSettings['header']),
       footer: s.footer === 'preset' ? undefined : (s.footer as SiteSettings['footer']),
@@ -152,7 +158,12 @@ export function createPayloadMapper(publicUrl: string) {
       acc?.kind && acc.kind !== 'none'
         ? { corner: 'top-left', size: 'md', tilt: 0, offsetX: 0, offsetY: 0, ...acc }
         : undefined
-    return { ...c, id: String(c.id), accessory } as unknown as Campaign
+    // The admin stores decoration colours as rows ({ color }); the site wants a plain list.
+    const options = c.decorationOptions as Doc | undefined
+    const decorationOptions = options
+      ? { ...options, colors: ((options.colors as Doc[] | undefined) ?? []).map((r) => String(r.color)) }
+      : undefined
+    return { ...c, id: String(c.id), accessory, decorationOptions } as unknown as Campaign
   }
 
   const toPage = (d: Doc): Page => ({

@@ -1,13 +1,22 @@
 <!-- app/components/decorations/Snowfall.vue -->
-<!-- CSS-only snowfall. Pointer events off, hidden for reduced motion or motion level "none". -->
+<!-- CSS-only snowfall. Colour, amount, speed and flake size come from the campaign.
+     Pointer events off, hidden for reduced motion or motion level "none". -->
 <script setup lang="ts">
+import type { DecorationOptions } from '#shared/types/site'
+import { snowSettings } from '#shared/utils/decoration'
+
+const props = defineProps<{ options?: DecorationOptions }>()
 // Fixed positions so server and client render the same markup (no hydration mismatch).
-const flakes = Array.from({ length: 28 }, (_, i) => ({
-  left: (i * 37) % 100,
-  delay: (i * 0.7) % 9,
-  duration: 8 + ((i * 3) % 7),
-  size: 4 + (i % 4) * 2,
-}))
+const flakes = computed(() => {
+  const { colors, count, slowness, size } = snowSettings(props.options)
+  return Array.from({ length: count }, (_, i) => ({
+    left: (i * 37) % 100,
+    delay: (i * 0.7) % 9,
+    duration: Math.round((8 + ((i * 3) % 7)) * slowness * 10) / 10,
+    size: size + (i % 4) * Math.ceil(size / 2),
+    color: colors[i % colors.length],
+  }))
+})
 </script>
 
 <template>
@@ -19,6 +28,7 @@ const flakes = Array.from({ length: 28 }, (_, i) => ({
         left: `${f.left}%`,
         width: `${f.size}px`,
         height: `${f.size}px`,
+        background: f.color,
         animationDelay: `${f.delay}s`,
         animationDuration: `${f.duration}s`,
       }"
@@ -38,7 +48,6 @@ const flakes = Array.from({ length: 28 }, (_, i) => ({
   position: absolute;
   top: -12px;
   border-radius: 9999px;
-  background: color-mix(in oklab, var(--ds-muted) 35%, var(--ds-bg));
   opacity: 0.9;
   animation: fall linear infinite;
 }

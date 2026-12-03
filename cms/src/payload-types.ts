@@ -938,9 +938,28 @@ export interface Campaign {
   startsAt: string;
   endsAt: string;
   recurringYearly?: boolean | null;
-  decoration?: ('none' | 'flag-ribbon' | 'snow' | 'confetti') | null;
   /**
-   * Optional banner at the top of every page.
+   * Animated extra on every page. Hidden for visitors who ask their device for less motion.
+   */
+  decoration?: ('none' | 'flag-ribbon' | 'snow' | 'confetti') | null;
+  decorationOptions?: {
+    /**
+     * Up to 5. Leave empty to use the theme colours.
+     */
+    colors?:
+      | {
+          color: string;
+          id?: string | null;
+        }[]
+      | null;
+    amount?: ('few' | 'normal' | 'lots') | null;
+    speed?: ('slow' | 'normal' | 'fast') | null;
+    size?: ('sm' | 'md' | 'lg') | null;
+    thickness?: ('thin' | 'normal' | 'thick') | null;
+    loop?: boolean | null;
+  };
+  /**
+   * Optional banner at the top of every page. Colours are optional: empty uses the brand colour, and a background on its own gets black or white text automatically.
    */
   announcement?: {
     text?: string | null;
@@ -951,6 +970,8 @@ export interface Campaign {
        */
       to?: string | null;
     };
+    background?: string | null;
+    textColor?: string | null;
   };
   /**
    * Optional. On a slider this becomes an extra first slide; on other heroes it replaces the text (and image).
@@ -1881,6 +1902,21 @@ export interface CampaignsSelect<T extends boolean = true> {
   endsAt?: T;
   recurringYearly?: T;
   decoration?: T;
+  decorationOptions?:
+    | T
+    | {
+        colors?:
+          | T
+          | {
+              color?: T;
+              id?: T;
+            };
+        amount?: T;
+        speed?: T;
+        size?: T;
+        thickness?: T;
+        loop?: T;
+      };
   announcement?:
     | T
     | {
@@ -1891,6 +1927,8 @@ export interface CampaignsSelect<T extends boolean = true> {
               label?: T;
               to?: T;
             };
+        background?: T;
+        textColor?: T;
       };
   hero?:
     | T

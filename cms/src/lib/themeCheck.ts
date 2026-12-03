@@ -3,7 +3,7 @@
 // No Payload runtime imports, so it is unit-tested from the repo root (tests/theme-check.test.ts).
 import type { ValidationFieldError } from 'payload'
 import { COLOR_ROLES } from '../fields/theme'
-import { type ColorKey, findContrastProblems, MIN_CONTRAST, mergeColors } from './contrast'
+import { type ColorKey, contrastRatio, findContrastProblems, MIN_CONTRAST, mergeColors } from './contrast'
 
 type Colors = Partial<Record<ColorKey, string | null>> | null | undefined
 export type Theme = { colors?: { light?: Colors; dark?: Colors } | null } | null | undefined
@@ -43,4 +43,26 @@ export function contrastErrors(
     }
   }
   return errors
+}
+
+type Banner = { background?: string | null; textColor?: string | null } | null | undefined
+
+/** Campaign banner colours: a text colour needs a background, and the pair must be readable. */
+export function bannerErrors(banner: Banner, path: string): ValidationFieldError[] {
+  const bg = banner?.background || ''
+  const fg = banner?.textColor || ''
+  if (fg && !bg) {
+    return [{ path: `${path}.background`, message: 'Pick a background colour too, or clear the text colour.' }]
+  }
+  if (!fg || !bg) return [] // nothing set, or a background alone (text then turns black or white by itself)
+  const ratio = contrastRatio(fg, bg)
+  if (ratio >= MIN_CONTRAST) return []
+  return [
+    {
+      path: `${path}.textColor`,
+      message:
+        `This text colour on this background is only ${ratio.toFixed(1)}:1. Text needs at least ` +
+        `${MIN_CONTRAST}:1 to be readable. Try a darker or lighter colour, or clear it to pick one automatically.`,
+    },
+  ]
 }

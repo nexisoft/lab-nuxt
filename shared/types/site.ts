@@ -46,6 +46,29 @@ export interface NavbarOptions {
 export type FooterVariant = 'columns' | 'minimal'
 export type Decoration = 'none' | 'flag-ribbon' | 'snow' | 'confetti'
 
+/** Editor choices for the campaign decoration. Every field is optional; see shared/utils/decoration.ts. */
+export interface DecorationOptions {
+  /** Hex colours for confetti pieces and snowflakes (up to 5). Empty = theme colours. */
+  colors?: string[]
+  amount?: 'few' | 'normal' | 'lots'
+  speed?: 'slow' | 'normal' | 'fast'
+  /** Confetti: keep falling instead of one burst on page load. */
+  loop?: boolean
+  /** Snow: flake size. */
+  size?: 'sm' | 'md' | 'lg'
+  /** Flag ribbon: stripe thickness. */
+  thickness?: 'thin' | 'normal' | 'thick'
+}
+
+/** Campaign banner at the top of every page. Colours are optional (default: brand colour). */
+export interface Announcement {
+  text: string
+  link?: Link
+  /** Hex background. Without `textColor`, black or white is picked for readability. */
+  background?: string
+  textColor?: string
+}
+
 /** Small seasonal item drawn on top of the logo (a Santa hat at Christmas ...). */
 export interface LogoAccessory {
   kind: 'santa-hat' | 'snow-cap' | 'flag-pin' | 'party-hat' | 'crescent'
@@ -102,8 +125,9 @@ export interface Campaign {
   /** Repeat every year on the same dates (Christmas, Jamhuri Day). */
   recurringYearly?: boolean
   theme?: DeepPartial<ThemeTokens>
-  announcement?: { text: string; link?: Link }
+  announcement?: Announcement
   decoration?: Decoration
+  decorationOptions?: DecorationOptions
   /**
    * Home page hero while live: a slider gets this as an extra first slide, other heroes
    * get this copy (and image) instead of their own.
@@ -202,8 +226,9 @@ export interface ResolvedSite {
   navbar: NavbarOptions
   footer: FooterVariant
   campaign: Pick<Campaign, 'id' | 'name' | 'hero'> | null
-  announcement: (Campaign['announcement'] & { id: string }) | null
+  announcement: (Announcement & { id: string }) | null
   decoration: Decoration
+  decorationOptions: DecorationOptions
   logo: ResolvedLogo
   /** True when preview params changed the result; the page must not be indexed. */
   preview: boolean

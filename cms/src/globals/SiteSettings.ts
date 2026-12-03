@@ -7,6 +7,7 @@ import { image } from '../fields/image'
 import { themeFields } from '../fields/theme'
 import { readableSiteSettings } from '../hooks/readableTheme'
 import { revalidateGlobal } from '../hooks/revalidate'
+import { tidyText } from '../hooks/tidyText'
 
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
@@ -25,8 +26,9 @@ export const SiteSettings: GlobalConfig = {
               name: 'brand',
               type: 'group',
               fields: [
-                { name: 'name', type: 'text', required: true },
-                { name: 'tagline', type: 'text', required: true },
+                // Extra spaces are removed on save: the name appears in titles, menus and search results.
+                { name: 'name', type: 'text', required: true, hooks: { beforeValidate: [tidyText] } },
+                { name: 'tagline', type: 'text', required: true, hooks: { beforeValidate: [tidyText] } },
                 { name: 'description', type: 'textarea', required: true },
                 {
                   type: 'row',

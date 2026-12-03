@@ -2,9 +2,10 @@
 // Refuses to save colours that make text unreadable (WCAG AA, 4.5:1), checked on the final look:
 // the preset, then the site's overrides, then the campaign. Only pairs the editor changed in this
 // document are reported, so a campaign is never blocked by a problem it didn't cause.
+// Campaign banner colours are checked as a pair (lib/themeCheck.ts → bannerErrors).
 import type { CollectionBeforeChangeHook, GlobalBeforeChangeHook, PayloadRequest, ValidationFieldError } from 'payload'
 import { ValidationError } from 'payload'
-import { contrastErrors, type Theme } from '../lib/themeCheck'
+import { bannerErrors, contrastErrors, type Theme } from '../lib/themeCheck'
 
 type Ref = number | string | { id: number | string } | null | undefined
 const refId = (r: Ref) => (r && typeof r === 'object' ? r.id : r)
@@ -26,11 +27,15 @@ const fail = (errors: ValidationFieldError[], req: PayloadRequest, where: { coll
   if (errors.length) throw new ValidationError({ ...where, errors, req })
 }
 
-/** Campaigns: checked against the site's current preset and overrides. */
+/** Campaigns: colours checked against the site's current preset and overrides, plus the banner colours. */
 export const readableCampaign: CollectionBeforeChangeHook = async ({ data, originalDoc, req, collection }) => {
   const own = (data.theme ?? originalDoc?.theme) as Theme
-  if (!own?.colors) return data
-  const errors = contrastErrors(await siteLayers(req), own, 'theme', { previous: originalDoc?.theme as Theme })
+  const errors = [
+    ...(own?.colors
+      ? contrastErrors(await siteLayers(req), own, 'theme', { previous: originalDoc?.theme as Theme })
+      : []),
+    ...bannerErrors(data.announcement ?? originalDoc?.announcement, 'announcement'),
+  ]
   fail(errors, req, { collection: collection.slug })
   return data
 }

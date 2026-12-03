@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { contrastRatio as cmsRatio } from '../cms/src/lib/contrast'
-import { contrastErrors } from '../cms/src/lib/themeCheck'
+import { bannerErrors, contrastErrors } from '../cms/src/lib/themeCheck'
 import { contrastRatio } from '../shared/utils/theme'
 
 const preset = {
@@ -59,5 +59,26 @@ describe('CMS contrast check', () => {
 
   it('treats empty fields as "keep the colour underneath"', () => {
     expect(contrastErrors([preset], { colors: { light: { primary: '', primaryFg: null } } }, 'theme')).toEqual([])
+  })
+})
+
+describe('campaign banner colours', () => {
+  it('allows no colours, or a background on its own (text colour is then picked automatically)', () => {
+    expect(bannerErrors(undefined, 'announcement')).toEqual([])
+    expect(bannerErrors({ background: null, textColor: null }, 'announcement')).toEqual([])
+    expect(bannerErrors({ background: '#111827' }, 'announcement')).toEqual([])
+  })
+
+  it('asks for a background when only a text colour is set', () => {
+    expect(bannerErrors({ textColor: '#ffffff' }, 'announcement')).toEqual([
+      expect.objectContaining({ path: 'announcement.background' }),
+    ])
+  })
+
+  it('refuses an unreadable pair on the text colour field, and accepts a readable one', () => {
+    const [error] = bannerErrors({ background: '#ffff00', textColor: '#ffffff' }, 'announcement')
+    expect(error?.path).toBe('announcement.textColor')
+    expect(error?.message).toMatch(/1\.\d:1/)
+    expect(bannerErrors({ background: '#14532d', textColor: '#ffffff' }, 'announcement')).toEqual([])
   })
 })

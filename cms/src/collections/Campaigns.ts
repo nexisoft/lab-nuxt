@@ -6,12 +6,28 @@ import { anyone, isEditor } from '../access'
 import { accessoryField } from '../fields/accessory'
 import { image } from '../fields/image'
 import { link } from '../fields/link'
-import { themeFields } from '../fields/theme'
+import { colorField, themeFields } from '../fields/theme'
 import { readableCampaign } from '../hooks/readableTheme'
+import { tidyText } from '../hooks/tidyText'
 import { revalidateHooks } from '../hooks/revalidate'
 import { signedPreviewUrl } from '../lib/preview'
 
 const dateTime = { date: { pickerAppearance: 'dayAndTime' as const } }
+
+type Data = { decoration?: string } | undefined
+const showFor =
+  (...kinds: string[]) =>
+  (data: Data) =>
+    kinds.includes(data?.decoration ?? 'none')
+// The middle option is the default (normal amount, normal speed, normal size).
+const choice = (name: string, label: string, options: [string, string][], kinds: string[]) => ({
+  name,
+  label,
+  type: 'select' as const,
+  defaultValue: options[1]?.[0],
+  options: options.map(([value, l]) => ({ value, label: l })),
+  admin: { width: '25%', condition: showFor(...kinds) },
+})
 
 export const Campaigns: CollectionConfig = {
   slug: 'campaigns',
@@ -29,7 +45,7 @@ export const Campaigns: CollectionConfig = {
     {
       type: 'row',
       fields: [
-        { name: 'name', type: 'text', required: true },
+        { name: 'name', type: 'text', required: true, hooks: { beforeValidate: [tidyText] } },
         {
           name: 'status',
           type: 'select',
@@ -58,21 +74,117 @@ export const Campaigns: CollectionConfig = {
       ],
     },
     {
-      name: 'decoration',
-      type: 'select',
-      defaultValue: 'none',
-      options: [
-        { label: 'None', value: 'none' },
-        { label: 'Kenyan flag ribbon', value: 'flag-ribbon' },
-        { label: 'Snow', value: 'snow' },
-        { label: 'Confetti', value: 'confetti' },
+      type: 'collapsible',
+      label: 'Decoration',
+      admin: { initCollapsed: false },
+      fields: [
+        {
+          name: 'decoration',
+          type: 'select',
+          defaultValue: 'none',
+          options: [
+            { label: 'None', value: 'none' },
+            { label: 'Kenyan flag ribbon', value: 'flag-ribbon' },
+            { label: 'Snow', value: 'snow' },
+            { label: 'Confetti', value: 'confetti' },
+          ],
+          admin: {
+            description: 'Animated extra on every page. Hidden for visitors who ask their device for less motion.',
+          },
+        },
+        {
+          name: 'decorationOptions',
+          label: false,
+          type: 'group',
+          admin: { condition: (data: Data) => (data?.decoration ?? 'none') !== 'none', hideGutter: true },
+          fields: [
+            {
+              name: 'colors',
+              label: 'Colours',
+              type: 'array',
+              maxRows: 5,
+              labels: { singular: 'Colour', plural: 'Colours' },
+              admin: {
+                condition: showFor('confetti', 'snow'),
+                description: 'Up to 5. Leave empty to use the theme colours.',
+              },
+              fields: [colorField('color', 'Colour', true, '100%')],
+            },
+            {
+              type: 'row',
+              fields: [
+                choice(
+                  'amount',
+                  'Amount',
+                  [
+                    ['few', 'Few'],
+                    ['normal', 'Normal'],
+                    ['lots', 'Lots'],
+                  ],
+                  ['confetti', 'snow'],
+                ),
+                choice(
+                  'speed',
+                  'Speed',
+                  [
+                    ['slow', 'Slow'],
+                    ['normal', 'Normal'],
+                    ['fast', 'Fast'],
+                  ],
+                  ['confetti', 'snow'],
+                ),
+                choice(
+                  'size',
+                  'Flake size',
+                  [
+                    ['sm', 'Small'],
+                    ['md', 'Normal'],
+                    ['lg', 'Large'],
+                  ],
+                  ['snow'],
+                ),
+                choice(
+                  'thickness',
+                  'Stripe thickness',
+                  [
+                    ['thin', 'Thin'],
+                    ['normal', 'Normal'],
+                    ['thick', 'Thick'],
+                  ],
+                  ['flag-ribbon'],
+                ),
+              ],
+            },
+            {
+              name: 'loop',
+              label: 'Keep falling (instead of one burst when the page opens)',
+              type: 'checkbox',
+              admin: { condition: showFor('confetti') },
+            },
+          ],
+        },
       ],
     },
     {
       name: 'announcement',
       type: 'group',
-      admin: { description: 'Optional banner at the top of every page.' },
-      fields: [{ name: 'text', type: 'text' }, link('link', 'Link')],
+      label: 'Announcement bar',
+      admin: {
+        description:
+          'Optional banner at the top of every page. Colours are optional: empty uses the brand colour, ' +
+          'and a background on its own gets black or white text automatically.',
+      },
+      fields: [
+        { name: 'text', type: 'text', hooks: { beforeValidate: [tidyText] } },
+        link('link', 'Link'),
+        {
+          type: 'row',
+          fields: [
+            colorField('background', 'Background colour', false, '50%'),
+            colorField('textColor', 'Text colour', false, '50%'),
+          ],
+        },
+      ],
     },
     {
       name: 'hero',
@@ -107,10 +219,23 @@ export const Campaigns: CollectionConfig = {
       ],
     },
     {
-      name: 'theme',
-      type: 'group',
-      admin: { description: 'Only fill the colours that should change. Empty fields keep the normal look.' },
-      fields: themeFields(false),
+      type: 'collapsible',
+      label: 'Change site colours (optional)',
+      admin: {
+        initCollapsed: true,
+        description:
+          'Changes buttons, links and backgrounds across the whole site while the campaign is live. ' +
+          'Leave empty to keep the normal look and use only the banner and decoration colours above.',
+      },
+      fields: [
+        {
+          name: 'theme',
+          type: 'group',
+          label: false,
+          admin: { description: 'Only fill the colours that should change. Empty fields keep the normal look.' },
+          fields: themeFields(false),
+        },
+      ],
     },
   ],
 }

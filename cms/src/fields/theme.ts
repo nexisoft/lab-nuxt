@@ -29,13 +29,14 @@ export const COLOR_ROLES: [string, string][] = [
   ['border', 'Borders'],
 ]
 
-const color = (name: string, label: string, required: boolean): Field => ({
+/** Hex colour with swatch, picker and text box. Also used outside themes (campaign banner, confetti). */
+export const colorField = (name: string, label: string, required = false, width = '33%'): Field => ({
   name,
   label,
   type: 'text',
   required,
   // Swatch + colour picker + hex text box (src/components/ColorField.tsx).
-  admin: { placeholder: '#4f46e5', width: '33%', components: { Field: '/components/ColorField#ColorField' } },
+  admin: { placeholder: '#4f46e5', width, components: { Field: '/components/ColorField#ColorField' } },
   validate: (v: unknown) => (!v && !required) || HEX.test(String(v ?? '')) || 'Use a hex colour like #4f46e5.',
 })
 
@@ -43,7 +44,7 @@ const colorSet = (name: 'light' | 'dark', required: boolean): Field => ({
   name,
   label: name === 'light' ? 'Light mode colours' : 'Dark mode colours',
   type: 'group',
-  fields: [{ type: 'row', fields: COLOR_ROLES.map(([n, l]) => color(n, l, required)) }],
+  fields: [{ type: 'row', fields: COLOR_ROLES.map(([n, l]) => colorField(n, l, required)) }],
 })
 
 const select = (name: string, options: string[], required: boolean, defaultValue?: string): Field => ({
