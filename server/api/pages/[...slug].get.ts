@@ -25,7 +25,7 @@ export default defineEventHandler(async (event) => {
   // Placeholders, so copy (e.g. the privacy policy template) uses the business's own details.
   const settings = await content.getSettings()
   const vars: Record<string, string> = {
-    siteName: useRuntimeConfig(event).public.siteName || settings.brand.name,
+    siteName: settings.brand.name,
     email: settings.contact.email,
     phone: settings.contact.phone,
     address: settings.contact.address,

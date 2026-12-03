@@ -30,8 +30,6 @@ export default defineNuxtConfig({
     turnstileSecret: '', // NUXT_TURNSTILE_SECRET — optional Cloudflare Turnstile spam check
     redisUrl: '', // NUXT_REDIS_URL — shared cache, e.g. redis://127.0.0.1:6381
     public: {
-      // Empty = use the brand name from site settings. Set NUXT_PUBLIC_SITE_NAME only to override it.
-      siteName: '',
       siteUrl: 'http://localhost:3000',
       apiBase: '/api',
       // false on staging (NUXT_PUBLIC_INDEXABLE=false): robots.txt, meta tags and headers all say "noindex".

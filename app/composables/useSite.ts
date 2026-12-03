@@ -13,8 +13,8 @@ export function useSite() {
 
   const settings = computed(() => site.value.settings)
 
-  /** Env override (NUXT_PUBLIC_SITE_NAME) wins, otherwise the CMS brand name. */
-  const siteName = computed<string>(() => String(config.public.siteName || '').trim() || settings.value.brand.name)
+  /** Always the name editors set in Site settings → Brand. */
+  const siteName = computed<string>(() => settings.value.brand.name)
   const siteUrl = computed<string>(() => String(config.public.siteUrl || 'http://localhost:3000').replace(/\/$/, ''))
 
   return {

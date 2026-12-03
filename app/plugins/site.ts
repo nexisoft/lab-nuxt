@@ -13,7 +13,7 @@ export default defineNuxtPlugin(async () => {
   }
 
   const config = useRuntimeConfig()
-  const siteName = computed(() => String(config.public.siteName || '').trim() || site.value?.settings.brand.name || '')
+  const siteName = computed(() => site.value?.settings.brand.name ?? '')
   const theme = computed(() => site.value?.theme)
   const css = computed(() => (theme.value ? themeToCss(theme.value) : ''))
   const fontHref = computed(() => (theme.value ? fontStylesheetUrl(theme.value.fonts) : null))
