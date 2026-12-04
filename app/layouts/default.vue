@@ -1,10 +1,16 @@
 <!-- app/layouts/default.vue -->
 <script setup lang="ts">
+interface SharedSiteSettings {
+  accent_color?: string | null
+}
+
 const route = useRoute()
 const site = useSite()
+const siteSettings = useState<SharedSiteSettings>('site-settings', () => ({}))
 
 const brandName = site.siteName
 const currentYear = new Date().getFullYear()
+const accentColor = computed<string>(() => String(siteSettings.value?.accent_color || '').trim())
 
 // Mobile menu drawer state
 const mobileMenuOpen = ref(false)
@@ -42,7 +48,9 @@ function isActiveRoute(path: string): boolean {
 </script>
 
 <template>
-  <div class="flex min-h-screen flex-col bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+  <div
+    class="layout-root flex min-h-screen flex-col bg-white text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100"
+  >
     <!-- Sticky Top Header Navbar -->
     <header
       class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/85"
@@ -52,6 +60,7 @@ function isActiveRoute(path: string): boolean {
         <NuxtLink to="/" class="flex items-center gap-2.5 font-bold tracking-tight text-slate-900 dark:text-white">
           <span
             class="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-sm font-extrabold text-white shadow-sm"
+            :style="accentColor ? { backgroundColor: accentColor } : undefined"
           >
             {{ brandName.charAt(0) }}
           </span>
@@ -85,7 +94,6 @@ function isActiveRoute(path: string): boolean {
             @click="toggleTheme"
           >
             <ClientOnly>
-              <!-- Sun Icon (shown in Dark Mode) -->
               <svg
                 v-if="isDark"
                 xmlns="http://www.w3.org/2000/svg"
@@ -100,7 +108,6 @@ function isActiveRoute(path: string): boolean {
                 <circle cx="12" cy="12" r="4" />
                 <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
               </svg>
-              <!-- Moon Icon (shown in Light Mode) -->
               <svg
                 v-else
                 xmlns="http://www.w3.org/2000/svg"
@@ -123,7 +130,8 @@ function isActiveRoute(path: string): boolean {
           <!-- Desktop CTA -->
           <NuxtLink
             to="/contact"
-            class="hidden rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 sm:inline-flex"
+            class="hidden rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 sm:inline-flex"
+            :style="accentColor ? { backgroundColor: accentColor } : undefined"
           >
             Get Started
           </NuxtLink>
@@ -184,7 +192,8 @@ function isActiveRoute(path: string): boolean {
           <div class="pt-2">
             <NuxtLink
               to="/contact"
-              class="block w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-center text-sm font-semibold text-white shadow-sm hover:bg-indigo-500"
+              class="block w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-center text-sm font-semibold text-white shadow-sm hover:opacity-90"
+              :style="accentColor ? { backgroundColor: accentColor } : undefined"
             >
               Get Started
             </NuxtLink>
@@ -207,6 +216,7 @@ function isActiveRoute(path: string): boolean {
             <NuxtLink to="/" class="flex items-center gap-2.5 font-bold text-slate-900 dark:text-white">
               <span
                 class="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-sm font-extrabold text-white"
+                :style="accentColor ? { backgroundColor: accentColor } : undefined"
               >
                 {{ brandName.charAt(0) }}
               </span>

@@ -1,13 +1,14 @@
 <!-- app/pages/services.vue -->
 <script setup lang="ts">
-const { siteName } = useSite()
-
-useSeoMeta({
-  title: 'Services',
-  description: () => `Explore web engineering, UI/UX design, backend APIs, and technical consulting from ${siteName.value}.`,
-  ogTitle: () => `Services | ${siteName.value}`,
-  ogDescription: () => `Explore web engineering, UI/UX design, backend APIs, and technical consulting from ${siteName.value}.`,
-})
+interface CmsServiceRow {
+  id?: number
+  slug?: string
+  title: string
+  summary: string
+  tag?: string
+  starting_from?: string
+  deliverables?: string[] | string | null
+}
 
 interface ServiceItem {
   slug: string
@@ -17,7 +18,10 @@ interface ServiceItem {
   deliverables: string[]
 }
 
-const services: ServiceItem[] = [
+const { siteName } = useSite()
+const { fetchItems } = useCms()
+
+const fallbackServices: ServiceItem[] = [
   {
     slug: 'marketing-websites',
     title: 'Marketing Websites & Landing Pages',
@@ -40,6 +44,66 @@ const services: ServiceItem[] = [
     deliverables: ['REST / Server Endpoints', 'Database Design', 'Webhook Handling'],
   },
 ]
+
+function normalizeDeliverables(raw?: string[] | string | null): string[] {
+  if (Array.isArray(raw)) {
+    return raw.map((item) => String(item).trim()).filter(Boolean)
+  }
+  if (typeof raw === 'string' && raw.trim()) {
+    return raw
+      .split(/\r?\n|,/)
+      .map((item) => item.trim())
+      .filter(Boolean)
+  }
+  return []
+}
+
+function toServiceSlug(title: string, slug?: string, id?: number): string {
+  if (slug?.trim()) return slug.trim()
+  const generated = title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+  return generated || String(id || 'service')
+}
+
+const { data: cmsServices, pending, error } = await useAsyncData<ServiceItem[]>(
+  'cms-services-list',
+  async () => {
+    const rows = await fetchItems<CmsServiceRow>('services', {
+      fields: 'id,slug,title,summary,starting_from,deliverables',
+      'filter[archived][_eq]': false,
+      sort: 'sort',
+    })
+
+    if (!rows.length) return fallbackServices
+
+    return rows.map((row, idx) => {
+      const fallback = fallbackServices[idx]
+      const parsedDeliverables = normalizeDeliverables(row.deliverables)
+
+      return {
+        slug: toServiceSlug(row.title, row.slug, row.id),
+        title: row.title,
+        summary: row.summary,
+        startingFrom: row.starting_from?.trim() || fallback?.startingFrom || 'Custom Quote',
+        deliverables: parsedDeliverables.length ? parsedDeliverables : fallback?.deliverables || [],
+      }
+    })
+  },
+  { server: false }
+)
+
+const services = computed(() => cmsServices.value || fallbackServices)
+
+useSeoMeta({
+  title: 'Services',
+  description: () =>
+    `Explore web engineering, UI/UX design, backend APIs, and technical consulting from ${siteName.value}.`,
+  ogTitle: () => `Services | ${siteName.value}`,
+  ogDescription: () =>
+    `Explore web engineering, UI/UX design, backend APIs, and technical consulting from ${siteName.value}.`,
+})
 </script>
 
 <template>
@@ -54,7 +118,7 @@ const services: ServiceItem[] = [
             Solutions tailored to your stage
           </h1>
           <p class="mt-4 text-base text-slate-600 dark:text-slate-400">
-            Starter packages below—ready to expand with dynamic Nitro endpoints and detail routes in Milestone 2.
+            Starter packages and custom builds managed directly through Directus.
           </p>
         </div>
         <NuxtLink
@@ -63,6 +127,14 @@ const services: ServiceItem[] = [
         >
           Request a Quote
         </NuxtLink>
+      </div>
+
+      <div v-if="pending" class="mt-12 text-sm text-slate-500 dark:text-slate-400">
+        Loading services...
+      </div>
+
+      <div v-else-if="error" class="mt-12 text-sm text-amber-600 dark:text-amber-400">
+        Showing default packages while Directus is unreachable: {{ error.message }}
       </div>
 
       <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -81,7 +153,10 @@ const services: ServiceItem[] = [
               {{ service.summary }}
             </p>
 
-            <ul class="mt-5 space-y-2 border-t border-slate-100 pt-4 text-sm text-slate-700 dark:border-slate-800 dark:text-slate-300">
+            <ul
+              v-if="service.deliverables.length"
+              class="mt-5 space-y-2 border-t border-slate-100 pt-4 text-sm text-slate-700 dark:border-slate-800 dark:text-slate-300"
+            >
               <li v-for="item in service.deliverables" :key="item" class="flex items-center gap-2">
                 <span class="h-1.5 w-1.5 rounded-full bg-indigo-600 dark:bg-indigo-400" />
                 <span>{{ item }}</span>

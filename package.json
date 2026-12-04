@@ -10,6 +10,7 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@directus/sdk": "^27.2.0",
     "@nuxtjs/supabase": "^2.1.0",
     "@supabase/server": "^1.9.2",
     "@tailwindcss/vite": "^4.3.5",
@@ -20,6 +21,7 @@
     "vue-router": "^5.4.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11"
+    "@types/node": "^26.6.11",
+    "nuxt-directus-sdk": "^6.1.4"
   }
 }

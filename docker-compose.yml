@@ -1,30 +1,44 @@
 services:
-  web:
+  nuxt-web:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        SUPABASE_URL: ${SUPABASE_URL}
+        SUPABASE_KEY: ${SUPABASE_KEY}
+    image: nuxt-web:latest
     container_name: nuxt-web
     ports:
       - "3000:3000"
     env_file:
       - .env
     environment:
-      NODE_ENV: production
-      HOST: 0.0.0.0
-      PORT: 3000
-      NUXT_PUBLIC_SITE_NAME: ${NUXT_PUBLIC_SITE_NAME:-Acme Digital}
-      NUXT_PUBLIC_SITE_URL: ${NUXT_PUBLIC_SITE_URL:-http://localhost:3000}
-      NUXT_API_BASE_URL: http://vuelab-api:4000
-      NUXT_SUPABASE_URL: ${SUPABASE_URL}
-      NUXT_PUBLIC_SUPABASE_URL: ${SUPABASE_URL}
-      SUPABASE_URL: ${SUPABASE_URL}
-      SUPABASE_KEY: ${SUPABASE_KEY}
-      SUPABASE_SERVICE_KEY: ${SUPABASE_SERVICE_KEY}
-      NUXT_SUPABASE_SERVICE_KEY: ${SUPABASE_SERVICE_KEY}
-      NUXT_SUPABASE_SECRET_KEY: ${NUXT_SUPABASE_SECRET_KEY:-${SUPABASE_SERVICE_KEY}}
+      - NUXT_DIRECTUS_URL=http://directus:8055
+      - NUXT_PUBLIC_DIRECTUS_URL=http://localhost:8055
     networks:
       - app-net
-    restart: unless-stopped
+
+  directus:
+    image: directus/directus:latest
+    container_name: directus
+    ports:
+      - "8055:8055"
+    volumes:
+      - ./directus/database:/directus/database
+      - ./directus/uploads:/directus/uploads
+      - ./directus/extensions:/directus/extensions
+    environment:
+      KEY: "replace-with-random-uuid-key"
+      SECRET: "replace-with-random-secret-string"
+      ADMIN_EMAIL: "admin@example.com"
+      ADMIN_PASSWORD: "ChangeMe123!"
+      DB_CLIENT: "sqlite3"
+      DB_FILENAME: "/directus/database/data.db"
+      PUBLIC_URL: "http://localhost:8055"
+      CORS_ENABLED: "true"
+      CORS_ORIGIN: "http://localhost:3000"
+    networks:
+      - app-net
 
 networks:
   app-net:

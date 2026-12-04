@@ -1,7 +1,32 @@
 <!-- app/pages/contact.vue -->
 <script setup lang="ts">
+interface ContactPageContent {
+  eyebrow?: string
+  heading?: string
+  subheading?: string
+  details_heading?: string
+  email?: string
+  phone?: string
+  address?: string
+  hours?: string
+  success_message?: string
+}
+
 const site = useSite()
 const { siteName } = site
+const { baseUrl, fetchSingleton } = useCms()
+const route = useRoute()
+
+const { data: contactCms } = await useAsyncData<ContactPageContent | null>(
+  'cms-contact-page',
+  () => fetchSingleton<ContactPageContent>('contact_page'),
+  { server: false }
+)
+
+const contactEmail = computed(() => contactCms.value?.email?.trim() || site.contact.email)
+const contactPhone = computed(() => contactCms.value?.phone?.trim() || site.contact.phone)
+const contactAddress = computed(() => contactCms.value?.address?.trim() || site.contact.address)
+const contactHours = computed(() => contactCms.value?.hours?.trim() || site.contact.hours)
 
 useSeoMeta({
   title: 'Contact',
@@ -10,12 +35,12 @@ useSeoMeta({
   ogDescription: () => `Get in touch with ${siteName.value} for web development, design, and project inquiries.`,
 })
 
-const route = useRoute()
+const initialService = typeof route.query.service === 'string' ? route.query.service : ''
 
 const form = reactive({
   name: '',
   email: '',
-  subject: typeof route.query.service === 'string' ? `Inquiry: ${route.query.service}` : '',
+  subject: initialService ? `Inquiry: ${initialService}` : '',
   message: '',
 })
 
@@ -28,6 +53,7 @@ const errors = reactive<{
 
 const submitted = ref(false)
 const submitting = ref(false)
+const submitError = ref<string | null>(null)
 
 function validate(): boolean {
   errors.name = undefined
@@ -69,18 +95,35 @@ function validate(): boolean {
 
 async function handleSubmit() {
   submitted.value = false
+  submitError.value = null
   if (!validate()) return
 
   submitting.value = true
-  // Placeholder client-side submission; hook into Nitro /api/contact in Milestone 2
-  await new Promise((resolve) => setTimeout(resolve, 400))
-  submitting.value = false
-  submitted.value = true
+  try {
+    await $fetch(`${baseUrl}/items/contact_submissions`, {
+      method: 'POST',
+      body: {
+        name: form.name.trim(),
+        email: form.email.trim(),
+        subject: form.subject.trim(),
+        message: form.message.trim(),
+        ...(initialService ? { service_slug: initialService } : {}),
+      },
+    })
 
-  form.name = ''
-  form.email = ''
-  form.subject = ''
-  form.message = ''
+    submitted.value = true
+    form.name = ''
+    form.email = ''
+    form.subject = ''
+    form.message = ''
+  } catch (err: any) {
+    submitError.value =
+      err?.data?.errors?.[0]?.message ||
+      err?.message ||
+      'Could not send your message right now. Please try again or email us directly.'
+  } finally {
+    submitting.value = false
+  }
 }
 </script>
 
@@ -89,13 +132,16 @@ async function handleSubmit() {
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl">
         <p class="text-sm font-semibold tracking-wider text-indigo-600 uppercase dark:text-indigo-400">
-          Contact
+          {{ contactCms?.eyebrow || 'Contact' }}
         </p>
         <h1 class="mt-2 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
-          Let&rsquo;s talk about your project
+          {{ contactCms?.heading || 'Let’s talk about your project' }}
         </h1>
         <p class="mt-4 text-base text-slate-600 dark:text-slate-400">
-          Send a message using the form or reach out directly via email, phone, or our office details below.
+          {{
+            contactCms?.subheading ||
+            'Send a message using the form or reach out directly via email, phone, or our office details below.'
+          }}
         </p>
       </div>
 
@@ -103,31 +149,33 @@ async function handleSubmit() {
         <!-- Contact Details Column -->
         <div class="space-y-6 lg:col-span-5">
           <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900/50">
-            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Direct Contact</h2>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">
+              {{ contactCms?.details_heading || 'Direct Contact' }}
+            </h2>
             <dl class="mt-5 space-y-4 text-sm">
               <div>
                 <dt class="font-medium text-slate-500 dark:text-slate-400">Email</dt>
                 <dd class="mt-1 font-semibold text-slate-900 dark:text-white">
-                  <a :href="`mailto:${site.contact.email}`" class="hover:text-indigo-600 dark:hover:text-indigo-400">
-                    {{ site.contact.email }}
+                  <a :href="`mailto:${contactEmail}`" class="hover:text-indigo-600 dark:hover:text-indigo-400">
+                    {{ contactEmail }}
                   </a>
                 </dd>
               </div>
               <div>
                 <dt class="font-medium text-slate-500 dark:text-slate-400">Phone</dt>
                 <dd class="mt-1 font-semibold text-slate-900 dark:text-white">
-                  <a :href="`tel:${site.contact.phone}`" class="hover:text-indigo-600 dark:hover:text-indigo-400">
-                    {{ site.contact.phone }}
+                  <a :href="`tel:${contactPhone}`" class="hover:text-indigo-600 dark:hover:text-indigo-400">
+                    {{ contactPhone }}
                   </a>
                 </dd>
               </div>
               <div>
                 <dt class="font-medium text-slate-500 dark:text-slate-400">Location</dt>
-                <dd class="mt-1 text-slate-700 dark:text-slate-300">{{ site.contact.address }}</dd>
+                <dd class="mt-1 text-slate-700 dark:text-slate-300">{{ contactAddress }}</dd>
               </div>
               <div>
                 <dt class="font-medium text-slate-500 dark:text-slate-400">Business Hours</dt>
-                <dd class="mt-1 text-slate-700 dark:text-slate-300">{{ site.contact.hours }}</dd>
+                <dd class="mt-1 text-slate-700 dark:text-slate-300">{{ contactHours }}</dd>
               </div>
             </dl>
           </div>
@@ -144,7 +192,17 @@ async function handleSubmit() {
               v-if="submitted"
               class="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-medium text-emerald-800 dark:border-emerald-800/70 dark:bg-emerald-950/50 dark:text-emerald-300"
             >
-              Thanks for reaching out! Your message has been validated and queued—we&rsquo;ll get back to you soon.
+              {{
+                contactCms?.success_message ||
+                'Thanks for reaching out! Your message has been saved—we’ll get back to you soon.'
+              }}
+            </div>
+
+            <div
+              v-if="submitError"
+              class="mb-6 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm font-medium text-rose-800 dark:border-rose-800/70 dark:bg-rose-950/50 dark:text-rose-300"
+            >
+              {{ submitError }}
             </div>
 
             <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
