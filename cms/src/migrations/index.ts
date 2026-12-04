@@ -4,6 +4,7 @@ import * as migration_20261201_181533_seo_redirects from './20261201_181533_seo_
 import * as migration_20261202_084451_forms_newsletter from './20261202_084451_forms_newsletter';
 import * as migration_20261202_113505_newsletter_jobs from './20261202_113505_newsletter_jobs';
 import * as migration_20261203_125413_campaign_decoration_options from './20261203_125413_campaign_decoration_options';
+import * as migration_20261204_124539_contact_hours_whatsapp from './20261204_124539_contact_hours_whatsapp';
 
 export const migrations = [
   {
@@ -34,6 +35,11 @@ export const migrations = [
   {
     up: migration_20261203_125413_campaign_decoration_options.up,
     down: migration_20261203_125413_campaign_decoration_options.down,
-    name: '20261203_125413_campaign_decoration_options'
+    name: '20261203_125413_campaign_decoration_options',
+  },
+  {
+    up: migration_20261204_124539_contact_hours_whatsapp.up,
+    down: migration_20261204_124539_contact_hours_whatsapp.down,
+    name: '20261204_124539_contact_hours_whatsapp'
   },
 ];

@@ -142,7 +142,8 @@ export function createPayloadMapper(publicUrl: string) {
         resources: footerLinks.resources ?? [],
         legal: footerLinks.legal ?? [],
       },
-      contact: s.contact as SiteSettings['contact'],
+      // Empty optional fields arrive as null; the site expects them left out.
+      contact: normalize(s.contact) as SiteSettings['contact'],
       socials: (s.socials as SiteSettings['socials']) ?? [],
       seo: s.seo as SiteSettings['seo'],
       newsletter: s.newsletter as SiteSettings['newsletter'],

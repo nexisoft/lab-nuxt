@@ -98,9 +98,15 @@
     "email": "info@nexify.co.ke",
     "phone": "+254 723 602 705",
     "address": "Ali Chakera Legal Mansion, Room G15, Nkrumah Road, Mombasa, Kenya",
-    "hours": "Monday to Friday, 9 am to 5 pm"
+    "openingHours": [{ "days": ["mon", "tue", "wed", "thu", "fri"], "opens": "09:00", "closes": "17:00" }],
+    "whatsapp": "+254 723 602 705",
+    "whatsappButton": "phones"
   },
   "socials": [],
+  "seo": {
+    "organizationType": "ProfessionalService",
+    "shareImage": { "src": "/brand/og-default.png", "alt": "Nexify Solutions: software, accounting and audit" }
+  },
   "newsletter": {
     "requireConfirmation": true,
     "footerSignup": true,

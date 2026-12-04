@@ -1,7 +1,7 @@
 <!-- app/components/site/SiteTopBar.vue -->
 <!-- Thin bar above the navbar: phone, email, hours and socials. Scrolls away (not sticky). -->
 <script setup lang="ts">
-const { contact, socials } = useSite()
+const { contact, socials, hours } = useSite()
 </script>
 
 <template>
@@ -12,7 +12,7 @@ const { contact, socials } = useSite()
         <a :href="`mailto:${contact.email}`" class="hidden truncate hover:text-primary sm:inline">{{
           contact.email
         }}</a>
-        <span class="hidden truncate lg:inline">{{ contact.hours }}</span>
+        <span v-if="hours" class="hidden truncate lg:inline">{{ hours }}</span>
       </div>
       <div class="flex shrink-0 items-center gap-3">
         <a

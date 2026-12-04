@@ -4,7 +4,7 @@
 import type { ContactBlock } from '#shared/types/site'
 
 defineProps<{ block: ContactBlock; first?: boolean }>()
-const { contact } = useSite()
+const { contact, hours, whatsapp } = useSite()
 </script>
 
 <template>
@@ -27,13 +27,19 @@ const { contact } = useSite()
                 <a :href="`tel:${contact.phone.replace(/\s/g, '')}`" class="hover:text-primary">{{ contact.phone }}</a>
               </dd>
             </div>
+            <div v-if="whatsapp">
+              <dt class="font-medium text-muted">WhatsApp</dt>
+              <dd class="mt-1 font-semibold text-fg">
+                <a :href="whatsapp" target="_blank" rel="noopener" class="hover:text-primary">Chat with us</a>
+              </dd>
+            </div>
             <div>
               <dt class="font-medium text-muted">Location</dt>
               <dd class="mt-1 text-fg">{{ contact.address }}</dd>
             </div>
-            <div>
+            <div v-if="hours">
               <dt class="font-medium text-muted">Business hours</dt>
-              <dd class="mt-1 text-fg">{{ contact.hours }}</dd>
+              <dd class="mt-1 text-fg">{{ hours }}</dd>
             </div>
           </dl>
         </div>

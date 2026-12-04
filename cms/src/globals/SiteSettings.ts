@@ -2,6 +2,7 @@
 import type { GlobalConfig } from 'payload'
 import { anyone, isEditor } from '../access'
 import { link, linkFields } from '../fields/link'
+import { contactField } from '../fields/contact'
 import { navbarFields } from '../fields/navbar'
 import { image } from '../fields/image'
 import { themeFields } from '../fields/theme'
@@ -46,21 +47,7 @@ export const SiteSettings: GlobalConfig = {
                 },
               ],
             },
-            {
-              name: 'contact',
-              type: 'group',
-              fields: [
-                {
-                  type: 'row',
-                  fields: [
-                    { name: 'email', type: 'email', required: true },
-                    { name: 'phone', type: 'text', required: true },
-                  ],
-                },
-                { name: 'address', type: 'text', required: true },
-                { name: 'hours', type: 'text', required: true },
-              ],
-            },
+            contactField,
             {
               name: 'socials',
               type: 'array',
