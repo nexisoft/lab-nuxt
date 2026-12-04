@@ -72,6 +72,11 @@ describe('fontStylesheetUrl', () => {
       'https://fonts.bunny.net/css?family=inter:400,500,600,700,800&display=swap',
     )
   })
+  it('loads italics for serif fonts, so emphasis is not a slanted copy of the upright', () => {
+    expect(fontStylesheetUrl({ heading: 'Fraunces', body: 'Inter' })).toBe(
+      'https://fonts.bunny.net/css?family=fraunces:400,500,600,700,400i,500i|inter:400,500,600,700,800&display=swap',
+    )
+  })
   it('ignores fonts that are not approved', () => {
     expect(fontStylesheetUrl({ heading: 'Comic Sans', body: 'Comic Sans' })).toBeNull()
   })
