@@ -2371,7 +2371,126 @@ export interface SiteSetting {
     email: string;
     phone: string;
     address: string;
-    hours: string;
+    /**
+     * One row for each set of days with the same times, e.g. Monday to Friday, 9:00 am to 5:00 pm. Days in no row show as closed. Add a row to open on Saturdays.
+     */
+    openingHours?:
+      | {
+          days: ('mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun')[];
+          opens:
+            | '00:00'
+            | '00:30'
+            | '01:00'
+            | '01:30'
+            | '02:00'
+            | '02:30'
+            | '03:00'
+            | '03:30'
+            | '04:00'
+            | '04:30'
+            | '05:00'
+            | '05:30'
+            | '06:00'
+            | '06:30'
+            | '07:00'
+            | '07:30'
+            | '08:00'
+            | '08:30'
+            | '09:00'
+            | '09:30'
+            | '10:00'
+            | '10:30'
+            | '11:00'
+            | '11:30'
+            | '12:00'
+            | '12:30'
+            | '13:00'
+            | '13:30'
+            | '14:00'
+            | '14:30'
+            | '15:00'
+            | '15:30'
+            | '16:00'
+            | '16:30'
+            | '17:00'
+            | '17:30'
+            | '18:00'
+            | '18:30'
+            | '19:00'
+            | '19:30'
+            | '20:00'
+            | '20:30'
+            | '21:00'
+            | '21:30'
+            | '22:00'
+            | '22:30'
+            | '23:00'
+            | '23:30';
+          closes:
+            | '00:00'
+            | '00:30'
+            | '01:00'
+            | '01:30'
+            | '02:00'
+            | '02:30'
+            | '03:00'
+            | '03:30'
+            | '04:00'
+            | '04:30'
+            | '05:00'
+            | '05:30'
+            | '06:00'
+            | '06:30'
+            | '07:00'
+            | '07:30'
+            | '08:00'
+            | '08:30'
+            | '09:00'
+            | '09:30'
+            | '10:00'
+            | '10:30'
+            | '11:00'
+            | '11:30'
+            | '12:00'
+            | '12:30'
+            | '13:00'
+            | '13:30'
+            | '14:00'
+            | '14:30'
+            | '15:00'
+            | '15:30'
+            | '16:00'
+            | '16:30'
+            | '17:00'
+            | '17:30'
+            | '18:00'
+            | '18:30'
+            | '19:00'
+            | '19:30'
+            | '20:00'
+            | '20:30'
+            | '21:00'
+            | '21:30'
+            | '22:00'
+            | '22:30'
+            | '23:00'
+            | '23:30';
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Replaces the sentence worked out from the opening times, e.g. "By appointment". Leave empty to use the rows above.
+     */
+    hours?: string | null;
+    /**
+     * With the country code, e.g. +254 723 602 705. Leave empty for no WhatsApp links.
+     */
+    whatsapp?: string | null;
+    whatsappButton?: ('phones' | 'all' | 'hidden') | null;
+    /**
+     * Optional. The chat starts with this text, e.g. "Hello, I have a question about…".
+     */
+    whatsappMessage?: string | null;
   };
   socials?:
     | {
@@ -2586,7 +2705,18 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         email?: T;
         phone?: T;
         address?: T;
+        openingHours?:
+          | T
+          | {
+              days?: T;
+              opens?: T;
+              closes?: T;
+              id?: T;
+            };
         hours?: T;
+        whatsapp?: T;
+        whatsappButton?: T;
+        whatsappMessage?: T;
       };
   socials?:
     | T

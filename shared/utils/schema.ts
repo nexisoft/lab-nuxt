@@ -2,18 +2,23 @@
 // schema.org structured data (JSON-LD) so Google understands the business, pages, FAQs and posts.
 // Plain objects built from CMS content; pages print them with useHead. Pure (unit-tested).
 import type { FaqBlock, Image, SiteSettings } from '../types/site'
+import { openingHoursLd } from './hours'
 import { absoluteUrl } from './seo'
 
 type Thing = Record<string, unknown>
 
 const ORG_TYPES = ['Organization', 'LocalBusiness', 'ProfessionalService', 'NGO', 'EducationalOrganization']
+/** schema.org only allows opening hours on a place you can visit. */
+const HAS_HOURS = ['LocalBusiness', 'ProfessionalService']
 
 export function organizationLd(settings: SiteSettings, siteUrl: string, logo?: Image): Thing {
   const base = siteUrl.replace(/\/$/, '')
   const type = settings.seo?.organizationType
   const { contact } = settings
+  const ldType = type && ORG_TYPES.includes(type) ? type : 'Organization'
+  const hours = HAS_HOURS.includes(ldType) ? openingHoursLd(contact?.openingHours) : []
   return {
-    '@type': type && ORG_TYPES.includes(type) ? type : 'Organization',
+    '@type': ldType,
     '@id': `${base}/#organization`,
     name: settings.brand.name,
     url: `${base}/`,
@@ -22,6 +27,7 @@ export function organizationLd(settings: SiteSettings, siteUrl: string, logo?: I
     ...(contact?.email ? { email: contact.email } : {}),
     ...(contact?.phone ? { telephone: contact.phone } : {}),
     ...(contact?.address ? { address: { '@type': 'PostalAddress', streetAddress: contact.address } } : {}),
+    ...(hours.length ? { openingHoursSpecification: hours } : {}),
     ...(settings.socials?.length ? { sameAs: settings.socials.map((s) => s.url).filter(Boolean) } : {}),
   }
 }

@@ -160,12 +160,35 @@ export interface SiteSettings {
   cta: Link
   nav: NavItem[]
   footerLinks: { company: Link[]; resources: Link[]; legal: Link[] }
-  contact: { email: string; phone: string; address: string; hours: string }
+  contact: {
+    email: string
+    phone: string
+    address: string
+    /** Opening times; days in no row show as closed. */
+    openingHours?: OpeningHours[]
+    /** Free text that replaces the hours worked out from `openingHours`, e.g. "By appointment". */
+    hours?: string
+    /** WhatsApp number in international format (+254 …). Turns on WhatsApp links. */
+    whatsapp?: string
+    /** Where the floating WhatsApp button shows. Default: phones. */
+    whatsappButton?: 'phones' | 'all' | 'hidden'
+    /** Text the WhatsApp chat starts with. */
+    whatsappMessage?: string
+  }
   socials: { name: string; url: string }[]
   seo?: SiteSeo
   newsletter?: { requireConfirmation?: boolean; footerSignup?: boolean; heading?: string; text?: string }
   /** Third-party tracking: setting any of these turns on the consent banner. */
   tracking?: { googleAnalyticsId?: string; metaPixelId?: string }
+}
+
+export type Weekday = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun'
+
+/** Days that share the same opening times. Times are 24-hour "HH:MM". */
+export interface OpeningHours {
+  days: Weekday[]
+  opens: string
+  closes: string
 }
 
 // ---------- Forms (built by editors in the CMS) ----------

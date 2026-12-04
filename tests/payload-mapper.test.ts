@@ -61,6 +61,22 @@ describe('Payload → site mapping', () => {
     expect(stripIds(s.footerLinks)).toEqual(siteJson.footerLinks)
   })
 
+  it('maps contact details: opening times kept, empty optional fields left out', () => {
+    const contact = {
+      ...settingsRes.contact,
+      hours: null,
+      openingHours: [{ id: 'a1', days: ['mon', 'tue', 'wed', 'thu', 'fri'], opens: '09:00', closes: '17:00' }],
+      whatsapp: '+254 723 602 705',
+      whatsappButton: 'phones',
+      whatsappMessage: null,
+    }
+    const s = map.toSettings({ ...settingsRes, contact } as Doc)
+    expect(s.contact.openingHours).toEqual([contact.openingHours[0]])
+    expect(s.contact.whatsapp).toBe('+254 723 602 705')
+    expect('hours' in s.contact).toBe(false)
+    expect('whatsappMessage' in s.contact).toBe(false)
+  })
+
   it('maps campaigns with string ids and keeps their theme overrides', () => {
     const campaigns = campaignsRes.docs.map((d) => map.toCampaign(d as Doc))
     const jamhuri = campaigns.find((c) => c.name === 'Jamhuri Day')!

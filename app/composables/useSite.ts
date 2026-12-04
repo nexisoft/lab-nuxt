@@ -1,6 +1,8 @@
 // app/composables/useSite.ts
 // One place every component reads brand, menus, contact details and the live theme from.
 import type { ResolvedSite } from '#shared/types/site'
+import { contactHours } from '#shared/utils/hours'
+import { whatsappUrl } from '#shared/utils/whatsapp'
 
 export function useSite() {
   const config = useRuntimeConfig()
@@ -26,6 +28,10 @@ export function useSite() {
     nav: computed(() => settings.value.nav),
     footerLinks: computed(() => settings.value.footerLinks),
     contact: computed(() => settings.value.contact),
+    /** Opening hours as one sentence ("Monday to Friday, 9 am to 5 pm"), or "" if none are set. */
+    hours: computed(() => contactHours(settings.value.contact)),
+    /** wa.me chat link, or null when no WhatsApp number is set. */
+    whatsapp: computed(() => whatsappUrl(settings.value.contact.whatsapp, settings.value.contact.whatsappMessage)),
     socials: computed(() => settings.value.socials),
     cta: computed(() => settings.value.cta),
   }

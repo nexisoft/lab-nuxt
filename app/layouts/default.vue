@@ -9,6 +9,7 @@
       <slot />
     </main>
     <SiteFooter />
+    <SiteWhatsApp />
     <SiteConsent />
   </div>
 </template>

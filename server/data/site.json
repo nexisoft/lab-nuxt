@@ -85,7 +85,7 @@
     "email": "hello@example.com",
     "phone": "+254 700 000 000",
     "address": "Nyali Business Centre, Mombasa, Kenya",
-    "hours": "Mon – Fri, 8:00 AM – 5:00 PM EAT"
+    "openingHours": [{ "days": ["mon", "tue", "wed", "thu", "fri"], "opens": "08:00", "closes": "17:00" }]
   },
   "socials": [
     {
