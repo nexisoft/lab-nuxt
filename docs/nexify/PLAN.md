@@ -1,8 +1,8 @@
 # Nexify website redesign: plan
 
 The new nexify.co.ke, built on this boilerplate. Status: **approved; N0 and N1 done, concept A
-(Editorial) chosen and reworked: products first, a short home page, menus to separate pages; N2
-next** (4 December 2026). Decisions so far are in section 14.
+(Editorial) chosen and reworked: products first, a short home page, menus to separate pages; N2 in
+progress** (4 December 2026). Decisions so far are in section 14.
 
 - Concepts: open [`docs/nexify/concepts/index.html`](concepts/index.html) in a browser.
 - Design rules for the chosen concept, including the "no AI slop" checklist:
@@ -330,6 +330,22 @@ Rule of thumb: if a second client would want it, it belongs on `demo`.
 
 N2, N3 and N4 can overlap. Launch needs the server work from the main plan (M8.2 and M8.3).
 
+**N2 steps** (each built on `demo`, then merged into `nexify`):
+
+| #     | Step                                                                                                   | Status |
+| ----- | ------------------------------------------------------------------------------------------------------ | ------ |
+| N2.1  | Opening hours as rows of days and times (Saturday is one more row), WhatsApp number and button         | Done   |
+| N2.2  | The seed uploads the logo, favicon and share image, so all content loads into the CMS                  | Done   |
+| N2.3  | Dropdown menus with columns, group headings and one-line descriptions                                  |        |
+| N2.4  | Self-hosted fonts and a web app manifest                                                               |        |
+| N2.5  | Case studies: collection, `/work` with a filter, `/work/<project>`                                     |        |
+| N2.6  | Service page template with schema                                                                      |        |
+| N2.7  | Blog upgrades: categories, authors, reading time, contents list, code highlighting, related posts, RSS |        |
+| N2.8  | Responsive images                                                                                      |        |
+| N2.9  | Quick search (Ctrl/⌘ K)                                                                                |        |
+| N2.10 | Multi-step forms (the project planner)                                                                 |        |
+| N2.11 | Page transitions and lazy-loaded interactive blocks                                                    |        |
+
 ## 12. Source material and privacy
 
 - **This repository is public.** The company profile includes the incorporation certificate, the
@@ -371,7 +387,7 @@ Nothing blocks N2 or N3. Later:
 | 2026-12-04 | Case study format and drafts: [`content/case-studies.md`](content/case-studies.md)                       |
 | 2026-12-04 | Design: concept A (Editorial). Fraunces headings, Inter text, pill buttons                               |
 | 2026-12-04 | WhatsApp: +254 723 602 705                                                                               |
-| 2026-12-04 | Opening hours: Monday to Friday, 9 am to 5 pm                                                            |
+| 2026-12-04 | Opening hours: Monday to Friday, 9 am to 5 pm. Closed on Saturdays; hours are a CMS setting              |
 | 2026-12-04 | All clients are OK to be named and shown. Full name: Dr Nadia Beauty Spa & FeNa Clinic                   |
 | 2026-12-04 | Products first; case studies shorter. Clean layouts, short pages, easy menus                             |
 | 2026-12-04 | A multi-page site. All content is seed data, editable in the CMS. Leader photos updated in the CMS later |
