@@ -10,10 +10,10 @@ export const APPROVED_FONTS: Record<string, { fallback: 'sans' | 'serif'; weight
   Nunito: { fallback: 'sans', weights: '400,600,700,800' },
   'Space Grotesk': { fallback: 'sans', weights: '400,500,600,700' },
   Outfit: { fallback: 'sans', weights: '400,500,600,700' },
-  'Playfair Display': { fallback: 'serif', weights: '500,600,700' },
-  Merriweather: { fallback: 'serif', weights: '400,700' },
-  Lora: { fallback: 'serif', weights: '400,500,600,700' },
-  Fraunces: { fallback: 'serif', weights: '400,600,700' },
+  'Playfair Display': { fallback: 'serif', weights: '500,600,700,500i' },
+  Merriweather: { fallback: 'serif', weights: '400,700,400i' },
+  Lora: { fallback: 'serif', weights: '400,500,600,700,400i' },
+  Fraunces: { fallback: 'serif', weights: '400,500,600,700,400i,500i' },
 }
 
 const SANS = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif'
