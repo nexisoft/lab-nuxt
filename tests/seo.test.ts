@@ -108,7 +108,10 @@ describe('share image', () => {
 })
 
 describe('structured data', () => {
-  const settings = siteJson as SiteSettings
+  const settings = {
+    ...siteJson,
+    socials: [{ name: 'LinkedIn', url: 'https://linkedin.com/company/acme' }],
+  } as SiteSettings
 
   it('describes the business with contact details and social profiles', () => {
     const org = organizationLd({ ...settings, seo: { organizationType: 'LocalBusiness' } }, SITE)
