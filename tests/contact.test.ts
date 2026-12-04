@@ -47,7 +47,8 @@ describe('opening hours in structured data', () => {
     expect(org.openingHoursSpecification).toEqual(openingHoursLd([weekdays]))
   })
   it('leaves them out where schema.org does not allow them', () => {
-    expect(organizationLd(settings, 'https://acme.co.ke').openingHoursSpecification).toBeUndefined()
+    const org = organizationLd({ ...settings, seo: { organizationType: 'Organization' } }, 'https://acme.co.ke')
+    expect(org.openingHoursSpecification).toBeUndefined()
   })
 })
 
