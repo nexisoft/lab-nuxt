@@ -26,3 +26,10 @@ logs
 # Mentor private review & blueprint files
 confirm.txt
 blueprint.json
+
+# Nexify source material. The repo is public: company documents (certificates, KRA PIN),
+# client logos and screenshots go into the CMS media library, never into git.
+docs/nexify/*.pdf
+docs/nexify/projects/
+docs/nexify/clientlogos/
+/WhatsApp Image *.jpeg

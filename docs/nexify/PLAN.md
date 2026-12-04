@@ -1,16 +1,19 @@
 # Nexify website redesign: plan
 
-The new nexify.co.ke, built on this boilerplate. Status: **draft, waiting for approval**.
+The new nexify.co.ke, built on this boilerplate. Status: **draft v2, waiting for approval**.
+v2 (4 December 2026) adds the company profile, the projects, the client logos, a team section and
+a section on interactivity.
 
 ## 1. Goal
 
-A site that makes a visitor think "I want exactly this": clean, fast and memorable, and proof that
-Nexify builds software at a senior level. It must also win on Google and be easy to blog on often.
+A site that makes a visitor think "I want exactly this": clean, fast, interactive and memorable,
+and proof that Nexify builds software at a senior level. It must also win on Google and be easy
+to blog on often.
 
 Success looks like:
 
 - Lighthouse 95+ on mobile for every page type (performance, accessibility, best practices, SEO).
-- Page 1 on Google for our main local searches within 6 months (see section 6).
+- Page 1 on Google for our main local searches within 6 months (see section 8).
 - Enquiries come from the site every month, and we know which page sent them.
 - Publishing a blog post takes an editor 15 minutes, with no developer.
 
@@ -22,29 +25,72 @@ The current site (checked on 4 December 2026) is one long page with anchor links
 - **No proof:** no case studies, testimonials or numbers, and only one client logo.
 - **Placeholders and slips:** the Terms, Privacy and Cookie links go nowhere. That's risky for a company
   that sells data protection. There are typos in the values ("Perfomance", "Apreciation"), and the
-  email is a Gmail address.
+  site shows a Gmail address instead of `info@nexify.co.ke`.
 - **SEO:** no `sitemap.xml` (robots.txt points at `sitemap.php`), and no structured data for a local business.
 
-What stays: the company story, mission, services, team, address and contact details. They get
-rewritten and fixed, not thrown away.
+## 3. What we have to work with
 
-## 3. Positioning and order
+From the company profile (November 2026), the project screenshots and the client logos:
 
-Software first, so the site shows what we build. Then the business services, in this order:
+- **The company:** a business and technology company, incorporated in January 2025, based in Mombasa
+  and serving Kenya and beyond. Mission, vision, goals and the **PEACE** values (Performance, Ethics,
+  Appreciation, Commitment, Enhancement) move over, with the wording tightened and the typos fixed.
+- **Our own products**, the strongest proof of engineering:
+  - **NexiHR** (`hr.nexify.co.ke`): cloud HR and payroll for East African businesses. It handles
+    multiple companies, follows KRA rules, has an employee self-service portal and 10+ modules.
+  - **NexyPOS**: an all-in-one business system for pharmacies, spare parts shops, phone repair
+    stores, agrovets, salons and restaurants. It has a 14-day free trial and is used in 4 countries.
+- **Client systems we built** (become case studies):
+  - **Strobell360** for Strobell Africa Limited: projects, engineering tasks, construction,
+    procurement, the materials-testing lab pipeline from intake to published results, billing,
+    receivables and audit trail logs.
+  - **Container yard management:** gate in and out, container surveys, stock by shipping line
+    (TEUs), yard economics and billing. A perfect fit for Mombasa's port economy.
+  - **Repair shop management:** front desk, repair hub, POS, inventory, technicians and finance.
+- **Clients with logos:** Strobell Africa, Stonefield Network, Last Moran General Agencies,
+  Tileland, Nairobi Homes Nursing Homes, and the Dr Nadia brand.
+- **Leaders:** Catharine Mamba, Director (accounting, tax, IFRS and ISA, financial governance), and
+  Antony Kilonzo, Director (business and IT consulting, infrastructure and security, renewable energy).
+- **Industries served:** clearing and forwarding, transport, distribution, real estate, travel and
+  tourism, non-profit, construction, fashion, hospitality and health.
 
-1. **Software & IT**: custom software, websites and web apps, IT support and managed IT,
-   networks and cybersecurity, IT consulting.
-2. **Accounting & Tax**: bookkeeping, management accounting, tax (KRA, eTIMS).
-3. **Audit & Assurance**.
-4. **More business services**: HR and payroll, company secretarial, data protection (ODPC).
+## 4. Positioning and services
 
-The proof is **case studies** and an **engineering blog** written by us, beside business and tax
-articles for clients.
+Software first, so the site shows what we build. Then the business services, in four groups.
+Every service from the profile stays, plus HR, company secretarial and data protection.
 
-## 4. Look and feel
+1. **Software & Technology**
+   - Custom software and automation: ERP, HR, POS, school, hospital, logistics and hotel systems,
+     API integrations, databases, workflow digitisation. **This leads the site.**
+   - Websites and web apps.
+   - Cloud, networks and managed IT: cloud and hybrid set-ups, LAN/WAN/Wi-Fi, structured cabling,
+     servers and routers, hardware supply, ongoing support.
+   - Cybersecurity: security audits, vulnerability scans, endpoint and identity protection,
+     email security, data loss prevention, 24/7 monitoring.
+   - Communication tools: VoIP, unified communications, video conferencing, contact centres.
+   - Security systems: CCTV, access control and biometrics, electric fencing, alarms.
+   - Solar and renewable energy: panels, inverters and batteries, solar water heating, maintenance.
+2. **Accounting & Tax**
+   - Accounting and reporting: outsourced accounting, bookkeeping automation, management
+     dashboards, performance analysis.
+   - Tax compliance and advisory: PAYE, VAT, corporation tax, WHT, Housing Levy, NSSF and SHIF
+     filings, eTIMS, tax audits and KRA representation, tax planning.
+3. **Audit & Assurance**
+   - Systems audits, internal controls, data backup and controls, forensic audit trails,
+     controls design and process improvement.
+4. **People, Data & Growth**
+   - HR and payroll: recruitment, automated payroll, HR compliance, performance. Links to NexiHR.
+   - Company secretarial.
+   - Data protection: audits, ODPC registration, staff training, data lifecycle compliance.
+   - Business growth: process mapping, efficiency, go-to-market, brand and customer experience.
 
-**Light, clean, with dark mode.** Calm off-white pages, one strong colour, big confident headings,
-plenty of space, and motion that's subtle and purposeful.
+That is about 15 service pages. Each one only goes live when it has real content (what we do,
+how it works, related work, FAQs), because thin pages hurt rankings.
+
+## 5. Look and feel
+
+**Light, clean, with dark mode** (it follows the device setting, with a switch). Calm off-white
+pages, one strong colour, big confident headings, plenty of space, and motion that's purposeful.
 
 **Colours from the logo:**
 
@@ -55,47 +101,121 @@ plenty of space, and motion that's subtle and purposeful.
 | Green button (if wanted)   | `#157A20`  | `#4ADE80` | Slightly darker green: 5.5:1 with white                                      |
 | Page background            | `#FAF9FC`  | `#0F0B1A` | Off-white with a hint of purple / deep purple-black                          |
 
-**Fonts:** one distinctive heading font (Space Grotesk or Outfit) with Inter for body text. Both are
+The profile uses softer versions (a sage green and a lilac). The site uses the logo colours,
+because they are the brand and they pass the contrast checks.
+
+**Logo:** there is no vector file, so we redraw it as a clean SVG and produce:
+
+- the full-colour logo and the logo with the wordmark;
+- a version for dark backgrounds, since the dark purple disappears on black;
+- one-colour versions;
+- the favicon, a simplified mark that stays sharp at 16 px;
+- the phone home-screen icon;
+- the default share image.
+
+**Fonts:** one distinctive heading font (Space Grotesk, Sora or Plus Jakarta Sans, chosen in the
+concepts) with Inter for body text and JetBrains Mono for small code-style labels. All free and
 self-hosted, so no Google request slows the first paint.
 
 **Signature details** (what makes it ours, not a template):
 
-- The **swoosh from the N logo** as a repeating shape: the hero, section edges and the card hover line.
-- **Results as numbers** on every case study ("load time 4.1 s → 0.9 s").
-- **The site itself as a case study**: built in-house, open stack, with its Lighthouse scores shown live.
-- Small "engineering" touches: code-styled labels, a clean architecture diagram on case studies.
+- **The swoosh line:** the curve from the N logo becomes one continuous line that draws itself as
+  you scroll. It links the hero, services, work and contact, and ends under "Start a project".
+- **Live interfaces, not flat screenshots:** product and case study previews are small, real HTML
+  dashboards. Numbers count up, charts draw, and visitors can click between screens.
+- **Results as numbers** on every case study ("lab results published: 31, intake to sign-off tracked").
+- **Duotone photos:** team and site photos get a purple and green treatment, so photos taken in
+  different places look like one set. Hovering shows the full-colour photo.
+- **Engineering touches:** quick search with Ctrl/⌘ K, code-style section labels, and the site's own
+  Lighthouse score shown in the footer.
 
-**References (ideas, not copies):** Awwwards agency Sites of the Day, Tiller (a B2B SaaS agency),
-Goji Labs (clear service split) and Snipp Studio (only the portfolio is in colour). ThemeForest
-templates are paid and their licence forbids copying the design, and our rule is free tools only.
-So we take ideas from them and build our own. The Framo page blocks automated reading:
-**tell me what you liked about it** (layout, motion, colours?) and I'll build that idea in.
+**References (ideas, not copies):** ThemeForest templates such as Framo, Awwwards agency Sites of the
+Day, Tiller (a B2B SaaS agency), Goji Labs (clear service split) and Snipp Studio (only the portfolio
+is in colour). ThemeForest templates are paid and their licence forbids copying the design, so we
+take ideas and build our own.
 
-**First design step:** I make **3 home page concepts** as quick clickable mock-ups. You pick one,
-or mix them, before any real building starts.
+**First design step: 3 home page concepts** as clickable mock-ups with real content. You pick one or
+mix them:
 
-## 5. Pages
+- **A. Editorial:** light, huge type, lots of space, with the swoosh line running through the page.
+  Calm and premium, like an award-winning agency site.
+- **B. Product-led:** a bento grid of services, live product dashboards and soft colour glows.
+  It shows the engineering first.
+- **C. Command centre:** the hero is a search-style prompt, "What do you need?", with suggestions
+  that jump to the right service. Monospace accents and alternating dark sections. The most
+  "engineer" of the three.
 
+## 6. Interactivity
+
+Interactive, but never at the cost of speed. Every piece below must fit the speed budget in section 9.
+
+| Feature                    | What the visitor gets                                                                                                                                                                                            |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "What do you need?" switch | In the hero: Build software · Sort my books and tax · Audit and compliance. It swaps the headline, the featured services and the call to action                                                                  |
+| Live product previews      | Click through NexiHR and NexyPOS screens on the home page and product pages                                                                                                                                      |
+| Work filter                | Filter case studies by industry or service instantly; results counters; screenshot lightbox                                                                                                                      |
+| Free tools                 | **Kenya PAYE / net salary calculator** (PAYE, SHIF, NSSF, Housing Levy), **KRA deadlines calendar** with "add to my calendar", ODPC registration fee check. Rates are kept in the CMS with a "last checked" date |
+| Project planner            | "Start a project" as a short multi-step form: service → scope → budget → timeline → contact, with a progress bar                                                                                                 |
+| Quick search               | Ctrl/⌘ K, or the search button, finds services, work and blog posts                                                                                                                                              |
+| Dark mode switch           | Smooth switch that remembers the visitor's choice, with no flash on load                                                                                                                                         |
+| Scroll moments             | Swoosh line, counters, section reveals and the "how we work" timeline                                                                                                                                            |
+| PEACE values               | Each letter opens its value on hover or tap                                                                                                                                                                      |
+| Contact shortcuts          | WhatsApp and tap-to-call buttons on phones                                                                                                                                                                       |
+| Page transitions           | Smooth fades between pages in browsers that support it                                                                                                                                                           |
+
+**How it stays fast:**
+
+- No animation library by default. We use CSS animations and scroll-driven CSS, with small amounts
+  of code only where needed.
+- Interactive parts load their code only when they scroll into view or are tapped (Nuxt lazy hydration).
+- Everything works without the animations: they switch off for people who ask their device for less
+  motion, and in older browsers the content is simply shown.
+
+The tools are also SEO magnets. People search "PAYE calculator Kenya" every month, and each visit
+is a chance to mention NexiHR and our tax services.
+
+## 7. Pages
+
+```text
+/                          Home
+/services                  All services, in the four groups
+/services/<service>        One page per service (about 15): the main SEO landing pages
+/products                  NexiHR and NexyPOS
+/products/<product>        Product page: features, live preview, link to sign up or book a demo
+/work                      Case studies, filter by industry and service
+/work/<project>            One case study: problem → approach → result, stack, screenshots
+/tools/paye-calculator     Free Kenya PAYE / net salary calculator
+/tools/kra-deadlines       Free KRA deadlines calendar
+/blog                      All posts, filter by category
+/blog/<post>               Post, with author, reading time, contents list, related posts
+/blog/category/<cat>       Category pages (also indexed)
+/about                     Story, mission and vision, PEACE values, leaders and team, industries
+/contact                   Form, WhatsApp, phones, map, hours
+/start-a-project           Project planner
+/privacy /terms /cookies   Real legal pages (templates already in the boilerplate)
 ```
-/                         Home
-/services                 All services
-/services/<service>       One page per service (about 12): the main SEO landing pages
-/work                     Case studies
-/work/<project>           One case study: problem → approach → result, stack, screenshots
-/blog                     All posts, filter by category (Engineering · Business & Tax · News)
-/blog/<post>              Post, with author, reading time, contents list, related posts
-/blog/category/<cat>      Category pages (also indexed)
-/about                    Story, mission, values, team, how we work
-/contact                  Form, WhatsApp, phones, map, hours
-/privacy /terms /cookies  Real legal pages (templates already in the boilerplate)
-```
 
-**Home page, top to bottom:** hero with one clear promise and "Start a project" / "See our work"
-→ client logos → the three main services as large cards, plus the smaller ones → 2–3 featured case
-studies with numbers → how we work (Discover → Design → Build → Support) → testimonials → latest
-blog posts → closing call to action.
+**Home page, top to bottom:**
 
-## 6. SEO (built in from the start)
+1. Hero with the "What do you need?" switch, and "Start a project" / "See our work".
+2. Client logos, in one colour, which turn to full colour on hover.
+3. Services as a bento grid, with Software & Technology the largest tile.
+4. Our products, with live previews.
+5. 2–3 featured case studies with numbers.
+6. Industries we serve.
+7. How we work (Discover → Design → Build → Support), as a scroll timeline.
+8. A small version of the PAYE calculator.
+9. Testimonials.
+10. Our leaders.
+11. Latest blog posts.
+12. A closing call to action with contact shortcuts.
+
+The concepts will show which of these earn their place.
+
+**Team section:** leaders first (photo, role, expertise, LinkedIn), then the wider team. It goes on
+the About page with a short version on the home page. Built with the existing Team block.
+
+## 8. SEO (built in from the start)
 
 Already in the boilerplate: sitemap, robots.txt, canonical links, Open Graph tags, JSON-LD,
 redirects, staging kept out of Google, Lighthouse and link checks in CI.
@@ -104,68 +224,115 @@ Added for Nexify:
 
 - **Local business data:** `ProfessionalService` with the Mombasa address, hours, phones and map
   position. The same name, address and phone everywhere, matching the Google Business Profile.
-- **Structured data per page:** `Service` on service pages, `BlogPosting` with the author on posts,
-  breadcrumbs everywhere, and `Review` only for real reviews.
-- **One main search phrase per page**, for example:
+- **Structured data per page:**
+  - `Service` on service pages;
+  - `SoftwareApplication` on product pages;
+  - `BlogPosting` with the author on posts;
+  - `Person` for the leaders;
+  - breadcrumbs everywhere;
+  - `Review` only for real reviews.
+- **One main search phrase per page.** First guesses, to confirm with free keyword tools
+  (Google Keyword Planner, Google Trends, then Search Console after launch):
 
-  | Page                 | Main search phrase                    |
-  | -------------------- | ------------------------------------- |
-  | Software development | software development company Mombasa  |
-  | Websites & web apps  | web design and development Mombasa    |
-  | Accounting           | accounting services Mombasa           |
-  | Tax                  | tax consultants Mombasa / KRA returns |
-  | Audit & Assurance    | audit firms in Mombasa                |
-  | Data protection      | ODPC registration Kenya               |
+  | Page                | Main search phrase                       |
+  | ------------------- | ---------------------------------------- |
+  | Custom software     | software development company Mombasa     |
+  | Container yard case | container yard management system         |
+  | Websites & web apps | web design and development Mombasa       |
+  | NexiHR              | HR and payroll software Kenya            |
+  | NexyPOS             | POS system Kenya                         |
+  | PAYE calculator     | PAYE calculator Kenya / net salary Kenya |
+  | Accounting          | accounting services Mombasa              |
+  | Tax                 | tax consultants Mombasa / KRA returns    |
+  | Audit & Assurance   | systems audit / internal audit Kenya     |
+  | Data protection     | ODPC registration Kenya                  |
+  | Security systems    | CCTV installation Mombasa                |
+  | Solar               | solar installation Mombasa               |
+  | Cloud, networks, IT | IT support Mombasa / structured cabling  |
 
-  We confirm the final list with a free keyword tool before writing the pages.
-
-- **Blog for search:** about 2 posts a month. Engineering posts show skill, and business posts answer
-  what clients search for: KRA deadlines, eTIMS, ODPC compliance, choosing software.
+- **Blog for search:** about 2 posts a month in four categories: Engineering, Tax & Accounting,
+  Compliance (ODPC, KRA) and Company News. The first posts: an eTIMS guide for small businesses,
+  ODPC registration step by step, this year's PAYE and payroll deduction changes, and "How we built a
+  container yard system".
 - **Launch tasks:** redirect the old `sitemap.php` and any old addresses, verify Google Search
   Console and Bing, submit the sitemap, and update the Google Business Profile (the biggest local lever).
 
-## 7. Speed and mobile
+## 9. Speed and mobile
 
 Targets for every page on a mid-range phone over 4G:
 
 - **Loading:** largest content shown in under 2 s, layout shift under 0.05, input response under 200 ms.
-- **JavaScript budget:** under 100 KB compressed per page. Animations are CSS, and they stop for
-  people who ask their device for less motion.
+- **JavaScript budget:** under 100 KB compressed per page, interactive parts included.
 - **Images:** responsive sizes in WebP/AVIF, lazy below the fold, the hero image loaded first.
 - **Screen widths checked:** 360, 390, 768, 1024 and 1440 px, plus dark mode, before every merge.
+- **Touch first:** every hover effect has a tap equivalent, and tap targets are at least 44 px.
 
-## 8. Branches
+## 10. Branches
 
-- **`nexify`** (this branch): Nexify's theme, its unique components, demo content and its own
-  docs. It is created from `demo`.
-- **`demo`**: anything any client could use is built here first, then merged into `nexify`.
-  That covers case studies, blog upgrades, service page schema, responsive images and self-hosted fonts.
+- **`nexify`** (this branch): Nexify's theme, its unique components (swoosh line, live product
+  previews, PAYE calculator, KRA calendar), content and its own docs. It is created from `demo`.
+- **`demo`**: anything any client could use is built here first, then merged into `nexify`:
+  - case studies;
+  - blog upgrades;
+  - the service page template with schema;
+  - responsive images and self-hosted fonts;
+  - the dark mode switch;
+  - multi-step forms;
+  - quick search;
+  - page transitions;
+  - lazy-loaded interactive blocks.
 - **`main`**: the intern's branch, never touched.
 
 Rule of thumb: if a second client would want it, it belongs on `demo`.
 
-## 9. Milestones
+## 11. Milestones
 
-| #   | Milestone               | What happens                                                                                                                                                                                                                    | Branch        |
-| --- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
-| N0  | Brand setup             | Nexify preset from the logo colours, logo as a crisp SVG, favicon, fonts                                                                                                                                                        | nexify        |
-| N1  | Design concepts         | 3 home page mock-ups → you choose → final design rules (type scale, spacing, components)                                                                                                                                        | nexify        |
-| N2  | Reusable features       | Case studies ("Work"), blog upgrades (categories, authors, reading time, contents list, code highlighting, related posts, RSS, automatic share images), service page template with schema, responsive images, self-hosted fonts | demo → nexify |
-| N3  | Build the Nexify design | Hero and signature components, home, services, work, blog and about pages in the chosen design                                                                                                                                  | nexify        |
-| N4  | Content                 | Services rewritten, 3–6 case studies, about and team, legal pages, the first 4 blog posts, SEO title and description on every page                                                                                              | CMS           |
-| N5  | Quality pass            | Lighthouse, accessibility, every screen size, link check, review on a staging address (kept out of Google)                                                                                                                      | nexify        |
-| N6  | Launch                  | Server setup (M8.2–M8.3), DNS switch, redirects, Search Console, Google Business Profile, a week of monitoring                                                                                                                  | server        |
+| #   | Milestone               | What happens                                                                                                                                                                                                                                                                          | Branch        |
+| --- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| N0  | Brand setup             | SVG logo set (full colour, dark background, one colour, favicon, home-screen icon, share image), Nexify colour preset for light and dark, fonts                                                                                                                                       | nexify        |
+| N1  | Design concepts         | 3 clickable home page concepts with real content → you choose → final design rules (type scale, spacing, components, motion)                                                                                                                                                          | nexify        |
+| N2  | Reusable features       | Case studies, blog upgrades (categories, authors, reading time, contents list, code highlighting, related posts, RSS, automatic share images), service template with schema, responsive images, self-hosted fonts, dark mode switch, multi-step forms, quick search, page transitions | demo → nexify |
+| N3  | Build the Nexify design | Swoosh line, live previews, home, services, products, work, about and team, contact, project planner                                                                                                                                                                                  | nexify        |
+| N4  | Free tools              | PAYE / net salary calculator and KRA deadlines calendar, with rates kept in the CMS and tests against KRA's published examples                                                                                                                                                        | nexify        |
+| N5  | Content                 | Services rewritten from the profile, products, 3–5 case studies, about and team, legal pages, the first 4 blog posts, SEO title and description on every page                                                                                                                         | CMS           |
+| N6  | Quality pass            | Lighthouse, accessibility, every screen size, dark mode, link check, review on a staging address (kept out of Google)                                                                                                                                                                 | nexify        |
+| N7  | Launch                  | Server setup (M8.2–M8.3), DNS switch, redirects, Search Console, Google Business Profile, a week of monitoring                                                                                                                                                                        | server        |
 
-N2 and N3 can overlap. Launch needs the server work from the main plan (M8.2 and M8.3).
+N2, N3 and N4 can overlap. Launch needs the server work from the main plan (M8.2 and M8.3).
 
-## 10. Needed from you
+## 12. Source material and privacy
 
-- [ ] **Case studies:** 3–6 projects. For each: the client (or "a Mombasa logistics firm"), the problem,
-      what we built, the stack, results in numbers, screenshots, and permission to show it.
-- [ ] **Testimonials and logos**, with permission.
-- [ ] **Team photos.** Real ones beat stock. A phone and good daylight are enough to start.
-- [ ] **The company email** on the domain, for the site and the contact form.
-- [ ] **The logo as a vector file** (SVG, AI or PDF), if you have it. If not, I can redraw it as an SVG.
-- [ ] **What you liked about Framo**, or other sites you like.
-- [ ] **Confirm the service list**: keep HR, secretarial and data protection? Show "from KSh …" prices?
+- **This repository is public.** The company profile includes the incorporation certificate, the
+  registry extract and the KRA PIN certificate, so it must never be committed. The same goes for
+  client logos and screenshots: they go into the CMS media library, not into git. These files are
+  listed in `.gitignore`.
+- **Screenshots to retake before publishing:** the container yard chart shows test entries
+  (a "null" shipping line), and the repair shop dashboard shows KES 0 totals. Clean demo data and the
+  same browser size for every shot will make them look like one set. We'll show them in device frames.
+- **Client permission:** get a yes from each client before showing their logo, name or screenshots.
+  A case study can also be anonymous ("a Mombasa container yard").
+
+## 13. Needed from you
+
+Done: the company profile, project screenshots, client logos, the domain email, Framo answered
+(one reference among several), keep HR, secretarial and data protection, and we redraw the logo.
+
+Still needed:
+
+- [ ] **Case study details** for Strobell360, the container yard and the repair shop: the problem,
+      what we built, the stack, results in numbers, and the client's permission. Plus the
+      **client websites** you built that aren't in the folder (their addresses are enough; I'll
+      take the screenshots).
+- [ ] **NexyPOS:** should the site link to its current address, or will it move under nexify.co.ke
+      (for example pos.nexify.co.ke)? Optional: NexiHR and NexyPOS use "Nexi" and "Nexy". One
+      spelling would make them read as one product family.
+- [ ] **Testimonials**, with permission, even 2 or 3 short ones.
+- [ ] **Team:** you (name, title, photo, LinkedIn) and anyone else to include. Confirm the spelling
+      of Catharine's name, because the profile and the company registry differ.
+- [ ] **Audit wording:** confirm which audit services we can advertise. For example, statutory
+      financial audits need a practising certificate. Otherwise we keep to systems and internal audit.
+- [ ] **Office address:** the profile says Ali Chakera Legal Mansion, Nkrumah Road, and the
+      registry has a different building. Which one goes on the site and Google Business Profile?
+- [ ] **The Dr Nadia client:** the full business name, for the logo's alt text.
+- [ ] **Show "from KSh …" prices** on any service? Optional.
 - [ ] **Server details and a staging address** (needed for M8.2).
