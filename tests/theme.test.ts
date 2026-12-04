@@ -3,6 +3,7 @@ import community from '../server/data/presets/community.json'
 import corporate from '../server/data/presets/corporate.json'
 import creative from '../server/data/presets/creative.json'
 import hospitality from '../server/data/presets/hospitality.json'
+import nexify from '../server/data/presets/nexify.json'
 import campaigns from '../server/data/campaigns.json'
 import type { Campaign, Preset } from '../shared/types/site'
 import {
@@ -14,7 +15,7 @@ import {
   APPROVED_FONTS,
 } from '../shared/utils/theme'
 
-const presets = [corporate, creative, hospitality, community] as Preset[]
+const presets = [corporate, creative, hospitality, community, nexify] as Preset[]
 
 describe('contrastRatio', () => {
   it('matches known WCAG values', () => {

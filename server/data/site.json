@@ -1,12 +1,25 @@
 {
   "brand": {
-    "name": "Acme Digital",
-    "tagline": "Building digital products that move the needle.",
-    "description": "We partner with ambitious brands to design, engineer, and scale high-converting web experiences."
+    "name": "Nexify Solutions",
+    "tagline": "Software, accounting and audit for growing businesses.",
+    "description": "Nexify Solutions is a business and technology company in Mombasa: custom software, IT and security, accounting and tax, audit, HR and data protection for businesses in Kenya and beyond.",
+    "logo": {
+      "src": "/brand/nexify-logo.svg",
+      "alt": "Nexify Solutions"
+    },
+    "logoOnDark": {
+      "src": "/brand/nexify-logo-on-dark.svg",
+      "alt": "Nexify Solutions"
+    },
+    "showName": false,
+    "favicon": {
+      "src": "/brand/favicon.svg",
+      "alt": "Nexify"
+    }
   },
-  "preset": "corporate",
+  "preset": "nexify",
   "cta": {
-    "label": "Get Started",
+    "label": "Start a project",
     "to": "/contact"
   },
   "nav": [
@@ -82,25 +95,12 @@
     ]
   },
   "contact": {
-    "email": "hello@example.com",
-    "phone": "+254 700 000 000",
-    "address": "Nyali Business Centre, Mombasa, Kenya",
+    "email": "info@nexify.co.ke",
+    "phone": "+254 723 602 705",
+    "address": "Ali Chakera Legal Mansion, Room G15, Nkrumah Road, Mombasa, Kenya",
     "hours": "Mon – Fri, 8:00 AM – 5:00 PM EAT"
   },
-  "socials": [
-    {
-      "name": "X (Twitter)",
-      "url": "https://x.com/yourhandle"
-    },
-    {
-      "name": "LinkedIn",
-      "url": "https://linkedin.com/company/yourcompany"
-    },
-    {
-      "name": "Instagram",
-      "url": "https://instagram.com/yourhandle"
-    }
-  ],
+  "socials": [],
   "newsletter": {
     "requireConfirmation": true,
     "footerSignup": true,

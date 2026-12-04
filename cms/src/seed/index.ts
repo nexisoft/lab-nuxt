@@ -119,7 +119,7 @@ async function run() {
 
   // Presets
   const presetIds: Record<string, number> = {}
-  for (const key of ['corporate', 'creative', 'hospitality', 'community']) {
+  for (const key of ['corporate', 'creative', 'hospitality', 'community', 'nexify']) {
     const p = readJson<Doc>(`server/data/presets/${key}.json`)
     const doc = await upsert(
       payload,
