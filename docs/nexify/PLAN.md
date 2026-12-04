@@ -1,9 +1,11 @@
 # Nexify website redesign: plan
 
-The new nexify.co.ke, built on this boilerplate. Status: **approved; N0 done, N1 concepts ready
-for review** (4 December 2026). Decisions so far are in section 14.
+The new nexify.co.ke, built on this boilerplate. Status: **approved; N0 and N1 done, concept A
+(Editorial) chosen; N2 next** (4 December 2026). Decisions so far are in section 14.
 
-Concepts: open [`docs/nexify/concepts/index.html`](concepts/index.html) in a browser.
+- Concepts: open [`docs/nexify/concepts/index.html`](concepts/index.html) in a browser.
+- Design rules for the chosen concept, including the "no AI slop" checklist:
+  [`design-rules.md`](design-rules.md).
 
 ## 1. Goal
 
@@ -115,9 +117,8 @@ because they are the brand and they pass the contrast checks.
 - the phone home-screen icon;
 - the default share image.
 
-**Fonts:** one distinctive heading font (Space Grotesk, Sora or Plus Jakarta Sans, chosen in the
-concepts) with Inter for body text and JetBrains Mono for small code-style labels. All free and
-self-hosted, so no Google request slows the first paint.
+**Fonts:** Fraunces for headings (chosen with concept A), Inter for body text and JetBrains Mono
+for small labels. All free and self-hosted from N2, so no Google request slows the first paint.
 
 **Signature details** (what makes it ours, not a template):
 
@@ -136,8 +137,9 @@ Day, Tiller (a B2B SaaS agency), Goji Labs (clear service split) and Snipp Studi
 is in colour). ThemeForest templates are paid and their licence forbids copying the design, so we
 take ideas and build our own.
 
-**First design step: 3 home page concepts** as clickable mock-ups with real content, now in
-[`concepts/`](concepts/index.html). You pick one or mix them:
+**First design step: 3 home page concepts** as clickable mock-ups with real content, in
+[`concepts/`](concepts/index.html). **A was chosen**; its rules are in
+[`design-rules.md`](design-rules.md).
 
 - **A. Editorial:** light, huge type, lots of space, with the swoosh line running through the page.
   Calm and premium, like an award-winning agency site.
@@ -162,7 +164,7 @@ Interactive, but never at the cost of speed. Every piece below must fit the spee
 | Dark mode switch           | Smooth switch that remembers the visitor's choice, with no flash on load                                                                                                                                         |
 | Scroll moments             | Swoosh line, counters, section reveals and the "how we work" timeline                                                                                                                                            |
 | PEACE values               | Each letter opens its value on hover or tap                                                                                                                                                                      |
-| Contact shortcuts          | WhatsApp and tap-to-call buttons on phones                                                                                                                                                                       |
+| Contact shortcuts          | WhatsApp (+254 723 602 705) and tap-to-call buttons on phones                                                                                                                                                    |
 | Page transitions           | Smooth fades between pages in browsers that support it                                                                                                                                                           |
 
 **How it stays fast:**
@@ -197,22 +199,19 @@ is a chance to mention NexiHR and our tax services.
 /privacy /terms /cookies   Real legal pages (templates already in the boilerplate)
 ```
 
-**Home page, top to bottom:**
+**Home page, top to bottom** (as in concept A):
 
-1. Hero with the "What do you need?" switch, and "Start a project" / "See our work".
-2. Client logos, in one colour, which turn to full colour on hover.
-3. Services as a bento grid, with Software & Technology the largest tile.
+1. Hero: the logo draws itself; "Start a project" and "See our work"; the "I need help with" switch.
+2. A sliding strip of client logos in one colour (testimonial quotes later).
+3. Services as four numbered rows, Software & Technology first.
 4. Our products, with live previews.
-5. 2–3 featured case studies with numbers.
-6. Industries we serve.
-7. How we work (Discover → Design → Build → Support), as a scroll timeline.
-8. A small version of the PAYE calculator.
-9. A sliding strip of client logos (testimonial quotes later).
-10. Our leaders.
-11. Latest blog posts.
-12. A closing call to action with contact shortcuts.
-
-The concepts will show which of these earn their place.
+5. Case studies with numbers and a filter.
+6. How a project runs, in four steps.
+7. Industries we serve, as one sentence.
+8. The PAYE calculator.
+9. The PEACE values and our leaders.
+10. Latest blog posts.
+11. A closing call to action with phones, email, WhatsApp and the address.
 
 **Team section:** the two directors for now (photo, role, expertise, LinkedIn), with room for the
 wider team later. It goes on the About page with a short version on the home page. Built with the
@@ -280,6 +279,7 @@ Targets for every page on a mid-range phone over 4G:
   - the service page template with schema;
   - responsive images and self-hosted fonts;
   - a web app manifest, so the site installs on phones with the Nexify icon;
+  - a WhatsApp number in Site settings, with a WhatsApp button on phones;
   - multi-step forms;
   - quick search;
   - page transitions;
@@ -290,16 +290,16 @@ Rule of thumb: if a second client would want it, it belongs on `demo`.
 
 ## 11. Milestones
 
-| #   | Milestone               | What happens                                                                                                                                                                                                                                                                          | Branch        |
-| --- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
-| N0  | Brand setup (done)      | SVG logo set (full colour, dark background, one colour, favicon, home-screen icon, share image), Nexify colour preset for light and dark, fonts                                                                                                                                       | nexify        |
-| N1  | Design concepts (ready) | 3 clickable home page concepts with real content → you choose → final design rules (type scale, spacing, components, motion)                                                                                                                                                          | nexify        |
-| N2  | Reusable features       | Case studies, blog upgrades (categories, authors, reading time, contents list, code highlighting, related posts, RSS, automatic share images), service template with schema, responsive images, self-hosted fonts, web app manifest, multi-step forms, quick search, page transitions | demo → nexify |
-| N3  | Build the Nexify design | Swoosh line, live previews, home, services, products, work, about and team, contact, project planner                                                                                                                                                                                  | nexify        |
-| N4  | Free tools              | PAYE / net salary calculator and KRA deadlines calendar, with rates kept in the CMS and tests against KRA's published examples                                                                                                                                                        | nexify        |
-| N5  | Content                 | Services rewritten from the profile, products, 3–5 case studies, about and team, legal pages, the first 4 blog posts, SEO title and description on every page                                                                                                                         | CMS           |
-| N6  | Quality pass            | Lighthouse, accessibility, every screen size, dark mode, link check, review on a staging address (kept out of Google)                                                                                                                                                                 | nexify        |
-| N7  | Launch                  | Server setup (M8.2–M8.3), DNS switch, redirects, Search Console, Google Business Profile, a week of monitoring                                                                                                                                                                        | server        |
+| #   | Milestone               | What happens                                                                                                                                                                                                                                                                                           | Branch        |
+| --- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------- |
+| N0  | Brand setup (done)      | SVG logo set (full colour, dark background, one colour, favicon, home-screen icon, share image), Nexify colour preset for light and dark, fonts                                                                                                                                                        | nexify        |
+| N1  | Design concepts (done)  | 3 clickable home page concepts with real content → A chosen → [design rules](design-rules.md) (type scale, spacing, components, motion)                                                                                                                                                                | nexify        |
+| N2  | Reusable features       | Case studies, blog upgrades (categories, authors, reading time, contents list, code highlighting, related posts, RSS, automatic share images), service template with schema, responsive images, self-hosted fonts, web app manifest, WhatsApp button, multi-step forms, quick search, page transitions | demo → nexify |
+| N3  | Build the Nexify design | Swoosh line, live previews, home, services, products, work, about and team, contact, project planner                                                                                                                                                                                                   | nexify        |
+| N4  | Free tools              | PAYE / net salary calculator and KRA deadlines calendar, with rates kept in the CMS and tests against KRA's published examples                                                                                                                                                                         | nexify        |
+| N5  | Content                 | Services rewritten from the profile, products, 3–5 case studies, about and team, legal pages, the first 4 blog posts, SEO title and description on every page                                                                                                                                          | CMS           |
+| N6  | Quality pass            | Lighthouse, accessibility, every screen size, dark mode, link check, review on a staging address (kept out of Google)                                                                                                                                                                                  | nexify        |
+| N7  | Launch                  | Server setup (M8.2–M8.3), DNS switch, redirects, Search Console, Google Business Profile, a week of monitoring                                                                                                                                                                                         | server        |
 
 N2, N3 and N4 can overlap. Launch needs the server work from the main plan (M8.2 and M8.3).
 
@@ -317,15 +317,13 @@ N2, N3 and N4 can overlap. Launch needs the server work from the main plan (M8.2
 
 ## 13. Needed from you
 
-- [ ] **Pick a concept** (A, B or C), or tell us what to mix.
 - [ ] **Case study numbers (optional but powerful):** before and after for each system, the stack,
       a client quote, and each client's OK to be named. The checklist is in
       [`content/case-studies.md`](content/case-studies.md). Plus the addresses of client websites
       you built, so we can add them.
 - [ ] **Better leader photos:** the PDF crops are small. Two new photos with the same plain
       background and light will look much better.
-- [ ] **Opening hours, social media links, and which number is on WhatsApp** (the concepts use
-      0723 602 705).
+- [ ] **Opening hours and social media links.**
 - [ ] **The Dr Nadia client:** the full business name, for the logo's alt text.
 - [ ] **Show "from KSh …" prices** on any service? Optional.
 - [ ] **Server details and a staging address** (needed for M8.2).
@@ -344,3 +342,6 @@ N2, N3 and N4 can overlap. Launch needs the server work from the main plan (M8.2
 | 2026-12-04 | NexyPOS links to `www.kinlydin.co.ke/NexyPos/`                                                          |
 | 2026-12-04 | Testimonials: a sliding strip of client logos for now; quotes can be added later                        |
 | 2026-12-04 | Case study format and drafts: [`content/case-studies.md`](content/case-studies.md)                      |
+| 2026-12-04 | Design: concept A (Editorial). Fraunces headings, Inter text, pill buttons                              |
+| 2026-12-04 | WhatsApp: +254 723 602 705                                                                              |
+| 2026-12-04 | No AI slop in copy or design: checklist in [`design-rules.md`](design-rules.md)                         |

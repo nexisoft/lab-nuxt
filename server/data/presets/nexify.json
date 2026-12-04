@@ -1,7 +1,7 @@
 {
   "id": "nexify",
   "name": "Nexify",
-  "description": "Logo purple and green on calm off-white, deep purple-black in dark mode. Nexify Solutions.",
+  "description": "Logo purple and green on calm off-white, deep purple-black in dark mode. Fraunces headings, Inter text.",
   "header": "simple",
   "navbar": {
     "transparent": false,
@@ -37,10 +37,10 @@
       }
     },
     "fonts": {
-      "heading": "Outfit",
+      "heading": "Fraunces",
       "body": "Inter"
     },
-    "radius": "lg",
+    "radius": "full",
     "spacing": "airy",
     "buttonStyle": "solid",
     "motion": "subtle"

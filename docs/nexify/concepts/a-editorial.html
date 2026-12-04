@@ -195,8 +195,9 @@
       }
       .swoosh path {
         fill: none;
-        stroke: url(#sw);
-        stroke-width: 2;
+        stroke: var(--brand);
+        stroke-width: 1.5;
+        opacity: 0.6;
         vector-effect: non-scaling-stroke;
         stroke-dasharray: 1;
         stroke-dashoffset: 1;
@@ -207,37 +208,13 @@
       }
 
       .clients {
-        padding-block: 2.5rem 1rem;
+        padding-block: 2.5rem 3rem;
       }
       .clients p {
         text-align: center;
         color: var(--muted);
         font-size: 0.92rem;
         margin-bottom: 1.75rem;
-      }
-      .stats {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 2rem 1.5rem;
-        padding-block: 3.5rem;
-      }
-      @media (min-width: 900px) {
-        .stats {
-          grid-template-columns: repeat(4, 1fr);
-        }
-        .stats > div + div {
-          border-left: 1px solid var(--line);
-          padding-left: 2rem;
-        }
-      }
-      .stats strong {
-        display: block;
-        font: 500 clamp(2.4rem, 5vw, 3.6rem) / 1 var(--font-head);
-        letter-spacing: -0.03em;
-      }
-      .stats span {
-        color: var(--muted);
-        font-size: 0.95rem;
       }
 
       /* Services: numbered editorial rows */
@@ -326,17 +303,6 @@
         border-color: var(--brand);
         transform: rotate(-45deg);
       }
-      .tag-lead {
-        font: 500 0.7rem/1 var(--font-mono);
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--brand);
-        border: 1px solid currentColor;
-        border-radius: 999px;
-        padding: 0.3rem 0.55rem;
-        margin-left: 0.6rem;
-        vertical-align: middle;
-      }
 
       /* Products */
       .products {
@@ -418,7 +384,7 @@
         left: 0;
         height: 2px;
         width: 0;
-        background: linear-gradient(90deg, var(--brand), var(--accent));
+        background: var(--brand);
         transition: width 1.2s var(--ease) var(--d, 0s);
       }
       .step.in::before {
@@ -610,15 +576,6 @@
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
-    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
-      <defs>
-        <linearGradient id="sw" x1="0" x2="1">
-          <stop offset="0" stop-color="#3E2961" stop-opacity=".15" />
-          <stop offset=".5" stop-color="#3E2961" />
-          <stop offset="1" stop-color="#1B8E26" />
-        </linearGradient>
-      </defs>
-    </svg>
 
     <header class="site-header">
       <div class="container nav">
@@ -718,11 +675,11 @@
         <div class="container">
           <div class="hero-grid">
             <div>
-              <span class="eyebrow"><span class="dot"></span>Nexify Solutions · Mombasa, Kenya</span>
+              <span class="eyebrow">Nexify Solutions · Mombasa, Kenya</span>
               <h1>Software that runs your business. <em>Books that pass the audit.</em></h1>
               <p class="lead">
-                Engineers, accountants and auditors under one roof. We build the systems you run on, keep your accounts
-                and KRA filings in order, and audit the lot, so you can grow with confidence.
+                Engineers, accountants and auditors in one Mombasa firm. We build business systems, keep books and KRA
+                filings up to date, and carry out statutory and systems audits.
               </p>
               <div class="cta-row">
                 <a class="btn btn-primary" href="#contact"
@@ -765,7 +722,7 @@
               <div id="need" aria-live="polite">
                 <div class="need-panel" data-panel="software">
                   <div>
-                    <h3>Custom software that fits how you actually work.</h3>
+                    <h3>Custom software built around how you work.</h3>
                     <p class="muted">
                       POS, HR, logistics and engineering systems, designed around your process and supported after
                       launch.
@@ -785,7 +742,7 @@
                 </div>
                 <div class="need-panel" data-panel="accounts" hidden>
                   <div>
-                    <h3>Books, payroll and KRA filings, handled.</h3>
+                    <h3>Books, payroll and KRA filings, done on time.</h3>
                     <p class="muted">
                       Outsourced accounting, reports you can act on, and PAYE, VAT, SHIF and eTIMS filed on time.
                     </p>
@@ -804,9 +761,10 @@
                 </div>
                 <div class="need-panel" data-panel="audit" hidden>
                   <div>
-                    <h3>Audits that stand up to scrutiny.</h3>
+                    <h3>Statutory and systems audits.</h3>
                     <p class="muted">
-                      Statutory and systems audits, internal controls, and data protection compliance with the ODPC.
+                      Nexify holds the practising certificate. We also review internal controls and data protection
+                      compliance with the ODPC.
                     </p>
                     <ul>
                       <li>Statutory audit</li>
@@ -830,7 +788,7 @@
       <!-- Clients -->
       <section class="clients" aria-label="Clients">
         <div class="container">
-          <p>Trusted by teams in construction, logistics, health and retail</p>
+          <p>Some of the businesses we work with</p>
           <div class="marquee">
             <div class="marquee-track">
               <ul class="marquee-list">
@@ -903,16 +861,6 @@
               </ul>
             </div>
           </div>
-          <div class="stats">
-            <div data-reveal><strong data-count="10" data-suffix="+">10+</strong><span>industries served</span></div>
-            <div data-reveal style="--d: 0.08s">
-              <strong data-count="2">2</strong><span>products of our own, in production</span>
-            </div>
-            <div data-reveal style="--d: 0.16s">
-              <strong data-count="4">4</strong><span>practice areas, one team</span>
-            </div>
-            <div data-reveal style="--d: 0.24s"><strong>2025</strong><span>founded in Mombasa</span></div>
-          </div>
         </div>
       </section>
 
@@ -926,16 +874,16 @@
       <section class="section" id="services">
         <div class="container">
           <div class="section-head" data-reveal>
-            <span class="eyebrow">What we do</span>
-            <h2 class="h2">Four practices. <em>One partner.</em></h2>
+            <span class="eyebrow">Services</span>
+            <h2 class="h2">What we do</h2>
             <p class="lead">
-              Start with the one you need today. When the next need comes, the same team already knows your business.
+              Most clients start with one service and add another later. By then we already know the business.
             </p>
           </div>
           <div class="svc">
             <a class="svc-row" href="#contact" data-reveal>
               <span class="svc-num">01</span>
-              <h3>Software &amp; Technology <span class="tag-lead">Lead</span></h3>
+              <h3>Software &amp; Technology</h3>
               <div>
                 <p class="lead-in">Custom systems, the infrastructure they run on, and the security around them.</p>
                 <ul class="svc-list">
@@ -1016,8 +964,8 @@
       <section class="section" id="products" style="padding-top: 0">
         <div class="container">
           <div class="section-head" data-reveal>
-            <span class="eyebrow">Our own products</span>
-            <h2 class="h2">We don't just build for clients. <em>We run our own.</em></h2>
+            <span class="eyebrow">Products</span>
+            <h2 class="h2">Software we build and sell ourselves</h2>
           </div>
           <div class="products">
             <article class="product" data-reveal>
@@ -1105,8 +1053,8 @@
       <section class="section" id="work">
         <div class="container">
           <div class="section-head" data-reveal>
-            <span class="eyebrow">Selected work</span>
-            <h2 class="h2">Systems that run <em>real operations.</em></h2>
+            <span class="eyebrow">Work</span>
+            <h2 class="h2">Systems we have built for clients</h2>
           </div>
           <div class="filters" data-filter-group="cases" role="group" aria-label="Filter work">
             <button aria-pressed="true" data-filter="all">All</button>
@@ -1118,7 +1066,7 @@
             <article class="case" data-tags="construction" data-reveal>
               <div class="case-media">
                 <div class="frame">
-                  <div class="frame-bar"><i></i><i></i><i></i><span>strobell360 · dashboard</span></div>
+                  <div class="frame-bar"><span>strobell360 · dashboard</span></div>
                   <img
                     src="media/strobell360.webp"
                     alt="Strobell360 dashboard with active projects, lab jobs and the laboratory pipeline"
@@ -1147,7 +1095,7 @@
             <article class="case" data-tags="logistics" data-reveal>
               <div class="case-media">
                 <div class="frame">
-                  <div class="frame-bar"><i></i><i></i><i></i><span>yard · dashboard</span></div>
+                  <div class="frame-bar"><span>yard · dashboard</span></div>
                   <img
                     src="media/container-yard.webp"
                     alt="Container yard dashboard with containers in yard, gate traffic and stock by shipping line"
@@ -1159,7 +1107,7 @@
               </div>
               <div>
                 <div class="work-meta"><span>Container yard, Mombasa</span><span>·</span><span>Logistics</span></div>
-                <h3>Every container, gate move and shilling, tracked.</h3>
+                <h3>Containers, gate moves and storage billing in one system.</h3>
                 <p>
                   Gate in and out, container surveys, stock by shipping line and yard billing in one dashboard, so the
                   yard knows what's on the ground and what it's owed.
@@ -1174,7 +1122,7 @@
             <article class="case" data-tags="retail" data-reveal>
               <div class="case-media">
                 <div class="frame">
-                  <div class="frame-bar"><i></i><i></i><i></i><span>repairs · dashboard</span></div>
+                  <div class="frame-bar"><span>repairs · dashboard</span></div>
                   <img
                     src="media/repair-shop.webp"
                     alt="Repair shop dashboard with active repairs, items ready for pickup and revenue trend"
@@ -1206,29 +1154,29 @@
       <section class="section" style="background: var(--surface)">
         <div class="container">
           <div class="section-head" data-reveal>
-            <span class="eyebrow">How we work</span>
-            <h2 class="h2">Clear steps. <em>No surprises.</em></h2>
+            <span class="eyebrow">Process</span>
+            <h2 class="h2">How a project runs</h2>
           </div>
           <div class="steps">
             <div class="step" data-reveal>
               <b>01</b>
               <h3>Discover</h3>
-              <p>We learn your business, your process and what success looks like, in plain language.</p>
+              <p>We sit with the people who will use the system and write down how the work is done today.</p>
             </div>
             <div class="step" data-reveal style="--d: 0.15s">
               <b>02</b>
               <h3>Design</h3>
-              <p>We map the solution: screens, data, controls and cost, agreed before we start.</p>
+              <p>Screens, data, access rules and cost are agreed in writing before any code is written.</p>
             </div>
             <div class="step" data-reveal style="--d: 0.3s">
               <b>03</b>
               <h3>Build</h3>
-              <p>We deliver in short steps you can see and test, so nothing lands as a surprise.</p>
+              <p>Work arrives in short steps you can log in to and test as it grows.</p>
             </div>
             <div class="step" data-reveal style="--d: 0.45s">
               <b>04</b>
               <h3>Support</h3>
-              <p>Training, maintenance and regular check-ups keep it working as you grow.</p>
+              <p>We train your team, fix problems and keep the system updated after launch.</p>
             </div>
           </div>
         </div>
@@ -1254,8 +1202,8 @@
             <span class="eyebrow">Free tool</span>
             <h2 class="h2" style="margin: 1rem 0">What will you <em>take home?</em></h2>
             <p class="lead">
-              Type a monthly salary to see PAYE, NSSF, SHIF and the Housing Levy, worked out the way KRA does it. The
-              same engine runs payroll in NexiHR.
+              Type a monthly salary to see PAYE, NSSF, SHIF and the Housing Levy, worked out the way KRA does it. NexiHR
+              runs the same calculation for every employee on a payroll.
             </p>
           </div>
           <div class="paye" data-paye data-reveal>
@@ -1291,14 +1239,12 @@
           <div class="section-head" data-reveal>
             <span class="eyebrow">Who we are</span>
             <h2 class="h2">We work by <em>PEACE.</em></h2>
-            <p class="lead">
-              Our values spell the word, because we believe peace is what lets a business grow. Tap a letter.
-            </p>
+            <p class="lead">Our five values spell the word. Tap a letter to read one.</p>
           </div>
           <div class="peace" data-reveal>
             <button type="button" aria-expanded="false">
               <span class="letter">P</span><span class="word">Performance</span
-              ><span class="def">We strive for excellence and deliver measurable results.</span>
+              ><span class="def">Excellent work, with results you can measure.</span>
             </button>
             <button type="button" aria-expanded="false">
               <span class="letter">E</span><span class="word">Ethics</span
@@ -1306,15 +1252,15 @@
             </button>
             <button type="button" aria-expanded="false">
               <span class="letter">A</span><span class="word">Appreciation</span
-              ><span class="def">We value our people, clients and partners. Their voices matter.</span>
+              ><span class="def">We value our people, clients and partners, and we listen to them.</span>
             </button>
             <button type="button" aria-expanded="false">
               <span class="letter">C</span><span class="word">Commitment</span
-              ><span class="def">We keep our promises, goals and responsibilities.</span>
+              ><span class="def">We keep our promises and meet our deadlines.</span>
             </button>
             <button type="button" aria-expanded="false">
               <span class="letter">E</span><span class="word">Enhancement</span
-              ><span class="def">Modern technology and new ideas that create lasting value.</span>
+              ><span class="def">We keep improving, and adopt new tools when they help our clients.</span>
             </button>
           </div>
           <div class="leaders">
@@ -1336,7 +1282,7 @@
                 <h3>Antony Kilonzo</h3>
                 <p class="role">Director · Technology &amp; infrastructure</p>
                 <p>
-                  Business and IT consulting, systems integration and digital transformation, plus security systems and
+                  Business and IT consulting, systems integration, networks and infrastructure, security systems and
                   solar.
                 </p>
               </div>
@@ -1350,7 +1296,7 @@
         <div class="container">
           <div class="section-head" data-reveal>
             <span class="eyebrow">Insights</span>
-            <h2 class="h2">Notes from the <em>engine room.</em></h2>
+            <h2 class="h2">Guides and engineering notes</h2>
           </div>
           <div class="posts">
             <a class="post" href="#insights" data-reveal
@@ -1377,9 +1323,9 @@
       <section class="closing" id="contact">
         <div class="container">
           <span class="eyebrow" data-reveal>Start a project</span>
-          <h2 data-reveal style="margin-top: 1.25rem">Let's build <em>what's next.</em></h2>
+          <h2 data-reveal style="margin-top: 1.25rem">Tell us what <em>you need.</em></h2>
           <p class="lead" data-reveal style="margin-inline: auto">
-            Tell us what you need. We reply within one working day.
+            Email, call or WhatsApp us, or visit the office on Nkrumah Road.
           </p>
           <div class="cta-row" data-reveal>
             <a class="btn btn-primary" href="mailto:info@nexify.co.ke"
