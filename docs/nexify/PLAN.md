@@ -1,7 +1,8 @@
 # Nexify website redesign: plan
 
 The new nexify.co.ke, built on this boilerplate. Status: **approved; N0 and N1 done, concept A
-(Editorial) chosen; N2 next** (4 December 2026). Decisions so far are in section 14.
+(Editorial) chosen and reworked: products first, a short home page, menus to separate pages; N2
+next** (4 December 2026). Decisions so far are in section 14.
 
 - Concepts: open [`docs/nexify/concepts/index.html`](concepts/index.html) in a browser.
 - Design rules for the chosen concept, including the "no AI slop" checklist:
@@ -51,7 +52,7 @@ From the company profile (November 2026), the project screenshots and the client
     (TEUs), yard economics and billing. A perfect fit for Mombasa's port economy.
   - **Repair shop management:** front desk, repair hub, POS, inventory, technicians and finance.
 - **Clients with logos:** Strobell Africa, Stonefield Network, Last Moran General Agencies,
-  Tileland, Nairobi Homes Nursing Homes, and the Dr Nadia brand.
+  Tileland, Nairobi Homes Nursing Homes, and Dr Nadia Beauty Spa & FeNa Clinic.
 - **Leaders:** Catherine Mamba, Director (accounting, tax, IFRS and ISA, financial governance), and
   Antony Kilonzo, Director (business and IT consulting, infrastructure and security, renewable energy).
 - **Industries served:** clearing and forwarding, transport, distribution, real estate, travel and
@@ -59,8 +60,10 @@ From the company profile (November 2026), the project screenshots and the client
 
 ## 4. Positioning and services
 
-Software first, so the site shows what we build. Then the business services, in four groups.
-Every service from the profile stays, plus HR, company secretarial and data protection.
+Software first, so the site shows what we build. **Our products lead:** NexiHR and NexyPOS come
+first on the home page and in the menu. Case studies follow in a shorter form, then the business
+services, in four groups. Every service from the profile stays, plus HR, company secretarial and
+data protection.
 
 1. **Software & Technology**
    - Custom software and automation: ERP, HR, POS, school, hospital, logistics and hotel systems,
@@ -153,19 +156,20 @@ take ideas and build our own.
 
 Interactive, but never at the cost of speed. Every piece below must fit the speed budget in section 9.
 
-| Feature                    | What the visitor gets                                                                                                                                                                                            |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| "What do you need?" switch | In the hero: Build software · Sort my books and tax · Audit and compliance. It swaps the headline, the featured services and the call to action                                                                  |
-| Live product previews      | Click through NexiHR and NexyPOS screens on the home page and product pages                                                                                                                                      |
-| Work filter                | Filter case studies by industry or service instantly; results counters; screenshot lightbox                                                                                                                      |
-| Free tools                 | **Kenya PAYE / net salary calculator** (PAYE, SHIF, NSSF, Housing Levy), **KRA deadlines calendar** with "add to my calendar", ODPC registration fee check. Rates are kept in the CMS with a "last checked" date |
-| Project planner            | "Start a project" as a short multi-step form: service → scope → budget → timeline → contact, with a progress bar                                                                                                 |
-| Quick search               | Ctrl/⌘ K, or the search button, finds services, work and blog posts                                                                                                                                              |
-| Dark mode switch           | Smooth switch that remembers the visitor's choice, with no flash on load                                                                                                                                         |
-| Scroll moments             | Swoosh line, counters, section reveals and the "how we work" timeline                                                                                                                                            |
-| PEACE values               | Each letter opens its value on hover or tap                                                                                                                                                                      |
-| Contact shortcuts          | WhatsApp (+254 723 602 705) and tap-to-call buttons on phones                                                                                                                                                    |
-| Page transitions           | Smooth fades between pages in browsers that support it                                                                                                                                                           |
+| Feature               | What the visitor gets                                                                                                                                                                                            |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Services tabs         | On the home page, the four service groups as tabs: one group at a time, each linking to its service pages                                                                                                        |
+| Live product previews | Click through NexiHR (payroll, payslip, returns) and NexyPOS (by business type) on the home page and product pages                                                                                               |
+| Work filter           | Filter case studies by industry or service instantly; results counters; screenshot lightbox                                                                                                                      |
+| Free tools            | **Kenya PAYE / net salary calculator** (PAYE, SHIF, NSSF, Housing Levy), **KRA deadlines calendar** with "add to my calendar", ODPC registration fee check. Rates are kept in the CMS with a "last checked" date |
+| Project planner       | "Start a project" as a short multi-step form: service → scope → budget → timeline → contact, with a progress bar                                                                                                 |
+| Quick search          | Ctrl/⌘ K, or the search button, finds services, work and blog posts                                                                                                                                              |
+| Dark mode switch      | Smooth switch that remembers the visitor's choice, with no flash on load                                                                                                                                         |
+| Menus                 | Dropdowns for Products, Services and Resources; an accordion on phones                                                                                                                                           |
+| Scroll moments        | Swoosh line, section reveals and the "how a project runs" steps                                                                                                                                                  |
+| PEACE values          | Each letter opens its value on hover or tap                                                                                                                                                                      |
+| Contact shortcuts     | WhatsApp (+254 723 602 705) and tap-to-call buttons on phones                                                                                                                                                    |
+| Page transitions      | Smooth fades between pages in browsers that support it                                                                                                                                                           |
 
 **How it stays fast:**
 
@@ -178,7 +182,28 @@ Interactive, but never at the cost of speed. Every piece below must fit the spee
 The tools are also SEO magnets. People search "PAYE calculator Kenya" every month, and each visit
 is a chance to mention NexiHR and our tax services.
 
-## 7. Pages
+## 7. Pages and navigation
+
+A multi-page site, not one long page. Every item in the menu is its own page with its own address,
+so each can rank on Google. Try the menus in concept A: each link opens a placeholder that lists
+what that page will hold.
+
+**Main menu** (five items and one button):
+
+```text
+Products ▾     NexiHR · NexyPOS · All products
+Services ▾     the four groups, each with its services
+Work
+About
+Resources ▾    Blog · PAYE calculator · KRA deadlines
+[Contact us]
+```
+
+On phones the dropdowns become an accordion, with the phone number and opening hours at the
+bottom. Inner pages show a breadcrumb (Home / Services / Tax compliance), and the footer repeats
+the menu.
+
+**All pages:**
 
 ```text
 /                          Home
@@ -199,23 +224,24 @@ is a chance to mention NexiHR and our tax services.
 /privacy /terms /cookies   Real legal pages (templates already in the boilerplate)
 ```
 
-**Home page, top to bottom** (as in concept A):
+**Home page, top to bottom** (concept A, 7 sections):
 
-1. Hero: the logo draws itself; "Start a project" and "See our work"; the "I need help with" switch.
+1. Hero: the logo draws itself; "See our products" and "Contact us".
 2. A sliding strip of client logos in one colour (testimonial quotes later).
-3. Services as four numbered rows, Software & Technology first.
-4. Our products, with live previews.
-5. Case studies with numbers and a filter.
-6. How a project runs, in four steps.
-7. Industries we serve, as one sentence.
-8. The PAYE calculator.
-9. The PEACE values and our leaders.
-10. Latest blog posts.
-11. A closing call to action with phones, email, WhatsApp and the address.
+3. Our products: NexiHR and NexyPOS, each with a live preview and its main button.
+4. Services: the four groups as tabs.
+5. Three case study cards.
+6. The three latest blog posts.
+7. A closing call to action with phones, email, WhatsApp and opening hours.
+
+**Keep it short:** the home page introduces, and the detail lives one click away. How a project
+runs, the industries, the PEACE values and the leaders move to About; the PAYE calculator gets its
+own page; the work filter is on the Work page. The limits are in
+[`design-rules.md`](design-rules.md).
 
 **Team section:** the two directors for now (photo, role, expertise, LinkedIn), with room for the
-wider team later. It goes on the About page with a short version on the home page. Built with the
-existing Team block.
+wider team later. It goes on the About page. Built with the existing Team block. Better photos
+will be uploaded in the CMS later.
 
 ## 8. SEO (built in from the start)
 
@@ -280,6 +306,7 @@ Targets for every page on a mid-range phone over 4G:
   - responsive images and self-hosted fonts;
   - a web app manifest, so the site installs on phones with the Nexify icon;
   - a WhatsApp number in Site settings, with a WhatsApp button on phones;
+  - menus with dropdown columns, group headings and one-line descriptions;
   - multi-step forms;
   - quick search;
   - page transitions;
@@ -290,16 +317,16 @@ Rule of thumb: if a second client would want it, it belongs on `demo`.
 
 ## 11. Milestones
 
-| #   | Milestone               | What happens                                                                                                                                                                                                                                                                                           | Branch        |
-| --- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------- |
-| N0  | Brand setup (done)      | SVG logo set (full colour, dark background, one colour, favicon, home-screen icon, share image), Nexify colour preset for light and dark, fonts                                                                                                                                                        | nexify        |
-| N1  | Design concepts (done)  | 3 clickable home page concepts with real content → A chosen → [design rules](design-rules.md) (type scale, spacing, components, motion)                                                                                                                                                                | nexify        |
-| N2  | Reusable features       | Case studies, blog upgrades (categories, authors, reading time, contents list, code highlighting, related posts, RSS, automatic share images), service template with schema, responsive images, self-hosted fonts, web app manifest, WhatsApp button, multi-step forms, quick search, page transitions | demo → nexify |
-| N3  | Build the Nexify design | Swoosh line, live previews, home, services, products, work, about and team, contact, project planner                                                                                                                                                                                                   | nexify        |
-| N4  | Free tools              | PAYE / net salary calculator and KRA deadlines calendar, with rates kept in the CMS and tests against KRA's published examples                                                                                                                                                                         | nexify        |
-| N5  | Content                 | Services rewritten from the profile, products, 3–5 case studies, about and team, legal pages, the first 4 blog posts, SEO title and description on every page                                                                                                                                          | CMS           |
-| N6  | Quality pass            | Lighthouse, accessibility, every screen size, dark mode, link check, review on a staging address (kept out of Google)                                                                                                                                                                                  | nexify        |
-| N7  | Launch                  | Server setup (M8.2–M8.3), DNS switch, redirects, Search Console, Google Business Profile, a week of monitoring                                                                                                                                                                                         | server        |
+| #   | Milestone               | What happens                                                                                                                                                                                                                                                                                                                        | Branch        |
+| --- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| N0  | Brand setup (done)      | SVG logo set (full colour, dark background, one colour, favicon, home-screen icon, share image), Nexify colour preset for light and dark, fonts                                                                                                                                                                                     | nexify        |
+| N1  | Design concepts (done)  | 3 clickable home page concepts with real content → A chosen → [design rules](design-rules.md) (type scale, spacing, components, motion)                                                                                                                                                                                             | nexify        |
+| N2  | Reusable features       | Case studies, blog upgrades (categories, authors, reading time, contents list, code highlighting, related posts, RSS, automatic share images), service template with schema, responsive images, self-hosted fonts, web app manifest, WhatsApp button, dropdown menus with columns, multi-step forms, quick search, page transitions | demo → nexify |
+| N3  | Build the Nexify design | Swoosh line, live previews, home, services, products, work, about and team, contact, project planner                                                                                                                                                                                                                                | nexify        |
+| N4  | Free tools              | PAYE / net salary calculator and KRA deadlines calendar, with rates kept in the CMS and tests against KRA's published examples                                                                                                                                                                                                      | nexify        |
+| N5  | Content                 | All content as seed data, loaded into the CMS by `npm run seed` and edited there from then on: services from the profile, products, 3–5 case studies, about and team, legal pages, the first 4 blog posts, SEO title and description on every page                                                                                  | CMS           |
+| N6  | Quality pass            | Lighthouse, accessibility, every screen size, dark mode, link check, review on a staging address (kept out of Google)                                                                                                                                                                                                               | nexify        |
+| N7  | Launch                  | Server setup (M8.2–M8.3), DNS switch, redirects, Search Console, Google Business Profile, a week of monitoring                                                                                                                                                                                                                      | server        |
 
 N2, N3 and N4 can overlap. Launch needs the server work from the main plan (M8.2 and M8.3).
 
@@ -312,36 +339,40 @@ N2, N3 and N4 can overlap. Launch needs the server work from the main plan (M8.2
 - **Screenshots to retake before publishing:** the container yard chart shows test entries
   (a "null" shipping line), and the repair shop dashboard shows KES 0 totals. Clean demo data and the
   same browser size for every shot will make them look like one set. We'll show them in device frames.
-- **Client permission:** get a yes from each client before showing their logo, name or screenshots.
-  A case study can also be anonymous ("a Mombasa container yard").
+- **Client permission:** all clients are OK to be named and shown (4 December 2026). So their logos
+  can go into the repository as seed images. Screenshots go in only once they're retaken with clean
+  demo data, because the current ones can show real customer data.
 
 ## 13. Needed from you
 
-- [ ] **Case study numbers (optional but powerful):** before and after for each system, the stack,
-      a client quote, and each client's OK to be named. The checklist is in
-      [`content/case-studies.md`](content/case-studies.md). Plus the addresses of client websites
-      you built, so we can add them.
-- [ ] **Better leader photos:** the PDF crops are small. Two new photos with the same plain
-      background and light will look much better.
-- [ ] **Opening hours and social media links.**
-- [ ] **The Dr Nadia client:** the full business name, for the logo's alt text.
+Nothing blocks N2 or N3. Later:
+
+- [ ] **Social media links.**
+- [ ] **Case study numbers (optional):** before and after for each system, the stack and a client
+      quote. The checklist is in [`content/case-studies.md`](content/case-studies.md). Plus the
+      addresses of client websites you built.
+- [ ] **Better leader photos,** uploaded in the CMS when ready.
 - [ ] **Show "from KSh …" prices** on any service? Optional.
 - [ ] **Server details and a staging address** (needed for M8.2).
 
 ## 14. Decisions
 
-| Date       | Decision                                                                                                |
-| ---------- | ------------------------------------------------------------------------------------------------------- |
-| 2026-12-04 | Order on the site: Software & Technology, then Accounting & Tax, then Audit, then People, Data & Growth |
-| 2026-12-04 | Proof: case studies and an engineering blog. Look: light and clean, with dark mode                      |
-| 2026-12-04 | Keep HR, company secretarial and data protection                                                        |
-| 2026-12-04 | Redraw the logo as SVG (done in N0). Colours from the logo                                              |
-| 2026-12-04 | Team section: the two directors for now. Spelling: **Catherine** Mamba                                  |
-| 2026-12-04 | Office address from the profile: Ali Chakera Legal Mansion, Room G15, Nkrumah Road, Mombasa             |
-| 2026-12-04 | Advertise statutory audits: Nexify holds the certificate                                                |
-| 2026-12-04 | NexyPOS links to `www.kinlydin.co.ke/NexyPos/`                                                          |
-| 2026-12-04 | Testimonials: a sliding strip of client logos for now; quotes can be added later                        |
-| 2026-12-04 | Case study format and drafts: [`content/case-studies.md`](content/case-studies.md)                      |
-| 2026-12-04 | Design: concept A (Editorial). Fraunces headings, Inter text, pill buttons                              |
-| 2026-12-04 | WhatsApp: +254 723 602 705                                                                              |
-| 2026-12-04 | No AI slop in copy or design: checklist in [`design-rules.md`](design-rules.md)                         |
+| Date       | Decision                                                                                                 |
+| ---------- | -------------------------------------------------------------------------------------------------------- |
+| 2026-12-04 | Order on the site: Software & Technology, then Accounting & Tax, then Audit, then People, Data & Growth  |
+| 2026-12-04 | Proof: case studies and an engineering blog. Look: light and clean, with dark mode                       |
+| 2026-12-04 | Keep HR, company secretarial and data protection                                                         |
+| 2026-12-04 | Redraw the logo as SVG (done in N0). Colours from the logo                                               |
+| 2026-12-04 | Team section: the two directors for now. Spelling: **Catherine** Mamba                                   |
+| 2026-12-04 | Office address from the profile: Ali Chakera Legal Mansion, Room G15, Nkrumah Road, Mombasa              |
+| 2026-12-04 | Advertise statutory audits: Nexify holds the certificate                                                 |
+| 2026-12-04 | NexyPOS links to `www.kinlydin.co.ke/NexyPos/`                                                           |
+| 2026-12-04 | Testimonials: a sliding strip of client logos for now; quotes can be added later                         |
+| 2026-12-04 | Case study format and drafts: [`content/case-studies.md`](content/case-studies.md)                       |
+| 2026-12-04 | Design: concept A (Editorial). Fraunces headings, Inter text, pill buttons                               |
+| 2026-12-04 | WhatsApp: +254 723 602 705                                                                               |
+| 2026-12-04 | Opening hours: Monday to Friday, 9 am to 5 pm                                                            |
+| 2026-12-04 | All clients are OK to be named and shown. Full name: Dr Nadia Beauty Spa & FeNa Clinic                   |
+| 2026-12-04 | Products first; case studies shorter. Clean layouts, short pages, easy menus                             |
+| 2026-12-04 | A multi-page site. All content is seed data, editable in the CMS. Leader photos updated in the CMS later |
+| 2026-12-04 | No AI slop in copy or design: checklist in [`design-rules.md`](design-rules.md)                          |

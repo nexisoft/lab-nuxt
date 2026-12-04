@@ -4,8 +4,7 @@ Chosen on 4 December 2026. These rules turn [concept A](concepts/a-editorial.htm
 site. When the concept and this page disagree, this page wins. The colours and fonts live in the
 `nexify` preset ([`server/data/presets/nexify.json`](../../server/data/presets/nexify.json)).
 
-**The idea in one line:** calm pages, big serif headings, and real work (products, case studies,
-the calculator) doing the selling. Interaction is there to show something, not to decorate.
+**The idea in one line:** calm pages, big serif headings, and real work (our products first, then case studies) doing the selling. Interaction is there to show something, not to decorate.
 
 ## Type
 
@@ -47,29 +46,47 @@ Light and dark values are in the preset. How to use them:
 - Corners: cards 22–28 px, small parts 12 px, buttons and chips fully round (preset radius `full`).
 - Shadows only on hover and on screenshot frames.
 
+## Navigation and length
+
+The site is many short pages, not one long one. A visitor should find anything in two clicks.
+
+- **Menu:** five items and one button: Products ▾, Services ▾, Work, About, Resources ▾ and
+  "Contact us". Dropdowns open on click or tap, and on hover with a mouse. Escape or a click
+  outside closes them.
+- **Phones:** a full-screen menu; the dropdowns become an accordion, with the phone number and
+  opening hours at the bottom.
+- **Inner pages:** a breadcrumb at the top, and one clear next step at the bottom.
+- **Footer:** repeats the menu, with the contact details and opening hours.
+- **Home page:** at most 7 sections. Each section makes one point and ends with one link deeper
+  ("All services", "All work", "All posts").
+- **Text limits:** hero lead up to 30 words, a section lead up to 25, a card up to 20. No list
+  longer than 7 items. Anything longer belongs on an inner page.
+
 ## Components
 
 Each becomes a CMS block or layout part in N3.
 
-| Component       | What it is                                                                                                                                  |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Header          | Sticky; gains a blurred background after 8 px of scroll. Logo swaps for dark mode. Theme switch and "Start a project"                       |
-| Mobile menu     | Full screen, large links, the CTA at the bottom                                                                                             |
-| Buttons         | Primary (purple, pill), ghost (outline), small; text link with an arrow that moves on hover                                                 |
-| Need switch     | "I need help with" tabs under the hero: swaps a heading, a line and four services                                                           |
-| Logo strip      | Client logos in one colour (the text colour), sliding; pauses on hover; stops for reduced motion                                            |
-| Service row     | Number, title, one line, service chips, arrow. The whole row is the link                                                                    |
-| Product card    | Name, one line, a small live dashboard marked "Demo data", three facts, a link out                                                          |
-| Case study row  | Screenshot in a plain frame with the address label, client and industry, title, three facts. Rows alternate sides. Filter by industry above |
-| Process         | Four steps; the line above each draws in turn                                                                                               |
-| Industries      | One sentence, each industry turns purple on hover                                                                                           |
-| PAYE calculator | Salary field and slider, a three-part bar, the breakdown. Rates come from the CMS in N4                                                     |
-| PEACE           | Five letters; hover or tap opens the value. Stacked on phones with the text always shown                                                    |
-| Leader          | Duotone photo (colour on hover), name, role, two lines                                                                                      |
-| Post row        | Category, title, reading time, split by hairlines                                                                                           |
-| Closing         | One big line, two buttons, then phones, email and address in one row                                                                        |
-| WhatsApp button | Phones only, bottom right, +254 723 602 705                                                                                                 |
-| Swoosh line     | A thin purple line that draws once between some sections                                                                                    |
+| Component       | Where                | What it is                                                                                                       |
+| --------------- | -------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Header          | Every page           | Sticky; gains a blurred background after 8 px of scroll. Logo swaps for dark mode. Theme switch and "Contact us" |
+| Dropdown menus  | Every page           | Products (two products with one line each), Services (four columns), Resources (three links with one line each)  |
+| Mobile menu     | Every page           | Full screen, accordion groups, "Contact us", phone and hours                                                     |
+| Buttons         | Everywhere           | Primary (purple, pill), ghost (outline), small; text link with an arrow that moves on hover                      |
+| Logo strip      | Home                 | Client logos in one colour (the text colour), sliding; pauses on hover; stops for reduced motion                 |
+| Product row     | Home, Products       | Name, one or two lines, three facts, the main button, a link to the product page. A live preview beside it       |
+| Live preview    | Home, product pages  | A small HTML dashboard with tabs (NexiHR: payroll, payslip, returns; NexyPOS: by business type). "Demo data"     |
+| Services tabs   | Home                 | The four groups as tabs. One line, then the group's services as links                                            |
+| Work card       | Home, Work           | Screenshot in a plain frame with the address label, client and industry, a one-line title                        |
+| Case study row  | Work, case studies   | The longer form: screenshot, title, three facts, rows alternating sides. Filter by industry on the Work page     |
+| Post row        | Home, Blog           | Category, title, reading time, split by hairlines                                                                |
+| Closing         | Home, inner pages    | One big line, two buttons, then phones, email and opening hours                                                  |
+| Process         | About, service pages | Four steps; the line above each draws in turn                                                                    |
+| Industries      | About                | One sentence; each industry turns purple on hover                                                                |
+| PEACE           | About                | Five letters; hover or tap opens the value. Stacked on phones with the text always shown                         |
+| Leader          | About                | Duotone photo (colour on hover), name, role, two lines                                                           |
+| PAYE calculator | Tools                | Salary field and slider, a three-part bar, the breakdown. Rates come from the CMS in N4                          |
+| WhatsApp button | Every page, phones   | Bottom right, +254 723 602 705                                                                                   |
+| Swoosh line     | A few places         | A thin purple line that draws once between sections                                                              |
 
 ## Motion
 
