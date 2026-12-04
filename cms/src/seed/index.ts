@@ -59,6 +59,40 @@ async function seedMedia(payload: Payload) {
 }
 
 /** Forms (server/data/forms.json) → Payload form builder documents. Returns "contact" → id. */
+const MIME: Record<string, string> = {
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+}
+
+/**
+ * Site settings point at images in public/ ({ src: "/brand/logo.svg" }); the CMS stores uploads.
+ * Uploads each one once, as is (SVG stays SVG), and swaps the path for the media id.
+ */
+async function seedSiteImages(payload: Payload, site: Doc): Promise<Doc> {
+  const upload = async (img: unknown) => {
+    const { src, alt } = (img ?? {}) as { src?: string; alt?: string }
+    const mimetype = MIME[path.extname(src ?? '').toLowerCase()]
+    if (!src?.startsWith('/') || !mimetype) return undefined
+    const name = path.basename(src)
+    const found = await payload.find({ collection: 'media', where: { filename: { equals: name } }, limit: 1 })
+    if (found.docs[0]) return found.docs[0].id
+    const data = readFileSync(path.join(ROOT, 'public', src))
+    const doc = await payload.create({
+      collection: 'media',
+      data: { alt: alt || name },
+      file: { data, mimetype, name, size: data.length },
+    })
+    return doc.id
+  }
+  const brand = { ...(site.brand as Doc) }
+  for (const key of ['logo', 'logoOnDark', 'favicon']) if (brand[key]) brand[key] = await upload(brand[key])
+  const seo = site.seo as Doc | undefined
+  return { ...site, brand, ...(seo ? { seo: { ...seo, shareImage: await upload(seo.shareImage) } } : {}) }
+}
+
 async function seedForms(payload: Payload, businessEmail: string) {
   const ids: Record<string, number> = {}
   for (const f of readJson<Doc[]>('server/data/forms.json')) {
@@ -155,7 +189,7 @@ async function run() {
   }
 
   // Site settings
-  const s = readJson<Doc>('server/data/site.json')
+  const s = await seedSiteImages(payload, readJson<Doc>('server/data/site.json'))
   const forms = await seedForms(payload, s.contact.email)
   await payload.updateGlobal({
     slug: 'site-settings',
