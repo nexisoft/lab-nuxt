@@ -18,6 +18,8 @@ export default defineNuxtPlugin(async () => {
   const css = computed(() => (theme.value ? themeToCss(theme.value) : ''))
   const fontHref = computed(() => (theme.value ? fontStylesheetUrl(theme.value.fonts) : null))
   const favicon = computed(() => site.value?.logo.favicon?.src)
+  // iPhones ignore SVG home-screen icons; without a link they fetch /apple-touch-icon.png themselves.
+  const touchIcon = computed(() => (favicon.value && !/\.svg(?:[?#]|$)/i.test(favicon.value) ? favicon.value : null))
 
   // Set here (not in app.vue) so the error page gets the same "<page> | <brand>" title.
   // Site-wide structured data: the business and the website (pages add their own on top).
@@ -63,12 +65,10 @@ export default defineNuxtPlugin(async () => {
     link: computed(() => [
       ...(fontHref.value ? [{ key: 'theme-fonts', rel: 'stylesheet' as const, href: fontHref.value }] : []),
       // Seasonal or uploaded favicon; without one the browser uses /favicon.ico.
-      // The same icon for "Add to Home Screen" on iPhone and iPad.
-      ...(favicon.value
-        ? [
-            { key: 'favicon', rel: 'icon' as const, href: favicon.value },
-            { key: 'apple-touch-icon', rel: 'apple-touch-icon' as const, href: favicon.value },
-          ]
+      ...(favicon.value ? [{ key: 'favicon', rel: 'icon' as const, href: favicon.value }] : []),
+      // The same icon for "Add to Home Screen" on iPhone and iPad, unless it is an SVG.
+      ...(touchIcon.value
+        ? [{ key: 'apple-touch-icon', rel: 'apple-touch-icon' as const, href: touchIcon.value }]
         : []),
     ]),
   })

@@ -8,10 +8,12 @@ const img = (name: string) => ({ src: `/media/${name}.png`, alt: name })
 const hat: LogoAccessory = { kind: 'santa-hat', corner: 'top-left', size: 'md', tilt: -20, offsetX: 0, offsetY: 0 }
 const pin: LogoAccessory = { ...hat, kind: 'flag-pin', corner: 'bottom-right' }
 
+// The content file is only a base: the fields under test are set here, so client sites can change it freely.
 const settings = {
   ...siteJson,
-  brand: { ...siteJson.brand, logo: img('logo'), logoOnDark: img('logo-dark'), favicon: img('icon') },
+  brand: { ...siteJson.brand, logo: img('logo'), logoOnDark: img('logo-dark'), favicon: img('icon'), showName: true },
 } as SiteSettings
+const noLogo = { ...siteJson, brand: { name: 'Acme', tagline: '', description: '' } } as SiteSettings
 
 const campaign = (over: Partial<Campaign>): Campaign => ({
   id: 'c',
@@ -64,6 +66,6 @@ describe('resolved logo', () => {
   })
 
   it('without an uploaded logo there is no image (the letter mark is used)', () => {
-    expect(resolve([], siteJson as SiteSettings).image).toBeUndefined()
+    expect(resolve([], noLogo).image).toBeUndefined()
   })
 })
