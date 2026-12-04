@@ -25,52 +25,6 @@ const sharedSettings = useState<SiteSettings>('site-settings', () => ({
   announcement_bar: null,
 }))
 
-const { data: settings } = await useAsyncData<SiteSettings>(
-  'site-settings',
-  async () => {
-    try {
-      const res = await $fetch<{ data?: SiteSettings }>(`${directusUrl.value}/items/site_settings`, {
-        query: {
-          fields: 'effect,effect_intensity,theme,accent_color,announcement_bar',
-        },
-      })
-      return (
-        res?.data ?? {
-          effect: 'none',
-          effect_intensity: 'medium',
-          theme: 'default',
-          accent_color: null,
-          announcement_bar: null,
-        }
-      )
-    } catch {
-      return {
-        effect: 'none',
-        effect_intensity: 'medium',
-        theme: 'default',
-        accent_color: null,
-        announcement_bar: null,
-      }
-    }
-  },
-  {
-    server: false,
-    default: () => ({
-      effect: 'none',
-      effect_intensity: 'medium',
-      theme: 'default',
-      accent_color: null,
-      announcement_bar: null,
-    }),
-  }
-)
-
-watchEffect(() => {
-  if (settings.value) {
-    sharedSettings.value = settings.value
-  }
-})
-
 const VALID_EFFECTS = ['snow', 'confetti', 'sparkles', 'rain', 'petals', 'embers'] as const
 type ValidEffect = (typeof VALID_EFFECTS)[number]
 
@@ -124,7 +78,35 @@ const particles = computed(() =>
   })
 )
 
+async function loadSiteSettings() {
+  try {
+    const res = await $fetch<{ data?: SiteSettings | SiteSettings[] }>(
+      `${directusUrl.value}/items/site_settings`,
+      {
+        query: {
+          fields: 'effect,effect_intensity,theme,accent_color,announcement_bar',
+          limit: 1,
+        },
+      }
+    )
+    const record = Array.isArray(res?.data) ? res.data[0] : res?.data
+    if (record) {
+      sharedSettings.value = {
+        effect: record.effect ?? 'none',
+        effect_intensity: record.effect_intensity ?? 'medium',
+        theme: record.theme ?? 'default',
+        accent_color: record.accent_color ?? null,
+        announcement_bar: record.announcement_bar ?? null,
+      }
+    }
+  } catch (err) {
+    console.error('[site-settings] fetch error:', err)
+  }
+}
+
 onMounted(() => {
+  loadSiteSettings()
+
   watchEffect(() => {
     const darkThemes = ['dark', 'midnight', 'festive', 'sunset', 'ocean']
     if (darkThemes.includes(activeTheme.value)) {
