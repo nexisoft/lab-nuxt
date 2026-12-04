@@ -1,8 +1,9 @@
 # Nexify website redesign: plan
 
-The new nexify.co.ke, built on this boilerplate. Status: **draft v2, waiting for approval**.
-v2 (4 December 2026) adds the company profile, the projects, the client logos, a team section and
-a section on interactivity.
+The new nexify.co.ke, built on this boilerplate. Status: **approved; N0 done, N1 concepts ready
+for review** (4 December 2026). Decisions so far are in section 14.
+
+Concepts: open [`docs/nexify/concepts/index.html`](concepts/index.html) in a browser.
 
 ## 1. Goal
 
@@ -38,7 +39,7 @@ From the company profile (November 2026), the project screenshots and the client
 - **Our own products**, the strongest proof of engineering:
   - **NexiHR** (`hr.nexify.co.ke`): cloud HR and payroll for East African businesses. It handles
     multiple companies, follows KRA rules, has an employee self-service portal and 10+ modules.
-  - **NexyPOS**: an all-in-one business system for pharmacies, spare parts shops, phone repair
+  - **NexyPOS** (`www.kinlydin.co.ke/NexyPos/`): an all-in-one business system for pharmacies, spare parts shops, phone repair
     stores, agrovets, salons and restaurants. It has a 14-day free trial and is used in 4 countries.
 - **Client systems we built** (become case studies):
   - **Strobell360** for Strobell Africa Limited: projects, engineering tasks, construction,
@@ -49,7 +50,7 @@ From the company profile (November 2026), the project screenshots and the client
   - **Repair shop management:** front desk, repair hub, POS, inventory, technicians and finance.
 - **Clients with logos:** Strobell Africa, Stonefield Network, Last Moran General Agencies,
   Tileland, Nairobi Homes Nursing Homes, and the Dr Nadia brand.
-- **Leaders:** Catharine Mamba, Director (accounting, tax, IFRS and ISA, financial governance), and
+- **Leaders:** Catherine Mamba, Director (accounting, tax, IFRS and ISA, financial governance), and
   Antony Kilonzo, Director (business and IT consulting, infrastructure and security, renewable energy).
 - **Industries served:** clearing and forwarding, transport, distribution, real estate, travel and
   tourism, non-profit, construction, fashion, hospitality and health.
@@ -76,6 +77,7 @@ Every service from the profile stays, plus HR, company secretarial and data prot
    - Tax compliance and advisory: PAYE, VAT, corporation tax, WHT, Housing Levy, NSSF and SHIF
      filings, eTIMS, tax audits and KRA representation, tax planning.
 3. **Audit & Assurance**
+   - Statutory audits (Nexify holds the practising certificate).
    - Systems audits, internal controls, data backup and controls, forensic audit trails,
      controls design and process improvement.
 4. **People, Data & Growth**
@@ -96,9 +98,9 @@ pages, one strong colour, big confident headings, plenty of space, and motion th
 
 | Role                       | Light mode | Dark mode | Why                                                                          |
 | -------------------------- | ---------- | --------- | ---------------------------------------------------------------------------- |
-| Brand (buttons, links)     | `#3E2961`  | `#A78BFA` | The logo purple: 12.4:1 with white, very readable                            |
-| Accent (highlights, icons) | `#1B8E26`  | `#4ADE80` | The logo green. White text on it is only 4.25:1, so not used for button text |
-| Green button (if wanted)   | `#157A20`  | `#4ADE80` | Slightly darker green: 5.5:1 with white                                      |
+| Brand (buttons, links)     | `#3E2961`  | `#AE8DE2` | The logo purple: 12.4:1 with white, very readable                            |
+| Accent (highlights, icons) | `#1B8E26`  | `#3FBF4C` | The logo green. White text on it is only 4.25:1, so not used for button text |
+| Green button (if wanted)   | `#157A20`  | `#3FBF4C` | Slightly darker green: 5.5:1 with white                                      |
 | Page background            | `#FAF9FC`  | `#0F0B1A` | Off-white with a hint of purple / deep purple-black                          |
 
 The profile uses softer versions (a sage green and a lilac). The site uses the logo colours,
@@ -134,8 +136,8 @@ Day, Tiller (a B2B SaaS agency), Goji Labs (clear service split) and Snipp Studi
 is in colour). ThemeForest templates are paid and their licence forbids copying the design, so we
 take ideas and build our own.
 
-**First design step: 3 home page concepts** as clickable mock-ups with real content. You pick one or
-mix them:
+**First design step: 3 home page concepts** as clickable mock-ups with real content, now in
+[`concepts/`](concepts/index.html). You pick one or mix them:
 
 - **A. Editorial:** light, huge type, lots of space, with the swoosh line running through the page.
   Calm and premium, like an award-winning agency site.
@@ -205,15 +207,16 @@ is a chance to mention NexiHR and our tax services.
 6. Industries we serve.
 7. How we work (Discover → Design → Build → Support), as a scroll timeline.
 8. A small version of the PAYE calculator.
-9. Testimonials.
+9. A sliding strip of client logos (testimonial quotes later).
 10. Our leaders.
 11. Latest blog posts.
 12. A closing call to action with contact shortcuts.
 
 The concepts will show which of these earn their place.
 
-**Team section:** leaders first (photo, role, expertise, LinkedIn), then the wider team. It goes on
-the About page with a short version on the home page. Built with the existing Team block.
+**Team section:** the two directors for now (photo, role, expertise, LinkedIn), with room for the
+wider team later. It goes on the About page with a short version on the home page. Built with the
+existing Team block.
 
 ## 8. SEO (built in from the start)
 
@@ -276,7 +279,7 @@ Targets for every page on a mid-range phone over 4G:
   - blog upgrades;
   - the service page template with schema;
   - responsive images and self-hosted fonts;
-  - the dark mode switch;
+  - a web app manifest, so the site installs on phones with the Nexify icon;
   - multi-step forms;
   - quick search;
   - page transitions;
@@ -289,9 +292,9 @@ Rule of thumb: if a second client would want it, it belongs on `demo`.
 
 | #   | Milestone               | What happens                                                                                                                                                                                                                                                                          | Branch        |
 | --- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
-| N0  | Brand setup             | SVG logo set (full colour, dark background, one colour, favicon, home-screen icon, share image), Nexify colour preset for light and dark, fonts                                                                                                                                       | nexify        |
-| N1  | Design concepts         | 3 clickable home page concepts with real content → you choose → final design rules (type scale, spacing, components, motion)                                                                                                                                                          | nexify        |
-| N2  | Reusable features       | Case studies, blog upgrades (categories, authors, reading time, contents list, code highlighting, related posts, RSS, automatic share images), service template with schema, responsive images, self-hosted fonts, dark mode switch, multi-step forms, quick search, page transitions | demo → nexify |
+| N0  | Brand setup (done)      | SVG logo set (full colour, dark background, one colour, favicon, home-screen icon, share image), Nexify colour preset for light and dark, fonts                                                                                                                                       | nexify        |
+| N1  | Design concepts (ready) | 3 clickable home page concepts with real content → you choose → final design rules (type scale, spacing, components, motion)                                                                                                                                                          | nexify        |
+| N2  | Reusable features       | Case studies, blog upgrades (categories, authors, reading time, contents list, code highlighting, related posts, RSS, automatic share images), service template with schema, responsive images, self-hosted fonts, web app manifest, multi-step forms, quick search, page transitions | demo → nexify |
 | N3  | Build the Nexify design | Swoosh line, live previews, home, services, products, work, about and team, contact, project planner                                                                                                                                                                                  | nexify        |
 | N4  | Free tools              | PAYE / net salary calculator and KRA deadlines calendar, with rates kept in the CMS and tests against KRA's published examples                                                                                                                                                        | nexify        |
 | N5  | Content                 | Services rewritten from the profile, products, 3–5 case studies, about and team, legal pages, the first 4 blog posts, SEO title and description on every page                                                                                                                         | CMS           |
@@ -304,8 +307,8 @@ N2, N3 and N4 can overlap. Launch needs the server work from the main plan (M8.2
 
 - **This repository is public.** The company profile includes the incorporation certificate, the
   registry extract and the KRA PIN certificate, so it must never be committed. The same goes for
-  client logos and screenshots: they go into the CMS media library, not into git. These files are
-  listed in `.gitignore`.
+  client logos and screenshots: they go into the CMS media library, not into git. These files, and
+  the image copies the concepts use (`concepts/media/`), are listed in `.gitignore`.
 - **Screenshots to retake before publishing:** the container yard chart shows test entries
   (a "null" shipping line), and the repair shop dashboard shows KES 0 totals. Clean demo data and the
   same browser size for every shot will make them look like one set. We'll show them in device frames.
@@ -314,25 +317,30 @@ N2, N3 and N4 can overlap. Launch needs the server work from the main plan (M8.2
 
 ## 13. Needed from you
 
-Done: the company profile, project screenshots, client logos, the domain email, Framo answered
-(one reference among several), keep HR, secretarial and data protection, and we redraw the logo.
-
-Still needed:
-
-- [ ] **Case study details** for Strobell360, the container yard and the repair shop: the problem,
-      what we built, the stack, results in numbers, and the client's permission. Plus the
-      **client websites** you built that aren't in the folder (their addresses are enough; I'll
-      take the screenshots).
-- [ ] **NexyPOS:** should the site link to its current address, or will it move under nexify.co.ke
-      (for example pos.nexify.co.ke)? Optional: NexiHR and NexyPOS use "Nexi" and "Nexy". One
-      spelling would make them read as one product family.
-- [ ] **Testimonials**, with permission, even 2 or 3 short ones.
-- [ ] **Team:** you (name, title, photo, LinkedIn) and anyone else to include. Confirm the spelling
-      of Catharine's name, because the profile and the company registry differ.
-- [ ] **Audit wording:** confirm which audit services we can advertise. For example, statutory
-      financial audits need a practising certificate. Otherwise we keep to systems and internal audit.
-- [ ] **Office address:** the profile says Ali Chakera Legal Mansion, Nkrumah Road, and the
-      registry has a different building. Which one goes on the site and Google Business Profile?
+- [ ] **Pick a concept** (A, B or C), or tell us what to mix.
+- [ ] **Case study numbers (optional but powerful):** before and after for each system, the stack,
+      a client quote, and each client's OK to be named. The checklist is in
+      [`content/case-studies.md`](content/case-studies.md). Plus the addresses of client websites
+      you built, so we can add them.
+- [ ] **Better leader photos:** the PDF crops are small. Two new photos with the same plain
+      background and light will look much better.
+- [ ] **Opening hours, social media links, and which number is on WhatsApp** (the concepts use
+      0723 602 705).
 - [ ] **The Dr Nadia client:** the full business name, for the logo's alt text.
 - [ ] **Show "from KSh …" prices** on any service? Optional.
 - [ ] **Server details and a staging address** (needed for M8.2).
+
+## 14. Decisions
+
+| Date       | Decision                                                                                                |
+| ---------- | ------------------------------------------------------------------------------------------------------- |
+| 2026-12-04 | Order on the site: Software & Technology, then Accounting & Tax, then Audit, then People, Data & Growth |
+| 2026-12-04 | Proof: case studies and an engineering blog. Look: light and clean, with dark mode                      |
+| 2026-12-04 | Keep HR, company secretarial and data protection                                                        |
+| 2026-12-04 | Redraw the logo as SVG (done in N0). Colours from the logo                                              |
+| 2026-12-04 | Team section: the two directors for now. Spelling: **Catherine** Mamba                                  |
+| 2026-12-04 | Office address from the profile: Ali Chakera Legal Mansion, Room G15, Nkrumah Road, Mombasa             |
+| 2026-12-04 | Advertise statutory audits: Nexify holds the certificate                                                |
+| 2026-12-04 | NexyPOS links to `www.kinlydin.co.ke/NexyPos/`                                                          |
+| 2026-12-04 | Testimonials: a sliding strip of client logos for now; quotes can be added later                        |
+| 2026-12-04 | Case study format and drafts: [`content/case-studies.md`](content/case-studies.md)                      |

@@ -1,0 +1,1493 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Concept A · Editorial · Nexify Solutions</title>
+    <meta name="robots" content="noindex" />
+    <script>
+      ;(() => {
+        const t = localStorage.getItem('theme')
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches))
+          document.documentElement.classList.add('dark')
+      })()
+    </script>
+    <link rel="icon" href="../../../public/brand/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.bunny.net" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.bunny.net/css?family=fraunces:400,500,600,400i,500i|inter:400,500,600,700|jetbrains-mono:500&display=swap"
+    />
+    <link rel="stylesheet" href="shared.css" />
+    <style>
+      :root {
+        --font-head: 'Fraunces', ui-serif, Georgia, serif;
+      }
+      h1,
+      h2,
+      h3 {
+        font-weight: 500;
+        letter-spacing: -0.025em;
+      }
+      em {
+        font-style: italic;
+        color: var(--brand);
+      }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        padding-block: clamp(3rem, 8vw, 7rem) clamp(3rem, 6vw, 5rem);
+        overflow: clip;
+      }
+      .hero-grid {
+        display: grid;
+        gap: 2.5rem;
+        align-items: center;
+      }
+      @media (min-width: 1000px) {
+        .hero-grid {
+          grid-template-columns: 1.35fr 0.65fr;
+        }
+      }
+      .hero h1 {
+        font-size: clamp(2.75rem, 7.4vw, 6.6rem);
+        line-height: 0.98;
+        margin: 1.4rem 0 1.6rem;
+      }
+      .hero h1 em {
+        display: inline;
+        background: linear-gradient(transparent 82%, var(--accent-soft) 82%);
+      }
+      .hero .lead {
+        margin-bottom: 2.2rem;
+      }
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+      .mark-draw {
+        width: min(100%, 420px);
+        margin-inline: auto;
+        order: -1;
+      }
+      @media (min-width: 1000px) {
+        .mark-draw {
+          order: 0;
+        }
+      }
+      @media (max-width: 999px) {
+        .mark-draw {
+          width: 150px;
+          margin: 0;
+        }
+      }
+      .mark-draw path {
+        fill: transparent;
+        stroke-width: 2.5;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation:
+          draw 2.4s var(--ease) 0.2s forwards,
+          fill 1.2s ease 2s forwards;
+      }
+      .mark-draw .p {
+        stroke: var(--brand);
+        --f: var(--brand);
+      }
+      .mark-draw .g {
+        stroke: var(--accent);
+        --f: var(--accent);
+        animation-delay: 0.6s, 2.3s;
+      }
+      @keyframes draw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      @keyframes fill {
+        to {
+          fill: var(--f);
+          stroke-width: 0;
+        }
+      }
+
+      /* "I need help with" switch */
+      .need {
+        margin-top: clamp(3rem, 6vw, 4.5rem);
+        border-top: 1px solid var(--line);
+        padding-top: 1.75rem;
+        display: grid;
+        gap: 1.5rem;
+      }
+      @media (min-width: 900px) {
+        .need {
+          grid-template-columns: auto 1fr;
+          align-items: start;
+          gap: 3rem;
+        }
+      }
+      .need-label {
+        font: 500 0.78rem/1 var(--font-mono);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        padding-top: 0.9rem;
+      }
+      .need-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1.25rem;
+      }
+      .need-tabs button {
+        min-height: 44px;
+        padding: 0 1.1rem;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+        font: 500 0.95rem/1 var(--font-body);
+        cursor: pointer;
+        transition: all 0.25s;
+      }
+      .need-tabs button[aria-selected='true'] {
+        background: var(--brand);
+        border-color: var(--brand);
+        color: var(--brand-fg);
+      }
+      .need-panel {
+        display: grid;
+        gap: 1rem;
+      }
+      @media (min-width: 700px) {
+        .need-panel {
+          grid-template-columns: 1fr auto;
+          align-items: end;
+          gap: 2rem;
+        }
+      }
+      .need-panel h3 {
+        font-size: clamp(1.4rem, 2.6vw, 2rem);
+        margin-bottom: 0.5rem;
+      }
+      .need-panel ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 1.2rem;
+        list-style: none;
+        padding: 0;
+        margin: 0.8rem 0 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .need-panel li::before {
+        content: '→ ';
+        color: var(--accent);
+      }
+
+      /* Swoosh divider that draws itself */
+      .swoosh {
+        width: 100%;
+        height: clamp(40px, 6vw, 80px);
+        overflow: visible;
+      }
+      .swoosh path {
+        fill: none;
+        stroke: url(#sw);
+        stroke-width: 2;
+        vector-effect: non-scaling-stroke;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        transition: stroke-dashoffset 2s var(--ease);
+      }
+      .swoosh.in path {
+        stroke-dashoffset: 0;
+      }
+
+      .clients {
+        padding-block: 2.5rem 1rem;
+      }
+      .clients p {
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.92rem;
+        margin-bottom: 1.75rem;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem 1.5rem;
+        padding-block: 3.5rem;
+      }
+      @media (min-width: 900px) {
+        .stats {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        .stats > div + div {
+          border-left: 1px solid var(--line);
+          padding-left: 2rem;
+        }
+      }
+      .stats strong {
+        display: block;
+        font: 500 clamp(2.4rem, 5vw, 3.6rem) / 1 var(--font-head);
+        letter-spacing: -0.03em;
+      }
+      .stats span {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      /* Services: numbered editorial rows */
+      .svc {
+        border-top: 1px solid var(--line);
+      }
+      .svc-row {
+        display: grid;
+        gap: 0.75rem 2rem;
+        padding: clamp(1.6rem, 3vw, 2.4rem) 0;
+        border-bottom: 1px solid var(--line);
+        position: relative;
+        text-decoration: none;
+        color: inherit;
+        transition: padding 0.4s var(--ease);
+      }
+      @media (min-width: 900px) {
+        .svc-row {
+          grid-template-columns: 90px 1.1fr 1.4fr 40px;
+          align-items: start;
+        }
+      }
+      .svc-row::before {
+        content: '';
+        position: absolute;
+        inset: 0 -1.5rem;
+        background: var(--surface);
+        border-radius: 18px;
+        opacity: 0;
+        transform: scale(0.98);
+        transition: all 0.4s var(--ease);
+        z-index: -1;
+      }
+      .svc-row:hover::before {
+        opacity: 1;
+        transform: none;
+      }
+      .svc-num {
+        font: 500 0.9rem/1 var(--font-mono);
+        color: var(--accent);
+        padding-top: 0.6rem;
+      }
+      .svc-row h3 {
+        font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+      }
+      .svc-row .lead-in {
+        color: var(--muted);
+        margin-bottom: 0.9rem;
+      }
+      .svc-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .svc-list li {
+        font-size: 0.86rem;
+        padding: 0.35rem 0.75rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--card);
+      }
+      .svc-arrow {
+        display: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        place-items: center;
+        transition: all 0.35s var(--ease);
+      }
+      @media (min-width: 900px) {
+        .svc-arrow {
+          display: grid;
+        }
+      }
+      .svc-arrow svg {
+        width: 18px;
+        height: 18px;
+      }
+      .svc-row:hover .svc-arrow {
+        background: var(--brand);
+        color: var(--brand-fg);
+        border-color: var(--brand);
+        transform: rotate(-45deg);
+      }
+      .tag-lead {
+        font: 500 0.7rem/1 var(--font-mono);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--brand);
+        border: 1px solid currentColor;
+        border-radius: 999px;
+        padding: 0.3rem 0.55rem;
+        margin-left: 0.6rem;
+        vertical-align: middle;
+      }
+
+      /* Products */
+      .products {
+        display: grid;
+        gap: 1.5rem;
+      }
+      @media (min-width: 960px) {
+        .products {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .product {
+        display: grid;
+        gap: 1.5rem;
+        padding: clamp(1.5rem, 3vw, 2.25rem);
+        border-radius: 28px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        align-content: start;
+      }
+      .product h3 {
+        font-size: clamp(1.8rem, 3vw, 2.4rem);
+      }
+      .product .facts li {
+        background: var(--card);
+      }
+
+      /* Work: big alternating rows */
+      .case {
+        display: grid;
+        gap: 1.75rem;
+        align-items: center;
+        padding-block: clamp(2rem, 4vw, 3rem);
+      }
+      @media (min-width: 960px) {
+        .case {
+          grid-template-columns: 1.25fr 1fr;
+          gap: 4rem;
+        }
+        .case:nth-child(even) .case-media {
+          order: 2;
+        }
+      }
+      .case h3 {
+        font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+        margin: 0.9rem 0 1rem;
+      }
+      .case p {
+        color: var(--muted);
+        margin-bottom: 1.25rem;
+      }
+      .case-media .frame {
+        transition: transform 0.6s var(--ease);
+      }
+      .case:hover .case-media .frame {
+        transform: translateY(-6px) rotate(-0.4deg);
+      }
+
+      /* Process */
+      .steps {
+        display: grid;
+        gap: 1.5rem;
+        counter-reset: s;
+      }
+      @media (min-width: 800px) {
+        .steps {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+      .step {
+        padding-top: 1.5rem;
+        border-top: 2px solid var(--line);
+        position: relative;
+      }
+      .step::before {
+        content: '';
+        position: absolute;
+        top: -2px;
+        left: 0;
+        height: 2px;
+        width: 0;
+        background: linear-gradient(90deg, var(--brand), var(--accent));
+        transition: width 1.2s var(--ease) var(--d, 0s);
+      }
+      .step.in::before {
+        width: 100%;
+      }
+      .step b {
+        font: 500 0.78rem/1 var(--font-mono);
+        color: var(--accent);
+      }
+      .step h3 {
+        font-size: 1.6rem;
+        margin: 0.7rem 0 0.5rem;
+      }
+      .step p {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      /* Industries as a sentence */
+      .industries {
+        font: 400 clamp(1.6rem, 3.6vw, 3rem) / 1.3 var(--font-head);
+        letter-spacing: -0.02em;
+        max-width: 40ch;
+      }
+      .industries span {
+        color: var(--muted);
+        transition: color 0.3s;
+        cursor: default;
+      }
+      .industries span:hover {
+        color: var(--brand);
+        font-style: italic;
+      }
+
+      /* Tools */
+      .tool-grid {
+        display: grid;
+        gap: 2.5rem;
+        align-items: center;
+      }
+      @media (min-width: 960px) {
+        .tool-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 4rem;
+        }
+      }
+
+      /* PEACE values */
+      .peace {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        overflow: hidden;
+        margin-bottom: 3rem;
+      }
+      .peace button {
+        all: unset;
+        cursor: pointer;
+        padding: clamp(1rem, 2.5vw, 1.75rem);
+        border-right: 1px solid var(--line);
+        display: grid;
+        gap: 0.6rem;
+        align-content: start;
+        min-height: 220px;
+        transition: background 0.35s;
+      }
+      .peace button:last-child {
+        border-right: 0;
+      }
+      .peace button:focus-visible {
+        outline: 2.5px solid var(--brand);
+        outline-offset: -4px;
+      }
+      .peace .letter {
+        font: 500 clamp(2.4rem, 7vw, 5.5rem) / 1 var(--font-head);
+        color: var(--brand);
+        transition: transform 0.4s var(--ease);
+      }
+      .peace .word {
+        font-weight: 600;
+        font-size: clamp(0.78rem, 1.6vw, 1rem);
+      }
+      .peace .def {
+        color: var(--muted);
+        font-size: 0.9rem;
+        opacity: 0;
+        transform: translateY(6px);
+        transition: all 0.35s var(--ease);
+      }
+      .peace button:hover,
+      .peace button[aria-expanded='true'] {
+        background: var(--surface);
+      }
+      .peace button:hover .def,
+      .peace button[aria-expanded='true'] .def {
+        opacity: 1;
+        transform: none;
+      }
+      .peace button:hover .letter,
+      .peace button[aria-expanded='true'] .letter {
+        transform: translateY(-4px);
+      }
+      @media (max-width: 699px) {
+        .peace {
+          grid-template-columns: 1fr;
+        }
+        .peace button {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+          min-height: 0;
+          grid-template-columns: 56px 1fr;
+          align-items: center;
+        }
+        .peace button:last-child {
+          border-bottom: 0;
+        }
+        .peace .def {
+          grid-column: 2;
+          opacity: 1;
+          transform: none;
+        }
+        .peace .letter {
+          grid-row: span 2;
+        }
+      }
+
+      /* Insights */
+      .posts {
+        border-top: 1px solid var(--line);
+      }
+      .post {
+        display: grid;
+        gap: 0.6rem 2rem;
+        padding: 1.75rem 0;
+        border-bottom: 1px solid var(--line);
+        text-decoration: none;
+      }
+      @media (min-width: 800px) {
+        .post {
+          grid-template-columns: 200px 1fr auto;
+          align-items: baseline;
+        }
+      }
+      .post h3 {
+        font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+        transition: color 0.3s;
+      }
+      .post:hover h3 {
+        color: var(--brand);
+      }
+      .post small {
+        font: 500 0.75rem/1 var(--font-mono);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--accent);
+      }
+
+      /* Closing call to action */
+      .closing {
+        text-align: center;
+        padding-block: clamp(5rem, 11vw, 9rem);
+      }
+      .closing h2 {
+        font-size: clamp(2.8rem, 8vw, 6.5rem);
+        line-height: 1;
+        margin-bottom: 1.5rem;
+      }
+      .closing .cta-row {
+        justify-content: center;
+        margin-top: 2rem;
+      }
+      .contact-line {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem 1.5rem;
+        margin-top: 2.5rem;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .contact-line a {
+        text-decoration: none;
+      }
+      .contact-line a:hover {
+        color: var(--brand);
+      }
+    </style>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="sw" x1="0" x2="1">
+          <stop offset="0" stop-color="#3E2961" stop-opacity=".15" />
+          <stop offset=".5" stop-color="#3E2961" />
+          <stop offset="1" stop-color="#1B8E26" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand-logo" href="#top" aria-label="Nexify Solutions, home">
+          <img
+            class="logo-light"
+            src="../../../public/brand/nexify-logo.svg"
+            alt="Nexify Solutions"
+            width="132"
+            height="40"
+          />
+          <img
+            class="logo-dark"
+            src="../../../public/brand/nexify-logo-on-dark.svg"
+            alt="Nexify Solutions"
+            width="132"
+            height="40"
+          />
+        </a>
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#insights">Insights</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch between light and dark mode">
+            <svg
+              class="theme-moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+            </svg>
+            <svg
+              class="theme-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+              />
+            </svg>
+          </button>
+          <a class="btn btn-primary btn-sm nav-cta" href="#contact">Start a project</a>
+          <button
+            class="icon-btn menu-btn"
+            type="button"
+            data-menu-toggle
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Menu"
+          >
+            <svg
+              class="open"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M4 7h16M4 12h16M4 17h10" />
+            </svg>
+            <svg
+              class="close"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+      <a href="#services">Services</a><a href="#products">Products</a><a href="#work">Work</a><a href="#tools">Tools</a
+      ><a href="#about">About</a><a href="#insights">Insights</a>
+      <a class="btn btn-primary" href="#contact">Start a project</a>
+    </nav>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <span class="eyebrow"><span class="dot"></span>Nexify Solutions · Mombasa, Kenya</span>
+              <h1>Software that runs your business. <em>Books that pass the audit.</em></h1>
+              <p class="lead">
+                Engineers, accountants and auditors under one roof. We build the systems you run on, keep your accounts
+                and KRA filings in order, and audit the lot, so you can grow with confidence.
+              </p>
+              <div class="cta-row">
+                <a class="btn btn-primary" href="#contact"
+                  >Start a project
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                ></a>
+                <a class="btn btn-ghost" href="#work">See our work</a>
+              </div>
+            </div>
+            <svg class="mark-draw" viewBox="0 0 679.4 623" role="img" aria-label="The Nexify N">
+              <path
+                class="p"
+                pathLength="1"
+                d="M76.58 479.9C74.98 475.5 71.98 471.1 69.68 466.8C66.28 460.5 62.98 454.1 59.78 447.7C49.58 427 40.58 405.6 33.28 383.7C8.18 308.4 -0.32 212.1 44.28 142.3C58.28 120.4 76.88 102.8 100.38 91.8C149.88 68.7 205.28 85.4 248.38 114.3C286.58 140 319.18 175.4 346.08 212.5C352.38 221.2 358.58 230 364.38 238.9C368.08 244.6 372.58 253.2 376.98 257.7L462.78 90.3C457.58 83.8 447.28 76.7 440.48 71.5C411.28 49.1 378.88 30.1 344.18 17.7C220.38 -26.7 95.28 22.3 33.38 138.3C15.48 171.8 3.88 210.8 1.08 248.7C0.98 250.8 0.38 252.7 0.18 254.6C-0.22 260.4 0.18 266.8 0.18 272.6C0.18 279 -0.22 285.8 0.18 292.1C0.28 294 0.98 296 1.08 298C3.38 329.5 11.48 360.1 22.98 389.4C32.78 414.3 46.08 437.8 61.18 459.9C65.28 465.9 71.28 475.4 76.58 479.9Z M401.78 290.3L547.78 457.5L544.58 0L401.78 290.3Z"
+              />
+              <path
+                class="g"
+                pathLength="1"
+                d="M171.58 157.1L169.68 623L247.58 443.8C252.18 447.6 256.98 455.8 260.88 460.9C269.08 471.6 277.58 481.9 286.28 492.1C325.78 538.3 380.08 581.4 439.18 598.4C481.88 610.7 527.58 609.5 567.78 589.4C639.88 553.3 672.38 476 677.98 399.2C678.18 396.4 678.98 393.3 679.08 390.6C680.58 357.6 676.48 323.7 670.18 291.3C666.78 273.5 662.08 255.5 656.48 238.2C654.18 231.3 651.98 222.7 648.58 216.5C649.28 224 652.38 232.7 654.08 240.3C657.58 256.3 660.68 272.1 663.08 288.3C671.68 348.7 671.38 424.4 638.48 477.9C628.88 493.5 616.78 506.8 600.88 515.9C570.98 533.2 536.88 528 508.18 511.3C500.18 506.7 491.38 500.8 484.58 494.6C474.68 485.7 465.48 474.8 456.18 465.2C439.28 447.7 422.58 429.6 406.28 411.6C350.48 350 294.38 288.8 238.58 227.3C224.68 211.9 210.38 196.8 196.08 181.8C191.18 176.6 186.28 171.4 181.28 166.2C178.88 163.8 175.28 159.2 172.68 157.4C172.38 157.2 171.88 157.3 171.58 157.1Z"
+              />
+            </svg>
+          </div>
+
+          <div class="need">
+            <span class="need-label">I need help with</span>
+            <div>
+              <div class="need-tabs" role="tablist" aria-label="What do you need?" data-switch="need">
+                <button role="tab" data-key="software" aria-selected="true">Building software</button>
+                <button role="tab" data-key="accounts" aria-selected="false" tabindex="-1">Accounting &amp; tax</button>
+                <button role="tab" data-key="audit" aria-selected="false" tabindex="-1">Audit &amp; compliance</button>
+              </div>
+              <div id="need" aria-live="polite">
+                <div class="need-panel" data-panel="software">
+                  <div>
+                    <h3>Custom software that fits how you actually work.</h3>
+                    <p class="muted">
+                      POS, HR, logistics and engineering systems, designed around your process and supported after
+                      launch.
+                    </p>
+                    <ul>
+                      <li>Custom systems</li>
+                      <li>Websites &amp; web apps</li>
+                      <li>Integrations &amp; APIs</li>
+                      <li>Cloud &amp; managed IT</li>
+                    </ul>
+                  </div>
+                  <a class="link-arrow" href="#contact"
+                    >Plan my project
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                  ></a>
+                </div>
+                <div class="need-panel" data-panel="accounts" hidden>
+                  <div>
+                    <h3>Books, payroll and KRA filings, handled.</h3>
+                    <p class="muted">
+                      Outsourced accounting, reports you can act on, and PAYE, VAT, SHIF and eTIMS filed on time.
+                    </p>
+                    <ul>
+                      <li>Bookkeeping</li>
+                      <li>Management reports</li>
+                      <li>Tax returns</li>
+                      <li>Payroll</li>
+                    </ul>
+                  </div>
+                  <a class="link-arrow" href="#contact"
+                    >Talk to an accountant
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                  ></a>
+                </div>
+                <div class="need-panel" data-panel="audit" hidden>
+                  <div>
+                    <h3>Audits that stand up to scrutiny.</h3>
+                    <p class="muted">
+                      Statutory and systems audits, internal controls, and data protection compliance with the ODPC.
+                    </p>
+                    <ul>
+                      <li>Statutory audit</li>
+                      <li>Systems audit</li>
+                      <li>Internal controls</li>
+                      <li>ODPC compliance</li>
+                    </ul>
+                  </div>
+                  <a class="link-arrow" href="#contact"
+                    >Book an audit call
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                  ></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Clients -->
+      <section class="clients" aria-label="Clients">
+        <div class="container">
+          <p>Trusted by teams in construction, logistics, health and retail</p>
+          <div class="marquee">
+            <div class="marquee-track">
+              <ul class="marquee-list">
+                <li>
+                  <span
+                    class="client"
+                    role="img"
+                    aria-label="Strobell Africa Limited"
+                    style="--src: url(media/logo-strobell.png); --ar: 350/120; --h: 42px"
+                  ></span>
+                </li>
+                <li>
+                  <span
+                    class="client"
+                    role="img"
+                    aria-label="Stonefield Network Ltd"
+                    style="--src: url(media/logo-stonefield.png); --ar: 1066/120; --h: 34px"
+                  ></span>
+                </li>
+                <li>
+                  <span
+                    class="client"
+                    role="img"
+                    aria-label="Last Moran General Agencies"
+                    style="--src: url(media/logo-lastmoran.png); --ar: 235/120; --h: 46px"
+                  ></span>
+                </li>
+                <li>
+                  <span
+                    class="client"
+                    role="img"
+                    aria-label="Tileland"
+                    style="--src: url(media/logo-tileland.png); --ar: 907/120; --h: 22px"
+                  ></span>
+                </li>
+                <li>
+                  <span
+                    class="client"
+                    role="img"
+                    aria-label="Nairobi Homes Nursing Homes"
+                    style="--src: url(media/logo-nairobihomes.png); --ar: 744/120; --h: 34px"
+                  ></span>
+                </li>
+                <li>
+                  <span
+                    class="client"
+                    role="img"
+                    aria-label="Dr Nadia"
+                    style="--src: url(media/logo-drnadia.png); --ar: 1; --h: 46px"
+                  ></span>
+                </li>
+              </ul>
+              <ul class="marquee-list" aria-hidden="true">
+                <li>
+                  <span class="client" style="--src: url(media/logo-strobell.png); --ar: 350/120; --h: 42px"></span>
+                </li>
+                <li>
+                  <span class="client" style="--src: url(media/logo-stonefield.png); --ar: 1066/120; --h: 34px"></span>
+                </li>
+                <li>
+                  <span class="client" style="--src: url(media/logo-lastmoran.png); --ar: 235/120; --h: 46px"></span>
+                </li>
+                <li>
+                  <span class="client" style="--src: url(media/logo-tileland.png); --ar: 907/120; --h: 22px"></span>
+                </li>
+                <li>
+                  <span class="client" style="--src: url(media/logo-nairobihomes.png); --ar: 744/120; --h: 34px"></span>
+                </li>
+                <li><span class="client" style="--src: url(media/logo-drnadia.png); --ar: 1; --h: 46px"></span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="stats">
+            <div data-reveal><strong data-count="10" data-suffix="+">10+</strong><span>industries served</span></div>
+            <div data-reveal style="--d: 0.08s">
+              <strong data-count="2">2</strong><span>products of our own, in production</span>
+            </div>
+            <div data-reveal style="--d: 0.16s">
+              <strong data-count="4">4</strong><span>practice areas, one team</span>
+            </div>
+            <div data-reveal style="--d: 0.24s"><strong>2025</strong><span>founded in Mombasa</span></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="container" aria-hidden="true">
+        <svg class="swoosh" data-reveal viewBox="0 0 1200 80" preserveAspectRatio="none">
+          <path pathLength="1" d="M0 62C260 66 420 8 640 20S1010 74 1200 14" />
+        </svg>
+      </div>
+
+      <!-- Services -->
+      <section class="section" id="services">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">What we do</span>
+            <h2 class="h2">Four practices. <em>One partner.</em></h2>
+            <p class="lead">
+              Start with the one you need today. When the next need comes, the same team already knows your business.
+            </p>
+          </div>
+          <div class="svc">
+            <a class="svc-row" href="#contact" data-reveal>
+              <span class="svc-num">01</span>
+              <h3>Software &amp; Technology <span class="tag-lead">Lead</span></h3>
+              <div>
+                <p class="lead-in">Custom systems, the infrastructure they run on, and the security around them.</p>
+                <ul class="svc-list">
+                  <li>Custom software &amp; automation</li>
+                  <li>Websites &amp; web apps</li>
+                  <li>Cloud, networks &amp; managed IT</li>
+                  <li>Cybersecurity</li>
+                  <li>VoIP &amp; communication</li>
+                  <li>CCTV &amp; access control</li>
+                  <li>Solar energy</li>
+                </ul>
+              </div>
+              <span class="svc-arrow"
+                ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" /></svg
+              ></span>
+            </a>
+            <a class="svc-row" href="#contact" data-reveal>
+              <span class="svc-num">02</span>
+              <h3>Accounting &amp; Tax</h3>
+              <div>
+                <p class="lead-in">Accurate books, reports you can act on, and every filing on time.</p>
+                <ul class="svc-list">
+                  <li>Outsourced accounting</li>
+                  <li>Management reporting</li>
+                  <li>PAYE, VAT &amp; corporation tax</li>
+                  <li>SHIF, NSSF &amp; Housing Levy</li>
+                  <li>eTIMS</li>
+                  <li>KRA audits &amp; representation</li>
+                </ul>
+              </div>
+              <span class="svc-arrow"
+                ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" /></svg
+              ></span>
+            </a>
+            <a class="svc-row" href="#contact" data-reveal>
+              <span class="svc-num">03</span>
+              <h3>Audit &amp; Assurance</h3>
+              <div>
+                <p class="lead-in">Independent assurance on your numbers, your systems and your controls.</p>
+                <ul class="svc-list">
+                  <li>Statutory audit</li>
+                  <li>Systems audit</li>
+                  <li>Internal controls</li>
+                  <li>Forensic audit trails</li>
+                  <li>Data backup &amp; controls</li>
+                </ul>
+              </div>
+              <span class="svc-arrow"
+                ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" /></svg
+              ></span>
+            </a>
+            <a class="svc-row" href="#contact" data-reveal>
+              <span class="svc-num">04</span>
+              <h3>People, Data &amp; Growth</h3>
+              <div>
+                <p class="lead-in">The people, compliance and strategy side of a growing business.</p>
+                <ul class="svc-list">
+                  <li>HR &amp; payroll</li>
+                  <li>Company secretarial</li>
+                  <li>Data protection &amp; ODPC</li>
+                  <li>Process improvement</li>
+                  <li>Go-to-market strategy</li>
+                </ul>
+              </div>
+              <span class="svc-arrow"
+                ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" /></svg
+              ></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Products -->
+      <section class="section" id="products" style="padding-top: 0">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">Our own products</span>
+            <h2 class="h2">We don't just build for clients. <em>We run our own.</em></h2>
+          </div>
+          <div class="products">
+            <article class="product" data-reveal>
+              <div>
+                <span class="eyebrow">HR &amp; payroll</span>
+                <h3 style="margin: 0.6rem 0 0.75rem">NexiHR</h3>
+                <p class="muted">
+                  Cloud HR and payroll for East African businesses, with KRA-compliant payroll and a self-service portal
+                  for every employee.
+                </p>
+              </div>
+              <div class="dash">
+                <div class="dash-top"><b>NexiHR</b><span class="pill">Payroll ready</span></div>
+                <div class="dash-body">
+                  <div class="dash-title"><b>December 2026 payroll</b><small>48 employees</small></div>
+                  <div class="kpis">
+                    <div class="kpi"><small>Gross pay</small><strong>KES 3.42M</strong></div>
+                    <div class="kpi"><small>Net pay</small><strong>KES 2.52M</strong></div>
+                  </div>
+                  <div class="dash-row"><span>PAYE</span><span>KES 555,200</span></div>
+                  <div class="dash-row"><span>NSSF</span><span>KES 196,400</span></div>
+                  <div class="dash-row"><span>SHIF</span><span>KES 94,050</span></div>
+                  <div class="dash-row"><span>Housing Levy</span><span>KES 51,300</span></div>
+                  <p class="demo-note">Demo data</p>
+                </div>
+              </div>
+              <ul class="facts">
+                <li>10+ modules</li>
+                <li>KRA-compliant payroll</li>
+                <li>Employee portal</li>
+              </ul>
+              <a class="link-arrow" href="https://hr.nexify.co.ke" target="_blank" rel="noopener"
+                >Visit hr.nexify.co.ke
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" /></svg
+              ></a>
+            </article>
+            <article class="product" data-reveal style="--d: 0.1s">
+              <div>
+                <span class="eyebrow">Point of sale</span>
+                <h3 style="margin: 0.6rem 0 0.75rem">NexyPOS</h3>
+                <p class="muted">
+                  An all-in-one business system for pharmacies, spare parts shops, phone repair stores, agrovets, salons
+                  and restaurants.
+                </p>
+              </div>
+              <div class="dash">
+                <div class="dash-top"><b>NexyPOS</b><span class="pill">Open</span></div>
+                <div class="dash-body">
+                  <div class="dash-title"><b>Today's overview</b><small>Main branch</small></div>
+                  <div class="kpis">
+                    <div class="kpi"><small>Revenue</small><strong>KES 45,800</strong><em>▲ 12% on yesterday</em></div>
+                    <div class="kpi"><small>Sales</small><strong>23</strong></div>
+                  </div>
+                  <div class="bars" aria-hidden="true">
+                    <span style="--v: 38%"></span><span style="--v: 22%"></span><span style="--v: 56%"></span
+                    ><span style="--v: 30%"></span><span style="--v: 72%"></span><span style="--v: 44%"></span
+                    ><span style="--v: 90%"></span><span style="--v: 58%"></span>
+                  </div>
+                  <p class="demo-note">Demo data</p>
+                </div>
+              </div>
+              <ul class="facts">
+                <li>10+ business types</li>
+                <li>4 countries</li>
+                <li>14-day free trial</li>
+              </ul>
+              <a class="link-arrow" href="https://www.kinlydin.co.ke/NexyPos/" target="_blank" rel="noopener"
+                >Try NexyPOS free
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" /></svg
+              ></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="container" aria-hidden="true">
+        <svg class="swoosh" data-reveal viewBox="0 0 1200 80" preserveAspectRatio="none">
+          <path pathLength="1" d="M0 18C240 12 470 70 700 58S1020 6 1200 30" />
+        </svg>
+      </div>
+
+      <!-- Work -->
+      <section class="section" id="work">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">Selected work</span>
+            <h2 class="h2">Systems that run <em>real operations.</em></h2>
+          </div>
+          <div class="filters" data-filter-group="cases" role="group" aria-label="Filter work">
+            <button aria-pressed="true" data-filter="all">All</button>
+            <button aria-pressed="false" data-filter="construction">Construction</button>
+            <button aria-pressed="false" data-filter="logistics">Logistics</button>
+            <button aria-pressed="false" data-filter="retail">Retail</button>
+          </div>
+          <div id="cases">
+            <article class="case" data-tags="construction" data-reveal>
+              <div class="case-media">
+                <div class="frame">
+                  <div class="frame-bar"><i></i><i></i><i></i><span>strobell360 · dashboard</span></div>
+                  <img
+                    src="media/strobell360.webp"
+                    alt="Strobell360 dashboard with active projects, lab jobs and the laboratory pipeline"
+                    width="1600"
+                    height="684"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+              <div>
+                <div class="work-meta">
+                  <span>Strobell Africa Limited</span><span>·</span><span>Engineering &amp; construction</span>
+                </div>
+                <h3>One system for projects, lab testing and billing.</h3>
+                <p>
+                  Projects, materials testing and billing in one place. Lab samples move through a tracked pipeline from
+                  intake to sign-off and published results, with receivables and a full audit trail.
+                </p>
+                <ul class="facts">
+                  <li>5-stage lab pipeline</li>
+                  <li>13 modules</li>
+                  <li>Full audit trail</li>
+                </ul>
+              </div>
+            </article>
+            <article class="case" data-tags="logistics" data-reveal>
+              <div class="case-media">
+                <div class="frame">
+                  <div class="frame-bar"><i></i><i></i><i></i><span>yard · dashboard</span></div>
+                  <img
+                    src="media/container-yard.webp"
+                    alt="Container yard dashboard with containers in yard, gate traffic and stock by shipping line"
+                    width="1600"
+                    height="563"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+              <div>
+                <div class="work-meta"><span>Container yard, Mombasa</span><span>·</span><span>Logistics</span></div>
+                <h3>Every container, gate move and shilling, tracked.</h3>
+                <p>
+                  Gate in and out, container surveys, stock by shipping line and yard billing in one dashboard, so the
+                  yard knows what's on the ground and what it's owed.
+                </p>
+                <ul class="facts">
+                  <li>Stock in TEUs by line</li>
+                  <li>Live gate traffic</li>
+                  <li>Built-in billing</li>
+                </ul>
+              </div>
+            </article>
+            <article class="case" data-tags="retail" data-reveal>
+              <div class="case-media">
+                <div class="frame">
+                  <div class="frame-bar"><i></i><i></i><i></i><span>repairs · dashboard</span></div>
+                  <img
+                    src="media/repair-shop.webp"
+                    alt="Repair shop dashboard with active repairs, items ready for pickup and revenue trend"
+                    width="1600"
+                    height="647"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+              <div>
+                <div class="work-meta"><span>Repair shop</span><span>·</span><span>Retail &amp; services</span></div>
+                <h3>From front desk to pickup, with POS built in.</h3>
+                <p>
+                  Repairs are logged at the front desk, tracked through the repair hub and handed over with a POS sale,
+                  while stock and technician workloads stay in view.
+                </p>
+                <ul class="facts">
+                  <li>Repairs + POS</li>
+                  <li>Low-stock alerts</li>
+                  <li>Technician tracking</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Process -->
+      <section class="section" style="background: var(--surface)">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">How we work</span>
+            <h2 class="h2">Clear steps. <em>No surprises.</em></h2>
+          </div>
+          <div class="steps">
+            <div class="step" data-reveal>
+              <b>01</b>
+              <h3>Discover</h3>
+              <p>We learn your business, your process and what success looks like, in plain language.</p>
+            </div>
+            <div class="step" data-reveal style="--d: 0.15s">
+              <b>02</b>
+              <h3>Design</h3>
+              <p>We map the solution: screens, data, controls and cost, agreed before we start.</p>
+            </div>
+            <div class="step" data-reveal style="--d: 0.3s">
+              <b>03</b>
+              <h3>Build</h3>
+              <p>We deliver in short steps you can see and test, so nothing lands as a surprise.</p>
+            </div>
+            <div class="step" data-reveal style="--d: 0.45s">
+              <b>04</b>
+              <h3>Support</h3>
+              <p>Training, maintenance and regular check-ups keep it working as you grow.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Industries -->
+      <section class="section">
+        <div class="container">
+          <span class="eyebrow" data-reveal>Industries</span>
+          <p class="industries" data-reveal style="margin-top: 1.25rem">
+            We work with teams in <span>clearing &amp; forwarding</span>, <span>transport</span>,
+            <span>distribution</span>, <span>real estate</span>, <span>travel &amp; tourism</span>,
+            <span>non-profits</span>, <span>construction</span>, <span>fashion</span>, <span>hospitality</span> and
+            <span>health</span>.
+          </p>
+        </div>
+      </section>
+
+      <!-- Tools -->
+      <section class="section" id="tools" style="padding-top: 0">
+        <div class="container tool-grid">
+          <div data-reveal>
+            <span class="eyebrow">Free tool</span>
+            <h2 class="h2" style="margin: 1rem 0">What will you <em>take home?</em></h2>
+            <p class="lead">
+              Type a monthly salary to see PAYE, NSSF, SHIF and the Housing Levy, worked out the way KRA does it. The
+              same engine runs payroll in NexiHR.
+            </p>
+          </div>
+          <div class="paye" data-paye data-reveal>
+            <div>
+              <label for="gross-a">Monthly gross salary</label>
+              <div class="paye-input">
+                <span>KES</span><input id="gross-a" type="text" inputmode="numeric" value="85,000" autocomplete="off" />
+              </div>
+              <input type="range" min="0" max="500000" step="1000" value="85000" aria-label="Monthly gross salary" />
+            </div>
+            <div class="paye-bar" aria-hidden="true">
+              <i data-part="net" style="background: var(--accent)"></i
+              ><i data-part="paye" style="background: var(--brand)"></i
+              ><i data-part="deductions" style="background: var(--muted)"></i>
+            </div>
+            <div class="paye-out" aria-live="polite">
+              <div><span>NSSF</span><span data-out="nssf"></span></div>
+              <div><span>SHIF</span><span data-out="shif"></span></div>
+              <div><span>Housing Levy</span><span data-out="ahl"></span></div>
+              <div><span>PAYE (after KES 2,400 relief)</span><span data-out="paye"></span></div>
+              <div class="net"><span>Take-home pay</span><span data-out="net"></span></div>
+            </div>
+            <p class="paye-note">
+              Concept preview. Rates as of December 2026, to be verified against KRA before launch.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- About: values and leaders -->
+      <section class="section" id="about" style="background: var(--surface)">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">Who we are</span>
+            <h2 class="h2">We work by <em>PEACE.</em></h2>
+            <p class="lead">
+              Our values spell the word, because we believe peace is what lets a business grow. Tap a letter.
+            </p>
+          </div>
+          <div class="peace" data-reveal>
+            <button type="button" aria-expanded="false">
+              <span class="letter">P</span><span class="word">Performance</span
+              ><span class="def">We strive for excellence and deliver measurable results.</span>
+            </button>
+            <button type="button" aria-expanded="false">
+              <span class="letter">E</span><span class="word">Ethics</span
+              ><span class="def">Integrity, honesty and fairness in every decision.</span>
+            </button>
+            <button type="button" aria-expanded="false">
+              <span class="letter">A</span><span class="word">Appreciation</span
+              ><span class="def">We value our people, clients and partners. Their voices matter.</span>
+            </button>
+            <button type="button" aria-expanded="false">
+              <span class="letter">C</span><span class="word">Commitment</span
+              ><span class="def">We keep our promises, goals and responsibilities.</span>
+            </button>
+            <button type="button" aria-expanded="false">
+              <span class="letter">E</span><span class="word">Enhancement</span
+              ><span class="def">Modern technology and new ideas that create lasting value.</span>
+            </button>
+          </div>
+          <div class="leaders">
+            <article class="leader" data-reveal>
+              <div class="duotone">
+                <img src="media/catherine.webp" alt="Catherine Mamba" width="287" height="359" loading="lazy" />
+              </div>
+              <div>
+                <h3>Catherine Mamba</h3>
+                <p class="role">Director · Accounting, tax &amp; audit</p>
+                <p>IFRS and ISA specialist: financial governance, oversight, tax compliance and strategic advisory.</p>
+              </div>
+            </article>
+            <article class="leader" data-reveal style="--d: 0.1s">
+              <div class="duotone">
+                <img src="media/antony.webp" alt="Antony Kilonzo" width="147" height="184" loading="lazy" />
+              </div>
+              <div>
+                <h3>Antony Kilonzo</h3>
+                <p class="role">Director · Technology &amp; infrastructure</p>
+                <p>
+                  Business and IT consulting, systems integration and digital transformation, plus security systems and
+                  solar.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Insights -->
+      <section class="section" id="insights">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">Insights</span>
+            <h2 class="h2">Notes from the <em>engine room.</em></h2>
+          </div>
+          <div class="posts">
+            <a class="post" href="#insights" data-reveal
+              ><small>Tax &amp; accounting</small>
+              <h3>eTIMS for small businesses: a plain-English guide</h3>
+              <span class="muted">6 min read</span></a
+            >
+            <a class="post" href="#insights" data-reveal
+              ><small>Compliance</small>
+              <h3>ODPC registration, step by step</h3>
+              <span class="muted">5 min read</span></a
+            >
+            <a class="post" href="#insights" data-reveal
+              ><small>Engineering</small>
+              <h3>How we built a container yard system</h3>
+              <span class="muted">8 min read</span></a
+            >
+          </div>
+          <p class="paye-note" style="margin-top: 1rem">Sample titles from the content plan.</p>
+        </div>
+      </section>
+
+      <!-- Closing -->
+      <section class="closing" id="contact">
+        <div class="container">
+          <span class="eyebrow" data-reveal>Start a project</span>
+          <h2 data-reveal style="margin-top: 1.25rem">Let's build <em>what's next.</em></h2>
+          <p class="lead" data-reveal style="margin-inline: auto">
+            Tell us what you need. We reply within one working day.
+          </p>
+          <div class="cta-row" data-reveal>
+            <a class="btn btn-primary" href="mailto:info@nexify.co.ke"
+              >Email us
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M5 12h14M13 6l6 6-6 6" /></svg
+            ></a>
+            <a class="btn btn-ghost" href="https://wa.me/254723602705" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+          <div class="contact-line" data-reveal>
+            <a href="tel:+254723602705">+254 723 602 705</a><a href="tel:+254704225285">+254 704 225 285</a
+            ><a href="mailto:info@nexify.co.ke">info@nexify.co.ke</a>
+            <span>Ali Chakera Legal Mansion, Room G15, Nkrumah Road, Mombasa</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <img
+              class="logo-light"
+              src="../../../public/brand/nexify-logo.svg"
+              alt="Nexify Solutions"
+              width="158"
+              height="48"
+              style="height: 48px; width: auto"
+            />
+            <img
+              class="logo-dark"
+              src="../../../public/brand/nexify-logo-on-dark.svg"
+              alt="Nexify Solutions"
+              width="158"
+              height="48"
+              style="height: 48px; width: auto"
+            />
+            <p class="muted" style="margin-top: 1rem; max-width: 34ch">
+              Software, accounting and audit for growing businesses in Kenya and beyond.
+            </p>
+          </div>
+          <div>
+            <h4>Services</h4>
+            <ul>
+              <li><a href="#services">Software &amp; Technology</a></li>
+              <li><a href="#services">Accounting &amp; Tax</a></li>
+              <li><a href="#services">Audit &amp; Assurance</a></li>
+              <li><a href="#services">People, Data &amp; Growth</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#products">Products</a></li>
+              <li><a href="#work">Work</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#insights">Insights</a></li>
+              <li><a href="#tools">PAYE calculator</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="mailto:info@nexify.co.ke">info@nexify.co.ke</a></li>
+              <li><a href="tel:+254723602705">+254 723 602 705</a></li>
+              <li><a href="tel:+254704225285">+254 704 225 285</a></li>
+              <li class="muted">Nkrumah Road, Mombasa</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span
+            >© <span data-year>2026</span> Nexify Solutions Ltd · <a href="#top">Privacy</a> ·
+            <a href="#top">Terms</a> · <a href="#top">Cookies</a></span
+          >
+          <span class="badge-lh"><b>LH</b> Built in-house · live Lighthouse score here</span>
+        </div>
+      </div>
+    </footer>
+
+    <a class="wa" href="https://wa.me/254723602705" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
+      ><svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M3 21l1.7-5.1A8.5 8.5 0 1 1 8.1 19.3z" />
+        <path d="M9 10c.5 2 2 3.5 4 4l1.2-1.2 2 .8v1.6c-4 .6-8.5-3.9-7.9-7.9H10l.8 2z" /></svg
+    ></a>
+    <nav class="switcher" aria-label="Concepts">
+      <a href="index.html">All</a><a href="a-editorial.html" aria-current="page">A</a><a href="b-product.html">B</a
+      ><a href="c-command.html">C</a>
+    </nav>
+
+    <script src="shared.js"></script>
+    <script>
+      // PEACE letters open on tap (hover does the same on desktop).
+      document.querySelectorAll('.peace button').forEach((b) =>
+        b.addEventListener('click', () => {
+          const open = b.getAttribute('aria-expanded') !== 'true'
+          document.querySelectorAll('.peace button').forEach((x) => x.setAttribute('aria-expanded', 'false'))
+          b.setAttribute('aria-expanded', String(open))
+        }),
+      )
+    </script>
+  </body>
+</html>
