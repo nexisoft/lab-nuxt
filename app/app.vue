@@ -111,7 +111,7 @@ onMounted(() => {
     const darkThemes = ['dark', 'midnight', 'festive', 'sunset', 'ocean']
     if (darkThemes.includes(activeTheme.value)) {
       document.documentElement.classList.add('dark')
-    } else if (activeTheme.value === 'light') {
+    } else if (activeTheme.value === 'light' || activeTheme.value === 'default') {
       document.documentElement.classList.remove('dark')
     }
     document.documentElement.setAttribute('data-site-theme', activeTheme.value)
@@ -144,7 +144,11 @@ useHead({
 </script>
 
 <template>
-  <div class="site-shell min-h-screen transition-colors duration-300" :data-site-theme="activeTheme" :style="wrapperStyle">
+  <div
+    class="site-shell min-h-screen transition-colors duration-300"
+    :data-site-theme="activeTheme"
+    :style="wrapperStyle"
+  >
     <div
       v-if="sharedSettings?.announcement_bar"
       class="border-b border-sky-500/20 bg-sky-500/10 px-4 py-2 text-center text-xs font-medium text-sky-900 dark:text-sky-200 sm:text-sm"
