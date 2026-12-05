@@ -1,9 +1,11 @@
 // server/utils/content/mock.ts
 // Phase 1 data: JSON files in server/data. Same shapes the Payload source returns.
 import { randomBytes } from 'node:crypto'
-import type { Campaign, Page, Redirect, SiteForm, SiteSettings } from '#shared/types/site'
+import type { Campaign, CaseStudy, Page, Redirect, SiteForm, SiteSettings } from '#shared/types/site'
+import { toCaseStudySummary } from '#shared/utils/caseStudies'
 import { posts } from '~/data/posts'
 import campaigns from '../../data/campaigns.json'
+import caseStudiesJson from '../../data/case-studies.json'
 import { pages } from '../../data/pages'
 import { presets } from '../../data/presets'
 import forms from '../../data/forms.json'
@@ -21,6 +23,8 @@ const toPost = (p: (typeof posts)[number]): Post => ({
   publishedAt: p.publishedAt,
   html: p.paragraphs.map((para) => `<p>${escape(para)}</p>`).join(''),
 })
+
+const caseStudies = (caseStudiesJson as CaseStudy[]).slice().sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
 
 const formsById = Object.fromEntries((forms as SiteForm[]).map((f) => [f.id, f]))
 
@@ -49,6 +53,8 @@ export const mockSource: ContentSource = {
     const post = posts.find((p) => p.slug === slug)
     return post ? toPost(post) : null
   },
+  listCaseStudies: async () => caseStudies.map(toCaseStudySummary),
+  getCaseStudy: async (slug) => caseStudies.find((c) => c.slug === slug) ?? null,
   listPages: async () => Object.values(pages).map((p) => ({ slug: p.slug, noindex: p.seo?.noindex })),
   getRedirects: async () => redirects as Redirect[],
   getForm: async (id) => formsById[id] ?? null,

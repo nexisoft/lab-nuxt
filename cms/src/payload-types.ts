@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     pages: Page;
     posts: Post;
+    'case-studies': CaseStudy;
     media: Media;
     campaigns: Campaign;
     presets: Preset;
@@ -87,6 +88,7 @@ export interface Config {
   collectionsSelect: {
     pages: PagesSelect<false> | PagesSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
+    'case-studies': CaseStudiesSelect<false> | CaseStudiesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     campaigns: CampaignsSelect<false> | CampaignsSelect<true>;
     presets: PresetsSelect<false> | PresetsSelect<true>;
@@ -652,6 +654,38 @@ export interface Page {
             blockName?: string | null;
             blockType: 'newsletter';
           }
+        | {
+            /**
+             * Small label above the heading (optional).
+             */
+            eyebrow?: string | null;
+            heading: string;
+            text?: string | null;
+            show?: ('featured' | 'latest') | null;
+            limit?: number | null;
+            link?: {
+              label?: string | null;
+              /**
+               * A page path like /contact or /services#packages, or a full https:// URL.
+               */
+              to?: string | null;
+            };
+            /**
+             * Background, spacing and animation for this section.
+             */
+            settings?: {
+              background?: ('none' | 'surface' | 'primary') | null;
+              spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+              animation?: ('none' | 'fade-up' | 'fade-in' | 'slide-left' | 'slide-right' | 'zoom') | null;
+              /**
+               * Optional id for links like /about#team (letters, numbers, dashes).
+               */
+              anchor?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'caseStudies';
+          }
       )[]
     | null;
   /**
@@ -905,6 +939,165 @@ export interface Post {
     [k: string]: unknown;
   };
   html?: string | null;
+  /**
+   * How this page appears in Google and when shared on WhatsApp, Facebook, LinkedIn or X.
+   */
+  seo?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Share image, 1200 × 630. Defaults to the first hero image.
+     */
+    image?: (number | null) | Media;
+    noindex?: boolean | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Shown at /work. Each one follows the same format; empty sections are left out.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "case-studies".
+ */
+export interface CaseStudy {
+  id: number;
+  /**
+   * What you built, in one line, e.g. "One system for projects, lab testing and billing".
+   */
+  title: string;
+  /**
+   * Part of the URL. "home" is the home page.
+   */
+  slug: string;
+  publishedAt: string;
+  /**
+   * Shown in "Case studies" blocks set to Featured.
+   */
+  featured?: boolean | null;
+  /**
+   * Or a description, if they prefer not to be named: "A Mombasa container yard".
+   */
+  client: string;
+  /**
+   * Optional. Only with the client’s permission.
+   */
+  clientLogo?: (number | null) | Media;
+  /**
+   * One, e.g. Logistics.
+   */
+  industry: string;
+  /**
+   * e.g. Custom software. Used for the filters at /work.
+   */
+  services?: string[] | null;
+  /**
+   * One or two lines for cards and Google.
+   */
+  summary: string;
+  /**
+   * Main screenshot. Use the same browser size for every case study (1600 × 1000).
+   */
+  cover?: (number | null) | Media;
+  /**
+   * Up to four. Results where you have them (hours saved), honest scope where not (13 modules).
+   */
+  facts?:
+    | {
+        /**
+         * Optional number, e.g. 13
+         */
+        value?: string | null;
+        /**
+         * e.g. modules
+         */
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  challenge: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  challengeHtml?: string | null;
+  solution: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  solutionHtml?: string | null;
+  gallery?:
+    | {
+        image: number | Media;
+        caption?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * The main workflow in a few steps, e.g. Intake → Testing → Sign-off → Published.
+   */
+  steps?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  result?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  resultHtml?: string | null;
+  /**
+   * Optional. Real words from the client, with their permission.
+   */
+  quote?: {
+    text?: string | null;
+    name?: string | null;
+    role?: string | null;
+  };
+  /**
+   * e.g. "Designed, built, hosted and supported since 2025".
+   */
+  role?: string | null;
+  stack?: string[] | null;
+  /**
+   * Only if the system or site is public.
+   */
+  website?: string | null;
   /**
    * How this page appears in Google and when shared on WhatsApp, Facebook, LinkedIn or X.
    */
@@ -1380,6 +1573,10 @@ export interface PayloadLockedDocument {
         value: number | Post;
       } | null)
     | ({
+        relationTo: 'case-studies';
+        value: number | CaseStudy;
+      } | null)
+    | ({
         relationTo: 'media';
         value: number | Media;
       } | null)
@@ -1801,6 +1998,31 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        caseStudies?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              text?: T;
+              show?: T;
+              limit?: T;
+              link?:
+                | T
+                | {
+                    label?: T;
+                    to?: T;
+                  };
+              settings?:
+                | T
+                | {
+                    background?: T;
+                    spacing?: T;
+                    animation?: T;
+                    anchor?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
       };
   seo?:
     | T
@@ -1826,6 +2048,70 @@ export interface PostsSelect<T extends boolean = true> {
   cover?: T;
   content?: T;
   html?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        noindex?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "case-studies_select".
+ */
+export interface CaseStudiesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  publishedAt?: T;
+  featured?: T;
+  client?: T;
+  clientLogo?: T;
+  industry?: T;
+  services?: T;
+  summary?: T;
+  cover?: T;
+  facts?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        id?: T;
+      };
+  challenge?: T;
+  challengeHtml?: T;
+  solution?: T;
+  solutionHtml?: T;
+  gallery?:
+    | T
+    | {
+        image?: T;
+        caption?: T;
+        id?: T;
+      };
+  steps?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  result?: T;
+  resultHtml?: T;
+  quote?:
+    | T
+    | {
+        text?: T;
+        name?: T;
+        role?: T;
+      };
+  role?: T;
+  stack?: T;
+  website?: T;
   seo?:
     | T
     | {

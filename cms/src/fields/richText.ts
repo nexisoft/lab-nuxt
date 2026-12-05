@@ -5,10 +5,13 @@ import { convertLexicalToHTML } from '@payloadcms/richtext-lexical/html'
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
 import type { Field } from 'payload'
 
-export const richTextWithHtml = (name = 'content'): Field[] => [
-  { name, type: 'richText', required: true },
+export const richTextWithHtml = (
+  name = 'content',
+  { html = 'html', label, required = true }: { html?: string; label?: string; required?: boolean } = {},
+): Field[] => [
+  { name, label, type: 'richText', required },
   {
-    name: 'html',
+    name: html,
     type: 'textarea',
     virtual: true,
     admin: { hidden: true },

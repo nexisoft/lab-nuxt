@@ -5,6 +5,7 @@
 // so it is unit-tested against real API responses in tests/fixtures.
 import type {
   Campaign,
+  CaseStudy,
   FormField,
   NavbarOptions,
   Page,
@@ -13,6 +14,7 @@ import type {
   SiteForm,
   SiteSettings,
 } from '#shared/types/site'
+import { toCaseStudySummary } from '#shared/utils/caseStudies'
 import type { ContentSource, Post } from './types'
 
 type Doc = Record<string, unknown>
@@ -194,7 +196,37 @@ export function createPayloadMapper(publicUrl: string) {
     permanent: d.type !== '302',
   })
 
-  return { normalize, toBlocks, toForm, toPreset, toSettings, toCampaign, toPage, toPost, toRedirect }
+  const toCaseStudy = (d: Doc): CaseStudy => {
+    const c = normalize(d) as Doc
+    const rows = <T>(v: unknown) => (v as T[] | undefined) ?? []
+    return {
+      slug: String(c.slug),
+      title: String(c.title),
+      client: String(c.client ?? ''),
+      clientLogo: c.clientLogo as CaseStudy['clientLogo'],
+      industry: String(c.industry ?? ''),
+      services: rows<string>(c.services),
+      summary: String(c.summary ?? ''),
+      cover: c.cover as CaseStudy['cover'],
+      facts: rows<CaseStudy['facts'][number]>(c.facts),
+      challengeHtml: String(c.challengeHtml ?? ''),
+      solutionHtml: String(c.solutionHtml ?? ''),
+      resultHtml: String(c.resultHtml ?? ''),
+      // A gallery row whose image was deleted has nothing to show.
+      gallery: rows<CaseStudy['gallery'][number]>(c.gallery).filter((g) => g.image?.src),
+      steps: rows<CaseStudy['steps'][number]>(c.steps),
+      quote: (c.quote as Doc | undefined)?.text ? (c.quote as CaseStudy['quote']) : undefined,
+      role: c.role as string | undefined,
+      stack: rows<string>(c.stack),
+      website: c.website as string | undefined,
+      featured: Boolean(c.featured),
+      publishedAt: String(c.publishedAt),
+      updatedAt: typeof d.updatedAt === 'string' ? d.updatedAt : undefined,
+      seo: c.seo as CaseStudy['seo'],
+    }
+  }
+
+  return { normalize, toBlocks, toForm, toPreset, toSettings, toCampaign, toPage, toPost, toRedirect, toCaseStudy }
 }
 
 export function createPayloadSource(opts: { apiUrl: string; publicUrl: string; apiSecret?: string }): ContentSource {
@@ -245,6 +277,14 @@ export function createPayloadSource(opts: { apiUrl: string; publicUrl: string; a
     getPost: async (slug) => {
       const { docs } = await get<List>('/posts', { 'where[slug][equals]': slug, depth: 1, limit: 1 })
       return docs[0] ? map.toPost(docs[0]) : null
+    },
+    listCaseStudies: async () => {
+      const { docs } = await get<List>('/case-studies', { limit: 200, depth: 1, sort: '-publishedAt' })
+      return docs.map((d) => toCaseStudySummary(map.toCaseStudy(d)))
+    },
+    getCaseStudy: async (slug) => {
+      const { docs } = await get<List>('/case-studies', { 'where[slug][equals]': slug, depth: 1, limit: 1 })
+      return docs[0] ? map.toCaseStudy(docs[0]) : null
     },
     listPages: async () => {
       const { docs } = await get<List>('/pages', {

@@ -391,6 +391,31 @@ export const Countdown: Block = {
   ],
 }
 
+export const CaseStudiesSection: Block = {
+  slug: 'caseStudies',
+  labels: { singular: 'Case studies', plural: 'Case studies' },
+  fields: [
+    ...heading(),
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'show',
+          type: 'select',
+          defaultValue: 'featured',
+          options: [
+            { label: 'Featured (ticked in each case study)', value: 'featured' },
+            { label: 'Newest', value: 'latest' },
+          ],
+        },
+        { name: 'limit', label: 'How many', type: 'number', defaultValue: 3, min: 1, max: 9 },
+      ],
+    },
+    link('link', 'Link under the cards, e.g. "All work" → /work'),
+    blockSettings,
+  ],
+}
+
 export const pageBlocks: Block[] = [
   Hero,
   Features,
@@ -405,4 +430,5 @@ export const pageBlocks: Block[] = [
   Countdown,
   FormSection,
   Newsletter,
+  CaseStudiesSection,
 ]

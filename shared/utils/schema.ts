@@ -93,6 +93,27 @@ export function articleLd(
   }
 }
 
+/** A case study as an Article about the client's project, published by the business. */
+export function caseStudyLd(
+  siteUrl: string,
+  cs: { title: string; summary: string; client: string; publishedAt: string; updatedAt?: string; slug: string },
+  image?: Image,
+): Thing {
+  const base = siteUrl.replace(/\/$/, '')
+  return {
+    '@type': 'Article',
+    headline: cs.title,
+    description: cs.summary,
+    about: cs.client,
+    datePublished: cs.publishedAt,
+    dateModified: cs.updatedAt ?? cs.publishedAt,
+    mainEntityOfPage: `${base}/work/${cs.slug}`,
+    author: { '@id': `${base}/#organization` },
+    publisher: { '@id': `${base}/#organization` },
+    ...(image ? { image: absoluteUrl(base, image.src) } : {}),
+  }
+}
+
 /** One <script type="application/ld+json">. `<` is escaped so content can never close the script tag. */
 export function jsonLdScript(things: (Thing | null)[]): string {
   const graph = things.filter(Boolean)

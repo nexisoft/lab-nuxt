@@ -28,6 +28,14 @@ describe('sitemap', () => {
     ])
   })
 
+  it('lists case studies under /work after the blog', () => {
+    const work = [{ slug: 'yard', publishedAt: '2026-10-01T08:00:00Z' }]
+    expect(sitemapEntries(SITE, [], [], work)).toEqual([
+      { loc: 'https://acme.co.ke/work', lastmod: '2026-10-01' },
+      { loc: 'https://acme.co.ke/work/yard', lastmod: '2026-10-01' },
+    ])
+  })
+
   it('leaves out the blog when there are no posts', () => {
     expect(sitemapEntries(SITE, [{ slug: 'home' }], []).map((e) => e.loc)).toEqual(['https://acme.co.ke/'])
   })

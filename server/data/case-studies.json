@@ -1,0 +1,78 @@
+[
+  {
+    "slug": "guest-house-bookings",
+    "title": "Online booking for a guest house in Nyali",
+    "client": "A guest house in Nyali",
+    "industry": "Hospitality",
+    "services": ["Websites", "Payments"],
+    "summary": "A booking site that takes M-Pesa deposits and shows which rooms are free, so the front desk stops selling the same room twice.",
+    "cover": { "src": "/samples/coast.svg", "alt": "Coastline artwork" },
+    "facts": [
+      { "value": "12", "label": "rooms bookable online" },
+      { "value": "M-Pesa", "label": "deposits" },
+      { "label": "One list of bookings" }
+    ],
+    "challengeHtml": "<p>Bookings arrived by phone, WhatsApp and two booking sites. The front desk kept a paper diary, and now and then a room was sold twice.</p>",
+    "solutionHtml": "<p>A fast website with a booking form, availability that updates as bookings come in, and M-Pesa deposits. Staff see every booking, from every channel, in one list.</p>",
+    "steps": [
+      { "title": "The guest picks dates", "text": "Only rooms that are free are shown." },
+      { "title": "Deposit by M-Pesa", "text": "The room is held once the deposit arrives." },
+      { "title": "The front desk confirms", "text": "Staff get an email and see the booking in the list." }
+    ],
+    "resultHtml": "<p>One list of bookings replaced the diary and three inboxes.</p>",
+    "gallery": [],
+    "role": "Designed and built the site; we host and support it.",
+    "stack": ["Nuxt", "Payload CMS", "PostgreSQL", "M-Pesa Daraja API"],
+    "featured": true,
+    "publishedAt": "2026-10-12T09:00:00.000Z"
+  },
+  {
+    "slug": "hardware-stock",
+    "title": "Stock and sales for a hardware shop",
+    "client": "A hardware shop in Mombasa",
+    "industry": "Retail",
+    "services": ["Custom software", "Point of sale"],
+    "summary": "A point of sale and stock system for two branches, with low-stock alerts and a sales report every evening.",
+    "cover": { "src": "/samples/city.svg", "alt": "City artwork" },
+    "facts": [
+      { "value": "2", "label": "branches" },
+      { "label": "Low-stock alerts" },
+      { "label": "Evening sales report" }
+    ],
+    "challengeHtml": "<p>Stock was counted by hand once a month. Popular items ran out without warning, and the owner only knew the day's takings after closing.</p>",
+    "solutionHtml": "<p>A point of sale for each counter that updates stock as items sell, transfers between the two branches, and alerts when an item runs low.</p>",
+    "steps": [
+      { "title": "Sell at the counter", "text": "Each sale takes stock off at once." },
+      { "title": "Get an alert", "text": "Items below their reorder level show on the dashboard." },
+      { "title": "Read the report", "text": "Sales by branch and by item arrive by email every evening." }
+    ],
+    "resultHtml": "",
+    "gallery": [],
+    "role": "Designed, built and supported.",
+    "stack": ["Nuxt", "Node.js", "PostgreSQL"],
+    "featured": true,
+    "publishedAt": "2026-08-03T09:00:00.000Z"
+  },
+  {
+    "slug": "school-fees-portal",
+    "title": "A fees portal for a primary school",
+    "client": "A primary school in Kilifi",
+    "industry": "Education",
+    "services": ["Web applications", "Payments"],
+    "summary": "Parents see what they owe and pay by M-Pesa; the bursar sees every payment matched to a pupil.",
+    "cover": { "src": "/samples/savanna.svg", "alt": "Savanna artwork" },
+    "facts": [{ "label": "Payments matched to pupils" }, { "label": "Statements for parents" }],
+    "challengeHtml": "<p>Parents paid fees into one paybill with different references, and the bursar matched payments to pupils by hand at the end of each week.</p>",
+    "solutionHtml": "<p>A portal where parents see their balance and pay with the pupil's number as the reference. Payments are matched as they arrive.</p>",
+    "steps": [
+      { "title": "The parent signs in", "text": "Balances and past payments for each child." },
+      { "title": "Pays by M-Pesa", "text": "The pupil number is filled in for them." },
+      { "title": "The bursar sees it", "text": "Each payment appears against the right pupil." }
+    ],
+    "resultHtml": "",
+    "gallery": [],
+    "stack": ["Nuxt", "PostgreSQL", "M-Pesa Daraja API"],
+    "featured": false,
+    "publishedAt": "2026-05-20T09:00:00.000Z"
+  }
+]

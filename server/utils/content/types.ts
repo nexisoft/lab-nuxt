@@ -2,7 +2,17 @@
 // Where pages, settings, presets, campaigns and posts come from.
 // Two implementations: `mock` (JSON files in server/data, used by tests and offline work)
 // and `payload` (the CMS). Chosen with NUXT_CONTENT_SOURCE.
-import type { Campaign, Page, PageSeo, Preset, Redirect, SiteForm, SiteSettings } from '#shared/types/site'
+import type {
+  Campaign,
+  CaseStudy,
+  CaseStudySummary,
+  Page,
+  PageSeo,
+  Preset,
+  Redirect,
+  SiteForm,
+  SiteSettings,
+} from '#shared/types/site'
 import type { FormValue } from '#shared/utils/forms'
 
 export interface Post {
@@ -32,6 +42,9 @@ export interface ContentSource {
   getPage(slug: string): Promise<Page | null>
   listPosts(): Promise<Omit<Post, 'html'>[]>
   getPost(slug: string): Promise<Post | null>
+  /** Published case studies, newest first. */
+  listCaseStudies(): Promise<CaseStudySummary[]>
+  getCaseStudy(slug: string): Promise<CaseStudy | null>
   listPages(): Promise<PageSummary[]>
   getRedirects(): Promise<Redirect[]>
   getForm(id: string): Promise<SiteForm | null>
