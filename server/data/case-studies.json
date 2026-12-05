@@ -1,78 +1,80 @@
 [
   {
-    "slug": "guest-house-bookings",
-    "title": "Online booking for a guest house in Nyali",
-    "client": "A guest house in Nyali",
-    "industry": "Hospitality",
-    "services": ["Websites", "Payments"],
-    "summary": "A booking site that takes M-Pesa deposits and shows which rooms are free, so the front desk stops selling the same room twice.",
-    "cover": { "src": "/samples/coast.svg", "alt": "Coastline artwork" },
+    "slug": "strobell360",
+    "title": "One system for projects, lab testing and billing",
+    "client": "Strobell Africa",
+    "industry": "Construction",
+    "services": ["Custom software"],
+    "summary": "Strobell360 brings Strobell Africa's projects, materials-testing laboratory, procurement and billing into one system, with every lab sample tracked from intake to published result.",
     "facts": [
-      { "value": "12", "label": "rooms bookable online" },
-      { "value": "M-Pesa", "label": "deposits" },
-      { "label": "One list of bookings" }
+      { "value": "5", "label": "stage lab pipeline" },
+      { "value": "13", "label": "modules" },
+      { "label": "Full audit trail" }
     ],
-    "challengeHtml": "<p>Bookings arrived by phone, WhatsApp and two booking sites. The front desk kept a paper diary, and now and then a room was sold twice.</p>",
-    "solutionHtml": "<p>A fast website with a booking form, availability that updates as bookings come in, and M-Pesa deposits. Staff see every booking, from every channel, in one list.</p>",
+    "challengeHtml": "<p>Strobell Africa runs construction projects and a materials-testing laboratory. Project tasks, lab samples, purchase orders and invoices were tracked in different places, so it was hard to see which samples were waiting, which purchase orders needed approval, and what clients still owed.</p>",
+    "solutionHtml": "<p>Strobell360 covers projects and engineering tasks, construction, procurement (purchase orders from vetting to approval), materials testing, finance and billing, clients, organisation set-up, access control and audit trail logs.</p><p>The dashboard opens with what needs attention today: overdue invoices, active projects, lab jobs in progress, purchase orders awaiting action and engineering reviews.</p>",
     "steps": [
-      { "title": "The guest picks dates", "text": "Only rooms that are free are shown." },
-      { "title": "Deposit by M-Pesa", "text": "The room is held once the deposit arrives." },
-      { "title": "The front desk confirms", "text": "Staff get an email and see the booking in the list." }
+      { "title": "Intake", "text": "The sample is registered against its project and client." },
+      { "title": "Awaiting payment", "text": "Testing starts once the invoice is settled." },
+      { "title": "Testing", "text": "Lab staff record results in the system." },
+      { "title": "QA and sign-off", "text": "An engineer reviews and signs the results." },
+      { "title": "Published", "text": "The client gets the results; receivables update." }
     ],
-    "resultHtml": "<p>One list of bookings replaced the diary and three inboxes.</p>",
+    "resultHtml": "",
     "gallery": [],
-    "role": "Designed and built the site; we host and support it.",
-    "stack": ["Nuxt", "Payload CMS", "PostgreSQL", "M-Pesa Daraja API"],
+    "stack": [],
     "featured": true,
-    "publishedAt": "2026-10-12T09:00:00.000Z"
+    "publishedAt": "2026-11-20T09:00:00.000Z"
   },
   {
-    "slug": "hardware-stock",
-    "title": "Stock and sales for a hardware shop",
-    "client": "A hardware shop in Mombasa",
+    "slug": "container-yard-management",
+    "title": "Every container, gate move and storage bill in one system",
+    "client": "A Mombasa container yard",
+    "industry": "Logistics",
+    "services": ["Custom software"],
+    "summary": "A yard management system for gate in and out, container surveys, stock by shipping line and storage billing, so the yard knows what is on the ground and what it is owed.",
+    "facts": [
+      { "label": "Stock in TEUs by shipping line" },
+      { "label": "Gate traffic by day" },
+      { "label": "Billing built in" }
+    ],
+    "challengeHtml": "<p>A container yard needs to know at any moment what is on the ground, who it belongs to, what condition it is in, and what is owed for storage. Paper gate passes and spreadsheets make that slow and error-prone.</p>",
+    "solutionHtml": "<p>Gate in and gate out, container surveys, billing and finance, yard economics, clients and owners, shipping lines, container types, master repair codes, reports and a help desk.</p><p>The dashboard shows containers in the yard (in TEUs), moves today, surveys pending and monthly revenue, with gate traffic for the last seven days and stock by shipping line.</p>",
+    "steps": [
+      { "title": "Gate in", "text": "The container is recorded at the gate." },
+      { "title": "Survey", "text": "Its condition is checked against the repair codes." },
+      { "title": "Storage and billing", "text": "Storage and repairs are billed to the line or owner." },
+      { "title": "Gate out", "text": "The release is recorded, with every step on file." }
+    ],
+    "resultHtml": "",
+    "gallery": [],
+    "stack": [],
+    "featured": true,
+    "publishedAt": "2026-10-15T09:00:00.000Z"
+  },
+  {
+    "slug": "repair-shop-management",
+    "title": "Repairs and point of sale, from front desk to pickup",
+    "client": "A repair shop",
     "industry": "Retail",
     "services": ["Custom software", "Point of sale"],
-    "summary": "A point of sale and stock system for two branches, with low-stock alerts and a sales report every evening.",
-    "cover": { "src": "/samples/city.svg", "alt": "City artwork" },
+    "summary": "A repair shop system that logs jobs at the front desk, tracks them through the workshop and hands them over with a sale, while stock and technicians stay in view.",
     "facts": [
-      { "value": "2", "label": "branches" },
+      { "label": "Repairs and POS in one" },
       { "label": "Low-stock alerts" },
-      { "label": "Evening sales report" }
+      { "label": "Technician tracking" }
     ],
-    "challengeHtml": "<p>Stock was counted by hand once a month. Popular items ran out without warning, and the owner only knew the day's takings after closing.</p>",
-    "solutionHtml": "<p>A point of sale for each counter that updates stock as items sell, transfers between the two branches, and alerts when an item runs low.</p>",
+    "challengeHtml": "<p>A busy repair shop juggles walk-in sales, repair jobs, spare parts and technicians. Without one system, jobs get lost, parts run out and nobody knows the day's takings until closing.</p>",
+    "solutionHtml": "<p>Front desk, repair hub, point of sale and sales history, inventory, finance, technicians, user access and settings.</p><p>The dashboard shows today's sales, active repairs, items ready for pickup and low-stock items, with a seven-day revenue trend split between repairs and walk-in sales.</p>",
     "steps": [
-      { "title": "Sell at the counter", "text": "Each sale takes stock off at once." },
-      { "title": "Get an alert", "text": "Items below their reorder level show on the dashboard." },
-      { "title": "Read the report", "text": "Sales by branch and by item arrive by email every evening." }
+      { "title": "Front desk", "text": "The repair is logged with the customer's details." },
+      { "title": "Repair hub", "text": "A technician takes the job and updates its status." },
+      { "title": "Pickup", "text": "The device is handed over with a sale; stock updates itself." }
     ],
     "resultHtml": "",
     "gallery": [],
-    "role": "Designed, built and supported.",
-    "stack": ["Nuxt", "Node.js", "PostgreSQL"],
+    "stack": [],
     "featured": true,
-    "publishedAt": "2026-08-03T09:00:00.000Z"
-  },
-  {
-    "slug": "school-fees-portal",
-    "title": "A fees portal for a primary school",
-    "client": "A primary school in Kilifi",
-    "industry": "Education",
-    "services": ["Web applications", "Payments"],
-    "summary": "Parents see what they owe and pay by M-Pesa; the bursar sees every payment matched to a pupil.",
-    "cover": { "src": "/samples/savanna.svg", "alt": "Savanna artwork" },
-    "facts": [{ "label": "Payments matched to pupils" }, { "label": "Statements for parents" }],
-    "challengeHtml": "<p>Parents paid fees into one paybill with different references, and the bursar matched payments to pupils by hand at the end of each week.</p>",
-    "solutionHtml": "<p>A portal where parents see their balance and pay with the pupil's number as the reference. Payments are matched as they arrive.</p>",
-    "steps": [
-      { "title": "The parent signs in", "text": "Balances and past payments for each child." },
-      { "title": "Pays by M-Pesa", "text": "The pupil number is filled in for them." },
-      { "title": "The bursar sees it", "text": "Each payment appears against the right pupil." }
-    ],
-    "resultHtml": "",
-    "gallery": [],
-    "stack": ["Nuxt", "PostgreSQL", "M-Pesa Daraja API"],
-    "featured": false,
-    "publishedAt": "2026-05-20T09:00:00.000Z"
+    "publishedAt": "2026-09-10T09:00:00.000Z"
   }
 ]
