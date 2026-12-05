@@ -11,6 +11,7 @@ import sharp from 'sharp'
 import { Campaigns } from './collections/Campaigns'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
+import { CaseStudies } from './collections/CaseStudies'
 import { Posts } from './collections/Posts'
 import { Presets } from './collections/Presets'
 import { Redirects } from './collections/Redirects'
@@ -59,7 +60,7 @@ export default buildConfig({
     // "Send a newsletter ↗" (only when LISTMONK_PUBLIC_URL is set).
     components: { afterNavLinks: ['/components/ListmonkNavLink#ListmonkNavLink'] },
   },
-  collections: [Pages, Posts, Media, Campaigns, Presets, Redirects, Subscribers, Users],
+  collections: [Pages, Posts, CaseStudies, Media, Campaigns, Presets, Redirects, Subscribers, Users],
   globals: [SiteSettings],
   editor: lexicalEditor(),
   secret: secret || 'dev-only-secret-change-me',

@@ -415,6 +415,18 @@ export interface NewsletterBlock extends BlockBase<'newsletter', 'banner' | 'inl
   buttonLabel?: string
 }
 
+/** Case study cards on any page: the featured ones, or the latest. Cards come from /api/work. */
+export interface CaseStudiesBlock extends BlockBase<'caseStudies', 'grid'> {
+  eyebrow?: string
+  heading: string
+  text?: string
+  show?: 'featured' | 'latest'
+  /** How many cards (default 3). */
+  limit?: number
+  /** e.g. "All work" → /work */
+  link?: Link
+}
+
 export type Block =
   | HeroBlock
   | FeaturesBlock
@@ -429,6 +441,7 @@ export type Block =
   | CountdownBlock
   | FormBlock
   | NewsletterBlock
+  | CaseStudiesBlock
 
 export type BlockType = Block['type']
 
@@ -438,3 +451,61 @@ export interface Page {
   seo?: PageSeo
   blocks: Block[]
 }
+
+// ---------- Case studies (/work) ----------
+
+/** A number or short fact for the facts strip, e.g. { value: '13', label: 'modules' }. */
+export interface CaseStudyFact {
+  value?: string
+  label: string
+}
+
+export interface CaseStudy {
+  slug: string
+  /** The headline: what we built, in one line. */
+  title: string
+  /** Client name, or a description when they prefer not to be named ("A Mombasa container yard"). */
+  client: string
+  clientLogo?: Image
+  industry: string
+  services: string[]
+  /** One or two lines for cards and search results. */
+  summary: string
+  cover?: Image
+  facts: CaseStudyFact[]
+  /** Trusted HTML from the CMS editor. */
+  challengeHtml: string
+  solutionHtml: string
+  /** May be empty until the results are in; the section is then left out. */
+  resultHtml: string
+  gallery: { image: Image; caption?: string }[]
+  steps: { title: string; text?: string }[]
+  quote?: { text: string; name: string; role?: string }
+  /** e.g. "Designed, built, hosted and supported since 2025" */
+  role?: string
+  stack: string[]
+  /** Live address of the client's system or site, if public. */
+  website?: string
+  featured?: boolean
+  publishedAt: string
+  updatedAt?: string
+  seo?: PageSeo
+}
+
+/** What lists and cards need. */
+export type CaseStudySummary = Pick<
+  CaseStudy,
+  | 'slug'
+  | 'title'
+  | 'client'
+  | 'clientLogo'
+  | 'industry'
+  | 'services'
+  | 'summary'
+  | 'cover'
+  | 'facts'
+  | 'featured'
+  | 'publishedAt'
+  | 'updatedAt'
+  | 'seo'
+>

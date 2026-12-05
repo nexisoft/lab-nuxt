@@ -68,30 +68,32 @@ const MIME: Record<string, string> = {
 }
 
 /**
- * Site settings point at images in public/ ({ src: "/brand/logo.svg" }); the CMS stores uploads.
- * Uploads each one once, as is (SVG stays SVG), and swaps the path for the media id.
+ * The JSON data points at images in public/ ({ src: "/brand/logo.svg" }); the CMS stores uploads.
+ * Uploads each file once, as is (SVG stays SVG), and returns its media id.
  */
+async function upload(payload: Payload, img: unknown) {
+  const { src, alt } = (img ?? {}) as { src?: string; alt?: string }
+  const mimetype = MIME[path.extname(src ?? '').toLowerCase()]
+  if (!src?.startsWith('/') || !mimetype) return undefined
+  const name = path.basename(src)
+  const found = await payload.find({ collection: 'media', where: { filename: { equals: name } }, limit: 1 })
+  if (found.docs[0]) return found.docs[0].id
+  const data = readFileSync(path.join(ROOT, 'public', src))
+  const doc = await payload.create({
+    collection: 'media',
+    data: { alt: alt || name },
+    file: { data, mimetype, name, size: data.length },
+  })
+  return doc.id
+}
+
+/** Site settings: logo, favicon, app icons and share image become uploads. */
 async function seedSiteImages(payload: Payload, site: Doc): Promise<Doc> {
-  const upload = async (img: unknown) => {
-    const { src, alt } = (img ?? {}) as { src?: string; alt?: string }
-    const mimetype = MIME[path.extname(src ?? '').toLowerCase()]
-    if (!src?.startsWith('/') || !mimetype) return undefined
-    const name = path.basename(src)
-    const found = await payload.find({ collection: 'media', where: { filename: { equals: name } }, limit: 1 })
-    if (found.docs[0]) return found.docs[0].id
-    const data = readFileSync(path.join(ROOT, 'public', src))
-    const doc = await payload.create({
-      collection: 'media',
-      data: { alt: alt || name },
-      file: { data, mimetype, name, size: data.length },
-    })
-    return doc.id
-  }
   const brand = { ...(site.brand as Doc) }
   for (const key of ['logo', 'logoOnDark', 'favicon', 'appIcon', 'appIconMaskable'])
-    if (brand[key]) brand[key] = await upload(brand[key])
+    if (brand[key]) brand[key] = await upload(payload, brand[key])
   const seo = site.seo as Doc | undefined
-  return { ...site, brand, ...(seo ? { seo: { ...seo, shareImage: await upload(seo.shareImage) } } : {}) }
+  return { ...site, brand, ...(seo ? { seo: { ...seo, shareImage: await upload(payload, seo.shareImage) } } : {}) }
 }
 
 async function seedForms(payload: Payload, businessEmail: string) {
@@ -219,6 +221,27 @@ async function run() {
         slug: p.slug,
         seo: p.seo,
         blocks: p.blocks.map((b: Doc) => toPayloadBlock(b, media, forms)),
+        _status: 'published',
+      },
+    )
+  }
+
+  // Case studies (server/data/case-studies.json); the HTML sections become rich text paragraphs.
+  const lexical = (html?: string) => (html ? paragraphsToLexical(htmlToParagraphs(html)) : undefined)
+  for (const cs of readJson<Doc[]>('server/data/case-studies.json')) {
+    const gallery = (cs.gallery as Doc[] | undefined) ?? []
+    await upsert(
+      payload,
+      'case-studies',
+      { slug: { equals: cs.slug } },
+      {
+        ...cs,
+        cover: await upload(payload, cs.cover),
+        clientLogo: await upload(payload, cs.clientLogo),
+        gallery: await Promise.all(gallery.map(async (g) => ({ ...g, image: await upload(payload, g.image) }))),
+        challenge: lexical(cs.challengeHtml as string),
+        solution: lexical(cs.solutionHtml as string),
+        result: lexical(cs.resultHtml as string),
         _status: 'published',
       },
     )

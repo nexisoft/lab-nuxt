@@ -155,6 +155,19 @@
       ]
     },
     {
+      "id": "home-work",
+      "type": "caseStudies",
+      "eyebrow": "Work",
+      "heading": "Recent projects",
+      "text": "A few of the systems and sites we have built.",
+      "show": "featured",
+      "limit": 3,
+      "link": {
+        "label": "All work",
+        "to": "/work"
+      }
+    },
+    {
       "id": "home-testimonials",
       "type": "testimonials",
       "variant": "grid",

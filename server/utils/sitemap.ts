@@ -15,19 +15,23 @@ export function sitemapEntries(
   siteUrl: string,
   pages: PageSummary[],
   posts: Pick<Post, 'slug' | 'publishedAt' | 'updatedAt' | 'seo'>[],
+  caseStudies: Pick<Post, 'slug' | 'publishedAt' | 'updatedAt' | 'seo'>[] = [],
 ): SitemapEntry[] {
   const base = siteUrl.replace(/\/$/, '')
   const day = (iso?: string) => (iso && !Number.isNaN(Date.parse(iso)) ? iso.slice(0, 10) : undefined)
   const entries: SitemapEntry[] = pages
     .filter((p) => !p.noindex)
     .map((p) => ({ loc: p.slug === 'home' ? `${base}/` : `${base}/${p.slug}`, lastmod: day(p.updatedAt) }))
-  const visiblePosts = posts.filter((p) => !p.seo?.noindex)
-  if (visiblePosts.length) {
-    entries.push({ loc: `${base}/blog`, lastmod: day(visiblePosts[0]?.updatedAt ?? visiblePosts[0]?.publishedAt) })
-    for (const p of visiblePosts) {
-      entries.push({ loc: `${base}/blog/${p.slug}`, lastmod: day(p.updatedAt ?? p.publishedAt) })
-    }
+  // A listing page (/blog, /work) and one entry per item; newest first, so [0] dates the listing.
+  const section = (path: string, items: typeof posts) => {
+    const visible = items.filter((p) => !p.seo?.noindex)
+    if (!visible.length) return
+    entries.push({ loc: `${base}/${path}`, lastmod: day(visible[0]?.updatedAt ?? visible[0]?.publishedAt) })
+    for (const p of visible)
+      entries.push({ loc: `${base}/${path}/${p.slug}`, lastmod: day(p.updatedAt ?? p.publishedAt) })
   }
+  section('blog', posts)
+  section('work', caseStudies)
   return entries
 }
 
