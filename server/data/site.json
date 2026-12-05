@@ -33,15 +33,18 @@
       "children": [
         {
           "label": "Marketing websites",
-          "to": "/services#packages"
+          "to": "/services#packages",
+          "description": "Websites for companies, products and campaigns"
         },
         {
           "label": "Web applications",
-          "to": "/services#packages"
+          "to": "/services#packages",
+          "description": "Portals, dashboards and internal tools"
         },
         {
           "label": "APIs and integrations",
-          "to": "/services#packages"
+          "to": "/services#packages",
+          "description": "Connect payments, ERPs and other systems"
         }
       ]
     },

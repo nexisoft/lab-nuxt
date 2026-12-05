@@ -61,6 +61,48 @@ describe('Payload → site mapping', () => {
     expect(stripIds(s.footerLinks)).toEqual(siteJson.footerLinks)
   })
 
+  it('maps menus with descriptions and columns, dropping empty dropdowns and blank fields', () => {
+    const nav = [
+      { id: 'n1', label: 'Work', to: '/work', allLabel: null, children: [] },
+      {
+        id: 'n2',
+        label: 'Services',
+        to: '/services',
+        allLabel: 'All services',
+        children: [
+          {
+            id: 'c1',
+            label: 'Software',
+            to: '/services#software',
+            description: null,
+            links: [{ id: 'g1', label: 'Websites', to: '/services/websites' }],
+          },
+          {
+            id: 'c2',
+            label: 'Audit',
+            to: '/services#audit',
+            description: 'Statutory and systems audits',
+            children: [],
+          },
+        ],
+      },
+    ]
+    const s = map.toSettings({ ...settingsRes, nav } as Doc)
+    const stripIds = (v: unknown) => JSON.parse(JSON.stringify(v, (k, val) => (k === 'id' ? undefined : val)))
+    expect(stripIds(s.nav)).toEqual([
+      { label: 'Work', to: '/work' },
+      {
+        label: 'Services',
+        to: '/services',
+        allLabel: 'All services',
+        children: [
+          { label: 'Software', to: '/services#software', links: [{ label: 'Websites', to: '/services/websites' }] },
+          { label: 'Audit', to: '/services#audit', description: 'Statutory and systems audits' },
+        ],
+      },
+    ])
+  })
+
   it('maps contact details: opening times kept, empty optional fields left out', () => {
     const contact = {
       ...settingsRes.contact,

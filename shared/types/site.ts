@@ -108,9 +108,22 @@ export interface Link {
   to: string
 }
 
-/** Menu item; `children` become a dropdown on desktop and a nested list on mobile. */
+/** A dropdown entry. With `links` it becomes a column heading, with its links listed under it. */
+export interface NavChild extends Link {
+  /** One line under the label, e.g. "HR and payroll for East African organisations". */
+  description?: string
+  links?: Link[]
+}
+
+/**
+ * Menu item; `children` become a dropdown on desktop and a collapsible list on phones. The dropdown
+ * picks its layout from the entries: columns if any has links of its own, a described list if any
+ * has a description, otherwise a plain list.
+ */
 export interface NavItem extends Link {
-  children?: Link[]
+  children?: NavChild[]
+  /** Optional last line of the dropdown, e.g. "All products"; it links to this item's own page. */
+  allLabel?: string
 }
 
 export interface Campaign {
