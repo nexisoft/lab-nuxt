@@ -2610,6 +2610,9 @@ export interface SiteSetting {
      */
     to: string;
   };
+  /**
+   * Keep it to about five items. Dropdowns lay themselves out: a list, a list with descriptions, or columns when an entry has links of its own.
+   */
   nav?:
     | {
         label: string;
@@ -2624,9 +2627,30 @@ export interface SiteSetting {
                * A page path like /contact or /services#packages, or a full https:// URL.
                */
               to: string;
+              /**
+               * Optional one line under the link, e.g. "HR and payroll software".
+               */
+              description?: string | null;
+              /**
+               * Optional. Adding links here turns this entry into a column heading, as for a big Services menu.
+               */
+              links?:
+                | {
+                    label: string;
+                    /**
+                     * A page path like /contact or /services#packages, or a full https:// URL.
+                     */
+                    to: string;
+                    id?: string | null;
+                  }[]
+                | null;
               id?: string | null;
             }[]
           | null;
+        /**
+         * Optional, e.g. "All products". It links to this menu item’s own page.
+         */
+        allLabel?: string | null;
         id?: string | null;
       }[]
     | null;
@@ -2818,8 +2842,17 @@ export interface SiteSettingsSelect<T extends boolean = true> {
           | {
               label?: T;
               to?: T;
+              description?: T;
+              links?:
+                | T
+                | {
+                    label?: T;
+                    to?: T;
+                    id?: T;
+                  };
               id?: T;
             };
+        allLabel?: T;
         id?: T;
       };
   footerLinks?:

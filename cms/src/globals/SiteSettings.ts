@@ -215,13 +215,44 @@ export const SiteSettings: GlobalConfig = {
               name: 'nav',
               label: 'Main menu',
               type: 'array',
+              admin: {
+                description:
+                  'Keep it to about five items. Dropdowns lay themselves out: a list, a list with descriptions, or columns when an entry has links of its own.',
+              },
               fields: [
                 { type: 'row', fields: linkFields },
                 {
                   name: 'children',
                   label: 'Dropdown links',
                   type: 'array',
-                  fields: [{ type: 'row', fields: linkFields }],
+                  fields: [
+                    { type: 'row', fields: linkFields },
+                    {
+                      name: 'description',
+                      type: 'text',
+                      admin: { description: 'Optional one line under the link, e.g. "HR and payroll software".' },
+                    },
+                    {
+                      // Not "children": Postgres can't nest two lists with the same name.
+                      name: 'links',
+                      label: 'Links in this column',
+                      type: 'array',
+                      admin: {
+                        description:
+                          'Optional. Adding links here turns this entry into a column heading, as for a big Services menu.',
+                      },
+                      fields: [{ type: 'row', fields: linkFields }],
+                    },
+                  ],
+                },
+                {
+                  name: 'allLabel',
+                  label: 'Last line of the dropdown',
+                  type: 'text',
+                  admin: {
+                    description: 'Optional, e.g. "All products". It links to this menu item’s own page.',
+                    condition: (_, sibling) => Boolean(sibling?.children?.length),
+                  },
                 },
               ],
             },
