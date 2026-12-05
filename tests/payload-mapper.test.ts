@@ -4,7 +4,6 @@ import { describe, expect, it } from 'vitest'
 import { createPayloadMapper } from '../server/utils/content/payload'
 import campaignsRes from './fixtures/payload-campaigns.json'
 import caseStudyRes from './fixtures/payload-case-study.json'
-import caseStudiesJson from '../server/data/case-studies.json'
 import contactFormRes from './fixtures/payload-form-contact.json'
 import formsJson from '../server/data/forms.json'
 import homeRes from './fixtures/payload-page-home.json'
@@ -105,15 +104,20 @@ describe('Payload → site mapping', () => {
     ])
   })
 
-  it('maps a case study to the same shape as the mock data, with absolute media URLs', () => {
+  it('maps a case study: media made absolute, rows kept, rich text as HTML, empty parts left out', () => {
+    // The fixture is a real response for the demo's "guest-house-bookings" case study.
     const cs = map.toCaseStudy(caseStudyRes as Doc)
-    const mock = (caseStudiesJson as Doc[]).find((c) => c.slug === 'guest-house-bookings')!
+    expect(cs.slug).toBe('guest-house-bookings')
     expect(cs.cover?.src).toBe('https://cms.example.co.ke/api/media/file/coast.svg')
-    expect(cs.facts).toEqual((mock.facts as Doc[]).map((f) => expect.objectContaining(f)))
-    expect(cs.services).toEqual(mock.services)
-    expect(cs.steps.map((s) => s.title)).toEqual((mock.steps as Doc[]).map((s) => s.title))
-    // The editor wraps rich text in a div; the paragraphs inside match.
-    expect(cs.challengeHtml).toContain(String(mock.challengeHtml))
+    expect(cs.facts).toEqual([
+      expect.objectContaining({ value: '12', label: 'rooms bookable online' }),
+      expect.objectContaining({ value: 'M-Pesa', label: 'deposits' }),
+      expect.objectContaining({ label: 'One list of bookings' }),
+    ])
+    expect(cs.facts[2]).not.toHaveProperty('value')
+    expect(cs.services).toEqual(['Websites', 'Payments'])
+    expect(cs.steps).toHaveLength(3)
+    expect(cs.challengeHtml).toMatch(/^<div class="payload-richtext"><p>Bookings arrived by phone/)
     expect(cs.gallery).toEqual([])
     expect(cs.quote).toBeUndefined()
     expect(cs.featured).toBe(true)
