@@ -2365,6 +2365,14 @@ export interface SiteSetting {
      * Browser tab icon: a square PNG or SVG, at least 512 px.
      */
     favicon?: (number | null) | Media;
+    /**
+     * Phone home-screen icon: a square PNG, 512 × 512 px. Also used on iPhones. Optional.
+     */
+    appIcon?: (number | null) | Media;
+    /**
+     * Optional Android version with the logo in the middle 80%, so it can be cropped to a circle.
+     */
+    appIconMaskable?: (number | null) | Media;
     showName?: boolean | null;
   };
   contact: {
@@ -2721,6 +2729,8 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         logo?: T;
         logoOnDark?: T;
         favicon?: T;
+        appIcon?: T;
+        appIconMaskable?: T;
         showName?: T;
       };
   contact?:

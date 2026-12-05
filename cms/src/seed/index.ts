@@ -88,7 +88,8 @@ async function seedSiteImages(payload: Payload, site: Doc): Promise<Doc> {
     return doc.id
   }
   const brand = { ...(site.brand as Doc) }
-  for (const key of ['logo', 'logoOnDark', 'favicon']) if (brand[key]) brand[key] = await upload(brand[key])
+  for (const key of ['logo', 'logoOnDark', 'favicon', 'appIcon', 'appIconMaskable'])
+    if (brand[key]) brand[key] = await upload(brand[key])
   const seo = site.seo as Doc | undefined
   return { ...site, brand, ...(seo ? { seo: { ...seo, shareImage: await upload(seo.shareImage) } } : {}) }
 }

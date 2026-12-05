@@ -6,6 +6,7 @@ import * as migration_20261202_113505_newsletter_jobs from './20261202_113505_ne
 import * as migration_20261203_125413_campaign_decoration_options from './20261203_125413_campaign_decoration_options';
 import * as migration_20261204_124539_contact_hours_whatsapp from './20261204_124539_contact_hours_whatsapp';
 import * as migration_20261205_112429_nav_descriptions_columns from './20261205_112429_nav_descriptions_columns';
+import * as migration_20261205_115444_brand_app_icon from './20261205_115444_brand_app_icon';
 
 export const migrations = [
   {
@@ -46,6 +47,11 @@ export const migrations = [
   {
     up: migration_20261205_112429_nav_descriptions_columns.up,
     down: migration_20261205_112429_nav_descriptions_columns.down,
-    name: '20261205_112429_nav_descriptions_columns'
+    name: '20261205_112429_nav_descriptions_columns',
+  },
+  {
+    up: migration_20261205_115444_brand_app_icon.up,
+    down: migration_20261205_115444_brand_app_icon.down,
+    name: '20261205_115444_brand_app_icon'
   },
 ];

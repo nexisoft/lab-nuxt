@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import community from '../server/data/presets/community.json'
 import corporate from '../server/data/presets/corporate.json'
@@ -10,7 +11,9 @@ import {
   contrastProblems,
   contrastRatio,
   deepMerge,
-  fontStylesheetUrl,
+  fontFaces,
+  fontId,
+  fontStylesheets,
   themeToCss,
   APPROVED_FONTS,
 } from '../shared/utils/theme'
@@ -67,18 +70,27 @@ describe('themeToCss', () => {
   })
 })
 
-describe('fontStylesheetUrl', () => {
-  it('loads each family once', () => {
-    expect(fontStylesheetUrl({ heading: 'Inter', body: 'Inter' })).toBe(
-      'https://fonts.bunny.net/css?family=inter:400,500,600,700,800&display=swap',
-    )
+describe('self-hosted fonts', () => {
+  it('links one stylesheet per family, served by this site', () => {
+    expect(fontStylesheets({ heading: 'Inter', body: 'Inter' })).toEqual(['/fonts/css/inter.css'])
+    expect(fontStylesheets({ heading: 'Space Grotesk', body: 'Inter' })).toEqual([
+      '/fonts/css/space-grotesk.css',
+      '/fonts/css/inter.css',
+    ])
   })
-  it('loads italics for serif fonts, so emphasis is not a slanted copy of the upright', () => {
-    expect(fontStylesheetUrl({ heading: 'Fraunces', body: 'Inter' })).toBe(
-      'https://fonts.bunny.net/css?family=fraunces:400,500,600,700,400i,500i|inter:400,500,600,700,800&display=swap',
-    )
+  it('links nothing for fonts that are not approved', () => {
+    expect(fontStylesheets({ heading: 'Comic Sans', body: 'Comic Sans' })).toEqual([])
   })
-  it('ignores fonts that are not approved', () => {
-    expect(fontStylesheetUrl({ heading: 'Comic Sans', body: 'Comic Sans' })).toBeNull()
+  it('includes italics for serif fonts, so emphasis is not a slanted copy of the upright', () => {
+    const italic = fontFaces('Fraunces').filter((f) => f.style === 'italic')
+    expect(italic.map((f) => f.file)).toContain('fraunces-latin-500-italic.woff2')
+  })
+  it('has every file it promises in the installed font packages', () => {
+    const missing = Object.keys(APPROVED_FONTS).flatMap((name) =>
+      fontFaces(name)
+        .map((f) => `node_modules/@fontsource/${fontId(name)}/files/${f.file}`)
+        .filter((path) => !existsSync(path)),
+    )
+    expect(missing).toEqual([])
   })
 })

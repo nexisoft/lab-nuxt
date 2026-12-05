@@ -136,15 +136,13 @@ export function createPayloadMapper(publicUrl: string) {
       navbar: navbarOverrides,
       themeOverrides: s.themeOverrides as SiteSettings['themeOverrides'],
       cta: s.cta as SiteSettings['cta'],
-      // Empty dropdowns and blank descriptions arrive as [] and null; the site expects them left out.
-      nav: (normalize(s.nav) as SiteSettings['nav']) ?? [],
+      nav: (s.nav as SiteSettings['nav']) ?? [],
       footerLinks: {
         company: footerLinks.company ?? [],
         resources: footerLinks.resources ?? [],
         legal: footerLinks.legal ?? [],
       },
-      // Empty optional fields arrive as null; the site expects them left out.
-      contact: normalize(s.contact) as SiteSettings['contact'],
+      contact: s.contact as SiteSettings['contact'],
       socials: (s.socials as SiteSettings['socials']) ?? [],
       seo: s.seo as SiteSettings['seo'],
       newsletter: s.newsletter as SiteSettings['newsletter'],
