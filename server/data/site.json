@@ -15,7 +15,9 @@
     "favicon": {
       "src": "/brand/favicon.svg",
       "alt": "Nexify"
-    }
+    },
+    "appIcon": { "src": "/brand/icon-512.png", "alt": "Nexify" },
+    "appIconMaskable": { "src": "/brand/icon-maskable-512.png", "alt": "Nexify" }
   },
   "preset": "nexify",
   "cta": {
