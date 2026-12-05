@@ -337,7 +337,7 @@ N2, N3 and N4 can overlap. Launch needs the server work from the main plan (M8.2
 | N2.1  | Opening hours as rows of days and times (Saturday is one more row), WhatsApp number and button         | Done   |
 | N2.2  | The seed uploads the logo, favicon and share image, so all content loads into the CMS                  | Done   |
 | N2.3  | Dropdown menus with columns, group headings and one-line descriptions; collapsible phone menu          | Done   |
-| N2.4  | Self-hosted fonts and a web app manifest                                                               |        |
+| N2.4  | Self-hosted fonts and a web app manifest (home-screen icon)                                            | Done   |
 | N2.5  | Case studies: collection, `/work` with a filter, `/work/<project>`                                     |        |
 | N2.6  | Service page template with schema                                                                      |        |
 | N2.7  | Blog upgrades: categories, authors, reading time, contents list, code highlighting, related posts, RSS |        |
