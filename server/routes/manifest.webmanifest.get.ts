@@ -10,5 +10,6 @@ export default defineEventHandler(async (event) => {
   const site = resolveSite({ settings, presets, campaigns, now: Date.now() })
   setResponseHeader(event, 'Content-Type', 'application/manifest+json')
   setResponseHeader(event, 'Cache-Control', 'public, max-age=3600')
-  return webManifest(site)
+  // A string, so the content type above is kept (an object would be sent as application/json).
+  return JSON.stringify(webManifest(site))
 })
