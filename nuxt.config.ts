@@ -2,7 +2,8 @@
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineNuxtConfig({
-  modules: ['@nuxt/eslint'],
+  // modules/fonts.ts: copies the approved fonts into the build, so pages never load fonts from elsewhere.
+  modules: ['@nuxt/eslint', './modules/fonts'],
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
 
@@ -46,7 +47,6 @@ export default defineNuxtConfig({
       // Title template and description come from site settings (app/plugins/site.ts), not from here.
       htmlAttrs: { lang: 'en' },
       meta: [{ charset: 'utf-8' }, { name: 'viewport', content: 'width=device-width, initial-scale=1' }],
-      link: [{ rel: 'preconnect', href: 'https://fonts.bunny.net' }],
       script: [
         {
           // Runs before first paint on every page, including error pages:

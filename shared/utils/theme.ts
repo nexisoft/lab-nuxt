@@ -2,7 +2,7 @@
 // Turns design tokens into CSS variables. Pure functions: no Nuxt, no DOM, unit-tested.
 import type { ColorTokens, DeepPartial, RadiusScale, SpacingScale, ThemeTokens } from '../types/site'
 
-/** Fonts editors may pick. Loaded from Bunny Fonts (free, no tracking). */
+/** Fonts editors may pick. Self-hosted from the Fontsource packages (free, open licence). */
 export const APPROVED_FONTS: Record<string, { fallback: 'sans' | 'serif'; weights: string }> = {
   Inter: { fallback: 'sans', weights: '400,500,600,700,800' },
   'DM Sans': { fallback: 'sans', weights: '400,500,700' },
@@ -25,12 +25,38 @@ export function fontStack(name: string): string {
   return `"${name}", ${font.fallback === 'serif' ? SERIF : SANS}`
 }
 
-/** One Bunny Fonts stylesheet URL for the heading + body fonts, or null for system fonts. */
-export function fontStylesheetUrl(fonts: ThemeTokens['fonts']): string | null {
-  const families = [...new Set([fonts.heading, fonts.body])]
+/** "Space Grotesk" → "space-grotesk": the Fontsource package and file name. */
+export const fontId = (name: string) => name.toLowerCase().replace(/\s+/g, '-')
+
+/** Character sets served: Latin covers English and Swahili, Latin Extended covers names and symbols. */
+export const FONT_SUBSETS = ['latin', 'latin-ext'] as const
+
+/** Every file one approved font needs: its weights ("400i" = italic) in each subset. */
+export function fontFaces(
+  name: string,
+): { weight: number; style: 'normal' | 'italic'; subset: string; file: string }[] {
+  const font = APPROVED_FONTS[name]
+  if (!font) return []
+  return font.weights.split(',').flatMap((w) => {
+    const weight = Number.parseInt(w, 10)
+    const style = w.endsWith('i') ? 'italic' : 'normal'
+    return FONT_SUBSETS.map((subset) => ({
+      weight,
+      style,
+      subset,
+      file: `${fontId(name)}-${subset}-${weight}-${style}.woff2`,
+    }))
+  })
+}
+
+/**
+ * Stylesheets for the heading and body fonts, served by this site (modules/fonts.ts builds them),
+ * so no page asks another server for fonts. Empty for system fonts.
+ */
+export function fontStylesheets(fonts: ThemeTokens['fonts']): string[] {
+  return [...new Set([fonts.heading, fonts.body])]
     .filter((name) => APPROVED_FONTS[name])
-    .map((name) => `${name.toLowerCase().replace(/\s+/g, '-')}:${APPROVED_FONTS[name]!.weights}`)
-  return families.length ? `https://fonts.bunny.net/css?family=${families.join('|')}&display=swap` : null
+    .map((name) => `/fonts/css/${fontId(name)}.css`)
 }
 
 const RADIUS: Record<RadiusScale, { card: string; btn: string }> = {

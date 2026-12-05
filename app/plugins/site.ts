@@ -16,7 +16,7 @@ export default defineNuxtPlugin(async () => {
   const siteName = computed(() => site.value?.settings.brand.name ?? '')
   const theme = computed(() => site.value?.theme)
   const css = computed(() => (theme.value ? themeToCss(theme.value) : ''))
-  const fontHref = computed(() => (theme.value ? fontStylesheetUrl(theme.value.fonts) : null))
+  const fontHrefs = computed(() => (theme.value ? fontStylesheets(theme.value.fonts) : []))
   const favicon = computed(() => site.value?.logo.favicon?.src)
   // iPhones ignore SVG home-screen icons; without a link they fetch /apple-touch-icon.png themselves.
   const touchIcon = computed(() => (favicon.value && !/\.svg(?:[?#]|$)/i.test(favicon.value) ? favicon.value : null))
@@ -63,7 +63,8 @@ export default defineNuxtPlugin(async () => {
         : []),
     ]),
     link: computed(() => [
-      ...(fontHref.value ? [{ key: 'theme-fonts', rel: 'stylesheet' as const, href: fontHref.value }] : []),
+      // Heading and body fonts, served by this site (modules/fonts.ts).
+      ...fontHrefs.value.map((href, i) => ({ key: `theme-font-${i}`, rel: 'stylesheet' as const, href })),
       // Seasonal or uploaded favicon; without one the browser uses /favicon.ico.
       ...(favicon.value ? [{ key: 'favicon', rel: 'icon' as const, href: favicon.value }] : []),
       // The same icon for "Add to Home Screen" on iPhone and iPad, unless it is an SVG.
