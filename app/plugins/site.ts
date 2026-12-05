@@ -18,8 +18,13 @@ export default defineNuxtPlugin(async () => {
   const css = computed(() => (theme.value ? themeToCss(theme.value) : ''))
   const fontHrefs = computed(() => (theme.value ? fontStylesheets(theme.value.fonts) : []))
   const favicon = computed(() => site.value?.logo.favicon?.src)
-  // iPhones ignore SVG home-screen icons; without a link they fetch /apple-touch-icon.png themselves.
-  const touchIcon = computed(() => (favicon.value && !/\.svg(?:[?#]|$)/i.test(favicon.value) ? favicon.value : null))
+  // The app icon, or else the favicon unless it is an SVG: iPhones ignore SVG home-screen icons, and
+  // without a link they fetch /apple-touch-icon.png themselves.
+  const touchIcon = computed(
+    () =>
+      site.value?.settings.brand.appIcon?.src ??
+      (favicon.value && !/\.svg(?:[?#]|$)/i.test(favicon.value) ? favicon.value : null),
+  )
 
   // Set here (not in app.vue) so the error page gets the same "<page> | <brand>" title.
   // Site-wide structured data: the business and the website (pages add their own on top).
@@ -65,6 +70,8 @@ export default defineNuxtPlugin(async () => {
     link: computed(() => [
       // Heading and body fonts, served by this site (modules/fonts.ts).
       ...fontHrefs.value.map((href, i) => ({ key: `theme-font-${i}`, rel: 'stylesheet' as const, href })),
+      // Name, icon and colours for "Add to Home Screen" (server/routes/manifest.webmanifest.get.ts).
+      { key: 'manifest', rel: 'manifest' as const, href: '/manifest.webmanifest' },
       // Seasonal or uploaded favicon; without one the browser uses /favicon.ico.
       ...(favicon.value ? [{ key: 'favicon', rel: 'icon' as const, href: favicon.value }] : []),
       // The same icon for "Add to Home Screen" on iPhone and iPad, unless it is an SVG.

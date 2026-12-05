@@ -163,6 +163,10 @@ export interface SiteSettings {
     /** Show the name next to an uploaded logo (default true). */
     showName?: boolean
     favicon?: Image
+    /** Square PNG, 512 × 512: the icon when the site is added to a phone's home screen. */
+    appIcon?: Image
+    /** Optional version with extra space around the logo, so Android can crop it to a circle. */
+    appIconMaskable?: Image
   }
   preset: string
   /** Optional overrides on top of the preset. */

@@ -40,6 +40,21 @@ export const SiteSettings: GlobalConfig = {
                   ],
                 },
                 {
+                  type: 'row',
+                  fields: [
+                    image(
+                      'appIcon',
+                      false,
+                      'Phone home-screen icon: a square PNG, 512 × 512 px. Also used on iPhones. Optional.',
+                    ),
+                    image(
+                      'appIconMaskable',
+                      false,
+                      'Optional Android version with the logo in the middle 80%, so it can be cropped to a circle.',
+                    ),
+                  ],
+                },
+                {
                   name: 'showName',
                   label: 'Show the name next to the logo',
                   type: 'checkbox',
