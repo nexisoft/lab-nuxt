@@ -11,9 +11,9 @@ defineProps<{ block: ImageBannerBlock; overlay: number }>()
     :to="block.link?.to"
     class="on-image group relative isolate flex min-h-64 items-center overflow-hidden text-white"
   >
-    <img
-      :src="block.image.src"
-      :alt="block.image.alt"
+    <SiteImage
+      :image="block.image"
+      sizes="100vw"
       loading="lazy"
       class="absolute inset-0 -z-10 h-full w-full object-cover transition duration-700 group-hover:scale-105 motion-reduce:transition-none"
     />

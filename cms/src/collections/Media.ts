@@ -3,6 +3,8 @@
 import type { CollectionConfig } from 'payload'
 import { anyone, isAuthor } from '../access'
 
+const WEBP = { format: 'webp' as const, options: { quality: 80 } }
+
 export const Media: CollectionConfig = {
   slug: 'media',
   admin: { group: 'Content' },
@@ -11,10 +13,13 @@ export const Media: CollectionConfig = {
     staticDir: 'media',
     mimeTypes: ['image/*'],
     focalPoint: true,
+    // WebP copies at four widths; the site lists them in srcset so each screen downloads the
+    // smallest that is sharp enough. Uploads smaller than a width skip that size. SVGs are not resized.
     imageSizes: [
-      { name: 'thumbnail', width: 400 },
-      { name: 'card', width: 800 },
-      { name: 'hero', width: 1920 },
+      { name: 'thumbnail', width: 400, formatOptions: WEBP },
+      { name: 'card', width: 800, formatOptions: WEBP },
+      { name: 'medium', width: 1280, formatOptions: WEBP },
+      { name: 'hero', width: 1920, formatOptions: WEBP },
     ],
     adminThumbnail: 'thumbnail',
   },

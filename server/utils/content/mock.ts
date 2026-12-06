@@ -5,8 +5,10 @@ import type {
   Campaign,
   CaseStudy,
   Page,
+  Post,
   PostAuthor,
   PostCategory,
+  PostSummary,
   Redirect,
   Service,
   SiteForm,
@@ -26,7 +28,7 @@ import postsJson from '../../data/posts.json'
 import redirects from '../../data/redirects.json'
 import servicesJson from '../../data/services.json'
 import settings from '../../data/site.json'
-import type { ContentSource, Post, PostSummary } from './types'
+import type { ContentSource } from './types'
 
 const categories = categoriesJson as PostCategory[]
 const authors = authorsJson as PostAuthor[]

@@ -33,6 +33,7 @@ usePageSeo(() => {
     title: p.title,
     description: p.excerpt,
     seo: p.seo,
+    share: { kind: 'blog', slug: p.slug, eyebrow: shareEyebrow('blog', p) },
     fallbackImage: p.cover,
     type: 'article',
     publishedTime: p.publishedAt,
@@ -63,10 +64,10 @@ usePageSeo(() => {
       </p>
     </header>
 
-    <img
+    <SiteImage
       v-if="post.cover"
-      :src="post.cover.src"
-      :alt="post.cover.alt"
+      :image="post.cover"
+      sizes="(min-width: 1280px) 1216px, 100vw"
       class="mt-10 aspect-[2/1] w-full rounded-card border border-border bg-surface object-cover"
       fetchpriority="high"
     />

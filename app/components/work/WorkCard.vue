@@ -10,10 +10,10 @@ withDefaults(defineProps<{ caseStudy: CaseStudySummary; as?: 'h2' | 'h3' }>(), {
 <template>
   <NuxtLink :to="`/work/${caseStudy.slug}`" class="group block">
     <div class="aspect-[16/10] overflow-hidden rounded-card border border-border bg-surface">
-      <img
+      <SiteImage
         v-if="caseStudy.cover"
-        :src="caseStudy.cover.src"
-        :alt="caseStudy.cover.alt"
+        :image="caseStudy.cover"
+        sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
         loading="lazy"
         class="size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
       />

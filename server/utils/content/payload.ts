@@ -7,8 +7,10 @@ import type {
   Campaign,
   CaseStudy,
   FormField,
+  Image,
   NavbarOptions,
   Page,
+  Post,
   PostAuthor,
   PostCategory,
   Preset,
@@ -20,7 +22,7 @@ import type {
 import { toCaseStudySummary } from '#shared/utils/caseStudies'
 import { sortServices, toServiceSummary } from '#shared/utils/services'
 import { preparePostHtml } from '../postHtml'
-import type { ContentSource, Post } from './types'
+import type { ContentSource } from './types'
 
 type Doc = Record<string, unknown>
 type List<T = Doc> = { docs: T[] }
@@ -28,12 +30,32 @@ type List<T = Doc> = { docs: T[] }
 export function createPayloadMapper(publicUrl: string) {
   const base = publicUrl.replace(/\/$/, '')
 
-  const media = (m: Doc): { src: string; alt: string } => {
-    const sizes = m.sizes as Record<string, { url?: string | null }> | undefined
-    const url = (sizes?.hero?.url || m.url) as string
-    // Payload may return absolute URLs built from its own server URL; always use the public CMS address.
+  // Payload may return absolute URLs built from its own server URL; always use the public CMS address.
+  const publicFileUrl = (url: string) => {
     const path = url.startsWith('http') ? new URL(url).pathname + new URL(url).search : url
-    return { src: `${base}${path}`, alt: String(m.alt ?? '') }
+    return `${base}${path}`
+  }
+
+  type Size = { url?: string | null; width?: number | null; height?: number | null }
+  /**
+   * An upload → { src, alt, width, height, srcset }. src is the largest generated size (hero), or the
+   * original when none were made (SVGs, small uploads). srcset lists every generated size by width.
+   */
+  const media = (m: Doc): Image => {
+    const sizes = Object.values((m.sizes as Record<string, Size> | undefined) ?? {}).filter(
+      (sz): sz is Size & { url: string; width: number } => Boolean(sz?.url && sz.width),
+    )
+    const hero = (m.sizes as Record<string, Size> | undefined)?.hero
+    const src = publicFileUrl(String(hero?.url || m.url))
+    const candidates = sizes.sort((a, b) => a.width - b.width).map((sz) => `${publicFileUrl(sz.url)} ${sz.width}w`)
+    const width = typeof m.width === 'number' ? m.width : undefined
+    const height = typeof m.height === 'number' ? m.height : undefined
+    return {
+      src,
+      alt: String(m.alt ?? ''),
+      ...(width && height ? { width, height } : {}),
+      ...(candidates.length > 1 ? { srcset: candidates.join(', ') } : {}),
+    }
   }
 
   /** Drop nulls/empty values, rename blockType → type, flatten media, drop half-empty links. */

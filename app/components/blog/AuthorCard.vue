@@ -16,10 +16,11 @@ const initials = computed(() =>
 
 <template>
   <aside class="flex gap-5 rounded-card border border-border p-6" aria-label="About the author">
-    <img
+    <SiteImage
       v-if="author.photo"
-      :src="author.photo.src"
+      :image="author.photo"
       :alt="author.photo.alt || author.name"
+      sizes="64px"
       loading="lazy"
       class="size-16 shrink-0 rounded-full object-cover"
     />

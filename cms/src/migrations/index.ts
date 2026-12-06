@@ -10,6 +10,7 @@ import * as migration_20261205_115444_brand_app_icon from './20261205_115444_bra
 import * as migration_20261205_123645_case_studies from './20261205_123645_case_studies';
 import * as migration_20261206_194959_services from './20261206_194959_services';
 import * as migration_20261206_201712_blog_categories_authors from './20261206_201712_blog_categories_authors';
+import * as migration_20261206_203230_media_medium_size from './20261206_203230_media_medium_size';
 
 export const migrations = [
   {
@@ -70,6 +71,11 @@ export const migrations = [
   {
     up: migration_20261206_201712_blog_categories_authors.up,
     down: migration_20261206_201712_blog_categories_authors.down,
-    name: '20261206_201712_blog_categories_authors'
+    name: '20261206_201712_blog_categories_authors',
+  },
+  {
+    up: migration_20261206_203230_media_medium_size.up,
+    down: migration_20261206_203230_media_medium_size.down,
+    name: '20261206_203230_media_medium_size'
   },
 ];

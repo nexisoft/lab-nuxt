@@ -25,11 +25,33 @@ export function fontStack(name: string): string {
   return `"${name}", ${font.fallback === 'serif' ? SERIF : SANS}`
 }
 
+/**
+ * The weights share images use: headings near 600, text near 400 (upright only, from the font's
+ * approved weights). The fonts module copies exactly these files for the server.
+ */
+export function shareFontWeights(name: string): { heading: number; body: number } {
+  const weights = (APPROVED_FONTS[name]?.weights ?? '400')
+    .split(',')
+    .filter((w) => !w.endsWith('i'))
+    .map(Number)
+  // On a tie (500 and 700 around 600) the heavier weight wins.
+  const nearest = (target: number) =>
+    weights.reduce((a, b) => {
+      const d = Math.abs(b - target) - Math.abs(a - target)
+      return d < 0 || (d === 0 && b > a) ? b : a
+    })
+  return { heading: nearest(600), body: nearest(400) }
+}
+
 /** "Space Grotesk" → "space-grotesk": the Fontsource package and file name. */
 export const fontId = (name: string) => name.toLowerCase().replace(/\s+/g, '-')
 
 /** Character sets served: Latin covers English and Swahili, Latin Extended covers names and symbols. */
 export const FONT_SUBSETS = ['latin', 'latin-ext'] as const
+
+/** The .woff files a share image needs for one weight: Latin, then Latin Extended for names like "Şükrü". */
+export const shareFontFiles = (name: string, weight: number) =>
+  FONT_SUBSETS.map((subset) => `${fontId(name)}-${subset}-${weight}-normal.woff`)
 
 /** Every file one approved font needs: its weights ("400i" = italic) in each subset. */
 export function fontFaces(

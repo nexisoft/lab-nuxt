@@ -13,10 +13,10 @@ const centered = computed(() => (props.block.textPosition ?? 'center') === 'cent
 
 <template>
   <section :id="block.settings?.anchor" class="on-image relative isolate flex overflow-hidden" :class="height">
-    <img
+    <SiteImage
       v-if="block.image"
-      :src="block.image.src"
-      :alt="block.image.alt"
+      :image="block.image"
+      sizes="100vw"
       class="absolute inset-0 -z-10 h-full w-full object-cover"
       :loading="first ? 'eager' : 'lazy'"
       :fetchpriority="first ? 'high' : undefined"

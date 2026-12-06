@@ -297,6 +297,11 @@ interface BlockBase<T extends string, V extends string = string> {
 export interface Image {
   src: string
   alt: string
+  /** Of the original upload; lets the browser reserve space before the image arrives. */
+  width?: number
+  height?: number
+  /** Smaller copies for phones: "…/a-400x300.webp 400w, …/a-800x600.webp 800w". From the CMS only. */
+  srcset?: string
 }
 
 export interface HeroSlide {
