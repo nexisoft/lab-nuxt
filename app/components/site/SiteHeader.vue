@@ -42,7 +42,7 @@ const rightLinks = computed(() => nav.value.slice(half.value))
 <template>
   <SiteTopBar v-if="options.topBar" />
   <header
-    class="pointer-events-none top-0 z-40"
+    class="site-header pointer-events-none top-0 z-40"
     :class="options.sticky ? 'sticky' : 'relative'"
     :style="{ height: `${frameHeight}px`, marginBottom: overlay ? `-${frameHeight}px` : undefined }"
   >
