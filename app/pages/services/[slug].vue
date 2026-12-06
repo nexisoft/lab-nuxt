@@ -29,6 +29,7 @@ usePageSeo(() => {
     title: s.title,
     description: s.summary,
     seo: s.seo,
+    share: { kind: 'services', slug: s.slug, eyebrow: shareEyebrow('services', s) },
     fallbackImage: s.cover,
     jsonLd: [
       serviceLd(siteUrl.value, s, pickShareImage(s.seo?.image, s.cover)),

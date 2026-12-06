@@ -19,8 +19,6 @@ import type {
 } from '#shared/types/site'
 import type { FormValue } from '#shared/utils/forms'
 
-export type { Post, PostSummary } from '#shared/types/site'
-
 /** What the sitemap needs to know about a page. */
 export interface PageSummary {
   slug: string

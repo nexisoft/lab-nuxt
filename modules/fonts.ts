@@ -3,11 +3,12 @@
 // their weights, Latin and Latin Extended, woff2) out of the @fontsource packages, and writes one
 // stylesheet per font at /fonts/css/<font>.css. A page links only its heading and body fonts.
 // Font files live in a versioned folder, so browsers may keep them for a year.
+// It also copies a few .woff files for the server, which draws share images with them.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { defineNuxtModule } from '@nuxt/kit'
-import { APPROVED_FONTS, fontFaces, fontId } from '../shared/utils/theme'
+import { APPROVED_FONTS, fontFaces, fontId, shareFontFiles, shareFontWeights } from '../shared/utils/theme'
 
 const require = createRequire(import.meta.url)
 
@@ -40,6 +41,20 @@ export default defineNuxtModule({
       })
       writeFileSync(join(out, 'css', `${id}.css`), `${css.join('\n')}\n`)
     }
+
+    // Share images (server/utils/shareImage.ts) are drawn on the server, which needs .woff files
+    // (the renderer cannot read woff2): one heading and one text weight per font.
+    const og = join(nuxt.options.rootDir, 'node_modules/.cache/og-fonts')
+    rmSync(og, { recursive: true, force: true })
+    mkdirSync(og, { recursive: true })
+    for (const name of Object.keys(APPROVED_FONTS)) {
+      const pkg = dirname(require.resolve(`@fontsource/${fontId(name)}/package.json`))
+      for (const weight of new Set(Object.values(shareFontWeights(name)))) {
+        for (const file of shareFontFiles(name, weight)) copyFileSync(join(pkg, 'files', file), join(og, file))
+      }
+    }
+    nuxt.options.nitro.serverAssets ||= []
+    nuxt.options.nitro.serverAssets.push({ baseName: 'og-fonts', dir: og })
 
     nuxt.options.nitro.publicAssets ||= []
     nuxt.options.nitro.publicAssets.push(

@@ -10,6 +10,7 @@ import type {
   Image,
   NavbarOptions,
   Page,
+  Post,
   PostAuthor,
   PostCategory,
   Preset,
@@ -21,7 +22,7 @@ import type {
 import { toCaseStudySummary } from '#shared/utils/caseStudies'
 import { sortServices, toServiceSummary } from '#shared/utils/services'
 import { preparePostHtml } from '../postHtml'
-import type { ContentSource, Post } from './types'
+import type { ContentSource } from './types'
 
 type Doc = Record<string, unknown>
 type List<T = Doc> = { docs: T[] }

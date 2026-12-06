@@ -21,12 +21,15 @@ and no redeploys. Built only on free, open-source tools; the only costs are a se
   highlighted on the server (no script sent to visitors), related posts and an RSS feed (`/rss.xml`).
 - **Menus and contact**: dropdown menus with columns and one-line descriptions, a collapsible phone
   menu, opening hours as rows of days and times, and a WhatsApp button.
-- **Fast by default**: fonts served from the site itself (no Google Fonts request), and a web app
-  manifest so the site can be added to a phone's home screen with its own icon.
+- **Fast by default**: fonts served from the site itself (no Google Fonts request), images in WebP
+  at four widths so phones download the small one, and a web app manifest so the site can be added to
+  a phone's home screen with its own icon.
 - **Seasonal campaigns**: scheduled, yearly-repeating looks with their own colours, logo
   accessories, hero and banner. Signed preview links let editors check one before it goes live.
 - **SEO**: sitemap, robots.txt, canonical links, Open Graph, JSON-LD, redirects (added
-  automatically when a page's address changes), staging kept out of search engines.
+  automatically when a page's address changes), staging kept out of search engines. Posts, case
+  studies and services get a share image with their title in the site's colours and fonts
+  (`/og/<kind>/<slug>.png`, drawn on the server) unless an editor uploads one.
 - **Forms and newsletter**: forms built in the CMS with email notifications, spam protection
   (rate limit, honeypot, optional Turnstile), newsletter with optional double opt-in, CSV export and
   two-way sync with [Listmonk](https://listmonk.app) for sending campaigns.

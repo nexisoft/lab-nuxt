@@ -34,6 +34,7 @@ usePageSeo(() => {
     title: c.title,
     description: c.summary,
     seo: c.seo,
+    share: { kind: 'work', slug: c.slug, eyebrow: shareEyebrow('work', c) },
     fallbackImage: c.cover,
     type: 'article',
     publishedTime: c.publishedAt,

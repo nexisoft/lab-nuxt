@@ -1,6 +1,6 @@
 // server/utils/rss.ts
 // The blog as an RSS 2.0 feed (/rss.xml), so readers and tools can follow new posts. Pure (unit-tested).
-import type { PostSummary } from './content/types'
+import type { PostSummary } from '#shared/types/site'
 
 const xmlEscape = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]!)
