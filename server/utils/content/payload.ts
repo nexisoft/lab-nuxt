@@ -9,6 +9,8 @@ import type {
   FormField,
   NavbarOptions,
   Page,
+  PostAuthor,
+  PostCategory,
   Preset,
   Redirect,
   Service,
@@ -17,6 +19,7 @@ import type {
 } from '#shared/types/site'
 import { toCaseStudySummary } from '#shared/utils/caseStudies'
 import { sortServices, toServiceSummary } from '#shared/utils/services'
+import { preparePostHtml } from '../postHtml'
 import type { ContentSource, Post } from './types'
 
 type Doc = Record<string, unknown>
@@ -177,6 +180,27 @@ export function createPayloadMapper(publicUrl: string) {
     blocks: toBlocks(d.blocks),
   })
 
+  // A relationship is an object at depth >= 1; a bare id means it was deleted or not loaded.
+  const toCategory = (v: unknown): PostCategory | undefined => {
+    const c = v as Doc | undefined
+    if (!c || typeof c !== 'object' || !c.slug) return undefined
+    const description = typeof c.description === 'string' && c.description ? c.description : undefined
+    return { slug: String(c.slug), name: String(c.name ?? c.slug), ...(description ? { description } : {}) }
+  }
+  const toAuthor = (v: unknown): PostAuthor | undefined => {
+    const a = v as Doc | undefined
+    if (!a || typeof a !== 'object' || !a.slug) return undefined
+    return {
+      slug: String(a.slug),
+      name: String(a.name ?? ''),
+      role: a.role as string | undefined,
+      bio: a.bio as string | undefined,
+      // At depth 1 the photo is only an id; it needs depth 2.
+      photo: typeof a.photo === 'object' ? (a.photo as PostAuthor['photo']) : undefined,
+      url: a.url as string | undefined,
+    }
+  }
+
   const toPost = (d: Doc): Post => {
     const p = normalize(d) as Doc
     return {
@@ -184,7 +208,9 @@ export function createPayloadMapper(publicUrl: string) {
       title: String(p.title),
       excerpt: String(p.excerpt ?? ''),
       publishedAt: String(p.publishedAt),
-      html: String(p.html ?? ''),
+      ...preparePostHtml(String(p.html ?? '')),
+      category: toCategory(p.category),
+      author: toAuthor(p.author),
       cover: p.cover as Post['cover'],
       // normalize() drops timestamps (they are noise in blocks); the sitemap needs this one.
       updatedAt: typeof d.updatedAt === 'string' ? d.updatedAt : undefined,
@@ -263,6 +289,7 @@ export function createPayloadMapper(publicUrl: string) {
     toRedirect,
     toCaseStudy,
     toService,
+    toCategory,
   }
 }
 
@@ -304,16 +331,21 @@ export function createPayloadSource(opts: { apiUrl: string; publicUrl: string; a
       const { docs } = await get<List>('/pages', { 'where[slug][equals]': slug, depth: 2, limit: 1 })
       return docs[0] ? map.toPage(docs[0]) : null
     },
+    // depth 2: the author's photo comes back as a media object.
     listPosts: async () => {
-      const { docs } = await get<List>('/posts', { limit: 100, depth: 1, sort: '-publishedAt' })
+      const { docs } = await get<List>('/posts', { limit: 200, depth: 2, sort: '-publishedAt' })
       return docs.map((d) => {
-        const { html: _html, ...rest } = map.toPost(d)
+        const { html: _html, toc: _toc, ...rest } = map.toPost(d)
         return rest
       })
     },
     getPost: async (slug) => {
-      const { docs } = await get<List>('/posts', { 'where[slug][equals]': slug, depth: 1, limit: 1 })
+      const { docs } = await get<List>('/posts', { 'where[slug][equals]': slug, depth: 2, limit: 1 })
       return docs[0] ? map.toPost(docs[0]) : null
+    },
+    listCategories: async () => {
+      const { docs } = await get<List>('/categories', { limit: 100, depth: 0, sort: 'sortOrder' })
+      return docs.map(map.toCategory).filter((c): c is PostCategory => Boolean(c))
     },
     listCaseStudies: async () => {
       const { docs } = await get<List>('/case-studies', { limit: 200, depth: 1, sort: '-publishedAt' })

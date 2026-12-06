@@ -1,30 +1,47 @@
 // server/utils/content/mock.ts
 // Phase 1 data: JSON files in server/data. Same shapes the Payload source returns.
 import { randomBytes } from 'node:crypto'
-import type { Campaign, CaseStudy, Page, Redirect, Service, SiteForm, SiteSettings } from '#shared/types/site'
+import type {
+  Campaign,
+  CaseStudy,
+  Page,
+  PostAuthor,
+  PostCategory,
+  Redirect,
+  Service,
+  SiteForm,
+  SiteSettings,
+} from '#shared/types/site'
 import { toCaseStudySummary } from '#shared/utils/caseStudies'
 import { sortServices, toServiceSummary } from '#shared/utils/services'
-import { posts } from '~/data/posts'
+import { preparePostHtml } from '../postHtml'
+import authorsJson from '../../data/authors.json'
 import campaigns from '../../data/campaigns.json'
+import categoriesJson from '../../data/categories.json'
 import caseStudiesJson from '../../data/case-studies.json'
 import { pages } from '../../data/pages'
 import { presets } from '../../data/presets'
 import forms from '../../data/forms.json'
+import postsJson from '../../data/posts.json'
 import redirects from '../../data/redirects.json'
 import servicesJson from '../../data/services.json'
 import settings from '../../data/site.json'
-import type { ContentSource, Post } from './types'
+import type { ContentSource, Post, PostSummary } from './types'
 
-const escape = (s: string) =>
-  s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
+const categories = categoriesJson as PostCategory[]
+const authors = authorsJson as PostAuthor[]
 
-const toPost = (p: (typeof posts)[number]): Post => ({
-  slug: p.slug,
-  title: p.title,
-  excerpt: p.excerpt,
-  publishedAt: p.publishedAt,
-  html: p.paragraphs.map((para) => `<p>${escape(para)}</p>`).join(''),
-})
+// Posts refer to their category and author by slug; the CMS returns the whole record. Do the same.
+type MockPost = Omit<Post, 'category' | 'author' | 'toc' | 'readingMinutes'> & { category?: string; author?: string }
+const posts: Post[] = (postsJson as MockPost[])
+  .map((p) => ({
+    ...p,
+    ...preparePostHtml(p.html),
+    category: categories.find((c) => c.slug === p.category),
+    author: authors.find((a) => a.slug === p.author),
+  }))
+  .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+const toSummary = ({ html: _h, toc: _t, ...rest }: Post): PostSummary => rest
 
 const caseStudies = (caseStudiesJson as CaseStudy[]).slice().sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
 
@@ -52,11 +69,9 @@ export const mockSource: ContentSource = {
   getPresets: async () => presets,
   getCampaigns: async () => campaigns as Campaign[],
   getPage: async (slug) => (pages[slug] ? withForms(pages[slug]) : null),
-  listPosts: async () => posts.map(({ paragraphs: _p, ...rest }) => rest),
-  getPost: async (slug) => {
-    const post = posts.find((p) => p.slug === slug)
-    return post ? toPost(post) : null
-  },
+  listPosts: async () => posts.map(toSummary),
+  getPost: async (slug) => posts.find((p) => p.slug === slug) ?? null,
+  listCategories: async () => categories,
   listCaseStudies: async () => caseStudies.map(toCaseStudySummary),
   getCaseStudy: async (slug) => caseStudies.find((c) => c.slug === slug) ?? null,
   listServices: async () => services.map(toServiceSummary),

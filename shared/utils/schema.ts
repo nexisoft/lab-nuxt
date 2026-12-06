@@ -1,7 +1,7 @@
 // shared/utils/schema.ts
 // schema.org structured data (JSON-LD) so Google understands the business, pages, FAQs and posts.
 // Plain objects built from CMS content; pages print them with useHead. Pure (unit-tested).
-import type { FaqBlock, Image, SiteSettings } from '../types/site'
+import type { FaqBlock, Image, PostAuthor, SiteSettings } from '../types/site'
 import { openingHoursLd } from './hours'
 import { absoluteUrl } from './seo'
 
@@ -60,6 +60,21 @@ export function breadcrumbLd(siteUrl: string, path: string, title: string, homeN
   }
 }
 
+/** A breadcrumb trail given item by item (when the address does not spell it out): Home first. */
+export function breadcrumbItemsLd(siteUrl: string, items: { name: string; path: string }[], homeName = 'Home'): Thing {
+  const base = siteUrl.replace(/\/$/, '')
+  const all = [{ name: homeName, path: '/' }, ...items]
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: all.map((it, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: it.name,
+      item: it.path === '/' ? `${base}/` : `${base}${it.path}`,
+    })),
+  }
+}
+
 /** All FAQ blocks (or lists) on a page as one FAQPage (Google allows one per page). */
 export function faqLd(blocks: Pick<FaqBlock, 'items'>[]): Thing | null {
   const items = blocks.flatMap((b) => b.items)
@@ -74,9 +89,30 @@ export function faqLd(blocks: Pick<FaqBlock, 'items'>[]): Thing | null {
   }
 }
 
+/** A person, e.g. a post's author; tied to the organisation they work for. */
+export function personLd(siteUrl: string, person: PostAuthor): Thing {
+  const base = siteUrl.replace(/\/$/, '')
+  return {
+    '@type': 'Person',
+    name: person.name,
+    ...(person.role ? { jobTitle: person.role } : {}),
+    ...(person.url ? { url: person.url, sameAs: [person.url] } : {}),
+    ...(person.photo ? { image: absoluteUrl(base, person.photo.src) } : {}),
+    worksFor: { '@id': `${base}/#organization` },
+  }
+}
+
 export function articleLd(
   siteUrl: string,
-  post: { title: string; excerpt: string; publishedAt: string; updatedAt?: string; slug: string },
+  post: {
+    title: string
+    excerpt: string
+    publishedAt: string
+    updatedAt?: string
+    slug: string
+    author?: PostAuthor
+    category?: { name: string }
+  },
   image?: Image,
 ): Thing {
   const base = siteUrl.replace(/\/$/, '')
@@ -87,8 +123,9 @@ export function articleLd(
     datePublished: post.publishedAt,
     dateModified: post.updatedAt ?? post.publishedAt,
     mainEntityOfPage: `${base}/blog/${post.slug}`,
-    author: { '@id': `${base}/#organization` },
+    author: post.author ? personLd(base, post.author) : { '@id': `${base}/#organization` },
     publisher: { '@id': `${base}/#organization` },
+    ...(post.category ? { articleSection: post.category.name } : {}),
     ...(image ? { image: absoluteUrl(base, image.src) } : {}),
   }
 }

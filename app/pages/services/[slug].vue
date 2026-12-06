@@ -96,15 +96,12 @@ usePageSeo(() => {
 
     <!-- Next step -->
     <section class="container-site mt-20 mb-20 sm:mt-24">
-      <div class="on-primary rounded-card bg-primary px-6 py-10 text-primary-fg sm:px-12">
-        <h2 class="font-heading text-2xl font-semibold sm:text-3xl">
-          {{ service.ctaHeading || 'Ask about this service' }}
-        </h2>
-        <p class="mt-2 max-w-xl opacity-90">
-          {{ service.ctaText || 'Tell us what you need and we will get back to you with the next steps.' }}
-        </p>
-        <NuxtLink :to="enquire" class="btn mt-6 bg-primary-fg text-primary hover:opacity-90">{{ cta.label }}</NuxtLink>
-      </div>
+      <ContentCta
+        :heading="service.ctaHeading || 'Ask about this service'"
+        :text="service.ctaText || 'Tell us what you need and we will get back to you with the next steps.'"
+        :to="enquire"
+        :label="cta.label"
+      />
 
       <nav v-if="siblings.length" class="mt-16" :aria-label="`More in ${service.category}`">
         <h2 class="font-heading text-2xl font-semibold text-fg">More in {{ service.category }}</h2>

@@ -439,6 +439,28 @@ export const ServicesSection: Block = {
   ],
 }
 
+export const PostsSection: Block = {
+  slug: 'posts',
+  labels: { singular: 'Latest posts', plural: 'Latest posts' },
+  fields: [
+    ...heading(),
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'category',
+          label: 'Only this category',
+          type: 'text',
+          admin: { description: 'The category’s slug, e.g. "engineering". Leave empty for all posts.' },
+        },
+        { name: 'limit', label: 'How many', type: 'number', defaultValue: 3, min: 1, max: 9 },
+      ],
+    },
+    link('link', 'Link under the list, e.g. "All posts" → /blog'),
+    blockSettings,
+  ],
+}
+
 export const pageBlocks: Block[] = [
   Hero,
   Features,
@@ -455,4 +477,5 @@ export const pageBlocks: Block[] = [
   Newsletter,
   CaseStudiesSection,
   ServicesSection,
+  PostsSection,
 ]

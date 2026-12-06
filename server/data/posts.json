@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "deploying-a-nuxt-site-with-docker",
+    "title": "Deploying a Nuxt site with Docker",
+    "excerpt": "A small production image for a Nuxt site: a build stage, a runtime stage, and a health check.",
+    "publishedAt": "2026-11-28T08:00:00.000Z",
+    "category": "engineering",
+    "author": "amina-otieno",
+    "cover": {
+      "src": "/samples/city.svg",
+      "alt": "City artwork"
+    },
+    "html": "<p>Nuxt builds everything a site needs into one folder, <code>.output</code>. That makes the production image small: copy the folder into a plain Node image and start the server.</p><h2>The build stage</h2><p>Install the dependencies and build. Nothing from this stage goes to production except the output folder.</p><pre><code class=\"language-dockerfile\">FROM node:22-alpine AS build\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nRUN npm run build</code></pre><h2>The runtime stage</h2><p>Start from a clean image and copy only the output. The image has no <code>node_modules</code> folder, because Nuxt bundles what the server needs.</p><pre><code class=\"language-bash\">docker build -t website .\ndocker run -p 3000:3000 --env-file .env website</code></pre><h3>Settings at runtime</h3><p>Read settings from environment variables when the server starts, not at build time. The same image can then run staging and production.</p><pre><code class=\"language-typescript\">export default defineNuxtConfig({\n  runtimeConfig: {\n    cmsUrl: '', // NUXT_CMS_URL\n    public: { siteUrl: '' }, // NUXT_PUBLIC_SITE_URL\n  },\n})</code></pre><h2>A health check</h2><p>Add a route that returns 200 when the server is up, and point the container health check at it. Docker restarts the container if it stops answering.</p><ul><li>Keep the check cheap: no database calls.</li><li>Return the version, so you can see what is deployed.</li></ul>"
+  },
+  {
+    "slug": "structuring-nuxt-config-for-multi-client-launches",
+    "title": "Structuring Nuxt Config for Multi-Client Launches",
+    "excerpt": "Keeping runtime config and container builds predictable across deployments.",
+    "publishedAt": "2026-11-14T08:00:00.000Z",
+    "category": "engineering",
+    "author": "amina-otieno",
+    "html": "<p>Keep environment-driven settings in runtimeConfig and inject secrets at runtime rather than baking them into client bundles.</p><p>Test production builds in Docker early so server routes and bundler options behave the same way outside local dev.</p>"
+  },
+  {
+    "slug": "ssr-safe-dark-mode-without-hydration-flicker",
+    "title": "SSR-Safe Dark Mode Without Hydration Flicker",
+    "excerpt": "Syncing theme state cleanly on initial render without jarring flashes.",
+    "publishedAt": "2026-11-07T08:00:00.000Z",
+    "category": "engineering",
+    "author": "amina-otieno",
+    "html": "<p>Apply the saved theme class before hydration so initial paint matches what the user expects.</p><p>Keep toggle state reactive on the client so switching themes stays instant after load.</p>"
+  },
+  {
+    "slug": "designing-simple-workflows-for-small-teams",
+    "title": "Designing Simple Workflows for Small Teams",
+    "excerpt": "Shipping reliable features with clear server endpoints and minimal overhead.",
+    "publishedAt": "2026-10-31T08:00:00.000Z",
+    "category": "guides",
+    "author": "amina-otieno",
+    "html": "<p>Start with a focused end-to-end flow—like validated server routes writing straight to your database.</p><p>Add extra layers only when real traffic or team size actually calls for them.</p>"
+  }
+]

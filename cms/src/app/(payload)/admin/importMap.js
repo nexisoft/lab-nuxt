@@ -25,6 +25,7 @@ import { OverviewComponent as OverviewComponent_a8a977ebc872c5d5ea7ee689724c0860
 import { MetaTitleComponent as MetaTitleComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { MetaDescriptionComponent as MetaDescriptionComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { PreviewComponent as PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
+import { BlocksFeatureClient as BlocksFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ColorField as ColorField_b786b405fcd9412302ce8d29e6c441af } from '../../../components/ColorField'
 import { ExportSubscribers as ExportSubscribers_d289846f81a749ad9b02d828e91632a1 } from '../../../components/ExportSubscribers'
 import { ListmonkNavLink as ListmonkNavLink_ccdc5924ac508518c79e4c25ec9130d7 } from '../../../components/ListmonkNavLink'
@@ -59,6 +60,7 @@ export const importMap = {
   "@payloadcms/plugin-seo/client#MetaTitleComponent": MetaTitleComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/plugin-seo/client#MetaDescriptionComponent": MetaDescriptionComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/plugin-seo/client#PreviewComponent": PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860,
+  "@payloadcms/richtext-lexical/client#BlocksFeatureClient": BlocksFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "/components/ColorField#ColorField": ColorField_b786b405fcd9412302ce8d29e6c441af,
   "/components/ExportSubscribers#ExportSubscribers": ExportSubscribers_d289846f81a749ad9b02d828e91632a1,
   "/components/ListmonkNavLink#ListmonkNavLink": ListmonkNavLink_ccdc5924ac508518c79e4c25ec9130d7,

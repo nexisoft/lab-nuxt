@@ -208,6 +208,16 @@
       }
     },
     {
+      "id": "home-posts",
+      "type": "posts",
+      "heading": "From the blog",
+      "limit": 3,
+      "link": {
+        "label": "All posts",
+        "to": "/blog"
+      }
+    },
+    {
       "id": "home-cta",
       "type": "cta",
       "variant": "banner",

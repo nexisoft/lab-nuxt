@@ -1,32 +1,35 @@
+<!-- app/pages/blog/index.vue -->
+<!-- All posts, newest first, with a link per category. -->
 <script setup lang="ts">
-const { data: posts } = await useFetch('/api/posts', { key: 'posts', default: () => [] })
+import { listOf, usedCategories } from '#shared/utils/blog'
+
+const [{ data: posts }, { data: categories }] = await Promise.all([
+  useFetch('/api/posts', { key: 'posts', default: () => [] }),
+  useFetch('/api/categories', { key: 'categories', default: () => [] }),
+])
+const shown = computed(() => usedCategories(categories.value, posts.value))
+const topics = computed(() => listOf(shown.value.map((c) => c.name)))
 
 const route = useRoute()
-const { siteUrl } = useSite()
-usePageSeo({
+const { siteName, siteUrl } = useSite()
+usePageSeo(() => ({
   title: 'Blog',
-  description: 'Notes on Nuxt, full-stack builds, and shipping software.',
+  description: topics.value
+    ? `Posts from ${siteName.value} on ${topics.value}.`
+    : `Posts from ${siteName.value}.`,
   jsonLd: [breadcrumbLd(siteUrl.value, route.path, 'Blog')],
-})
+}))
 </script>
 
 <template>
-  <section class="mx-auto max-w-3xl px-4 py-16">
-    <h1 class="text-3xl font-bold tracking-tight text-fg">Blog</h1>
-    <p class="mt-2 text-muted">Short notes and practical guides.</p>
-
-    <div class="mt-8 space-y-6">
-      <article v-for="post in posts" :key="post.slug" class="border-b border-border pb-6">
-        <p class="text-xs text-muted">{{ formatPostDate(post.publishedAt) }}</p>
-        <h2 class="mt-1 text-xl font-semibold text-fg">
-          <NuxtLink :to="`/blog/${post.slug}`" class="hover:underline">
-            {{ post.title }}
-          </NuxtLink>
-        </h2>
-        <p class="mt-2 text-sm text-muted">
-          {{ post.excerpt }}
-        </p>
-      </article>
+  <section class="container-site py-12 sm:py-16">
+    <PageBreadcrumb :items="[{ label: 'Blog' }]" />
+    <h1 class="mt-8 font-heading text-4xl font-semibold tracking-tight text-fg sm:text-5xl">Blog</h1>
+    <p v-if="topics" class="mt-4 max-w-2xl text-lg text-muted">Posts on {{ topics }}.</p>
+    <BlogCategories :categories="shown" class="mt-8" />
+    <div class="mt-10 divide-y divide-border border-y border-border">
+      <PostRow v-for="post in posts" :key="post.slug" :post="post" />
     </div>
+    <p v-if="!posts.length" class="mt-10 text-muted">No posts yet.</p>
   </section>
 </template>

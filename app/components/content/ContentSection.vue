@@ -6,7 +6,7 @@ defineProps<{ title: string; html?: string }>()
 </script>
 
 <template>
-  <section class="grid gap-4 lg:grid-cols-12">
+  <section class="grid grid-cols-1 gap-4 lg:grid-cols-12">
     <h2 class="font-heading text-2xl font-semibold text-fg lg:col-span-4">{{ title }}</h2>
     <!-- eslint-disable-next-line vue/no-v-html -- trusted HTML from the CMS editor -->
     <div v-if="html" class="prose-site lg:col-span-8 [&>*:first-child]:mt-0" v-html="html" />
