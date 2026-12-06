@@ -14,6 +14,7 @@ import { Pages } from './collections/Pages'
 import { CaseStudies } from './collections/CaseStudies'
 import { Posts } from './collections/Posts'
 import { Presets } from './collections/Presets'
+import { Services } from './collections/Services'
 import { Redirects } from './collections/Redirects'
 import { Subscribers } from './collections/Subscribers'
 import { formBuilderConfig } from './fields/forms'
@@ -60,7 +61,7 @@ export default buildConfig({
     // "Send a newsletter ↗" (only when LISTMONK_PUBLIC_URL is set).
     components: { afterNavLinks: ['/components/ListmonkNavLink#ListmonkNavLink'] },
   },
-  collections: [Pages, Posts, CaseStudies, Media, Campaigns, Presets, Redirects, Subscribers, Users],
+  collections: [Pages, Posts, CaseStudies, Services, Media, Campaigns, Presets, Redirects, Subscribers, Users],
   globals: [SiteSettings],
   editor: lexicalEditor(),
   secret: secret || 'dev-only-secret-change-me',
@@ -100,11 +101,16 @@ export default buildConfig({
       collections: [],
       uploadsCollection: 'media',
       generateTitle: ({ doc }) => String((doc as { title?: string }).title ?? ''),
-      generateDescription: ({ doc }) => String((doc as { excerpt?: string }).excerpt ?? ''),
+      generateDescription: ({ doc }) => {
+        const d = doc as { excerpt?: string; summary?: string }
+        return String(d.excerpt ?? d.summary ?? '')
+      },
       generateURL: ({ doc, collectionSlug }) => {
         const site = (process.env.SITE_PUBLIC_URL || process.env.SITE_URL || '').replace(/\/$/, '')
         const slug = String((doc as { slug?: string }).slug ?? '')
-        if (collectionSlug === 'posts') return `${site}/blog/${slug}`
+        const prefix: Record<string, string> = { posts: 'blog', 'case-studies': 'work', services: 'services' }
+        const section = collectionSlug ? prefix[collectionSlug] : undefined
+        if (section) return `${site}/${section}/${slug}`
         return slug === 'home' ? `${site}/` : `${site}/${slug}`
       },
     }),

@@ -5,6 +5,7 @@ import { createPayloadMapper } from '../server/utils/content/payload'
 import campaignsRes from './fixtures/payload-campaigns.json'
 import caseStudyRes from './fixtures/payload-case-study.json'
 import contactFormRes from './fixtures/payload-form-contact.json'
+import serviceRes from './fixtures/payload-service.json'
 import formsJson from '../server/data/forms.json'
 import homeRes from './fixtures/payload-page-home.json'
 import servicesRes from './fixtures/payload-page-services.json'
@@ -121,6 +122,23 @@ describe('Payload → site mapping', () => {
     expect(cs.gallery).toEqual([])
     expect(cs.quote).toBeUndefined()
     expect(cs.featured).toBe(true)
+  })
+
+  it('maps a service: rows kept, "What we do" as HTML, empty fields left out', () => {
+    // The fixture is a real document for the demo's "marketing-websites" service.
+    const svc = map.toService(serviceRes as Doc)
+    expect(svc.slug).toBe('marketing-websites')
+    expect(svc.category).toBe('Websites')
+    expect(svc.sortOrder).toBe(10)
+    expect(svc.price).toBe('From KSh 65,000')
+    expect(svc.bodyHtml).toMatch(/^<div class="payload-richtext"><p>We design and build websites/)
+    expect(svc.includes[0]).toEqual(expect.objectContaining({ title: 'Design for phones first' }))
+    expect(svc.steps).toHaveLength(4)
+    expect(svc.faqs[0]).toEqual(expect.objectContaining({ q: 'How long does a website take?' }))
+    expect(svc.workServices).toEqual(['Websites'])
+    expect(svc.cover).toBeUndefined()
+    expect(svc.seo).toBeUndefined()
+    expect('ctaHeading' in svc && svc.ctaHeading).toBeFalsy()
   })
 
   it('maps contact details: opening times kept, empty optional fields left out', () => {

@@ -1,8 +1,9 @@
 // server/utils/content/mock.ts
 // Phase 1 data: JSON files in server/data. Same shapes the Payload source returns.
 import { randomBytes } from 'node:crypto'
-import type { Campaign, CaseStudy, Page, Redirect, SiteForm, SiteSettings } from '#shared/types/site'
+import type { Campaign, CaseStudy, Page, Redirect, Service, SiteForm, SiteSettings } from '#shared/types/site'
 import { toCaseStudySummary } from '#shared/utils/caseStudies'
+import { sortServices, toServiceSummary } from '#shared/utils/services'
 import { posts } from '~/data/posts'
 import campaigns from '../../data/campaigns.json'
 import caseStudiesJson from '../../data/case-studies.json'
@@ -10,6 +11,7 @@ import { pages } from '../../data/pages'
 import { presets } from '../../data/presets'
 import forms from '../../data/forms.json'
 import redirects from '../../data/redirects.json'
+import servicesJson from '../../data/services.json'
 import settings from '../../data/site.json'
 import type { ContentSource, Post } from './types'
 
@@ -25,6 +27,8 @@ const toPost = (p: (typeof posts)[number]): Post => ({
 })
 
 const caseStudies = (caseStudiesJson as CaseStudy[]).slice().sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+
+const services = sortServices(servicesJson as Service[])
 
 const formsById = Object.fromEntries((forms as SiteForm[]).map((f) => [f.id, f]))
 
@@ -55,6 +59,8 @@ export const mockSource: ContentSource = {
   },
   listCaseStudies: async () => caseStudies.map(toCaseStudySummary),
   getCaseStudy: async (slug) => caseStudies.find((c) => c.slug === slug) ?? null,
+  listServices: async () => services.map(toServiceSummary),
+  getService: async (slug) => services.find((s) => s.slug === slug) ?? null,
   listPages: async () => Object.values(pages).map((p) => ({ slug: p.slug, noindex: p.seo?.noindex })),
   getRedirects: async () => redirects as Redirect[],
   getForm: async (id) => formsById[id] ?? null,

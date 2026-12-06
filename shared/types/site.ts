@@ -427,6 +427,17 @@ export interface CaseStudiesBlock extends BlockBase<'caseStudies', 'grid'> {
   link?: Link
 }
 
+/** Service rows or cards on any page (the /services page, the home page). Items come from /api/services. */
+export interface ServicesBlock extends BlockBase<'services', 'rows' | 'cards'> {
+  eyebrow?: string
+  heading: string
+  text?: string
+  /** Only the services in this group; empty = all, under their group headings. */
+  category?: string
+  /** e.g. "All services" → /services */
+  link?: Link
+}
+
 export type Block =
   | HeroBlock
   | FeaturesBlock
@@ -442,6 +453,7 @@ export type Block =
   | FormBlock
   | NewsletterBlock
   | CaseStudiesBlock
+  | ServicesBlock
 
 export type BlockType = Block['type']
 
@@ -508,4 +520,44 @@ export type CaseStudySummary = Pick<
   | 'publishedAt'
   | 'updatedAt'
   | 'seo'
+>
+
+// ---------- Services (/services/<slug>) ----------
+
+/** A short item: a step in "How it works" or a row in "What's included". */
+export interface TitledItem {
+  title: string
+  text?: string
+}
+
+export interface Service {
+  slug: string
+  title: string
+  /** The group it is listed under, e.g. "Accounting & Tax". */
+  category?: string
+  /** Lower comes first; groups appear in the order of their first service. */
+  sortOrder?: number
+  /** One or two lines for lists, cards and Google. */
+  summary: string
+  /** Optional, e.g. "From KSh 65,000". */
+  price?: string
+  cover?: Image
+  /** "What we do". Trusted HTML from the CMS editor. */
+  bodyHtml: string
+  includes: TitledItem[]
+  steps: TitledItem[]
+  faqs: { q: string; a: string }[]
+  /** Case studies tagged with any of these services are shown under "Related work". Empty = the title. */
+  workServices: string[]
+  /** Heading and line above the contact button; defaults are used when empty. */
+  ctaHeading?: string
+  ctaText?: string
+  updatedAt?: string
+  seo?: PageSeo
+}
+
+/** What lists, menus and the services block need. */
+export type ServiceSummary = Pick<
+  Service,
+  'slug' | 'title' | 'category' | 'sortOrder' | 'summary' | 'price' | 'cover' | 'updatedAt' | 'seo'
 >

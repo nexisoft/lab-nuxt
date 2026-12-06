@@ -10,6 +10,8 @@ import type {
   PageSeo,
   Preset,
   Redirect,
+  Service,
+  ServiceSummary,
   SiteForm,
   SiteSettings,
 } from '#shared/types/site'
@@ -45,6 +47,9 @@ export interface ContentSource {
   /** Published case studies, newest first. */
   listCaseStudies(): Promise<CaseStudySummary[]>
   getCaseStudy(slug: string): Promise<CaseStudy | null>
+  /** Published services, in their sort order. */
+  listServices(): Promise<ServiceSummary[]>
+  getService(slug: string): Promise<Service | null>
   listPages(): Promise<PageSummary[]>
   getRedirects(): Promise<Redirect[]>
   getForm(id: string): Promise<SiteForm | null>

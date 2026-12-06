@@ -247,6 +247,21 @@ async function run() {
     )
   }
 
+  // Services (server/data/services.json); "What we do" becomes rich text paragraphs.
+  for (const svc of readJson<Doc[]>('server/data/services.json')) {
+    await upsert(
+      payload,
+      'services',
+      { slug: { equals: svc.slug } },
+      {
+        ...svc,
+        cover: await upload(payload, svc.cover),
+        body: lexical(svc.bodyHtml as string),
+        _status: 'published',
+      },
+    )
+  }
+
   // Blog posts (from the intern's app/data/posts.ts)
   const { posts } = (await import(path.join(ROOT, 'app/data/posts.ts'))) as { posts: Doc[] }
   for (const [i, post] of posts.entries()) {
