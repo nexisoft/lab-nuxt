@@ -152,6 +152,26 @@ describe('blog structured data', () => {
 })
 
 describe('seed HTML → Lexical', () => {
+  it('keeps bold, italic and links inside paragraphs and list items', () => {
+    const doc = htmlToLexical(
+      '<p>A <strong>bold <em>and italic</em></strong> word and <a href="/work/yard">a link</a>.</p><ol><li><strong>Gate in.</strong> Recorded.</li></ol>',
+    )
+    const [p, list] = doc.root.children as { type: string; children: Record<string, unknown>[] }[]
+    expect(p!.children.map((n) => [n.type, n.text ?? (n.fields as { url: string }).url, n.format])).toEqual([
+      ['text', 'A ', 0],
+      ['text', 'bold ', 1],
+      ['text', 'and italic', 3],
+      ['text', ' word and ', 0],
+      ['link', '/work/yard', ''],
+      ['text', '.', 0],
+    ])
+    const item = list!.children[0] as { children: { text: string; format: number }[] }
+    expect(item.children.map((t) => [t.text, t.format])).toEqual([
+      ['Gate in.', 1],
+      [' Recorded.', 0],
+    ])
+  })
+
   it('turns headings, lists, inline code and code blocks into Lexical nodes', () => {
     const doc = htmlToLexical(
       '<p>Run <code>npm ci</code> first.</p><h2>Build</h2><ul><li>One</li><li>Two</li></ul><pre><code class="language-bash">echo &quot;hi&quot;</code></pre><p>After.</p>',

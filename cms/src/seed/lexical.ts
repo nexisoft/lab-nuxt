@@ -34,18 +34,37 @@ export function htmlToParagraphs(html: string): string[] {
 
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", apos: "'" }
 const decode = (s: string) => s.replace(/&(#39|\w+);/g, (m, e: string) => ENTITIES[e] ?? m)
-const IS_CODE = 16 // Lexical text format flag for inline code
+// Lexical text format flags.
+const FORMAT: Record<string, number> = { strong: 1, b: 1, em: 2, i: 2, code: 16 }
 
-/** Text with <code> spans as inline code; other tags are dropped. */
-const inline = (html: string) =>
+/** Inline HTML → Lexical text and link nodes: <strong>/<b>, <em>/<i>, <code> and <a href>. */
+const inline = (html: string, format = 0): unknown[] =>
   html
-    .split(/(<code>[\s\S]*?<\/code>)/)
-    .filter(Boolean)
-    .map((part) => {
-      const code = /^<code>([\s\S]*)<\/code>$/.exec(part)
-      return { ...text(decode((code ? code[1]! : part).replace(/<[^>]+>/g, ''))), format: code ? IS_CODE : 0 }
+    .split(/(<(strong|b|em|i|code|a)(?:\s[^>]*)?>[\s\S]*?<\/\2>)/)
+    .filter((part, i) => i % 3 !== 2 && part) // drop the captured tag names
+    .flatMap((part) => {
+      const m = /^<(strong|b|em|i|code|a)(\s[^>]*)?>([\s\S]*)<\/\1>$/.exec(part)
+      if (!m) {
+        const t = decode(part.replace(/<[^>]+>/g, ''))
+        return t ? [{ ...text(t), format }] : []
+      }
+      const [, tag, attrs = '', inner = ''] = m
+      if (tag === 'a') {
+        const url = /href="([^"]*)"/.exec(attrs)?.[1] ?? ''
+        return [
+          {
+            type: 'link',
+            version: 3,
+            format: '',
+            indent: 0,
+            direction: 'ltr',
+            fields: { url: decode(url), newTab: false, linkType: 'custom' },
+            children: inline(inner, format),
+          },
+        ]
+      }
+      return inline(inner, format | FORMAT[tag!]!)
     })
-    .filter((t) => t.text)
 
 const element = (type: string, children: unknown[], extra: Record<string, unknown> = {}) => ({
   type,
