@@ -212,10 +212,23 @@ export interface OpeningHours {
 
 // ---------- Forms (built by editors in the CMS) ----------
 
-export type FormFieldType = 'text' | 'email' | 'textarea' | 'number' | 'select' | 'radio' | 'checkbox' | 'date'
+export type FormFieldType =
+  | 'text'
+  | 'email'
+  | 'textarea'
+  | 'number'
+  | 'select'
+  | 'radio'
+  | 'checkbox'
+  | 'date'
+  /** Choices shown as large cards, one or several (`multiple`). */
+  | 'cards'
+  /** Not a field: starts a new step. The form is then shown one step at a time (formSteps). */
+  | 'step'
 
 export interface FormField {
   name: string
+  /** For a step: its title. */
   label?: string
   type: FormFieldType
   required?: boolean
@@ -223,7 +236,12 @@ export interface FormField {
   width?: number
   placeholder?: string
   defaultValue?: string | number | boolean
-  options?: { label: string; value: string }[]
+  /** Choice cards may describe each option in one line. */
+  options?: { label: string; value: string; description?: string }[]
+  /** Choice cards: several may be picked. */
+  multiple?: boolean
+  /** A step: one line under its title. */
+  description?: string
 }
 
 export interface SiteForm {

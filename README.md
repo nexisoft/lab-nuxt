@@ -33,7 +33,9 @@ and no redeploys. Built only on free, open-source tools; the only costs are a se
   automatically when a page's address changes), staging kept out of search engines. Posts, case
   studies and services get a share image with their title in the site's colours and fonts
   (`/og/<kind>/<slug>.png`, drawn on the server) unless an editor uploads one.
-- **Forms and newsletter**: forms built in the CMS with email notifications, spam protection
+- **Forms and newsletter**: forms built in the CMS with email notifications, steps (Back and Next
+  with a progress bar, each step checked before the next, e.g. the project planner at
+  `/start-a-project`), choice cards that allow one or several picks, spam protection
   (rate limit, honeypot, optional Turnstile), newsletter with optional double opt-in, CSV export and
   two-way sync with [Listmonk](https://listmonk.app) for sending campaigns.
 - **Privacy**: cookie consent (Google Analytics and Meta Pixel load only after "Accept"),

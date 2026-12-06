@@ -6,8 +6,9 @@ import contact from './contact.json'
 import home from './home.json'
 import privacy from './privacy.json'
 import services from './services.json'
+import startAProject from './start-a-project.json'
 import terms from './terms.json'
 
 export const pages: Record<string, Page> = Object.fromEntries(
-  ([home, about, services, contact, privacy, terms] as Page[]).map((p) => [p.slug, p]),
+  ([home, about, services, contact, startAProject, privacy, terms] as Page[]).map((p) => [p.slug, p]),
 )

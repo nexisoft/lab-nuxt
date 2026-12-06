@@ -1,12 +1,13 @@
 // cms/src/fields/forms.ts
-// Form builder settings: which field types editors may use, who may see what, and the
-// confirmation message as HTML for the site (it never needs Lexical).
+// Form builder settings: which field types editors may use (plus steps and choice cards from
+// formFields.ts), who may see what, and the confirmation message as HTML for the site.
 import { convertLexicalToHTML } from '@payloadcms/richtext-lexical/html'
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
 import type { PluginConfig as FormBuilderPluginConfig } from '@payloadcms/plugin-form-builder/types'
 import type { Field } from 'payload'
 import { anyone, isEditor } from '../access'
 import { siteOrUser } from '../lib/siteSecret'
+import { CardsField, StepField } from './formFields'
 
 const loggedIn = ({ req }: { req: { user?: unknown } }) => Boolean(req.user)
 
@@ -24,6 +25,9 @@ export const formBuilderConfig: FormBuilderPluginConfig = {
     country: false,
     state: false,
     payment: false,
+    // Our own: steps (multi-step forms such as a project planner) and choice cards.
+    step: StepField,
+    cards: CardsField,
   },
   defaultToEmail: process.env.FORMS_DEFAULT_TO || undefined,
   formOverrides: {

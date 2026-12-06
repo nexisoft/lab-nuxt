@@ -944,6 +944,39 @@ export interface Form {
             blockName?: string | null;
             blockType: 'date';
           }
+        | {
+            /**
+             * Starts a new step: the fields below it, up to the next step, are shown together with Back and Next buttons. Example: "About your project".
+             */
+            label: string;
+            description?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'step';
+          }
+        | {
+            /**
+             * Short, no spaces, e.g. "needs". Used in emails and links.
+             */
+            name: string;
+            /**
+             * The question, e.g. "What do you need?"
+             */
+            label?: string | null;
+            required?: boolean | null;
+            multiple?: boolean | null;
+            options?:
+              | {
+                  label: string;
+                  value: string;
+                  description?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cards';
+          }
       )[]
     | null;
   submitButtonLabel?: string | null;
@@ -2921,6 +2954,32 @@ export interface FormsSelect<T extends boolean = true> {
               width?: T;
               required?: T;
               defaultValue?: T;
+              id?: T;
+              blockName?: T;
+            };
+        step?:
+          | T
+          | {
+              label?: T;
+              description?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cards?:
+          | T
+          | {
+              name?: T;
+              label?: T;
+              required?: T;
+              multiple?: T;
+              options?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    description?: T;
+                    id?: T;
+                  };
               id?: T;
               blockName?: T;
             };

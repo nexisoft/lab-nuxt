@@ -1,0 +1,19 @@
+{
+  "slug": "start-a-project",
+  "title": "Start a project",
+  "seo": {
+    "title": "Start a project",
+    "description": "Tell {{siteName}} about your project in three short steps: what you need, what it should do, and how to reach you."
+  },
+  "blocks": [
+    {
+      "id": "planner",
+      "type": "form",
+      "variant": "card",
+      "eyebrow": "Project planner",
+      "heading": "Start a project",
+      "text": "Three short steps: what you need, what it should do, and how to reach you.",
+      "form": "project-planner"
+    }
+  ]
+}

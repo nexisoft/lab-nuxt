@@ -20,7 +20,20 @@ export function validateSubmission(fields: FormField[], data: Record<string, unk
   const label = (f: FormField) => f.label || f.name
 
   for (const f of fields) {
+    if (f.type === 'step') continue
     const raw = data[f.name]
+    if (f.type === 'cards') {
+      const picked = (Array.isArray(raw) ? raw : [raw]).filter((v) => typeof v === 'string' && v.trim())
+      const known = (v: string) => !f.options?.length || f.options.some((o) => o.value === v)
+      if (!picked.length) {
+        if (f.required) errors[f.name] = f.multiple ? 'Please choose at least one.' : 'Please choose an option.'
+      } else if ((!f.multiple && picked.length > 1) || !picked.every(known)) {
+        errors[f.name] = 'Please choose from the options.'
+      } else {
+        values.push({ field: f.name, value: picked.join(', ') })
+      }
+      continue
+    }
     if (f.type === 'checkbox') {
       const checked = raw === true || raw === 'true' || raw === 'on'
       if (f.required && !checked) errors[f.name] = 'Please tick this box to continue.'
@@ -64,4 +77,34 @@ export function validateSubmission(fields: FormField[], data: Record<string, unk
     }
   }
   return { values, errors }
+}
+
+export interface FormStep {
+  title?: string
+  description?: string
+  fields: FormField[]
+}
+
+/**
+ * Splits a form at its Step fields. Fields before the first step form an untitled first step;
+ * steps without fields are dropped. A form without steps is one step.
+ */
+export function formSteps(fields: FormField[]): FormStep[] {
+  const steps: FormStep[] = []
+  let current: FormStep | undefined
+  for (const f of fields) {
+    if (f.type === 'step') {
+      current = { title: f.label, ...(f.description ? { description: f.description } : {}), fields: [] }
+      steps.push(current)
+    } else {
+      if (!current) steps.push((current = { fields: [] }))
+      current.fields.push(f)
+    }
+  }
+  return steps.filter((s) => s.fields.length)
+}
+
+/** The first step holding a field with an error, or -1. */
+export function firstStepWithError(steps: FormStep[], errors: Record<string, string>): number {
+  return steps.findIndex((s) => s.fields.some((f) => errors[f.name]))
 }

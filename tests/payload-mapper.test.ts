@@ -5,6 +5,7 @@ import { createPayloadMapper } from '../server/utils/content/payload'
 import campaignsRes from './fixtures/payload-campaigns.json'
 import caseStudyRes from './fixtures/payload-case-study.json'
 import contactFormRes from './fixtures/payload-form-contact.json'
+import plannerFormRes from './fixtures/payload-form-planner.json'
 import serviceRes from './fixtures/payload-service.json'
 import homeRes from './fixtures/payload-page-home.json'
 import servicesRes from './fixtures/payload-page-services.json'
@@ -275,6 +276,45 @@ describe('Payload → site mapping', () => {
     expect(c.announcement?.background).toBe('#111827')
     const old = map.toCampaign(campaignsRes.docs.find((d) => d.name === 'Christmas') as Doc)
     expect(old.decorationOptions).toBeUndefined()
+  })
+
+  it('maps steps and choice cards to the same shape as the mock planner form', () => {
+    // The fixture is the demo's project planner, as an anonymous request reads it.
+    const form = map.toForm(plannerFormRes as Doc)
+    // Steps get names in order (only list keys); their title and line come through.
+    expect(form.fields.filter((f) => f.type === 'step')).toEqual([
+      { name: 'step-1', type: 'step', label: 'What you need', description: 'Pick everything that applies.' },
+      {
+        name: 'step-2',
+        type: 'step',
+        label: 'About the project',
+        description: 'Who will use it, and what should it help them do? A few lines is enough.',
+      },
+      { name: 'step-3', type: 'step', label: 'Your details' },
+    ])
+    const cards = form.fields.find((f) => f.type === 'cards')!
+    expect(cards).toMatchObject({ name: 'needs', label: 'What do you need?', required: true, multiple: true })
+    expect(cards.options?.[0]).toEqual({
+      label: 'Marketing website',
+      value: 'marketing-websites',
+      description: 'A site for your company, a product or a campaign',
+    })
+    // No Payload-only keys (blockType, blockName, ids) leak into fields or options.
+    expect(Object.keys(cards).sort()).toEqual(['label', 'multiple', 'name', 'options', 'required', 'type'])
+    expect(form.fields.map((f) => f.name)).toEqual([
+      'step-1',
+      'needs',
+      'step-2',
+      'goal',
+      'timeline',
+      'budget',
+      'step-3',
+      'name',
+      'email',
+      'phone',
+      'company',
+    ])
+    expect((plannerFormRes as Doc).emails).toEqual([])
   })
 
   it('maps a form builder form to the same shape as the mock forms', () => {
