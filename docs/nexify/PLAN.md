@@ -342,7 +342,7 @@ N2, N3 and N4 can overlap. Launch needs the server work from the main plan (M8.2
 | N2.6  | Service page template with schema; the 15 Nexify services written and in the Services menu             | Done   |
 | N2.7  | Blog upgrades: categories, authors, reading time, contents list, code highlighting, related posts, RSS | Done   |
 | N2.8  | Responsive images and automatic share images                                                           | Done   |
-| N2.9  | Quick search (Ctrl/⌘ K)                                                                                |        |
+| N2.9  | Quick search (Ctrl/⌘ K)                                                                                | Done   |
 | N2.10 | Multi-step forms (the project planner)                                                                 |        |
 | N2.11 | Page transitions and lazy-loaded interactive blocks                                                    |        |
 

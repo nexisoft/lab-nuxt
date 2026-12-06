@@ -8,7 +8,8 @@
     "sticky": true,
     "shrinkOnScroll": true,
     "mobileMenu": "fullscreen",
-    "topBar": false
+    "topBar": false,
+    "search": true
   },
   "footer": "columns",
   "theme": {
