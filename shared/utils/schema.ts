@@ -171,6 +171,33 @@ export function serviceLd(
   }
 }
 
+/**
+ * A product the business makes: web software, published by the organisation. No price or rating
+ * is claimed, so Google shows it as a normal result, not a rich one.
+ */
+export function productLd(
+  siteUrl: string,
+  product: { slug: string; title: string; summary: string; category?: string; link?: { to: string } },
+  image?: Image,
+): Thing {
+  const base = siteUrl.replace(/\/$/, '')
+  const url = `${base}/products/${product.slug}`
+  const outside = product.link?.to && /^https?:\/\//.test(product.link.to) ? product.link.to : undefined
+  return {
+    '@type': 'SoftwareApplication',
+    '@id': `${url}#product`,
+    name: product.title,
+    description: product.summary,
+    url,
+    applicationCategory: 'BusinessApplication',
+    ...(product.category ? { applicationSubCategory: product.category } : {}),
+    operatingSystem: 'Web browser',
+    publisher: { '@id': `${base}/#organization` },
+    ...(outside ? { sameAs: outside } : {}),
+    ...(image ? { image: absoluteUrl(base, image.src) } : {}),
+  }
+}
+
 /** One <script type="application/ld+json">. `<` is escaped so content can never close the script tag. */
 export function jsonLdScript(things: (Thing | null)[]): string {
   const graph = things.filter(Boolean)

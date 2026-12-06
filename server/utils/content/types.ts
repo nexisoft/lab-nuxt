@@ -11,6 +11,8 @@ import type {
   PostSummary,
   Post,
   Preset,
+  Product,
+  ProductSummary,
   Redirect,
   Service,
   ServiceSummary,
@@ -43,6 +45,9 @@ export interface ContentSource {
   /** Published services, in their sort order. */
   listServices(): Promise<ServiceSummary[]>
   getService(slug: string): Promise<Service | null>
+  /** Published products, in their sort order. */
+  listProducts(): Promise<ProductSummary[]>
+  getProduct(slug: string): Promise<Product | null>
   listPages(): Promise<PageSummary[]>
   getRedirects(): Promise<Redirect[]>
   getForm(id: string): Promise<SiteForm | null>

@@ -14,7 +14,7 @@ type Item = { slug: string; publishedAt?: string; updatedAt?: string; seo?: { no
 
 /**
  * Every indexable page and item, as absolute URLs. Pages marked "Hide from Google" are left out.
- * `sections` maps a path to its items: { blog: posts, work: caseStudies, services }.
+ * `sections` maps a path to its items: { blog: posts, work: caseStudies, services, products }.
  */
 export function sitemapEntries(
   siteUrl: string,
@@ -27,7 +27,7 @@ export function sitemapEntries(
     .filter((p) => !p.noindex)
     .map((p) => ({ loc: p.slug === 'home' ? `${base}/` : `${base}/${p.slug}`, lastmod: day(p.updatedAt) }))
   // A listing page (/blog, /work) and one entry per item. The listing is dated by its newest item,
-  // unless it is a CMS page already in the list (/services).
+  // unless it is a CMS page already in the list (/services, /products).
   for (const [path, items] of Object.entries(sections)) {
     const visible = items.filter((p) => !p.seo?.noindex)
     if (!visible.length) continue

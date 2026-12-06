@@ -6,6 +6,7 @@ import campaignsRes from './fixtures/payload-campaigns.json'
 import caseStudyRes from './fixtures/payload-case-study.json'
 import contactFormRes from './fixtures/payload-form-contact.json'
 import plannerFormRes from './fixtures/payload-form-planner.json'
+import productRes from './fixtures/payload-product.json'
 import serviceRes from './fixtures/payload-service.json'
 import homeRes from './fixtures/payload-page-home.json'
 import servicesRes from './fixtures/payload-page-services.json'
@@ -181,6 +182,53 @@ describe('Payload → site mapping', () => {
     expect(svc.cover).toBeUndefined()
     expect(svc.seo).toBeUndefined()
     expect('ctaHeading' in svc && svc.ctaHeading).toBeFalsy()
+  })
+
+  it('maps a product: preview screens, facts and list, empty badges and link halves left out', () => {
+    // The fixture is a real document for the demo's "rota" product.
+    const p = map.toProduct(productRes as Doc)
+    expect(p.slug).toBe('rota')
+    expect(p.title).toBe('Acme Rota')
+    expect(p.category).toBe('Staff scheduling')
+    expect(p.sortOrder).toBe(10)
+    expect(p.facts).toEqual(['Works on any phone', 'Exports to payroll', '30-day free trial'])
+    expect(p.link).toEqual({ label: 'Start a free trial', to: '/contact' })
+    expect(p.preview?.tabsLabel).toBe('Acme Rota screens')
+    expect(p.preview?.screens.map((s) => s.tab)).toEqual(['Rota', 'Timesheets', 'Leave'])
+    const first = p.preview!.screens[0]!
+    expect(first).toEqual({
+      tab: 'Rota',
+      title: 'Week of 14 December',
+      note: 'Main branch',
+      figures: [
+        expect.objectContaining({ label: 'Shifts', value: '86' }),
+        expect.objectContaining({ label: 'Open shifts', value: '3' }),
+      ],
+      rows: [
+        expect.objectContaining({ label: 'Monday, early', value: '6 staff' }),
+        expect.objectContaining({ label: 'Monday, late', value: '5 staff' }),
+        expect.objectContaining({ label: 'Tuesday, early', value: '4 of 6', badge: 'Open' }),
+      ],
+    })
+    expect('badge' in first.rows[0]!).toBe(false)
+    expect(p.bodyHtml).toMatch(/^<div class="payload-richtext"><p>Acme Rota replaces the rota/)
+    expect(p.features).toHaveLength(6)
+    expect(p.listTitle).toBe('Suits')
+    expect(p.list).toContain('Clinics')
+    expect(p.steps).toHaveLength(3)
+    expect(p.faqs[0]).toEqual(expect.objectContaining({ q: 'Do my staff need to install an app?' }))
+    expect(p.logo).toBeUndefined()
+    expect(p.seo).toBeUndefined()
+  })
+
+  it('treats a product with a half-filled link and empty preview as having neither', () => {
+    const p = map.toProduct({
+      ...(productRes as Doc),
+      link: { label: 'Try it', to: null },
+      preview: { tabsLabel: 'Screens', screens: [{ tab: 'Empty', figures: [], rows: [] }] },
+    })
+    expect(p.link).toBeUndefined()
+    expect(p.preview).toBeUndefined()
   })
 
   it('maps a post: category and author kept, contents list, highlighted code, reading time', () => {

@@ -1,7 +1,7 @@
 // cms/src/seed/index.ts
 // npm run seed → loads the Phase 1 content (server/data/*.json and the intern's blog posts)
 // into Payload. Safe to run again: documents are matched by key/slug/name and updated.
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Payload } from 'payload'
@@ -214,9 +214,11 @@ async function run() {
     )
   }
 
-  // Pages
-  for (const slug of ['home', 'about', 'services', 'contact', 'privacy', 'terms']) {
-    const p = readJson<Doc>(`server/data/pages/${slug}.json`)
+  // Pages: every file in server/data/pages
+  const pageFiles = readdirSync(path.join(ROOT, 'server/data/pages')).filter((f) => f.endsWith('.json'))
+  for (const file of pageFiles) {
+    const p = readJson<Doc>(`server/data/pages/${file}`)
+    const slug = p.slug as string
     await upsert(
       payload,
       'pages',
@@ -262,6 +264,21 @@ async function run() {
         ...svc,
         cover: await upload(payload, svc.cover),
         body: lexical(svc.bodyHtml as string),
+        _status: 'published',
+      },
+    )
+  }
+
+  // Products (server/data/products.json); "What it does" becomes rich text paragraphs.
+  for (const product of readJson<Doc[]>('server/data/products.json')) {
+    await upsert(
+      payload,
+      'products',
+      { slug: { equals: product.slug } },
+      {
+        ...product,
+        logo: await upload(payload, product.logo),
+        body: lexical(product.bodyHtml as string),
         _status: 'published',
       },
     )

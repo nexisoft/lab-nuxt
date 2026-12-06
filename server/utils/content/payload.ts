@@ -14,12 +14,15 @@ import type {
   PostAuthor,
   PostCategory,
   Preset,
+  Product,
+  ProductScreen,
   Redirect,
   Service,
   SiteForm,
   SiteSettings,
 } from '#shared/types/site'
 import { toCaseStudySummary } from '#shared/utils/caseStudies'
+import { cleanPreview, sortProducts, toProductSummary } from '#shared/utils/products'
 import { sortServices, toServiceSummary } from '#shared/utils/services'
 import { preparePostHtml } from '../postHtml'
 import type { ContentSource } from './types'
@@ -308,6 +311,42 @@ export function createPayloadMapper(publicUrl: string) {
     }
   }
 
+  const toProduct = (d: Doc): Product => {
+    const c = normalize(d) as Doc
+    const rows = <T>(v: unknown) => (v as T[] | undefined) ?? []
+    const preview = c.preview as Doc | undefined
+    const screens = rows<Doc>(preview?.screens).map((sc): ProductScreen => ({
+      tab: String(sc.tab ?? ''),
+      ...(sc.title ? { title: String(sc.title) } : {}),
+      ...(sc.note ? { note: String(sc.note) } : {}),
+      figures: rows<ProductScreen['figures'][number]>(sc.figures).filter((f) => f.label && f.value),
+      rows: rows<ProductScreen['rows'][number]>(sc.rows).filter((r) => r.label && r.value),
+    }))
+    const link = c.link as Product['link']
+    return {
+      slug: String(c.slug),
+      title: String(c.title),
+      category: c.category as string | undefined,
+      sortOrder: typeof c.sortOrder === 'number' ? c.sortOrder : undefined,
+      tagline: String(c.tagline ?? ''),
+      summary: String(c.summary ?? ''),
+      logo: c.logo as Product['logo'],
+      facts: rows<string>(c.facts),
+      link: link?.label && link.to ? link : undefined,
+      preview: cleanPreview({ tabsLabel: preview?.tabsLabel as string | undefined, screens }),
+      bodyHtml: String(c.bodyHtml ?? ''),
+      features: rows<Product['features'][number]>(c.features),
+      listTitle: c.listTitle as string | undefined,
+      list: rows<string>(c.list),
+      steps: rows<Product['steps'][number]>(c.steps),
+      faqs: rows<Product['faqs'][number]>(c.faqs),
+      ctaHeading: c.ctaHeading as string | undefined,
+      ctaText: c.ctaText as string | undefined,
+      updatedAt: typeof d.updatedAt === 'string' ? d.updatedAt : undefined,
+      seo: c.seo as Product['seo'],
+    }
+  }
+
   return {
     normalize,
     toBlocks,
@@ -320,6 +359,7 @@ export function createPayloadMapper(publicUrl: string) {
     toRedirect,
     toCaseStudy,
     toService,
+    toProduct,
     toCategory,
   }
 }
@@ -393,6 +433,14 @@ export function createPayloadSource(opts: { apiUrl: string; publicUrl: string; a
     getService: async (slug) => {
       const { docs } = await get<List>('/services', { 'where[slug][equals]': slug, depth: 1, limit: 1 })
       return docs[0] ? map.toService(docs[0]) : null
+    },
+    listProducts: async () => {
+      const { docs } = await get<List>('/products', { limit: 100, depth: 1, sort: 'sortOrder' })
+      return sortProducts(docs.map((d) => toProductSummary(map.toProduct(d))))
+    },
+    getProduct: async (slug) => {
+      const { docs } = await get<List>('/products', { 'where[slug][equals]': slug, depth: 1, limit: 1 })
+      return docs[0] ? map.toProduct(docs[0]) : null
     },
     listPages: async () => {
       const { docs } = await get<List>('/pages', {
