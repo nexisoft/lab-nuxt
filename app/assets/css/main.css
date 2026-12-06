@@ -218,10 +218,71 @@
     color: var(--ds-primary);
     text-decoration: underline;
   }
-  .prose-site ul {
+  .prose-site ul,
+  .prose-site ol {
     margin-top: 1rem;
     padding-left: 1.25rem;
     list-style: disc;
+    color: var(--ds-muted);
+  }
+  .prose-site ol {
+    list-style: decimal;
+  }
+  .prose-site li + li {
+    margin-top: 0.4rem;
+  }
+  .prose-site h3 {
+    margin-top: 1.75rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+  /* Contents-list links land below the sticky header. */
+  .prose-site :is(h2, h3)[id] {
+    scroll-margin-top: 6rem;
+  }
+  .prose-site :not(pre) > code {
+    padding: 0.1em 0.35em;
+    font-size: 0.875em;
+    background: var(--ds-surface);
+    border: 1px solid var(--ds-border);
+    border-radius: 0.35rem;
+  }
+  .prose-site pre {
+    margin-top: 1.25rem;
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--ds-fg);
+    background: var(--ds-surface);
+    border: 1px solid var(--ds-border);
+    border-radius: 0.75rem;
+  }
+  .prose-site code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  }
+  /* Code highlighted on the server (server/utils/postHtml.ts), in the theme's colours. */
+  .hljs-keyword,
+  .hljs-selector-tag,
+  .hljs-built_in,
+  .hljs-meta .hljs-keyword {
+    color: var(--ds-primary);
+  }
+  .hljs-string,
+  .hljs-attr,
+  .hljs-template-variable {
+    color: color-mix(in oklab, var(--ds-accent) 75%, var(--ds-fg));
+  }
+  .hljs-number,
+  .hljs-literal,
+  .hljs-title,
+  .hljs-title.function_,
+  .hljs-variable {
+    color: color-mix(in oklab, var(--ds-primary) 60%, var(--ds-fg));
+  }
+  .hljs-comment,
+  .hljs-meta {
+    font-style: italic;
     color: var(--ds-muted);
   }
 }

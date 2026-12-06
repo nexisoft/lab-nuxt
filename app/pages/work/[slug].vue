@@ -154,11 +154,12 @@ usePageSeo(() => {
 
     <!-- Next step -->
     <section class="container-site mt-20 mb-20 sm:mt-24">
-      <div class="on-primary rounded-card bg-primary px-6 py-10 text-primary-fg sm:px-12">
-        <h2 class="font-heading text-2xl font-semibold sm:text-3xl">Need something similar?</h2>
-        <p class="mt-2 max-w-xl opacity-90">Tell us what you need and we will tell you how we would build it.</p>
-        <NuxtLink :to="cta.to" class="btn mt-6 bg-primary-fg text-primary hover:opacity-90">{{ cta.label }}</NuxtLink>
-      </div>
+      <ContentCta
+        heading="Need something similar?"
+        text="Tell us what you need and we will tell you how we would build it."
+        :to="cta.to"
+        :label="cta.label"
+      />
       <div v-if="related.length" class="mt-16">
         <h2 class="font-heading text-2xl font-semibold text-fg">More work</h2>
         <div class="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2">

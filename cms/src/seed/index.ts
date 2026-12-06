@@ -8,7 +8,7 @@ import type { Payload } from 'payload'
 import { getPayload } from 'payload'
 import sharp from 'sharp'
 import config from '../payload.config'
-import { htmlToParagraphs, paragraphsToLexical } from './lexical'
+import { htmlToLexical, htmlToParagraphs, paragraphsToLexical } from './lexical'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(dirname, '../../..')
@@ -262,19 +262,34 @@ async function run() {
     )
   }
 
-  // Blog posts (from the intern's app/data/posts.ts)
-  const { posts } = (await import(path.join(ROOT, 'app/data/posts.ts'))) as { posts: Doc[] }
-  for (const [i, post] of posts.entries()) {
+  // Blog: categories, authors, then posts (server/data). Posts refer to both by slug.
+  const categoryIds: Record<string, number> = {}
+  for (const [i, c] of readJson<Doc[]>('server/data/categories.json').entries()) {
+    const doc = await upsert(payload, 'categories', { slug: { equals: c.slug } }, { ...c, sortOrder: (i + 1) * 10 })
+    categoryIds[c.slug as string] = doc.id as number
+  }
+  const authorIds: Record<string, number> = {}
+  for (const a of readJson<Doc[]>('server/data/authors.json')) {
+    const doc = await upsert(
+      payload,
+      'authors',
+      { slug: { equals: a.slug } },
+      { ...a, photo: await upload(payload, a.photo) },
+    )
+    authorIds[a.slug as string] = doc.id as number
+  }
+  for (const post of readJson<Doc[]>('server/data/posts.json')) {
+    const { html, category, author, ...rest } = post
     await upsert(
       payload,
       'posts',
       { slug: { equals: post.slug } },
       {
-        title: post.title,
-        slug: post.slug,
-        excerpt: post.excerpt,
-        publishedAt: new Date(Date.now() - i * 7 * 864e5).toISOString(),
-        content: paragraphsToLexical(post.paragraphs),
+        ...rest,
+        category: category ? categoryIds[category as string] : undefined,
+        author: author ? authorIds[author as string] : undefined,
+        cover: await upload(payload, post.cover),
+        content: htmlToLexical(html as string),
         _status: 'published',
       },
     )

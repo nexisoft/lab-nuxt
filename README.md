@@ -11,11 +11,14 @@ and no redeploys. Built only on free, open-source tools; the only costs are a se
 - **Theme engine**: 4 presets (Corporate, Creative, Hospitality, Community), colour pickers,
   fonts and button styles, with automatic WCAG contrast checks so editors can't pick unreadable colours.
 - **Page builder**: pages are stacks of blocks (hero, slider, features, stats, testimonials,
-  team, FAQ, CTA, countdown, forms, newsletter, contact, rich text, case studies, services), each
+  team, FAQ, CTA, countdown, forms, newsletter, contact, rich text, case studies, services, latest
+  posts), each
   with variants.
 - **Service pages**: one page per service at `/services/<slug>` (what we do, what's included, how
   it works, related work, questions and answers), with `Service`, breadcrumb and FAQ data for Google.
 - **Case studies**: `/work` with filters by industry and service, and one page per project.
+- **Blog**: categories with their own pages, authors, reading time, a contents list, code
+  highlighted on the server (no script sent to visitors), related posts and an RSS feed (`/rss.xml`).
 - **Menus and contact**: dropdown menus with columns and one-line descriptions, a collapsible phone
   menu, opening hours as rows of days and times, and a WhatsApp button.
 - **Fast by default**: fonts served from the site itself (no Google Fonts request), and a web app

@@ -72,6 +72,14 @@ export default defineNuxtPlugin(async () => {
       ...fontHrefs.value.map((href, i) => ({ key: `theme-font-${i}`, rel: 'stylesheet' as const, href })),
       // Name, icon and colours for "Add to Home Screen" (server/routes/manifest.webmanifest.get.ts).
       { key: 'manifest', rel: 'manifest' as const, href: '/manifest.webmanifest' },
+      // Lets feed readers find the blog (server/routes/rss.xml.get.ts).
+      {
+        key: 'rss',
+        rel: 'alternate' as const,
+        type: 'application/rss+xml',
+        title: `${siteName.value} blog`,
+        href: '/rss.xml',
+      },
       // Seasonal or uploaded favicon; without one the browser uses /favicon.ico.
       ...(favicon.value ? [{ key: 'favicon', rel: 'icon' as const, href: favicon.value }] : []),
       // The same icon for "Add to Home Screen" on iPhone and iPad, unless it is an SVG.

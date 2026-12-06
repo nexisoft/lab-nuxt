@@ -9,6 +9,7 @@ import * as migration_20261205_112429_nav_descriptions_columns from './20261205_
 import * as migration_20261205_115444_brand_app_icon from './20261205_115444_brand_app_icon';
 import * as migration_20261205_123645_case_studies from './20261205_123645_case_studies';
 import * as migration_20261206_194959_services from './20261206_194959_services';
+import * as migration_20261206_201712_blog_categories_authors from './20261206_201712_blog_categories_authors';
 
 export const migrations = [
   {
@@ -64,6 +65,11 @@ export const migrations = [
   {
     up: migration_20261206_194959_services.up,
     down: migration_20261206_194959_services.down,
-    name: '20261206_194959_services'
+    name: '20261206_194959_services',
+  },
+  {
+    up: migration_20261206_201712_blog_categories_authors.up,
+    down: migration_20261206_201712_blog_categories_authors.down,
+    name: '20261206_201712_blog_categories_authors'
   },
 ];

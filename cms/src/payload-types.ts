@@ -69,6 +69,8 @@ export interface Config {
   collections: {
     pages: Page;
     posts: Post;
+    categories: Category;
+    authors: Author;
     'case-studies': CaseStudy;
     services: Service;
     media: Media;
@@ -89,6 +91,8 @@ export interface Config {
   collectionsSelect: {
     pages: PagesSelect<false> | PagesSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
+    categories: CategoriesSelect<false> | CategoriesSelect<true>;
+    authors: AuthorsSelect<false> | AuthorsSelect<true>;
     'case-studies': CaseStudiesSelect<false> | CaseStudiesSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -726,6 +730,41 @@ export interface Page {
             blockName?: string | null;
             blockType: 'services';
           }
+        | {
+            /**
+             * Small label above the heading (optional).
+             */
+            eyebrow?: string | null;
+            heading: string;
+            text?: string | null;
+            /**
+             * The category’s slug, e.g. "engineering". Leave empty for all posts.
+             */
+            category?: string | null;
+            limit?: number | null;
+            link?: {
+              label?: string | null;
+              /**
+               * A page path like /contact or /services#packages, or a full https:// URL.
+               */
+              to?: string | null;
+            };
+            /**
+             * Background, spacing and animation for this section.
+             */
+            settings?: {
+              background?: ('none' | 'surface' | 'primary') | null;
+              spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+              animation?: ('none' | 'fade-up' | 'fade-in' | 'slide-left' | 'slide-right' | 'zoom') | null;
+              /**
+               * Optional id for links like /about#team (letters, numbers, dashes).
+               */
+              anchor?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'posts';
+          }
       )[]
     | null;
   /**
@@ -961,6 +1000,11 @@ export interface Post {
    */
   slug: string;
   publishedAt: string;
+  category?: (number | null) | Category;
+  /**
+   * Shown under the post. Leave empty to show the company.
+   */
+  author?: (number | null) | Author;
   excerpt: string;
   cover?: (number | null) | Media;
   content: {
@@ -994,6 +1038,60 @@ export interface Post {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * Each category has its own page at /blog/category/<slug>, listed once it has a post.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories".
+ */
+export interface Category {
+  id: number;
+  name: string;
+  /**
+   * Part of the URL. "home" is the home page.
+   */
+  slug: string;
+  /**
+   * One or two lines, shown on the category page and in Google.
+   */
+  description?: string | null;
+  /**
+   * Lower comes first in the category links.
+   */
+  sortOrder?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "authors".
+ */
+export interface Author {
+  id: number;
+  name: string;
+  /**
+   * e.g. "Director, accounting and tax"
+   */
+  role?: string | null;
+  /**
+   * Part of the URL. "home" is the home page.
+   */
+  slug: string;
+  /**
+   * Square, at least 200 × 200.
+   */
+  photo?: (number | null) | Media;
+  /**
+   * Two lines under each post.
+   */
+  bio?: string | null;
+  /**
+   * e.g. a LinkedIn profile.
+   */
+  url?: string | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * Shown at /work. Each one follows the same format; empty sections are left out.
@@ -1723,6 +1821,14 @@ export interface PayloadLockedDocument {
         value: number | Post;
       } | null)
     | ({
+        relationTo: 'categories';
+        value: number | Category;
+      } | null)
+    | ({
+        relationTo: 'authors';
+        value: number | Author;
+      } | null)
+    | ({
         relationTo: 'case-studies';
         value: number | CaseStudy;
       } | null)
@@ -2202,6 +2308,31 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        posts?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              text?: T;
+              category?: T;
+              limit?: T;
+              link?:
+                | T
+                | {
+                    label?: T;
+                    to?: T;
+                  };
+              settings?:
+                | T
+                | {
+                    background?: T;
+                    spacing?: T;
+                    animation?: T;
+                    anchor?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
       };
   seo?:
     | T
@@ -2223,6 +2354,8 @@ export interface PostsSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
   publishedAt?: T;
+  category?: T;
+  author?: T;
   excerpt?: T;
   cover?: T;
   content?: T;
@@ -2238,6 +2371,32 @@ export interface PostsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories_select".
+ */
+export interface CategoriesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  description?: T;
+  sortOrder?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "authors_select".
+ */
+export interface AuthorsSelect<T extends boolean = true> {
+  name?: T;
+  role?: T;
+  slug?: T;
+  photo?: T;
+  bio?: T;
+  url?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

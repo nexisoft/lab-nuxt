@@ -31,3 +31,64 @@ export function htmlToParagraphs(html: string): string[] {
     .map((chunk) => chunk.replace(/<[^>]+>/g, '').trim())
     .filter(Boolean)
 }
+
+const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", apos: "'" }
+const decode = (s: string) => s.replace(/&(#39|\w+);/g, (m, e: string) => ENTITIES[e] ?? m)
+const IS_CODE = 16 // Lexical text format flag for inline code
+
+/** Text with <code> spans as inline code; other tags are dropped. */
+const inline = (html: string) =>
+  html
+    .split(/(<code>[\s\S]*?<\/code>)/)
+    .filter(Boolean)
+    .map((part) => {
+      const code = /^<code>([\s\S]*)<\/code>$/.exec(part)
+      return { ...text(decode((code ? code[1]! : part).replace(/<[^>]+>/g, ''))), format: code ? IS_CODE : 0 }
+    })
+    .filter((t) => t.text)
+
+const element = (type: string, children: unknown[], extra: Record<string, unknown> = {}) => ({
+  type,
+  version: 1,
+  format: '',
+  indent: 0,
+  direction: 'ltr',
+  children,
+  ...extra,
+})
+
+/**
+ * Seed HTML → a Lexical document: <p>, <h2>, <h3>, <ul>/<ol> with <li>, inline <code>, and
+ * <pre><code class="language-x"> as the posts' code block. Enough for the seed posts; not a parser.
+ */
+export function htmlToLexical(html: string) {
+  const nodes: unknown[] = []
+  const re = /<(p|h2|h3|ul|ol|pre)(?:\s[^>]*)?>([\s\S]*?)<\/\1>/g
+  let blockId = 0
+  for (const m of html.matchAll(re)) {
+    const [, tag, inner = ''] = m
+    if (tag === 'p') nodes.push(element('paragraph', inline(inner), { textFormat: 0 }))
+    else if (tag === 'h2' || tag === 'h3') nodes.push(element('heading', inline(inner), { tag }))
+    else if (tag === 'ul' || tag === 'ol') {
+      const items = [...inner.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((li, i) =>
+        element('listitem', inline(li[1]!), { value: i + 1 }),
+      )
+      nodes.push(element('list', items, { listType: tag === 'ul' ? 'bullet' : 'number', tag, start: 1 }))
+    } else if (tag === 'pre') {
+      const code = /<code(?: class="language-([\w-]+)")?>([\s\S]*)<\/code>/.exec(inner)
+      nodes.push({
+        type: 'block',
+        version: 2,
+        format: '',
+        fields: {
+          id: `seedcode${String(++blockId).padStart(4, '0')}`,
+          blockName: '',
+          blockType: 'code',
+          language: code?.[1] ?? 'plaintext',
+          code: decode(code?.[2] ?? ''),
+        },
+      })
+    }
+  }
+  return { root: { type: 'root', version: 1, format: '', indent: 0, direction: 'ltr', children: nodes } }
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "engineering",
+    "name": "Engineering",
+    "description": "How we build and run websites and systems: Nuxt, databases, Docker and deployment."
+  },
+  {
+    "slug": "guides",
+    "name": "Guides",
+    "description": "Short, practical guides for small teams."
+  },
+  {
+    "slug": "company-news",
+    "name": "Company news",
+    "description": "New projects, launches and people."
+  }
+]

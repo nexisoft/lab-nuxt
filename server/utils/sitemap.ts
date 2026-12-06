@@ -39,6 +39,20 @@ export function sitemapEntries(
   return entries
 }
 
+/** Blog category pages with at least one visible post, as page entries dated by their newest post. */
+export function categoryPages(
+  categories: { slug: string }[],
+  posts: { publishedAt: string; updatedAt?: string; category?: { slug: string }; seo?: { noindex?: boolean } }[],
+): PageSummary[] {
+  return categories.flatMap((c) => {
+    const dates = posts
+      .filter((p) => p.category?.slug === c.slug && !p.seo?.noindex)
+      .map((p) => p.updatedAt ?? p.publishedAt)
+      .sort()
+    return dates.length ? [{ slug: `blog/category/${c.slug}`, updatedAt: dates.at(-1) }] : []
+  })
+}
+
 export function sitemapXml(entries: SitemapEntry[]): string {
   const urls = entries
     .map((e) => `  <url><loc>${xmlEscape(e.loc)}</loc>${e.lastmod ? `<lastmod>${e.lastmod}</lastmod>` : ''}</url>`)

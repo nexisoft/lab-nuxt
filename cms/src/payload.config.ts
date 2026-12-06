@@ -8,7 +8,9 @@ import { seoPlugin } from '@payloadcms/plugin-seo'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
+import { Authors } from './collections/Authors'
 import { Campaigns } from './collections/Campaigns'
+import { Categories } from './collections/Categories'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { CaseStudies } from './collections/CaseStudies'
@@ -61,7 +63,20 @@ export default buildConfig({
     // "Send a newsletter ↗" (only when LISTMONK_PUBLIC_URL is set).
     components: { afterNavLinks: ['/components/ListmonkNavLink#ListmonkNavLink'] },
   },
-  collections: [Pages, Posts, CaseStudies, Services, Media, Campaigns, Presets, Redirects, Subscribers, Users],
+  collections: [
+    Pages,
+    Posts,
+    Categories,
+    Authors,
+    CaseStudies,
+    Services,
+    Media,
+    Campaigns,
+    Presets,
+    Redirects,
+    Subscribers,
+    Users,
+  ],
   globals: [SiteSettings],
   editor: lexicalEditor(),
   secret: secret || 'dev-only-secret-change-me',

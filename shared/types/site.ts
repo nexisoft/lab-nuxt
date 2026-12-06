@@ -427,6 +427,19 @@ export interface CaseStudiesBlock extends BlockBase<'caseStudies', 'grid'> {
   link?: Link
 }
 
+/** The newest blog posts on any page (all, or one category). Rows come from /api/posts. */
+export interface PostsBlock extends BlockBase<'posts', 'rows'> {
+  eyebrow?: string
+  heading: string
+  text?: string
+  /** Category slug; empty = all posts. */
+  category?: string
+  /** How many posts (default 3). */
+  limit?: number
+  /** e.g. "All posts" → /blog */
+  link?: Link
+}
+
 /** Service rows or cards on any page (the /services page, the home page). Items come from /api/services. */
 export interface ServicesBlock extends BlockBase<'services', 'rows' | 'cards'> {
   eyebrow?: string
@@ -454,6 +467,7 @@ export type Block =
   | NewsletterBlock
   | CaseStudiesBlock
   | ServicesBlock
+  | PostsBlock
 
 export type BlockType = Block['type']
 
@@ -561,3 +575,50 @@ export type ServiceSummary = Pick<
   Service,
   'slug' | 'title' | 'category' | 'sortOrder' | 'summary' | 'price' | 'cover' | 'updatedAt' | 'seo'
 >
+
+// ---------- Blog ----------
+
+export interface PostCategory {
+  slug: string
+  name: string
+  /** One or two lines for the category page and Google. */
+  description?: string
+}
+
+export interface PostAuthor {
+  slug: string
+  name: string
+  /** e.g. "Director, accounting and tax" */
+  role?: string
+  bio?: string
+  photo?: Image
+  /** A profile page, e.g. LinkedIn. */
+  url?: string
+}
+
+/** A heading in a post, for the contents list. */
+export interface TocItem {
+  id: string
+  text: string
+  level: 2 | 3
+}
+
+export interface Post {
+  slug: string
+  title: string
+  excerpt: string
+  publishedAt: string
+  /** Trusted HTML from the CMS editor, with heading ids and highlighted code (see preparePostHtml). */
+  html: string
+  /** The h2 and h3 headings, for the contents list. */
+  toc: TocItem[]
+  readingMinutes: number
+  category?: PostCategory
+  author?: PostAuthor
+  cover?: Image
+  updatedAt?: string
+  seo?: PageSeo
+}
+
+/** What lists need: everything but the article itself. */
+export type PostSummary = Omit<Post, 'html' | 'toc'>

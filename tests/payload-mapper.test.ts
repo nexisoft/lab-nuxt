@@ -8,6 +8,7 @@ import contactFormRes from './fixtures/payload-form-contact.json'
 import serviceRes from './fixtures/payload-service.json'
 import homeRes from './fixtures/payload-page-home.json'
 import servicesRes from './fixtures/payload-page-services.json'
+import postRes from './fixtures/payload-post.json'
 import presetsRes from './fixtures/payload-presets.json'
 import settingsRes from './fixtures/payload-site-settings.json'
 import corporateJson from '../server/data/presets/corporate.json'
@@ -148,6 +149,38 @@ describe('Payload → site mapping', () => {
     expect(svc.cover).toBeUndefined()
     expect(svc.seo).toBeUndefined()
     expect('ctaHeading' in svc && svc.ctaHeading).toBeFalsy()
+  })
+
+  it('maps a post: category and author kept, contents list, highlighted code, reading time', () => {
+    // The fixture is a real document for the demo's "deploying-a-nuxt-site-with-docker" post.
+    const post = map.toPost(postRes as Doc)
+    expect(post.category).toEqual({
+      slug: 'engineering',
+      name: 'Engineering',
+      description: 'How we build and run websites and systems: Nuxt, databases, Docker and deployment.',
+    })
+    expect(post.author).toEqual({
+      slug: 'amina-otieno',
+      name: 'Amina Otieno',
+      role: 'Lead developer',
+      bio: 'Amina builds the websites and web apps, and looks after hosting and deployments.',
+    })
+    expect(post.toc.map((t) => `${t.level}:${t.id}`)).toEqual([
+      '2:the-build-stage',
+      '2:the-runtime-stage',
+      '3:settings-at-runtime',
+      '2:a-health-check',
+    ])
+    expect(post.html).toContain('<h2 id="the-build-stage">')
+    expect(post.html).toContain('<code class="hljs language-dockerfile">')
+    expect(post.html).toContain('<span class="hljs-keyword">FROM</span>')
+    expect(post.readingMinutes).toBe(1)
+  })
+
+  it('treats a deleted category or author (a bare id) as none', () => {
+    const post = map.toPost({ ...postRes, category: 4, author: null } as Doc)
+    expect(post.category).toBeUndefined()
+    expect(post.author).toBeUndefined()
   })
 
   it('maps contact details: opening times kept, empty optional fields left out', () => {
