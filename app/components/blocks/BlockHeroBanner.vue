@@ -31,9 +31,9 @@ const centered = computed(() => (props.block.textPosition ?? 'center') === 'cent
         </p>
         <component
           :is="first ? 'h1' : 'h2'"
-          class="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl"
+          class="heading-hero mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl"
         >
-          {{ block.heading }}
+          <HeadingText :text="block.heading" />
         </component>
         <p v-if="block.text" class="mt-6 text-lg leading-relaxed opacity-90 sm:text-xl">{{ block.text }}</p>
         <div

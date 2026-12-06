@@ -112,9 +112,9 @@ function onKey(e: KeyboardEvent) {
           </p>
           <component
             :is="first && i === 0 ? 'h1' : 'h2'"
-            class="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl"
+            class="heading-hero mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl"
           >
-            {{ slide.heading }}
+            <HeadingText :text="slide.heading" />
           </component>
           <p v-if="slide.text" class="mt-6 text-lg leading-relaxed opacity-90 sm:text-xl">{{ slide.text }}</p>
           <NuxtLink v-if="slide.cta" :to="slide.cta.to" class="btn btn-primary mt-9">{{ slide.cta.label }}</NuxtLink>

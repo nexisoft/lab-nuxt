@@ -16,7 +16,7 @@ export default defineNuxtPlugin(async () => {
   const siteName = computed(() => site.value?.settings.brand.name ?? '')
   const theme = computed(() => site.value?.theme)
   const css = computed(() => (theme.value ? themeToCss(theme.value) : ''))
-  const fontHrefs = computed(() => (theme.value ? fontStylesheets(theme.value.fonts) : []))
+  const fontHrefs = computed(() => (theme.value ? fontStylesheets(theme.value.fonts, theme.value.typography) : []))
   const favicon = computed(() => site.value?.logo.favicon?.src)
   // The app icon, or else the favicon unless it is an SVG: iPhones ignore SVG home-screen icons, and
   // without a link they fetch /apple-touch-icon.png themselves.
@@ -50,6 +50,7 @@ export default defineNuxtPlugin(async () => {
     htmlAttrs: {
       'data-motion': computed(() => theme.value?.motion),
       'data-btn': computed(() => theme.value?.buttonStyle),
+      'data-type': computed(() => theme.value?.typography ?? 'standard'),
     },
     style: [{ key: 'theme-tokens', innerHTML: css }],
     script: computed(() => [

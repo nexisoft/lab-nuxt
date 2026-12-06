@@ -44,6 +44,7 @@
     "radius": "lg",
     "spacing": "airy",
     "buttonStyle": "pill",
-    "motion": "lively"
+    "motion": "lively",
+    "typography": "standard"
   }
 }

@@ -19,11 +19,11 @@ defineProps<{ block: HeroBlock; first?: boolean }>()
       </span>
       <component
         :is="first ? 'h1' : 'h2'"
-        class="mt-6 text-4xl font-extrabold tracking-tight text-fg sm:text-5xl lg:text-6xl"
+        class="heading-hero mt-6 text-4xl font-extrabold tracking-tight text-fg sm:text-5xl lg:text-6xl"
       >
-        {{ block.heading }}
+        <HeadingText :text="block.heading" />
       </component>
-      <p v-if="block.text" class="mt-6 text-lg leading-relaxed text-muted sm:text-xl">{{ block.text }}</p>
+      <p v-if="block.text" class="lead mt-6 text-lg leading-relaxed text-muted sm:text-xl">{{ block.text }}</p>
       <div
         v-if="block.primaryCta || block.secondaryCta"
         class="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row"
@@ -41,10 +41,13 @@ defineProps<{ block: HeroBlock; first?: boolean }>()
     <div v-else class="grid items-center gap-12 lg:grid-cols-2">
       <div>
         <p v-if="block.eyebrow" class="eyebrow">{{ block.eyebrow }}</p>
-        <component :is="first ? 'h1' : 'h2'" class="mt-3 text-4xl font-extrabold tracking-tight text-fg sm:text-5xl">
-          {{ block.heading }}
+        <component
+          :is="first ? 'h1' : 'h2'"
+          class="heading-hero mt-3 text-4xl font-extrabold tracking-tight text-fg sm:text-5xl"
+        >
+          <HeadingText :text="block.heading" />
         </component>
-        <p v-if="block.text" class="mt-6 text-lg leading-relaxed text-muted">{{ block.text }}</p>
+        <p v-if="block.text" class="lead mt-6 text-lg leading-relaxed text-muted">{{ block.text }}</p>
         <div v-if="block.primaryCta || block.secondaryCta" class="mt-8 flex flex-wrap gap-3.5">
           <NuxtLink v-if="block.primaryCta" :to="block.primaryCta.to" class="btn btn-primary">{{
             block.primaryCta.label

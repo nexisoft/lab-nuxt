@@ -29,8 +29,8 @@ describe('contrastRatio', () => {
 
 describe.each(presets)('preset $id', (preset) => {
   it('passes WCAG AA contrast in light and dark mode', () => {
-    expect(contrastProblems(preset.theme.colors.light)).toEqual([])
-    expect(contrastProblems(preset.theme.colors.dark)).toEqual([])
+    expect(contrastProblems(preset.theme.colors.light, 4.5, preset.theme.typography)).toEqual([])
+    expect(contrastProblems(preset.theme.colors.dark, 4.5, preset.theme.typography)).toEqual([])
   })
   it('only uses approved fonts', () => {
     expect(APPROVED_FONTS[preset.theme.fonts.heading]).toBeDefined()
@@ -76,6 +76,20 @@ describe('self-hosted fonts', () => {
       '/fonts/css/space-grotesk.css',
       '/fonts/css/inter.css',
     ])
+  })
+  it('adds the label font for editorial typography', () => {
+    expect(fontStylesheets({ heading: 'Fraunces', body: 'Inter' }, 'editorial')).toEqual([
+      '/fonts/css/fraunces.css',
+      '/fonts/css/inter.css',
+      '/fonts/css/jetbrains-mono.css',
+    ])
+    expect(fontStylesheets({ heading: 'Fraunces', body: 'Inter' }, 'standard')).toHaveLength(2)
+  })
+  it('checks the accent colour as text when labels use it (editorial)', () => {
+    const colors = { ...presets[0]!.theme.colors.light, accent: '#1B8E26', bg: '#FAF9FC' }
+    expect(contrastProblems(colors)).toEqual([])
+    expect(contrastProblems(colors, 4.5, 'editorial')).toEqual(['accent on bg is 4.05:1 (needs 4.5:1)'])
+    expect(contrastProblems({ ...colors, accent: '#157A20' }, 4.5, 'editorial')).toEqual([])
   })
   it('links nothing for fonts that are not approved', () => {
     expect(fontStylesheets({ heading: 'Comic Sans', body: 'Comic Sans' })).toEqual([])

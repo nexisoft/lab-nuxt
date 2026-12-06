@@ -1562,6 +1562,10 @@ export interface Campaign {
     spacing?: ('compact' | 'normal' | 'airy') | null;
     buttonStyle?: ('solid' | 'outline' | 'soft' | 'pill') | null;
     motion?: ('none' | 'subtle' | 'lively') | null;
+    /**
+     * Editorial: larger headings at medium weight, small monospace labels in the accent colour, and *words between stars* in a heading set in italic.
+     */
+    typography?: ('standard' | 'editorial') | null;
   };
   updatedAt: string;
   createdAt: string;
@@ -1641,6 +1645,10 @@ export interface Preset {
     spacing: 'compact' | 'normal' | 'airy';
     buttonStyle: 'solid' | 'outline' | 'soft' | 'pill';
     motion: 'none' | 'subtle' | 'lively';
+    /**
+     * Editorial: larger headings at medium weight, small monospace labels in the accent colour, and *words between stars* in a heading set in italic.
+     */
+    typography: 'standard' | 'editorial';
   };
   updatedAt: string;
   createdAt: string;
@@ -2726,6 +2734,7 @@ export interface CampaignsSelect<T extends boolean = true> {
         spacing?: T;
         buttonStyle?: T;
         motion?: T;
+        typography?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -2793,6 +2802,7 @@ export interface PresetsSelect<T extends boolean = true> {
         spacing?: T;
         buttonStyle?: T;
         motion?: T;
+        typography?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -3336,6 +3346,10 @@ export interface SiteSetting {
     spacing?: ('compact' | 'normal' | 'airy') | null;
     buttonStyle?: ('solid' | 'outline' | 'soft' | 'pill') | null;
     motion?: ('none' | 'subtle' | 'lively') | null;
+    /**
+     * Editorial: larger headings at medium weight, small monospace labels in the accent colour, and *words between stars* in a heading set in italic.
+     */
+    typography?: ('standard' | 'editorial') | null;
   };
   newsletter?: {
     /**
@@ -3569,6 +3583,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         spacing?: T;
         buttonStyle?: T;
         motion?: T;
+        typography?: T;
       };
   newsletter?:
     | T
