@@ -344,7 +344,7 @@ N2, N3 and N4 can overlap. Launch needs the server work from the main plan (M8.2
 | N2.8  | Responsive images and automatic share images                                                           | Done   |
 | N2.9  | Quick search (Ctrl/⌘ K)                                                                                | Done   |
 | N2.10 | Multi-step forms (the project planner)                                                                 | Done   |
-| N2.11 | Page transitions and lazy-loaded interactive blocks                                                    |        |
+| N2.11 | Page transitions and lazy-loaded interactive blocks                                                    | Done   |
 
 ## 12. Source material and privacy
 
