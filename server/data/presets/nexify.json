@@ -18,7 +18,7 @@
         "primary": "#3E2961",
         "primaryFg": "#ffffff",
         "secondary": "#1A1530",
-        "accent": "#1B8E26",
+        "accent": "#157A20",
         "bg": "#FAF9FC",
         "surface": "#F3F0F8",
         "fg": "#1A1530",
@@ -44,6 +44,7 @@
     "radius": "full",
     "spacing": "airy",
     "buttonStyle": "solid",
-    "motion": "subtle"
+    "motion": "subtle",
+    "typography": "editorial"
   }
 }

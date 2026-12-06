@@ -346,6 +346,17 @@ N2, N3 and N4 can overlap. Launch needs the server work from the main plan (M8.2
 | N2.10 | Multi-step forms (the project planner)                                                                 | Done   |
 | N2.11 | Page transitions and lazy-loaded interactive blocks                                                    | Done   |
 
+**N3 steps** (reusable parts built on `demo` first):
+
+| #    | Step                                                                                                        | Status |
+| ---- | ----------------------------------------------------------------------------------------------------------- | ------ |
+| N3.1 | Editorial typography as a theme option (Fraunces headings, mono labels, _starred words_ in headings)        | Done   |
+| N3.2 | Products: collection, `/products`, `/products/<product>`, a Products block with a live preview              |        |
+| N3.3 | Client logo strip, services in tabs, closing call to action with phones, email and hours, swoosh line       |        |
+| N3.4 | Home page in 7 sections; the logo mark draws itself in the hero; menu with Products, Services and Resources |        |
+| N3.5 | About page: PEACE values, leaders, industries, how we work                                                  |        |
+| N3.6 | Contact page                                                                                                |        |
+
 ## 12. Source material and privacy
 
 - **This repository is public.** The company profile includes the incorporation certificate, the
@@ -393,3 +404,4 @@ Nothing blocks N2 or N3. Later:
 | 2026-12-04 | A multi-page site. All content is seed data, editable in the CMS. Leader photos updated in the CMS later                                                                                                                                                                   |
 | 2026-12-04 | No AI slop in copy or design: checklist in [`design-rules.md`](design-rules.md)                                                                                                                                                                                            |
 | 2026-12-07 | Project planner at `/start-a-project` (3 steps). The header button stays on Contact, so service pages keep pre-filling the service; the planner is linked from the home page. Budget ranges in the planner are a question to the client, not our prices: please check them |
+| 2026-12-07 | Small green text (labels, links) uses #157A20: the logo green #1B8E26 is 4.05:1 on white, below the 4.5:1 needed. The logo keeps its own green. Headings use the editorial style from concept A                                                                            |
