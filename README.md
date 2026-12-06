@@ -25,8 +25,9 @@ and no redeploys. Built only on free, open-source tools; the only costs are a se
   studies and posts as you type. Its code loads on first use; `/search?q=` works without scripts.
   Editors can turn it off per preset or in site settings.
 - **Fast by default**: fonts served from the site itself (no Google Fonts request), images in WebP
-  at four widths so phones download the small one, and a web app manifest so the site can be added to
-  a phone's home screen with its own icon.
+  at four widths so phones download the small one, page sections that start their scripts only
+  when scrolled near, a short cross-fade between pages (off for "reduce motion"), and a web app
+  manifest so the site can be added to a phone's home screen with its own icon.
 - **Seasonal campaigns**: scheduled, yearly-repeating looks with their own colours, logo
   accessories, hero and banner. Signed preview links let editors check one before it goes live.
 - **SEO**: sitemap, robots.txt, canonical links, Open Graph, JSON-LD, redirects (added

@@ -17,6 +17,10 @@ export default defineNuxtConfig({
     plugins: [tailwindcss()],
   },
 
+  // Page changes inside the site cross-fade (View Transitions, where the browser supports them).
+  // Off with "reduce motion" (Nuxt) and when the theme's motion is "none" (main.css).
+  experimental: { viewTransition: true },
+
   runtimeConfig: {
     apiBaseUrl: 'http://vuelab-api:4000',
     // Unlocks ?preset= / ?campaign= / ?at= previews in production. Empty = previews off.
