@@ -86,12 +86,20 @@ export function createPayloadMapper(publicUrl: string) {
   /** Form builder document → SiteForm. Accepts raw or already-normalized documents. */
   const toForm = (d: Doc): SiteForm => {
     const f = normalize(d) as Doc
+    let steps = 0
     const fields = ((f.fields as Doc[] | undefined) ?? []).map((field) => {
-      const { id: _id, type, blockType, options, ...rest } = field
-      const choices = (options as Doc[] | undefined)?.map((o) => ({ label: String(o.label), value: String(o.value) }))
+      const { id: _id, type, blockType, options, blockName: _blockName, ...rest } = field
+      const choices = (options as Doc[] | undefined)?.map((o) => ({
+        label: String(o.label),
+        value: String(o.value),
+        ...(o.description ? { description: String(o.description) } : {}),
+      }))
+      const kind = (type ?? blockType) as FormField['type']
       return {
+        // A step has no name of its own; it needs one only as a list key.
+        ...(kind === 'step' ? { name: `step-${++steps}` } : {}),
         ...rest,
-        type: (type ?? blockType) as FormField['type'],
+        type: kind,
         ...(choices ? { options: choices } : {}),
       } as FormField
     })

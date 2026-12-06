@@ -23,7 +23,7 @@
           "text": "We partner with ambitious brands to design, engineer, and scale high-converting web experiences.",
           "cta": {
             "label": "Start a Project",
-            "to": "/contact"
+            "to": "/start-a-project"
           },
           "image": {
             "src": "/samples/coast.svg",

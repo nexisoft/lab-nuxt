@@ -106,7 +106,12 @@ async function seedForms(payload: Payload, businessEmail: string) {
       {
         title: f.title,
         submitButtonLabel: f.submitLabel,
-        fields: f.fields.map(({ type, ...field }: Doc) => ({ blockType: type, ...field })),
+        // A step has a title and a line only (its "name" in the JSON is a list key for the site).
+        fields: f.fields.map(({ type, ...field }: Doc) =>
+          type === 'step'
+            ? { blockType: 'step', label: field.label, description: field.description }
+            : { blockType: type, ...field },
+        ),
         confirmationType: 'message',
         confirmationMessage: paragraphsToLexical(htmlToParagraphs(f.confirmation.html)),
         emails: [
