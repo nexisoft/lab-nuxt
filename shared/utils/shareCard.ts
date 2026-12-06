@@ -5,14 +5,14 @@
 // brand name. Pure (unit-tested).
 import type { ColorTokens, ThemeTokens } from '../types/site'
 
-export const SHARE_KINDS = ['blog', 'work', 'services'] as const
+export const SHARE_KINDS = ['blog', 'work', 'services', 'products'] as const
 export type ShareKind = (typeof SHARE_KINDS)[number]
 
 export const SHARE_IMAGE_SIZE = { width: 1200, height: 630 } as const
 
 export interface ShareCard {
   brand: string
-  /** The small line above the title: blog category, client and industry, or service group. */
+  /** The small line above the title: blog category, client and industry, service group or product kind. */
   eyebrow: string
   title: string
   /** The site address without "https://" and "www.", printed at the bottom. */
@@ -29,11 +29,11 @@ interface EyebrowSource {
   industry?: string
 }
 
-/** Blog: the category. Work: client and industry. Services: the group. */
+/** Blog: the category. Work: client and industry. Services: the group. Products: the kind. */
 export function shareEyebrow(kind: ShareKind, item: EyebrowSource): string {
   if (kind === 'work') return [item.client, item.industry].filter(Boolean).join(' · ') || 'Our work'
   const category = typeof item.category === 'string' ? item.category : item.category?.name
-  return category || (kind === 'blog' ? 'Blog' : 'Services')
+  return category || { blog: 'Blog', services: 'Services', products: 'Products' }[kind]
 }
 
 const host = (siteUrl: string) => {

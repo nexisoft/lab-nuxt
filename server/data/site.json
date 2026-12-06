@@ -36,6 +36,22 @@
       "to": "/"
     },
     {
+      "label": "Products",
+      "to": "/products",
+      "children": [
+        {
+          "label": "Acme Rota",
+          "to": "/products/rota",
+          "description": "Staff rotas and timesheets"
+        },
+        {
+          "label": "Acme Bookings",
+          "to": "/products/bookings",
+          "description": "Online booking and reminders"
+        }
+      ]
+    },
+    {
       "label": "Services",
       "to": "/services",
       "children": [

@@ -16,6 +16,7 @@ import { Pages } from './collections/Pages'
 import { CaseStudies } from './collections/CaseStudies'
 import { Posts } from './collections/Posts'
 import { Presets } from './collections/Presets'
+import { Products } from './collections/Products'
 import { Services } from './collections/Services'
 import { Redirects } from './collections/Redirects'
 import { Subscribers } from './collections/Subscribers'
@@ -70,6 +71,7 @@ export default buildConfig({
     Authors,
     CaseStudies,
     Services,
+    Products,
     Media,
     Campaigns,
     Presets,
@@ -123,7 +125,12 @@ export default buildConfig({
       generateURL: ({ doc, collectionSlug }) => {
         const site = (process.env.SITE_PUBLIC_URL || process.env.SITE_URL || '').replace(/\/$/, '')
         const slug = String((doc as { slug?: string }).slug ?? '')
-        const prefix: Record<string, string> = { posts: 'blog', 'case-studies': 'work', services: 'services' }
+        const prefix: Record<string, string> = {
+          posts: 'blog',
+          'case-studies': 'work',
+          services: 'services',
+          products: 'products',
+        }
         const section = collectionSlug ? prefix[collectionSlug] : undefined
         if (section) return `${site}/${section}/${slug}`
         return slug === 'home' ? `${site}/` : `${site}/${slug}`

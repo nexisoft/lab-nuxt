@@ -1,5 +1,5 @@
-// GET /og/<blog|work|services>/<slug>.png → the share image for a post, case study or service
-// (server/utils/shareImage.ts). Pages link it with ?v=<card hash> (usePageSeo): when v matches the
+// GET /og/<blog|work|services|products>/<slug>.png → the share image for a post, case study, service
+// or product (server/utils/shareImage.ts). Pages link it with ?v=<card hash> (usePageSeo): when v matches the
 // card as it is now, browsers and caches may keep the image for a year; otherwise for five minutes.
 // The last few images stay in memory, so a link shared in a busy group is drawn once.
 const KEEP = 30
@@ -11,12 +11,13 @@ export default defineEventHandler(async (event) => {
   if (!isShareKind(kind) || !slug) throw createError({ statusCode: 404, statusMessage: 'Not found' })
 
   const content = useContent()
-  const item =
-    kind === 'blog'
-      ? await content.getPost(slug)
-      : kind === 'work'
-        ? await content.getCaseStudy(slug)
-        : await content.getService(slug)
+  const load = {
+    blog: content.getPost,
+    work: content.getCaseStudy,
+    services: content.getService,
+    products: content.getProduct,
+  }[kind]
+  const item = await load(slug)
   if (!item) throw createError({ statusCode: 404, statusMessage: 'Not found' })
 
   const [settings, presets, campaigns] = await Promise.all([

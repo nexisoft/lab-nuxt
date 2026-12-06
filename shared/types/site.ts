@@ -483,6 +483,17 @@ export interface ServicesBlock extends BlockBase<'services', 'rows' | 'cards'> {
   link?: Link
 }
 
+/** Products on any page: alternating rows with a live preview, or simple cards. Items come from /api/products. */
+export interface ProductsBlock extends BlockBase<'products', 'rows' | 'cards'> {
+  eyebrow?: string
+  heading: string
+  text?: string
+  /** How many products (default all). */
+  limit?: number
+  /** e.g. "All products" → /products */
+  link?: Link
+}
+
 export type Block =
   | HeroBlock
   | FeaturesBlock
@@ -500,6 +511,7 @@ export type Block =
   | CaseStudiesBlock
   | ServicesBlock
   | PostsBlock
+  | ProductsBlock
 
 export type BlockType = Block['type']
 
@@ -606,6 +618,83 @@ export interface Service {
 export type ServiceSummary = Pick<
   Service,
   'slug' | 'title' | 'category' | 'sortOrder' | 'summary' | 'price' | 'cover' | 'updatedAt' | 'seo'
+>
+
+// ---------- Products (/products/<slug>) ----------
+
+/** One screen of a product preview: a tab, a title line, a few figures and rows. */
+export interface ProductScreen {
+  /** The tab, e.g. "Payroll" or "Pharmacy". */
+  tab: string
+  /** Bold line at the top, e.g. "December 2026 payroll". */
+  title?: string
+  /** Small line beside it, e.g. "48 employees". */
+  note?: string
+  /** Figures in boxes, e.g. { label: 'Net pay', value: 'KES 2.52M' }. Two or four read best. */
+  figures: { label: string; value: string }[]
+  /** Lines under the figures, e.g. { label: 'PAYE', value: 'KES 555,200', badge: 'Ready' }. */
+  rows: { label: string; value: string; badge?: string }[]
+}
+
+/**
+ * A preview of the product built from text, not a screenshot: it stays sharp, follows light and
+ * dark mode, and is edited in the CMS. Always labelled "Demo data".
+ */
+export interface ProductPreview {
+  /** What the tabs switch between, read out by screen readers, e.g. "Business type". */
+  tabsLabel?: string
+  screens: ProductScreen[]
+}
+
+export interface Product {
+  slug: string
+  /** The product name, e.g. "NexiHR". */
+  title: string
+  /** What kind of product, shown above the name, e.g. "HR & payroll". */
+  category?: string
+  /** Lower comes first. */
+  sortOrder?: number
+  /** One line for menus and cards, e.g. "HR and payroll for East African organisations". */
+  tagline: string
+  /** Two or three lines for the product row, the product page and Google. */
+  summary: string
+  logo?: Image
+  /** Short facts shown as tags, e.g. "14-day free trial". */
+  facts: string[]
+  /** The main button, e.g. "Request a demo". Links that leave the site open in a new tab. */
+  link?: Link
+  preview?: ProductPreview
+  /** "What it does". Trusted HTML from the CMS editor. */
+  bodyHtml: string
+  features: TitledItem[]
+  /** Heading for the list of names below, e.g. "Modules" or "Business types". */
+  listTitle?: string
+  /** Short names, e.g. module names or the kinds of business it suits. */
+  list: string[]
+  steps: TitledItem[]
+  faqs: { q: string; a: string }[]
+  /** Heading and line above the contact button; defaults are used when empty. */
+  ctaHeading?: string
+  ctaText?: string
+  updatedAt?: string
+  seo?: PageSeo
+}
+
+/** What lists, menus, search and the Products block need. */
+export type ProductSummary = Pick<
+  Product,
+  | 'slug'
+  | 'title'
+  | 'category'
+  | 'sortOrder'
+  | 'tagline'
+  | 'summary'
+  | 'logo'
+  | 'facts'
+  | 'link'
+  | 'preview'
+  | 'updatedAt'
+  | 'seo'
 >
 
 // ---------- Blog ----------

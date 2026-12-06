@@ -439,6 +439,31 @@ export const ServicesSection: Block = {
   ],
 }
 
+export const ProductsSection: Block = {
+  slug: 'products',
+  labels: { singular: 'Products', plural: 'Products' },
+  fields: [
+    variant(
+      [
+        ['rows', 'Rows with a live preview'],
+        ['cards', 'Cards'],
+      ],
+      'rows',
+    ),
+    ...heading(),
+    {
+      name: 'limit',
+      label: 'How many',
+      type: 'number',
+      min: 1,
+      max: 12,
+      admin: { description: 'Leave empty to show every published product, in their order.' },
+    },
+    link('link', 'Link under the list, e.g. "All products" → /products'),
+    blockSettings,
+  ],
+}
+
 export const PostsSection: Block = {
   slug: 'posts',
   labels: { singular: 'Latest posts', plural: 'Latest posts' },
@@ -478,4 +503,5 @@ export const pageBlocks: Block[] = [
   CaseStudiesSection,
   ServicesSection,
   PostsSection,
+  ProductsSection,
 ]

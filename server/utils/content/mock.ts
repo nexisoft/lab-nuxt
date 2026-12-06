@@ -9,12 +9,14 @@ import type {
   PostAuthor,
   PostCategory,
   PostSummary,
+  Product,
   Redirect,
   Service,
   SiteForm,
   SiteSettings,
 } from '#shared/types/site'
 import { toCaseStudySummary } from '#shared/utils/caseStudies'
+import { cleanPreview, sortProducts, toProductSummary } from '#shared/utils/products'
 import { sortServices, toServiceSummary } from '#shared/utils/services'
 import { preparePostHtml } from '../postHtml'
 import authorsJson from '../../data/authors.json'
@@ -25,6 +27,7 @@ import { pages } from '../../data/pages'
 import { presets } from '../../data/presets'
 import forms from '../../data/forms.json'
 import postsJson from '../../data/posts.json'
+import productsJson from '../../data/products.json'
 import redirects from '../../data/redirects.json'
 import servicesJson from '../../data/services.json'
 import settings from '../../data/site.json'
@@ -48,6 +51,14 @@ const toSummary = ({ html: _h, toc: _t, ...rest }: Post): PostSummary => rest
 const caseStudies = (caseStudiesJson as CaseStudy[]).slice().sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
 
 const services = sortServices(servicesJson as Service[])
+
+const products = sortProducts(
+  (productsJson as Product[]).map((p) => {
+    const { preview: _preview, ...rest } = p
+    const preview = cleanPreview(p.preview)
+    return preview ? { ...rest, preview } : rest
+  }),
+)
 
 const formsById = Object.fromEntries((forms as SiteForm[]).map((f) => [f.id, f]))
 
@@ -78,6 +89,8 @@ export const mockSource: ContentSource = {
   getCaseStudy: async (slug) => caseStudies.find((c) => c.slug === slug) ?? null,
   listServices: async () => services.map(toServiceSummary),
   getService: async (slug) => services.find((s) => s.slug === slug) ?? null,
+  listProducts: async () => products.map(toProductSummary),
+  getProduct: async (slug) => products.find((p) => p.slug === slug) ?? null,
   listPages: async () => Object.values(pages).map((p) => ({ slug: p.slug, noindex: p.seo?.noindex })),
   getRedirects: async () => redirects as Redirect[],
   getForm: async (id) => formsById[id] ?? null,

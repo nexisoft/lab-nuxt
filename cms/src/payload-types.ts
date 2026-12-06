@@ -73,6 +73,7 @@ export interface Config {
     authors: Author;
     'case-studies': CaseStudy;
     services: Service;
+    products: Product;
     media: Media;
     campaigns: Campaign;
     presets: Preset;
@@ -95,6 +96,7 @@ export interface Config {
     authors: AuthorsSelect<false> | AuthorsSelect<true>;
     'case-studies': CaseStudiesSelect<false> | CaseStudiesSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
+    products: ProductsSelect<false> | ProductsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     campaigns: CampaignsSelect<false> | CampaignsSelect<true>;
     presets: PresetsSelect<false> | PresetsSelect<true>;
@@ -765,6 +767,44 @@ export interface Page {
             blockName?: string | null;
             blockType: 'posts';
           }
+        | {
+            /**
+             * Layout of this section.
+             */
+            variant: 'rows' | 'cards';
+            /**
+             * Small label above the heading (optional).
+             */
+            eyebrow?: string | null;
+            heading: string;
+            text?: string | null;
+            /**
+             * Leave empty to show every published product, in their order.
+             */
+            limit?: number | null;
+            link?: {
+              label?: string | null;
+              /**
+               * A page path like /contact or /services#packages, or a full https:// URL.
+               */
+              to?: string | null;
+            };
+            /**
+             * Background, spacing and animation for this section.
+             */
+            settings?: {
+              background?: ('none' | 'surface' | 'primary') | null;
+              spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+              animation?: ('none' | 'fade-up' | 'fade-in' | 'slide-left' | 'slide-right' | 'zoom') | null;
+              /**
+               * Optional id for links like /about#team (letters, numbers, dashes).
+               */
+              anchor?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'products';
+          }
       )[]
     | null;
   /**
@@ -1404,6 +1444,172 @@ export interface Service {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Each product gets its own page at /products/<slug> and a row in the Products section.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products".
+ */
+export interface Product {
+  id: number;
+  title: string;
+  /**
+   * Part of the URL. "home" is the home page.
+   */
+  slug: string;
+  /**
+   * Shown above the name, e.g. "HR & payroll".
+   */
+  category?: string | null;
+  /**
+   * Lower comes first. Use 10, 20, 30 … to leave gaps.
+   */
+  sortOrder?: number | null;
+  /**
+   * Optional. A square mark works best.
+   */
+  logo?: (number | null) | Media;
+  /**
+   * One line for menus and cards, e.g. "HR and payroll for East African organisations".
+   */
+  tagline: string;
+  /**
+   * Two or three lines for the product row, the top of the page and Google.
+   */
+  summary: string;
+  /**
+   * Short facts shown as tags, e.g. "14-day free trial". Up to 4.
+   */
+  facts?: string[] | null;
+  link?: {
+    label?: string | null;
+    /**
+     * A page path like /contact or /services#packages, or a full https:// URL.
+     */
+    to?: string | null;
+  };
+  /**
+   * A small working picture of the product, drawn from this text and labelled "Demo data". Each screen is a tab. Use made-up figures, never real client data.
+   */
+  preview?: {
+    /**
+     * Read out by screen readers, e.g. "Business type" or "NexiHR screens".
+     */
+    tabsLabel?: string | null;
+    screens?:
+      | {
+          /**
+           * e.g. "Payroll".
+           */
+          tab: string;
+          /**
+           * e.g. "December 2026 payroll".
+           */
+          title?: string | null;
+          /**
+           * e.g. "48 employees".
+           */
+          note?: string | null;
+          /**
+           * Figures in boxes. Two or four look best.
+           */
+          figures?:
+            | {
+                label: string;
+                value: string;
+                id?: string | null;
+              }[]
+            | null;
+          /**
+           * Lines under the figures. The badge is optional, e.g. "Ready".
+           */
+          rows?:
+            | {
+                label: string;
+                value: string;
+                badge?: string | null;
+                id?: string | null;
+              }[]
+            | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  body: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  bodyHtml?: string | null;
+  /**
+   * The main features, with a line each. Up to 9.
+   */
+  features?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * e.g. "Modules" or "Business types".
+   */
+  listTitle?: string | null;
+  /**
+   * Short names shown as tags, e.g. "Payroll", "Leave".
+   */
+  list?: string[] | null;
+  /**
+   * From first contact to using it, in 3 to 5 steps.
+   */
+  steps?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  faqs?:
+    | {
+        q: string;
+        a: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Default: "Questions about <name>?"
+   */
+  ctaHeading?: string | null;
+  /**
+   * The button opens the contact page with this product picked, if the form has an option with the same value as the slug.
+   */
+  ctaText?: string | null;
+  /**
+   * How this page appears in Google and when shared on WhatsApp, Facebook, LinkedIn or X.
+   */
+  seo?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Share image, 1200 × 630. Defaults to the first hero image.
+     */
+    image?: (number | null) | Media;
+    noindex?: boolean | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * Seasonal looks that switch on and off by themselves. Times are shown in your local time zone.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1885,6 +2091,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'services';
         value: number | Service;
+      } | null)
+    | ({
+        relationTo: 'products';
+        value: number | Product;
       } | null)
     | ({
         relationTo: 'media';
@@ -2383,6 +2593,31 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        products?:
+          | T
+          | {
+              variant?: T;
+              eyebrow?: T;
+              heading?: T;
+              text?: T;
+              limit?: T;
+              link?:
+                | T
+                | {
+                    label?: T;
+                    to?: T;
+                  };
+              settings?:
+                | T
+                | {
+                    background?: T;
+                    spacing?: T;
+                    animation?: T;
+                    anchor?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
       };
   seo?:
     | T
@@ -2548,6 +2783,92 @@ export interface ServicesSelect<T extends boolean = true> {
         id?: T;
       };
   workServices?: T;
+  ctaHeading?: T;
+  ctaText?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        noindex?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products_select".
+ */
+export interface ProductsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  category?: T;
+  sortOrder?: T;
+  logo?: T;
+  tagline?: T;
+  summary?: T;
+  facts?: T;
+  link?:
+    | T
+    | {
+        label?: T;
+        to?: T;
+      };
+  preview?:
+    | T
+    | {
+        tabsLabel?: T;
+        screens?:
+          | T
+          | {
+              tab?: T;
+              title?: T;
+              note?: T;
+              figures?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    id?: T;
+                  };
+              rows?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    badge?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+      };
+  body?: T;
+  bodyHtml?: T;
+  features?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  listTitle?: T;
+  list?: T;
+  steps?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  faqs?:
+    | T
+    | {
+        q?: T;
+        a?: T;
+        id?: T;
+      };
   ctaHeading?: T;
   ctaText?: T;
   seo?:

@@ -1,0 +1,169 @@
+[
+  {
+    "slug": "rota",
+    "title": "Acme Rota",
+    "category": "Staff scheduling",
+    "sortOrder": 10,
+    "tagline": "Staff rotas and timesheets for shops, clinics and restaurants",
+    "summary": "Plan the week's shifts, let staff swap them from their phones, and send approved hours straight to payroll.",
+    "facts": ["Works on any phone", "Exports to payroll", "30-day free trial"],
+    "link": { "label": "Start a free trial", "to": "/contact" },
+    "preview": {
+      "tabsLabel": "Acme Rota screens",
+      "screens": [
+        {
+          "tab": "Rota",
+          "title": "Week of 14 December",
+          "note": "Main branch",
+          "figures": [
+            { "label": "Shifts", "value": "86" },
+            { "label": "Open shifts", "value": "3" }
+          ],
+          "rows": [
+            { "label": "Monday, early", "value": "6 staff" },
+            { "label": "Monday, late", "value": "5 staff" },
+            { "label": "Tuesday, early", "value": "4 of 6", "badge": "Open" }
+          ]
+        },
+        {
+          "tab": "Timesheets",
+          "title": "Timesheets",
+          "note": "Last week",
+          "figures": [
+            { "label": "Hours worked", "value": "642" },
+            { "label": "Overtime", "value": "14 h" }
+          ],
+          "rows": [
+            { "label": "Grace W.", "value": "41 h", "badge": "Approved" },
+            { "label": "Peter O.", "value": "38 h", "badge": "Approved" },
+            { "label": "Halima S.", "value": "44 h" }
+          ]
+        },
+        {
+          "tab": "Leave",
+          "title": "Leave requests",
+          "note": "December",
+          "figures": [
+            { "label": "Pending", "value": "2" },
+            { "label": "Approved", "value": "7" }
+          ],
+          "rows": [
+            { "label": "Brian K., 22–24 Dec", "value": "3 days" },
+            { "label": "Amina H., 27 Dec", "value": "1 day" }
+          ]
+        }
+      ]
+    },
+    "bodyHtml": "<p>Acme Rota replaces the rota on the wall and the timesheet in a drawer. Managers plan shifts on a weekly grid, staff see their shifts on their phones and ask for swaps or leave, and the hours that come out the other end are already approved.</p><p>We built it for our own clients first: shops, clinics and restaurants with ten to two hundred staff and more than one site.</p>",
+    "features": [
+      { "title": "Weekly rota", "text": "Drag shifts onto a grid, copy last week, and see gaps before they happen." },
+      { "title": "Swaps and cover", "text": "Staff offer shifts to each other; a manager approves with one tap." },
+      {
+        "title": "Clock in and out",
+        "text": "From a shared tablet at the door or from a phone, with the location checked."
+      },
+      { "title": "Leave", "text": "Requests, approvals and balances in one place, shown on the rota." },
+      { "title": "Payroll export", "text": "Approved hours, overtime and leave as a file your payroll accepts." },
+      { "title": "Several sites", "text": "One account for every branch, with managers who see only their own." }
+    ],
+    "listTitle": "Suits",
+    "list": ["Shops", "Clinics", "Restaurants", "Hotels", "Warehouses", "Security firms"],
+    "steps": [
+      { "title": "Start a trial", "text": "Tell us how many staff and sites you have; we set up your account." },
+      { "title": "Add your staff", "text": "Import a spreadsheet or add people one by one." },
+      { "title": "Publish the first rota", "text": "Staff get a text with a link to their shifts." }
+    ],
+    "faqs": [
+      {
+        "q": "Do my staff need to install an app?",
+        "a": "No. Acme Rota opens in the phone's browser. Staff can add it to their home screen if they like."
+      },
+      {
+        "q": "Can I try it before paying?",
+        "a": "Yes. The trial runs for 30 days with every feature switched on."
+      }
+    ]
+  },
+  {
+    "slug": "bookings",
+    "title": "Acme Bookings",
+    "category": "Online booking",
+    "sortOrder": 20,
+    "tagline": "Online booking and reminders for salons, clinics and studios",
+    "summary": "Clients book a time on your website or by link, get a reminder the day before, and pay a deposit if you ask for one.",
+    "facts": ["Booking page included", "Text reminders", "M-Pesa deposits"],
+    "link": { "label": "Book a demo", "to": "/contact" },
+    "preview": {
+      "tabsLabel": "Business type",
+      "screens": [
+        {
+          "tab": "Salon",
+          "title": "Today",
+          "note": "Salon · 4 chairs",
+          "figures": [
+            { "label": "Bookings", "value": "18" },
+            { "label": "Deposits", "value": "KSh 9,000" }
+          ],
+          "rows": [
+            { "label": "10:00 Braiding", "value": "Chair 2" },
+            { "label": "11:30 Manicure", "value": "Chair 4" },
+            { "label": "13:00 Hair treatment", "value": "Chair 1", "badge": "Paid" }
+          ]
+        },
+        {
+          "tab": "Clinic",
+          "title": "Today",
+          "note": "Clinic · 2 rooms",
+          "figures": [
+            { "label": "Appointments", "value": "24" },
+            { "label": "No-shows", "value": "1" }
+          ],
+          "rows": [
+            { "label": "09:00 Check-up", "value": "Room 1" },
+            { "label": "09:20 Follow-up", "value": "Room 2" },
+            { "label": "09:40 Vaccination", "value": "Room 1", "badge": "Reminded" }
+          ]
+        },
+        {
+          "tab": "Studio",
+          "title": "This week",
+          "note": "Yoga studio",
+          "figures": [
+            { "label": "Classes", "value": "12" },
+            { "label": "Places booked", "value": "164" }
+          ],
+          "rows": [
+            { "label": "Mon 07:00 Morning flow", "value": "14 of 16" },
+            { "label": "Wed 18:00 Beginners", "value": "16 of 16", "badge": "Full" }
+          ]
+        }
+      ]
+    },
+    "bodyHtml": "<p>Acme Bookings puts a booking page on your website and keeps the diary for you. Clients pick a service, a person and a time; you see the day at a glance and stop chasing confirmations on the phone.</p><p>Reminders go out the day before by text, which is where most missed appointments are saved.</p>",
+    "features": [
+      { "title": "Booking page", "text": "On your website or as a link for WhatsApp and Instagram." },
+      { "title": "Reminders", "text": "A text the day before, with a link to change or cancel." },
+      { "title": "Deposits", "text": "Ask for a deposit on long or popular services, paid by M-Pesa." },
+      { "title": "Staff diaries", "text": "Each person's hours, breaks and days off, kept in one place." },
+      { "title": "Classes", "text": "Group sessions with a set number of places and a waiting list." },
+      { "title": "Client history", "text": "Past visits and notes, so the next appointment starts well." }
+    ],
+    "listTitle": "Suits",
+    "list": ["Salons", "Barbers", "Clinics", "Dentists", "Spas", "Fitness and yoga studios"],
+    "steps": [
+      { "title": "Book a demo", "text": "We show you the booking page with your own services in it." },
+      { "title": "Set your services and hours", "text": "We help you enter prices, durations and staff." },
+      { "title": "Share your link", "text": "Add it to your website, Google profile and social pages." }
+    ],
+    "faqs": [
+      {
+        "q": "Can clients still book by phone?",
+        "a": "Yes. You add phone bookings to the same diary, so nothing is double-booked."
+      },
+      {
+        "q": "What does a text reminder cost?",
+        "a": "Reminders are included in the monthly price up to a set number; we tell you the number before you start."
+      }
+    ]
+  }
+]

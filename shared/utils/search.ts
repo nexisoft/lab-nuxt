@@ -1,10 +1,10 @@
 // shared/utils/search.ts
-// Quick search over the site: menu pages, services, case studies and blog posts. The index is
+// Quick search over the site: menu pages, products, services, case studies and blog posts. The index is
 // small (a few hundred entries at most), so the browser downloads it once and searches locally.
 // Pure (unit-tested).
-import type { CaseStudySummary, NavItem, PostSummary, ServiceSummary } from '../types/site'
+import type { CaseStudySummary, NavItem, PostSummary, ProductSummary, ServiceSummary } from '../types/site'
 
-export type SearchKind = 'page' | 'service' | 'work' | 'post'
+export type SearchKind = 'page' | 'product' | 'service' | 'work' | 'post'
 
 export interface SearchEntry {
   kind: SearchKind
@@ -12,13 +12,14 @@ export interface SearchEntry {
   /** One line shown under the title: a summary or menu description. */
   text?: string
   to: string
-  /** Searched but not shown on its own: service group, post category, client and industry. */
+  /** Searched but not shown on its own: product facts, service group, post category, client and industry. */
   tags?: string
 }
 
 /** Headings of the result groups. */
 export const SEARCH_GROUPS: { kind: SearchKind; label: string }[] = [
   { kind: 'page', label: 'Pages' },
+  { kind: 'product', label: 'Products' },
   { kind: 'service', label: 'Services' },
   { kind: 'work', label: 'Work' },
   { kind: 'post', label: 'Blog' },
@@ -49,13 +50,21 @@ export function menuEntries(nav: NavItem[]): SearchEntry[] {
   return [...seen.values()]
 }
 
-/** The whole index. Services, work and posts link to their own pages, so menu copies of them are dropped. */
+/** The whole index. Products, services, work and posts link to their own pages, so menu copies of them are dropped. */
 export function buildSearchIndex(input: {
   nav: NavItem[]
+  products?: ProductSummary[]
   services: ServiceSummary[]
   caseStudies: CaseStudySummary[]
   posts: PostSummary[]
 }): SearchEntry[] {
+  const products = (input.products ?? []).map<SearchEntry>((p) => ({
+    kind: 'product',
+    title: p.title,
+    text: p.tagline || p.summary,
+    to: `/products/${p.slug}`,
+    tags: [p.category, p.summary, ...p.facts].filter(Boolean).join(' '),
+  }))
   const services = input.services.map<SearchEntry>((s) => ({
     kind: 'service',
     title: s.title,
@@ -77,8 +86,8 @@ export function buildSearchIndex(input: {
     to: `/blog/${p.slug}`,
     ...(p.category ? { tags: p.category.name } : {}),
   }))
-  const own = new Set([...services, ...work, ...posts].map((e) => e.to))
-  return [...menuEntries(input.nav).filter((e) => !own.has(e.to)), ...services, ...work, ...posts]
+  const own = new Set([...products, ...services, ...work, ...posts].map((e) => e.to))
+  return [...menuEntries(input.nav).filter((e) => !own.has(e.to)), ...products, ...services, ...work, ...posts]
 }
 
 /** "Café Accounts" → "cafe accounts": lower case, no accents, so either spelling matches. */
@@ -91,7 +100,7 @@ const words = (s: string) =>
 /**
  * Entries matching every word typed, best first. A word matches the start of a word in the
  * title, summary or tags ("acc" finds "Accounting"); title matches count most. Ties keep the
- * index order (pages, services, work, posts).
+ * index order (pages, products, services, work, posts).
  */
 export function searchEntries(entries: SearchEntry[], query: string, limit = 12): SearchEntry[] {
   const terms = words(query)

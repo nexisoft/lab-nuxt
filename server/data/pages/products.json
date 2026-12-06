@@ -1,0 +1,36 @@
+{
+  "slug": "products",
+  "title": "Products",
+  "seo": {
+    "title": "Products",
+    "description": "Software made and supported by {{siteName}}: staff rotas and online booking for growing businesses."
+  },
+  "blocks": [
+    {
+      "id": "products-hero",
+      "type": "hero",
+      "variant": "centered",
+      "settings": { "spacing": "md" },
+      "eyebrow": "Products",
+      "heading": "Software we build and *run ourselves*",
+      "text": "Ready to use, with support from the people who wrote it."
+    },
+    {
+      "id": "products-list",
+      "type": "products",
+      "variant": "rows",
+      "settings": { "spacing": "sm" },
+      "heading": "Our products",
+      "text": "Each one has its own page with what it does, how to start and a live preview."
+    },
+    {
+      "id": "products-cta",
+      "type": "cta",
+      "variant": "centered",
+      "settings": { "background": "surface" },
+      "heading": "Need something these don't do?",
+      "text": "We also build software to order. Tell us what you have in mind.",
+      "cta": { "label": "Talk to us", "to": "/contact" }
+    }
+  ]
+}
