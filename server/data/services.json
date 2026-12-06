@@ -1,82 +1,530 @@
 [
   {
-    "slug": "marketing-websites",
-    "title": "Marketing websites",
-    "category": "Websites",
+    "slug": "custom-software",
+    "title": "Custom software & automation",
+    "category": "Software & Technology",
     "sortOrder": 10,
-    "summary": "Fast websites for companies, products and campaigns, with an admin panel so your team can change text, images and pages.",
-    "price": "From KSh 65,000",
-    "bodyHtml": "<p>We design and build websites that load quickly on phones, explain what you sell and make it easy to get in touch. Every site comes with an admin panel, so you change text, pictures and pages yourself.</p><p>We set up the basics Google needs from day one: page titles and descriptions, a sitemap, and structured data for your business.</p>",
+    "summary": "Systems built around how your business works: ERP, HR, POS, school, hospital, logistics and hotel systems, integrations and workflow automation.",
+    "bodyHtml": "<p>We build business systems that replace spreadsheets, paper forms and copied data. We built our own products, NexiHR and NexyPOS, and systems for a construction company's materials-testing lab, a container yard and a repair shop.</p><p>We start with the workflow that costs you most time, put it live, then add the next part. You own your data and the code we write for you.</p>",
     "includes": [
-      { "title": "Design for phones first", "text": "Every page is checked at phone, tablet and desktop sizes." },
-      { "title": "Admin panel", "text": "Change text, images, pages and menus without a developer." },
-      { "title": "Search basics", "text": "Titles, descriptions, sitemap and business details for Google." },
-      { "title": "Contact forms", "text": "Enquiries arrive by email, with spam filtering." }
+      { "title": "Business systems", "text": "ERP, HR, POS, school, hospital, logistics and hotel systems." },
+      { "title": "API integrations", "text": "M-Pesa, KRA eTIMS, banks and the tools you already use." },
+      { "title": "Databases and reports", "text": "Clean data, dashboards and exports your managers can use." },
+      { "title": "Workflow digitisation", "text": "Approvals, requests and records moved from paper to screens." },
+      { "title": "Hosting and support", "text": "We host, back up and maintain what we build." }
     ],
     "steps": [
-      { "title": "Discovery call", "text": "We agree the pages, the content and the launch date." },
-      { "title": "Design", "text": "You review the home page and one inner page before we build the rest." },
-      { "title": "Build and content", "text": "We build the site and load your content into the admin panel." },
-      { "title": "Launch", "text": "We connect your domain and show your team how to edit." }
-    ],
-    "faqs": [
       {
-        "q": "How long does a website take?",
-        "a": "A marketing site usually takes two to four weeks from the discovery call to launch."
+        "title": "Map the work",
+        "text": "We sit with the people who do the work today and list what slows them down."
       },
-      {
-        "q": "Can I update the website myself?",
-        "a": "Yes. Every site comes with an admin panel where you can change text, images, colours and pages without a developer."
-      }
-    ],
-    "workServices": ["Websites"]
-  },
-  {
-    "slug": "web-applications",
-    "title": "Web applications",
-    "category": "Software",
-    "sortOrder": 20,
-    "summary": "Portals, dashboards and internal tools that replace spreadsheets and paper, with a login for each person and role.",
-    "price": "From KSh 150,000",
-    "bodyHtml": "<p>We build web applications for the work spreadsheets and paper do badly: bookings, fees, stock, approvals and reports. Each person signs in and sees what their role allows.</p><p>We start with the one workflow that costs you most time, ship it, then add the next.</p>",
-    "includes": [
-      { "title": "Roles and permissions", "text": "Staff, managers and clients each see what they need." },
-      { "title": "Reports and exports", "text": "Totals on screen, with CSV and PDF downloads." },
-      { "title": "Payments", "text": "M-Pesa and card payments where the workflow needs them." },
-      { "title": "Hosting and backups", "text": "We host, monitor and back up the system." }
-    ],
-    "steps": [
-      { "title": "Map the workflow", "text": "We sit with the people who do the work today." },
-      { "title": "First version", "text": "The main workflow goes live first." },
-      { "title": "Improve", "text": "We add the next most useful part, based on how it is used." }
+      { "title": "Agree the first version", "text": "One workflow, with a price and a date." },
+      { "title": "Build and test", "text": "You see progress every week and test with your own data." },
+      { "title": "Go live and improve", "text": "We train your team, then add the next part." }
     ],
     "faqs": [
       {
         "q": "Do we own the system?",
-        "a": "Yes. You own your data and the code we write for you."
+        "a": "Yes. You own your data and the code we write for you, and you can move it to another provider."
+      },
+      {
+        "q": "Can you connect it to M-Pesa and KRA eTIMS?",
+        "a": "Yes. We connect systems to M-Pesa, eTIMS, banks and other software through their APIs."
+      },
+      {
+        "q": "Should we buy software or build it?",
+        "a": "If good software for your work already exists, we will tell you. We build when your process is different enough that off-the-shelf tools get in the way."
       }
     ],
-    "workServices": ["Web applications", "Custom software"]
+    "workServices": ["Custom software", "Point of sale"],
+    "seo": {
+      "title": "Custom software development in Mombasa",
+      "description": "Custom business systems for Kenyan companies: ERP, HR, POS, logistics and hotel systems, M-Pesa and eTIMS integrations, built and supported in Mombasa."
+    }
   },
   {
-    "slug": "apis-and-integrations",
-    "title": "APIs and integrations",
-    "category": "Software",
-    "sortOrder": 30,
-    "summary": "Connect M-Pesa, your accounting system and other tools, so data moves between them without retyping.",
-    "price": "From KSh 85,000",
-    "bodyHtml": "<p>We connect the systems you already use, so a payment, an order or a new customer appears everywhere it should without anyone retyping it.</p>",
+    "slug": "websites",
+    "title": "Websites & web apps",
+    "category": "Software & Technology",
+    "sortOrder": 20,
+    "summary": "Fast websites and web apps that work well on phones, with an admin panel so your team can change content without a developer.",
+    "bodyHtml": "<p>We design and build websites that load quickly on phones, explain what you do and make it easy to contact you. Every site comes with an admin panel for text, pictures, pages and menus.</p><p>We set up what Google needs from day one: page titles and descriptions, a sitemap and your business details as structured data.</p>",
     "includes": [
-      { "title": "M-Pesa", "text": "Payments, confirmations and statements through the Daraja API." },
-      { "title": "Accounting and ERP", "text": "Invoices and payments sent to your books." },
-      { "title": "Webhooks and APIs", "text": "Clean, documented endpoints for your own systems." }
+      { "title": "Design for phones first", "text": "Checked at phone, tablet and desktop sizes." },
+      { "title": "Admin panel", "text": "Change text, images, pages and menus yourself." },
+      { "title": "Search basics", "text": "Titles, descriptions, sitemap and business details for Google." },
+      { "title": "Forms and WhatsApp", "text": "Enquiries by email, with spam filtering, and a WhatsApp button." },
+      { "title": "Hosting and backups", "text": "We host the site, keep it updated and back it up." }
     ],
     "steps": [
-      { "title": "List the systems", "text": "We agree what moves where, and when." },
-      { "title": "Build and test", "text": "We test with real sample data before going live." },
-      { "title": "Monitor", "text": "Failed transfers are logged and retried, and you are told." }
+      { "title": "Plan the pages", "text": "We agree the pages, the content and the launch date." },
+      { "title": "Design", "text": "You review the home page and one inner page before we build the rest." },
+      { "title": "Build and load content", "text": "We build the site and add your content to the admin panel." },
+      { "title": "Launch", "text": "We connect your domain and show your team how to edit." }
     ],
-    "faqs": [],
-    "workServices": ["Payments"]
+    "faqs": [
+      {
+        "q": "Can we update the website ourselves?",
+        "a": "Yes. You change text, images, pages and menus in the admin panel, without a developer."
+      },
+      {
+        "q": "Do you write the content?",
+        "a": "We can. Most clients send what they have, and we edit it and fill the gaps with them."
+      }
+    ],
+    "workServices": ["Websites"],
+    "seo": {
+      "title": "Web design and development in Mombasa",
+      "description": "Fast, phone-friendly websites and web apps with an admin panel, built and hosted in Mombasa by Nexify Solutions."
+    }
+  },
+  {
+    "slug": "cloud-networks-it-support",
+    "title": "Cloud, networks & IT support",
+    "category": "Software & Technology",
+    "sortOrder": 30,
+    "summary": "Office networks, Wi-Fi, structured cabling, servers and cloud set-ups, plus ongoing IT support and maintenance.",
+    "bodyHtml": "<p>We set up and look after the technology your office runs on: the network, Wi-Fi, servers, computers and the cloud services your team uses every day.</p><p>We document what we install, so you always know what you have and how it is configured.</p>",
+    "includes": [
+      { "title": "Networks and Wi-Fi", "text": "LAN, WAN and Wi-Fi design and set-up." },
+      { "title": "Structured cabling", "text": "Neat, labelled cabling for offices and warehouses." },
+      { "title": "Servers and routers", "text": "Installation and configuration." },
+      {
+        "title": "Cloud and hybrid set-ups",
+        "text": "Email, file storage and systems in the cloud, or partly on site."
+      },
+      { "title": "Hardware supply", "text": "Computers, printers and network equipment, installed." },
+      { "title": "Managed IT support", "text": "Maintenance, updates and help when something stops working." }
+    ],
+    "steps": [
+      { "title": "Site survey", "text": "We visit, look at what you have and agree what is needed." },
+      { "title": "Quote", "text": "Equipment and work, itemised." },
+      { "title": "Install", "text": "We install, test and label everything." },
+      { "title": "Support", "text": "We hand over the documents and stay on call if you want ongoing support." }
+    ],
+    "faqs": [
+      {
+        "q": "Do you support offices outside Mombasa?",
+        "a": "Yes. Much of the support can be done remotely, and we travel for installations."
+      },
+      {
+        "q": "Can you take over a network someone else installed?",
+        "a": "Yes. We start by checking and documenting what is there, then fix what needs fixing."
+      }
+    ],
+    "workServices": [],
+    "seo": {
+      "title": "IT support and structured cabling in Mombasa",
+      "description": "Office networks, Wi-Fi, structured cabling, servers, cloud set-ups and managed IT support for businesses in Mombasa and across Kenya."
+    }
+  },
+  {
+    "slug": "cybersecurity",
+    "title": "Cybersecurity",
+    "category": "Software & Technology",
+    "sortOrder": 40,
+    "summary": "Security audits and vulnerability scans, protection for computers, accounts and email, data loss prevention and monitoring.",
+    "bodyHtml": "<p>We find the weak points in your systems before someone else does, fix them, and keep watching. Many attacks on small and medium businesses start with an email or a weak password, so we start there.</p>",
+    "includes": [
+      { "title": "Security audits", "text": "A review of your systems, accounts and settings, with a list of fixes." },
+      { "title": "Vulnerability scans", "text": "Regular scans of your servers, websites and network." },
+      {
+        "title": "Endpoint and identity protection",
+        "text": "Protection for computers and phones, and two-step sign-in."
+      },
+      { "title": "Email security", "text": "Filtering, anti-phishing settings and staff awareness." },
+      { "title": "Data loss prevention", "text": "Rules that stop sensitive files leaving the business." },
+      { "title": "Security monitoring", "text": "Alerts on suspicious activity, around the clock." }
+    ],
+    "steps": [
+      { "title": "Assess", "text": "We review your systems and rank the risks." },
+      { "title": "Fix", "text": "We close the most serious gaps first." },
+      { "title": "Train", "text": "Short, practical training for your staff." },
+      { "title": "Monitor", "text": "We watch for problems and report every month." }
+    ],
+    "faqs": [
+      {
+        "q": "We are a small business. Do we need this?",
+        "a": "Small businesses are attacked because they are easier targets. Two-step sign-in, backups and email filtering cost little and block the most common attacks."
+      },
+      {
+        "q": "Does this help with the Data Protection Act?",
+        "a": "Yes. The Act requires you to protect personal data with suitable security measures. Our audit report shows what you have in place."
+      }
+    ],
+    "workServices": [],
+    "seo": {
+      "title": "Cybersecurity services in Kenya",
+      "description": "Security audits, vulnerability scans, email security, endpoint protection and monitoring for Kenyan businesses, from Nexify Solutions in Mombasa."
+    }
+  },
+  {
+    "slug": "voip-communication",
+    "title": "VoIP & communication",
+    "category": "Software & Technology",
+    "sortOrder": 50,
+    "summary": "Office phone systems over the internet, video conferencing and contact centre set-ups.",
+    "bodyHtml": "<p>We set up phone systems that run over your internet connection, so calls can be answered at the office, at home or on a mobile, and moved between people. We also set up video conferencing rooms and contact centres.</p>",
+    "includes": [
+      { "title": "VoIP telephony", "text": "Office extensions, call transfer, voicemail and call logs." },
+      { "title": "Unified communications", "text": "Calls, chat and meetings in one place." },
+      { "title": "Video conferencing", "text": "Meeting rooms with the right camera, microphone and screen." },
+      { "title": "Contact centres", "text": "Call queues, recordings and reports for teams that take many calls." }
+    ],
+    "steps": [
+      { "title": "Plan", "text": "We count users, lines and rooms, and check your internet connection." },
+      { "title": "Install", "text": "Phones, software and numbers set up and tested." },
+      { "title": "Train", "text": "Your team learns to transfer, record and report on calls." }
+    ],
+    "faqs": [
+      {
+        "q": "Can we keep our phone numbers?",
+        "a": "In most cases, yes. We check with your current provider before we start."
+      }
+    ],
+    "workServices": [],
+    "seo": {
+      "title": "VoIP phone systems in Mombasa",
+      "description": "VoIP office phone systems, video conferencing and contact centre set-ups for businesses in Mombasa and across Kenya."
+    }
+  },
+  {
+    "slug": "cctv-access-control",
+    "title": "CCTV & access control",
+    "category": "Software & Technology",
+    "sortOrder": 60,
+    "summary": "CCTV, access control and biometric systems, electric fencing and alarms for offices, warehouses, shops and homes.",
+    "bodyHtml": "<p>We design and install security systems that protect your premises and control who goes where. Cameras can be viewed from your phone, and door access is logged, so you know who came in and when.</p>",
+    "includes": [
+      { "title": "CCTV", "text": "Cameras, recorders and viewing on your phone." },
+      { "title": "Access control and biometrics", "text": "Cards, PINs or fingerprints, with a log of every entry." },
+      { "title": "Electric fencing", "text": "Supply, installation and maintenance." },
+      { "title": "Alarm systems", "text": "Intruder alarms with alerts to your phone." },
+      { "title": "Maintenance", "text": "Checks and repairs to keep everything recording." }
+    ],
+    "steps": [
+      { "title": "Site survey", "text": "We walk the site and mark camera, door and fence positions." },
+      { "title": "Quote", "text": "Equipment and installation, itemised." },
+      { "title": "Install and test", "text": "We install, test every camera and door, and set up the apps." },
+      { "title": "Hand over", "text": "We show your team how to view, export footage and add users." }
+    ],
+    "faqs": [
+      {
+        "q": "Can I watch the cameras from my phone?",
+        "a": "Yes. We set up the app and show you how to view live and recorded footage."
+      },
+      {
+        "q": "Can access control link to attendance?",
+        "a": "Yes. Fingerprint and card readers can record clock-in and clock-out times for attendance reports."
+      }
+    ],
+    "workServices": [],
+    "seo": {
+      "title": "CCTV installation in Mombasa",
+      "description": "CCTV, access control, biometrics, electric fencing and alarm systems installed and maintained in Mombasa and the Coast by Nexify Solutions."
+    }
+  },
+  {
+    "slug": "solar",
+    "title": "Solar energy",
+    "category": "Software & Technology",
+    "sortOrder": 70,
+    "summary": "Solar panels, inverters and batteries, solar water heating, and maintenance and upgrades for existing systems.",
+    "bodyHtml": "<p>We size and install solar systems for homes and businesses, based on what you use. A system that is too small leaves you on the grid; one that is too large costs more than it saves.</p>",
+    "includes": [
+      { "title": "Solar panels", "text": "Supply and installation on roofs or ground mounts." },
+      { "title": "Inverters and batteries", "text": "Backup power for when the grid goes off." },
+      { "title": "Solar water heating", "text": "Hot water without the electricity bill." },
+      { "title": "Maintenance and upgrades", "text": "Cleaning, checks, repairs and adding capacity." }
+    ],
+    "steps": [
+      { "title": "Load check", "text": "We list what you need to power and for how long." },
+      { "title": "Design and quote", "text": "Panels, inverter and batteries sized to your use." },
+      { "title": "Install", "text": "Installed, tested and explained." },
+      { "title": "Maintain", "text": "Scheduled checks keep the system producing." }
+    ],
+    "faqs": [
+      {
+        "q": "Can solar run my whole business?",
+        "a": "It depends on what you run and when. We look at your bills and equipment and tell you what share solar can cover."
+      }
+    ],
+    "workServices": [],
+    "seo": {
+      "title": "Solar installation in Mombasa",
+      "description": "Solar panels, inverters, batteries and solar water heating for homes and businesses in Mombasa and the Coast, sized to what you use."
+    }
+  },
+  {
+    "slug": "accounting",
+    "title": "Accounting & reporting",
+    "category": "Accounting & Tax",
+    "sortOrder": 110,
+    "summary": "Outsourced accounting and bookkeeping, monthly management reports and dashboards that show how the business is doing.",
+    "bodyHtml": "<p>We keep your books up to date and give you monthly reports you can read in five minutes: sales, costs, cash and what customers owe. We use accounting software, not spreadsheets, so the numbers are always current.</p><p>Statements are prepared under IFRS, including IFRS for SMEs where it applies.</p>",
+    "includes": [
+      { "title": "Outsourced accounting", "text": "Books kept for you, month by month." },
+      { "title": "Bookkeeping automation", "text": "Bank feeds and receipts captured, less typing." },
+      { "title": "Management reports", "text": "Monthly profit, cash and debtors, with a dashboard." },
+      { "title": "Financial statements", "text": "Annual statements under IFRS." },
+      { "title": "Performance analysis", "text": "Which products, branches or clients make money." }
+    ],
+    "steps": [
+      { "title": "Review", "text": "We look at your records and software and agree what we take over." },
+      { "title": "Catch up", "text": "We bring the books up to date." },
+      { "title": "Monthly close", "text": "Each month we reconcile and send your reports." }
+    ],
+    "faqs": [
+      {
+        "q": "Which accounting software do you use?",
+        "a": "We work with the software you already have where it does the job, and recommend one if you have none."
+      },
+      {
+        "q": "Can the same firm keep our books and audit them?",
+        "a": "No. If we keep your books, another firm must audit them. Auditing our own work would not be independent."
+      }
+    ],
+    "workServices": [],
+    "seo": {
+      "title": "Accounting services in Mombasa",
+      "description": "Outsourced accounting, bookkeeping, monthly management reports and IFRS financial statements for businesses in Mombasa and across Kenya."
+    }
+  },
+  {
+    "slug": "tax",
+    "title": "Tax compliance & advisory",
+    "category": "Accounting & Tax",
+    "sortOrder": 120,
+    "summary": "PAYE, VAT, corporation tax, withholding tax, Housing Levy, NSSF and SHIF filings, eTIMS, tax audits and KRA representation.",
+    "bodyHtml": "<p>We file your returns on time, keep the working papers, and represent you when KRA asks questions. We map every tax your business owes, so nothing is missed, and plan ahead so the bills are not a surprise.</p>",
+    "includes": [
+      {
+        "title": "Statutory filings",
+        "text": "PAYE, VAT, corporation tax, withholding tax, Housing Levy, NSSF and SHIF."
+      },
+      { "title": "eTIMS", "text": "Set-up and checks that your invoices match what you declare." },
+      { "title": "Tax audits and KRA representation", "text": "We prepare the documents and attend with you." },
+      { "title": "Tax planning", "text": "Lawful ways to pay the right amount, planned ahead." },
+      { "title": "Compliance mapping", "text": "A list of every obligation your business has, with dates." }
+    ],
+    "steps": [
+      { "title": "Check your position", "text": "We look at your iTax account, returns and any balances owed." },
+      { "title": "Fix the gaps", "text": "Late returns filed and penalties dealt with." },
+      { "title": "File every month", "text": "Returns prepared for your approval, then filed on time." }
+    ],
+    "faqs": [
+      {
+        "q": "Which taxes do you file?",
+        "a": "PAYE, VAT, corporation tax, withholding tax, the Affordable Housing Levy, NSSF and SHIF, plus turnover tax for small businesses."
+      },
+      {
+        "q": "KRA has sent us a notice. Can you help?",
+        "a": "Yes. Send us the notice. We work out what is being asked, prepare the response and deal with KRA on your behalf."
+      },
+      {
+        "q": "Is there a free PAYE calculator?",
+        "a": "Yes. Our PAYE calculator works out PAYE, NSSF, SHIF and the Housing Levy from a gross salary."
+      }
+    ],
+    "workServices": [],
+    "seo": {
+      "title": "Tax consultants in Mombasa: KRA returns and eTIMS",
+      "description": "PAYE, VAT, corporation tax, withholding tax, Housing Levy, NSSF and SHIF filings, eTIMS set-up, tax audits and KRA representation from Mombasa."
+    }
+  },
+  {
+    "slug": "statutory-audit",
+    "title": "Statutory audit",
+    "category": "Audit & Assurance",
+    "sortOrder": 210,
+    "summary": "Independent audits of annual financial statements under International Standards on Auditing, for companies, NGOs and other organisations.",
+    "bodyHtml": "<p>We audit annual financial statements under International Standards on Auditing (ISA) and give an independent opinion on whether they are fairly presented. Along with the opinion, you get a management letter with the weaknesses we found and how to fix them.</p><p>We never audit accounts we prepared. If we keep your books or prepare your statements, another firm audits them.</p>",
+    "includes": [
+      { "title": "Statutory audits", "text": "Annual audits for companies, as the Companies Act requires." },
+      { "title": "NGO and donor audits", "text": "Audits for non-profits and donor-funded projects." },
+      { "title": "Management letter", "text": "Weaknesses in controls, ranked, with recommendations." },
+      { "title": "Audit readiness", "text": "A checklist so your team has the documents ready." }
+    ],
+    "steps": [
+      { "title": "Engagement", "text": "We confirm independence, agree the scope and send the document list." },
+      { "title": "Planning", "text": "We study the business and decide where to focus." },
+      { "title": "Fieldwork", "text": "We test the records, on site or remotely." },
+      { "title": "Report", "text": "We discuss findings with you, then issue the opinion and management letter." }
+    ],
+    "faqs": [
+      {
+        "q": "Can you audit accounts you prepared for us?",
+        "a": "No. Under the IESBA Code of Ethics, which ICPAK adopts, auditing our own work is a self-review threat. If we prepare your accounts, another firm audits them."
+      },
+      {
+        "q": "What do we need to prepare?",
+        "a": "Your trial balance, bank statements, invoices, contracts and the previous year's audited statements. We send a full list when we start."
+      }
+    ],
+    "workServices": [],
+    "seo": {
+      "title": "Statutory audit in Mombasa",
+      "description": "Independent statutory and NGO audits under International Standards on Auditing, with a management letter, from Nexify Solutions in Mombasa."
+    }
+  },
+  {
+    "slug": "systems-audit",
+    "title": "Systems audit & internal controls",
+    "category": "Audit & Assurance",
+    "sortOrder": 220,
+    "summary": "Audits of your systems and controls: who can do what, backups, audit trails, and controls designed into your processes.",
+    "bodyHtml": "<p>We check that your systems record what they should, that only the right people can approve and change things, and that you can recover if something fails. Because we also build software, we can read audit trails and test controls inside the systems themselves.</p>",
+    "includes": [
+      { "title": "Internal system audits", "text": "Access rights, approvals and segregation of duties." },
+      { "title": "Data backup and controls", "text": "Backups tested, and recovery that works." },
+      { "title": "Forensic audit trails", "text": "Who changed what, and when, traced through the system." },
+      { "title": "Controls design", "text": "Checks built into the process, not added on paper." },
+      { "title": "Process improvement", "text": "Fewer manual steps and fewer places for errors." }
+    ],
+    "steps": [
+      { "title": "Scope", "text": "We agree which systems and processes to review." },
+      { "title": "Test", "text": "We test access, approvals, backups and trails." },
+      { "title": "Report", "text": "Findings ranked by risk, with fixes." },
+      { "title": "Follow up", "text": "We check the fixes are in place." }
+    ],
+    "faqs": [
+      {
+        "q": "Is this the same as a statutory audit?",
+        "a": "No. A statutory audit gives an opinion on the financial statements. A systems audit looks at how your systems and controls work, and can be done at any time."
+      }
+    ],
+    "workServices": [],
+    "seo": {
+      "title": "Systems audit and internal controls in Kenya",
+      "description": "Internal system audits, access and backup controls, forensic audit trails and controls design for Kenyan organisations."
+    }
+  },
+  {
+    "slug": "hr-payroll",
+    "title": "HR & payroll",
+    "category": "People, Data & Growth",
+    "sortOrder": 310,
+    "summary": "Recruitment, payroll with all statutory deductions, HR compliance advice and performance reviews.",
+    "bodyHtml": "<p>We run payroll for you, with PAYE, NSSF, SHIF and the Housing Levy worked out and filed, and payslips sent to every employee. We also help you hire, write contracts and policies that follow Kenyan employment law, and set up performance reviews.</p><p>If you prefer to run payroll in-house, NexiHR, our HR and payroll software, does the same calculations and returns.</p>",
+    "includes": [
+      { "title": "Payroll", "text": "Monthly payroll, payslips and statutory returns." },
+      { "title": "Recruitment", "text": "Job descriptions, shortlisting and interviews." },
+      { "title": "HR compliance", "text": "Contracts, policies and procedures under the Employment Act." },
+      { "title": "Performance reviews", "text": "Goals, reviews and records that are fair and consistent." }
+    ],
+    "steps": [
+      { "title": "Collect", "text": "We gather staff details, salaries and benefits." },
+      { "title": "Set up", "text": "Payroll set up in NexiHR, checked against your last payroll." },
+      { "title": "Run every month", "text": "You approve, we pay out and file." }
+    ],
+    "faqs": [
+      {
+        "q": "Do you use NexiHR for our payroll?",
+        "a": "Yes. It keeps records, payslips and returns in one place, and you can see everything with your own login."
+      }
+    ],
+    "workServices": [],
+    "seo": {
+      "title": "HR and payroll services in Kenya",
+      "description": "Outsourced payroll with PAYE, NSSF, SHIF and Housing Levy, recruitment, HR compliance and performance reviews for Kenyan businesses."
+    }
+  },
+  {
+    "slug": "company-secretarial",
+    "title": "Company secretarial",
+    "category": "People, Data & Growth",
+    "sortOrder": 320,
+    "summary": "Annual returns, company registers, resolutions, changes of directors and shareholders, and beneficial ownership filings.",
+    "bodyHtml": "<p>We keep your company in good standing with the Business Registration Service: annual returns filed, registers kept, and changes to directors, shareholders or the registered office recorded and filed on time.</p>",
+    "includes": [
+      { "title": "Annual returns", "text": "Prepared and filed on eCitizen." },
+      { "title": "Statutory registers", "text": "Members, directors and beneficial owners, kept up to date." },
+      { "title": "Resolutions and minutes", "text": "Board and shareholder resolutions drafted and filed." },
+      { "title": "Company changes", "text": "Directors, shares, name and registered office." }
+    ],
+    "steps": [
+      { "title": "Records check", "text": "We compare your records with the registry." },
+      { "title": "Catch up", "text": "Missing returns and changes filed." },
+      { "title": "Stay current", "text": "We track the dates and file each year." }
+    ],
+    "faqs": [
+      {
+        "q": "We have not filed annual returns for a few years. Can you help?",
+        "a": "Yes. We work out what is missing, file the outstanding returns and bring your records up to date."
+      }
+    ],
+    "workServices": [],
+    "seo": {
+      "title": "Company secretarial services in Mombasa",
+      "description": "Annual returns, statutory registers, resolutions, director and shareholder changes and beneficial ownership filings for Kenyan companies."
+    }
+  },
+  {
+    "slug": "data-protection",
+    "title": "Data protection & ODPC",
+    "category": "People, Data & Growth",
+    "sortOrder": 330,
+    "summary": "Data protection audits, ODPC registration, staff training and compliance with the Data Protection Act across the data lifecycle.",
+    "bodyHtml": "<p>The Data Protection Act, 2019 requires most organisations that handle personal data to register with the Office of the Data Protection Commissioner (ODPC) and to protect that data. We find out what personal data you hold, register you, and put the policies, notices and controls in place.</p>",
+    "includes": [
+      { "title": "Data protection audits", "text": "What data you hold, where, and who can see it." },
+      { "title": "ODPC registration", "text": "Registration as a data controller or processor, and renewals." },
+      { "title": "Policies and notices", "text": "Privacy notices, consent forms and data sharing agreements." },
+      { "title": "Staff training", "text": "What staff must and must not do with personal data." },
+      { "title": "Data lifecycle", "text": "Rules for collecting, keeping and deleting data." }
+    ],
+    "steps": [
+      { "title": "Audit", "text": "We map the personal data you collect and use." },
+      { "title": "Register", "text": "We register you with the ODPC." },
+      { "title": "Fix and document", "text": "Policies, notices and controls put in place." },
+      { "title": "Train", "text": "Short sessions for the staff who handle data." }
+    ],
+    "faqs": [
+      {
+        "q": "Do we need to register with the ODPC?",
+        "a": "Most organisations that collect personal data must register. Some small organisations are exempt, unless they work in sectors such as health, education or finance. We check which applies to you."
+      },
+      {
+        "q": "What happens if we do not comply?",
+        "a": "The ODPC can issue enforcement notices and fines. It has fined businesses in Kenya for failing to protect personal data."
+      }
+    ],
+    "workServices": [],
+    "seo": {
+      "title": "ODPC registration and data protection in Kenya",
+      "description": "ODPC registration, data protection audits, privacy policies and staff training under Kenya's Data Protection Act, 2019."
+    }
+  },
+  {
+    "slug": "business-growth",
+    "title": "Business growth",
+    "category": "People, Data & Growth",
+    "sortOrder": 340,
+    "summary": "Process mapping and efficiency reviews, go-to-market plans, brand visibility and customer experience mapping.",
+    "bodyHtml": "<p>We look at how work moves through your business, find the bottlenecks, and fix them, often with simple changes before any new software. When you are ready to grow, we help you plan how to reach new customers and what they should see when they find you.</p>",
+    "includes": [
+      { "title": "Process mapping", "text": "Each step drawn out, with where time and money are lost." },
+      { "title": "Efficiency reviews", "text": "Changes ranked by effort and effect." },
+      { "title": "Go-to-market plans", "text": "Who to sell to, through which channels, at what price." },
+      { "title": "Brand visibility", "text": "Website, Google Business Profile and social media in order." },
+      { "title": "Customer experience mapping", "text": "Every point where a customer meets your business." }
+    ],
+    "steps": [
+      { "title": "Listen", "text": "We talk to you, your staff and some of your customers." },
+      { "title": "Map", "text": "We draw the process and mark the problems." },
+      { "title": "Plan", "text": "A short list of changes, with owners and dates." },
+      { "title": "Review", "text": "We check results after a few months." }
+    ],
+    "faqs": [
+      {
+        "q": "Do we have to buy software?",
+        "a": "No. Many fixes are changes to how work is done. Where software helps, we say which and why."
+      }
+    ],
+    "workServices": [],
+    "seo": {
+      "title": "Business process and growth consulting in Mombasa",
+      "description": "Process mapping, efficiency reviews, go-to-market plans and customer experience mapping for Kenyan businesses."
+    }
   }
 ]

@@ -2,8 +2,8 @@
   "slug": "services",
   "title": "Services",
   "seo": {
-    "title": "Services",
-    "description": "Explore web engineering, UI/UX design, backend APIs, and technical consulting from {{siteName}}."
+    "title": "Services: software, IT, accounting, tax and audit in Mombasa",
+    "description": "Custom software, websites, IT and security, accounting, tax, audit, HR, company secretarial and data protection from one team in Mombasa."
   },
   "blocks": [
     {
@@ -14,39 +14,17 @@
         "spacing": "md"
       },
       "eyebrow": "Services",
-      "heading": "Solutions tailored to your stage",
-      "text": "Starter packages with clear pricing. Every project starts with a free discovery call."
+      "heading": "What we do",
+      "text": "Software and technology first, then accounting, tax, audit, HR and data protection. Each service has its own page."
     },
     {
       "id": "services-list",
       "type": "services",
       "variant": "rows",
       "settings": {
-        "spacing": "sm",
-        "anchor": "packages"
+        "spacing": "sm"
       },
-      "heading": "What we do",
-      "text": "Each service has its own page with what is included, how it runs and the price."
-    },
-    {
-      "id": "services-faq",
-      "type": "faq",
-      "variant": "accordion",
-      "heading": "Frequently asked questions",
-      "items": [
-        {
-          "q": "How long does a website take?",
-          "a": "A marketing site usually takes two to four weeks from the discovery call to launch."
-        },
-        {
-          "q": "Can I update the website myself?",
-          "a": "Yes. Every site comes with an admin panel where you can change text, images, colours and pages without a developer."
-        },
-        {
-          "q": "Do you offer support after launch?",
-          "a": "Yes. We offer monthly support plans covering updates, backups, monitoring and small changes."
-        }
-      ]
+      "heading": "All services"
     },
     {
       "id": "services-cta",
@@ -55,10 +33,10 @@
       "settings": {
         "background": "surface"
       },
-      "heading": "Not sure which package fits?",
-      "text": "Tell us about your goals and we will recommend the right starting point.",
+      "heading": "Not sure which service you need?",
+      "text": "Tell us what you are trying to fix, and we will point you to the right people.",
       "cta": {
-        "label": "Talk to us",
+        "label": "Contact us",
         "to": "/contact"
       }
     }

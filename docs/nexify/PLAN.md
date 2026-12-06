@@ -2,7 +2,7 @@
 
 The new nexify.co.ke, built on this boilerplate. Status: **approved; N0 and N1 done, concept A
 (Editorial) chosen and reworked: products first, a short home page, menus to separate pages; N2 in
-progress** (4 December 2026). Decisions so far are in section 14.
+progress** (6 December 2026). Decisions so far are in section 14.
 
 - Concepts: open [`docs/nexify/concepts/index.html`](concepts/index.html) in a browser.
 - Design rules for the chosen concept, including the "no AI slop" checklist:
@@ -339,7 +339,7 @@ N2, N3 and N4 can overlap. Launch needs the server work from the main plan (M8.2
 | N2.3  | Dropdown menus with columns, group headings and one-line descriptions; collapsible phone menu          | Done   |
 | N2.4  | Self-hosted fonts and a web app manifest (home-screen icon)                                            | Done   |
 | N2.5  | Case studies: collection, `/work` with filters, `/work/<project>`, a Case studies block                | Done   |
-| N2.6  | Service page template with schema                                                                      |        |
+| N2.6  | Service page template with schema; the 15 Nexify services written and in the Services menu             | Done   |
 | N2.7  | Blog upgrades: categories, authors, reading time, contents list, code highlighting, related posts, RSS |        |
 | N2.8  | Responsive images                                                                                      |        |
 | N2.9  | Quick search (Ctrl/⌘ K)                                                                                |        |

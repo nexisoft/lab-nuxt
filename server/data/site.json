@@ -16,8 +16,14 @@
       "src": "/brand/favicon.svg",
       "alt": "Nexify"
     },
-    "appIcon": { "src": "/brand/icon-512.png", "alt": "Nexify" },
-    "appIconMaskable": { "src": "/brand/icon-maskable-512.png", "alt": "Nexify" }
+    "appIcon": {
+      "src": "/brand/icon-512.png",
+      "alt": "Nexify"
+    },
+    "appIconMaskable": {
+      "src": "/brand/icon-maskable-512.png",
+      "alt": "Nexify"
+    }
   },
   "preset": "nexify",
   "cta": {
@@ -34,21 +40,91 @@
       "to": "/services",
       "children": [
         {
-          "label": "Marketing websites",
-          "to": "/services/marketing-websites",
-          "description": "Websites for companies, products and campaigns"
+          "label": "Software & Technology",
+          "to": "/services",
+          "links": [
+            {
+              "label": "Custom software & automation",
+              "to": "/services/custom-software"
+            },
+            {
+              "label": "Websites & web apps",
+              "to": "/services/websites"
+            },
+            {
+              "label": "Cloud, networks & IT support",
+              "to": "/services/cloud-networks-it-support"
+            },
+            {
+              "label": "Cybersecurity",
+              "to": "/services/cybersecurity"
+            },
+            {
+              "label": "VoIP & communication",
+              "to": "/services/voip-communication"
+            },
+            {
+              "label": "CCTV & access control",
+              "to": "/services/cctv-access-control"
+            },
+            {
+              "label": "Solar energy",
+              "to": "/services/solar"
+            }
+          ]
         },
         {
-          "label": "Web applications",
-          "to": "/services/web-applications",
-          "description": "Portals, dashboards and internal tools"
+          "label": "Accounting & Tax",
+          "to": "/services",
+          "links": [
+            {
+              "label": "Accounting & reporting",
+              "to": "/services/accounting"
+            },
+            {
+              "label": "Tax compliance & advisory",
+              "to": "/services/tax"
+            }
+          ]
         },
         {
-          "label": "APIs and integrations",
-          "to": "/services/apis-and-integrations",
-          "description": "Connect payments, ERPs and other systems"
+          "label": "Audit & Assurance",
+          "to": "/services",
+          "links": [
+            {
+              "label": "Statutory audit",
+              "to": "/services/statutory-audit"
+            },
+            {
+              "label": "Systems audit & internal controls",
+              "to": "/services/systems-audit"
+            }
+          ]
+        },
+        {
+          "label": "People, Data & Growth",
+          "to": "/services",
+          "links": [
+            {
+              "label": "HR & payroll",
+              "to": "/services/hr-payroll"
+            },
+            {
+              "label": "Company secretarial",
+              "to": "/services/company-secretarial"
+            },
+            {
+              "label": "Data protection & ODPC",
+              "to": "/services/data-protection"
+            },
+            {
+              "label": "Business growth",
+              "to": "/services/business-growth"
+            }
+          ]
         }
-      ]
+      ],
+      "allLabel": "All services"
     },
     {
       "label": "Blog",
@@ -103,14 +179,23 @@
     "email": "info@nexify.co.ke",
     "phone": "+254 723 602 705",
     "address": "Ali Chakera Legal Mansion, Room G15, Nkrumah Road, Mombasa, Kenya",
-    "openingHours": [{ "days": ["mon", "tue", "wed", "thu", "fri"], "opens": "09:00", "closes": "17:00" }],
+    "openingHours": [
+      {
+        "days": ["mon", "tue", "wed", "thu", "fri"],
+        "opens": "09:00",
+        "closes": "17:00"
+      }
+    ],
     "whatsapp": "+254 723 602 705",
     "whatsappButton": "phones"
   },
   "socials": [],
   "seo": {
     "organizationType": "ProfessionalService",
-    "shareImage": { "src": "/brand/og-default.png", "alt": "Nexify Solutions: software, accounting and audit" }
+    "shareImage": {
+      "src": "/brand/og-default.png",
+      "alt": "Nexify Solutions: software, accounting and audit"
+    }
   },
   "newsletter": {
     "requireConfirmation": true,
