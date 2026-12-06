@@ -54,10 +54,10 @@ defineProps<{ block: HeroBlock; first?: boolean }>()
           }}</NuxtLink>
         </div>
       </div>
-      <img
+      <SiteImage
         v-if="block.image"
-        :src="block.image.src"
-        :alt="block.image.alt"
+        :image="block.image"
+        sizes="(min-width: 1024px) 50vw, 100vw"
         class="aspect-[4/3] w-full rounded-card object-cover"
       />
       <div v-else class="relative aspect-[4/3] overflow-hidden rounded-card bg-primary" aria-hidden="true">

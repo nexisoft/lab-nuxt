@@ -58,9 +58,9 @@ usePageSeo(() => {
     </header>
 
     <div v-if="service.cover" class="container-site mt-12">
-      <img
-        :src="service.cover.src"
-        :alt="service.cover.alt"
+      <SiteImage
+        :image="service.cover"
+        sizes="(min-width: 1280px) 1216px, 100vw"
         class="w-full rounded-card border border-border bg-surface"
         fetchpriority="high"
       />

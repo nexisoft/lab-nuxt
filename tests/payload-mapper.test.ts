@@ -30,6 +30,29 @@ describe('Payload → site mapping', () => {
     expect(hero.slides![1]!.showUntil).toBe('2026-12-23T21:00:00.000Z')
   })
 
+  it('gives images their size and smaller copies, so phones download less and nothing jumps', () => {
+    const hero = map.toPage(homeRes.docs[0] as Doc).blocks[0] as HeroBlock
+    const image = hero.slides![0]!.image
+    expect([image.width, image.height]).toEqual([1920, 1080])
+    expect(image.srcset).toBe(
+      [
+        'https://cms.example.co.ke/api/media/file/sample-coast-400x225.webp 400w',
+        'https://cms.example.co.ke/api/media/file/sample-coast-800x450.webp 800w',
+        'https://cms.example.co.ke/api/media/file/sample-coast-1920x1080.webp 1920w',
+      ].join(', '),
+    )
+    // An SVG has no generated sizes: just the file.
+    const svg = map.normalize({
+      image: {
+        url: '/api/media/file/logo.svg',
+        mimeType: 'image/svg+xml',
+        alt: 'Logo',
+        sizes: { hero: { url: null } },
+      },
+    }) as { image: Record<string, unknown> }
+    expect(svg.image).toEqual({ src: 'https://cms.example.co.ke/api/media/file/logo.svg', alt: 'Logo' })
+  })
+
   it('drops nulls and Payload-only keys so blocks look like the mock data', () => {
     const json = JSON.stringify(map.toPage(homeRes.docs[0] as Doc))
     expect(json).not.toContain('null')

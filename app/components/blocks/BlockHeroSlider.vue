@@ -96,9 +96,9 @@ function onKey(e: KeyboardEvent) {
       class="absolute inset-0 flex transition-opacity duration-700 motion-reduce:transition-none"
       :class="i === index ? 'z-10 opacity-100' : 'opacity-0'"
     >
-      <img
-        :src="slide.image.src"
-        :alt="slide.image.alt"
+      <SiteImage
+        :image="slide.image"
+        sizes="100vw"
         class="absolute inset-0 -z-10 h-full w-full object-cover"
         :loading="i === 0 && first ? 'eager' : 'lazy'"
         :fetchpriority="i === 0 && first ? 'high' : undefined"

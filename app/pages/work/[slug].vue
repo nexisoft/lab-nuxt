@@ -75,9 +75,9 @@ usePageSeo(() => {
 
     <!-- Cover -->
     <div v-if="cs.cover" class="container-site mt-12">
-      <img
-        :src="cs.cover.src"
-        :alt="cs.cover.alt"
+      <SiteImage
+        :image="cs.cover"
+        sizes="(min-width: 1280px) 1216px, 100vw"
         class="w-full rounded-card border border-border bg-surface shadow-lg"
         fetchpriority="high"
       />
@@ -116,9 +116,13 @@ usePageSeo(() => {
           :key="i"
           :class="{ 'sm:col-span-2': cs.gallery.length % 2 === 1 && i === 0 }"
         >
-          <img
-            :src="shot.image.src"
-            :alt="shot.image.alt"
+          <SiteImage
+            :image="shot.image"
+            :sizes="
+              cs.gallery.length % 2 === 1 && i === 0
+                ? '(min-width: 1280px) 1216px, 100vw'
+                : '(min-width: 640px) 50vw, 100vw'
+            "
             loading="lazy"
             class="w-full rounded-card border border-border bg-surface"
           />
