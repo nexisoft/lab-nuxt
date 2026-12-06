@@ -340,8 +340,8 @@ N2, N3 and N4 can overlap. Launch needs the server work from the main plan (M8.2
 | N2.4  | Self-hosted fonts and a web app manifest (home-screen icon)                                            | Done   |
 | N2.5  | Case studies: collection, `/work` with filters, `/work/<project>`, a Case studies block                | Done   |
 | N2.6  | Service page template with schema; the 15 Nexify services written and in the Services menu             | Done   |
-| N2.7  | Blog upgrades: categories, authors, reading time, contents list, code highlighting, related posts, RSS |        |
-| N2.8  | Responsive images                                                                                      |        |
+| N2.7  | Blog upgrades: categories, authors, reading time, contents list, code highlighting, related posts, RSS | Done   |
+| N2.8  | Responsive images and automatic share images                                                           |        |
 | N2.9  | Quick search (Ctrl/⌘ K)                                                                                |        |
 | N2.10 | Multi-step forms (the project planner)                                                                 |        |
 | N2.11 | Page transitions and lazy-loaded interactive blocks                                                    |        |

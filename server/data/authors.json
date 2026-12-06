@@ -1,8 +1,14 @@
 [
   {
-    "slug": "amina-otieno",
-    "name": "Amina Otieno",
-    "role": "Lead developer",
-    "bio": "Amina builds the websites and web apps, and looks after hosting and deployments."
+    "slug": "catherine-mamba",
+    "name": "Catherine Mamba",
+    "role": "Director",
+    "bio": "Catherine leads accounting, tax and audit at Nexify. Her work covers IFRS reporting, International Standards on Auditing, financial governance and tax compliance."
+  },
+  {
+    "slug": "antony-kilonzo",
+    "name": "Antony Kilonzo",
+    "role": "Director",
+    "bio": "Antony leads business and IT consulting at Nexify: systems integration, infrastructure and security, and solar installations."
   }
 ]
