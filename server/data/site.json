@@ -40,14 +40,14 @@
       "to": "/products",
       "children": [
         {
-          "label": "Acme Rota",
-          "to": "/products/rota",
-          "description": "Staff rotas and timesheets"
+          "label": "NexiHR",
+          "to": "/products/nexihr",
+          "description": "HR and payroll for East African organisations"
         },
         {
-          "label": "Acme Bookings",
-          "to": "/products/bookings",
-          "description": "Online booking and reminders"
+          "label": "NexyPOS",
+          "to": "/products/nexypos",
+          "description": "Sales and stock for shops, pharmacies and salons"
         }
       ]
     },

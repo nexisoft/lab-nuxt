@@ -351,7 +351,7 @@ N2, N3 and N4 can overlap. Launch needs the server work from the main plan (M8.2
 | #    | Step                                                                                                        | Status |
 | ---- | ----------------------------------------------------------------------------------------------------------- | ------ |
 | N3.1 | Editorial typography as a theme option (Fraunces headings, mono labels, _starred words_ in headings)        | Done   |
-| N3.2 | Products: collection, `/products`, `/products/<product>`, a Products block with a live preview              |        |
+| N3.2 | Products: collection, `/products`, `/products/<product>`, a Products block with a live preview              | Done   |
 | N3.3 | Client logo strip, services in tabs, closing call to action with phones, email and hours, swoosh line       |        |
 | N3.4 | Home page in 7 sections; the logo mark draws itself in the hero; menu with Products, Services and Resources |        |
 | N3.5 | About page: PEACE values, leaders, industries, how we work                                                  |        |
@@ -405,3 +405,4 @@ Nothing blocks N2 or N3. Later:
 | 2026-12-04 | No AI slop in copy or design: checklist in [`design-rules.md`](design-rules.md)                                                                                                                                                                                            |
 | 2026-12-07 | Project planner at `/start-a-project` (3 steps). The header button stays on Contact, so service pages keep pre-filling the service; the planner is linked from the home page. Budget ranges in the planner are a question to the client, not our prices: please check them |
 | 2026-12-07 | Small green text (labels, links) uses #157A20: the logo green #1B8E26 is 4.05:1 on white, below the 4.5:1 needed. The logo keeps its own green. Headings use the editorial style from concept A                                                                            |
+| 2026-12-07 | Products: NexiHR and NexyPOS pages written only from what the two product sites say (modules, features, trial, countries). The NexiHR preview's Returns screen shows NSSF and Housing Levy with both shares, as remitted. Product prices are not shown                     |

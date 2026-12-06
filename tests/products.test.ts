@@ -125,9 +125,10 @@ describe('products', () => {
     expect(shareEyebrow('products', {})).toBe('Products')
   })
 
-  it('serves the demo products in order, each with a preview and its own page', async () => {
+  it('serves the seed products in order, each with a preview and its own page', async () => {
     const list = await mockSource.listProducts()
-    expect(list.map((p) => p.slug)).toEqual(['rota', 'bookings'])
+    expect(list.length).toBeGreaterThan(0)
+    expect(list.map((p) => p.slug)).toEqual(sortProducts(list).map((p) => p.slug))
     for (const p of list) {
       expect(p.preview?.screens.length).toBeGreaterThan(1)
       expect(p.tagline.length).toBeLessThanOrEqual(90)

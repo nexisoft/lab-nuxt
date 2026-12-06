@@ -1,168 +1,379 @@
 [
   {
-    "slug": "rota",
-    "title": "Acme Rota",
-    "category": "Staff scheduling",
+    "slug": "nexihr",
+    "title": "NexiHR",
+    "category": "HR & payroll",
     "sortOrder": 10,
-    "tagline": "Staff rotas and timesheets for shops, clinics and restaurants",
-    "summary": "Plan the week's shifts, let staff swap them from their phones, and send approved hours straight to payroll.",
-    "facts": ["Works on any phone", "Exports to payroll", "30-day free trial"],
-    "link": { "label": "Start a free trial", "to": "/contact" },
+    "tagline": "HR and payroll for East African organisations",
+    "summary": "Cloud HR and payroll for Kenyan and East African organisations. Payroll follows KRA rules, and every employee gets a self-service portal.",
+    "facts": ["10+ modules", "KRA-compliant payroll", "Employee self-service", "Your own private workspace"],
+    "link": {
+      "label": "Request a demo",
+      "to": "https://hr.nexify.co.ke/#contact"
+    },
     "preview": {
-      "tabsLabel": "Acme Rota screens",
+      "tabsLabel": "NexiHR screens",
       "screens": [
         {
-          "tab": "Rota",
-          "title": "Week of 14 December",
-          "note": "Main branch",
+          "tab": "Payroll",
+          "title": "December 2026 payroll",
+          "note": "48 employees",
           "figures": [
-            { "label": "Shifts", "value": "86" },
-            { "label": "Open shifts", "value": "3" }
+            {
+              "label": "Gross pay",
+              "value": "KES 3.42M"
+            },
+            {
+              "label": "Net pay",
+              "value": "KES 2.52M"
+            }
           ],
           "rows": [
-            { "label": "Monday, early", "value": "6 staff" },
-            { "label": "Monday, late", "value": "5 staff" },
-            { "label": "Tuesday, early", "value": "4 of 6", "badge": "Open" }
+            {
+              "label": "PAYE",
+              "value": "KES 555,200"
+            },
+            {
+              "label": "NSSF",
+              "value": "KES 196,400"
+            },
+            {
+              "label": "SHIF",
+              "value": "KES 94,050"
+            },
+            {
+              "label": "Housing Levy",
+              "value": "KES 51,300"
+            }
           ]
         },
         {
-          "tab": "Timesheets",
-          "title": "Timesheets",
-          "note": "Last week",
+          "tab": "Payslip",
+          "title": "Payslip · December 2026",
+          "note": "Employee portal",
           "figures": [
-            { "label": "Hours worked", "value": "642" },
-            { "label": "Overtime", "value": "14 h" }
+            {
+              "label": "Gross pay",
+              "value": "KES 120,000"
+            },
+            {
+              "label": "Net pay",
+              "value": "KES 83,511"
+            }
           ],
           "rows": [
-            { "label": "Grace W.", "value": "41 h", "badge": "Approved" },
-            { "label": "Peter O.", "value": "38 h", "badge": "Approved" },
-            { "label": "Halima S.", "value": "44 h" }
+            {
+              "label": "NSSF",
+              "value": "KES 6,480"
+            },
+            {
+              "label": "SHIF",
+              "value": "KES 3,300"
+            },
+            {
+              "label": "Housing Levy",
+              "value": "KES 1,800"
+            },
+            {
+              "label": "PAYE",
+              "value": "KES 24,909"
+            }
           ]
         },
         {
-          "tab": "Leave",
-          "title": "Leave requests",
-          "note": "December",
-          "figures": [
-            { "label": "Pending", "value": "2" },
-            { "label": "Approved", "value": "7" }
-          ],
+          "tab": "Returns",
+          "title": "Statutory returns · December 2026",
+          "note": "Due 9 January",
+          "figures": [],
           "rows": [
-            { "label": "Brian K., 22–24 Dec", "value": "3 days" },
-            { "label": "Amina H., 27 Dec", "value": "1 day" }
+            {
+              "label": "PAYE",
+              "value": "KES 555,200",
+              "badge": "Ready"
+            },
+            {
+              "label": "NSSF, both shares",
+              "value": "KES 392,800",
+              "badge": "Ready"
+            },
+            {
+              "label": "SHIF",
+              "value": "KES 94,050",
+              "badge": "Ready"
+            },
+            {
+              "label": "Housing Levy, both shares",
+              "value": "KES 102,600",
+              "badge": "Ready"
+            }
           ]
         }
       ]
     },
-    "bodyHtml": "<p>Acme Rota replaces the rota on the wall and the timesheet in a drawer. Managers plan shifts on a weekly grid, staff see their shifts on their phones and ask for swaps or leave, and the hours that come out the other end are already approved.</p><p>We built it for our own clients first: shops, clinics and restaurants with ten to two hundred staff and more than one site.</p>",
+    "bodyHtml": "<p>NexiHR keeps HR in one system, from hiring to payroll. Payroll works out PAYE, SHIF, NSSF and the Housing Levy for each employee, produces the bank transfer file and the iTax remittance files, and issues P9 certificates at the end of the year.</p><p>Each organisation gets its own private workspace in the cloud, so there is no server to buy or look after. Employees use the self-service portal to see their payslips, apply for leave, clock in from their phones and claim expenses.</p>",
     "features": [
-      { "title": "Weekly rota", "text": "Drag shifts onto a grid, copy last week, and see gaps before they happen." },
-      { "title": "Swaps and cover", "text": "Staff offer shifts to each other; a manager approves with one tap." },
       {
-        "title": "Clock in and out",
-        "text": "From a shared tablet at the door or from a phone, with the location checked."
+        "title": "Kenyan statutory payroll",
+        "text": "PAYE, SHIF, NSSF and the Housing Levy worked out for you, with bank transfer files, iTax remittance files and P9 certificates."
       },
-      { "title": "Leave", "text": "Requests, approvals and balances in one place, shown on the rota." },
-      { "title": "Payroll export", "text": "Approved hours, overtime and leave as a file your payroll accepts." },
-      { "title": "Several sites", "text": "One account for every branch, with managers who see only their own." }
+      {
+        "title": "Attendance",
+        "text": "From ZKTeco or Hikvision biometric devices, a phone with the location checked, or a supervisor's terminal. Each day is marked present, absent, late or half-day."
+      },
+      {
+        "title": "Leave",
+        "text": "Your own leave types, approval by the manager and then HR, balances that update themselves and a check for clashing dates."
+      },
+      {
+        "title": "Employee self-service",
+        "text": "Payslips, leave requests, clock-in, expense claims and messages to colleagues, from a phone."
+      },
+      {
+        "title": "Recruitment",
+        "text": "A careers page, an application pipeline, shortlists and interviews, then one click to turn an applicant into an employee."
+      },
+      {
+        "title": "Roles and permissions",
+        "text": "More than 70 permissions, from finance officer to department manager to employee, with an audit trail."
+      }
     ],
-    "listTitle": "Suits",
-    "list": ["Shops", "Clinics", "Restaurants", "Hotels", "Warehouses", "Security firms"],
+    "listTitle": "Modules",
+    "list": [
+      "Organisation",
+      "Employees",
+      "Attendance",
+      "Leave",
+      "Payroll",
+      "Expenses",
+      "Recruitment",
+      "Training",
+      "Pulse Chat",
+      "Reports",
+      "Performance",
+      "Assets"
+    ],
     "steps": [
-      { "title": "Start a trial", "text": "Tell us how many staff and sites you have; we set up your account." },
-      { "title": "Add your staff", "text": "Import a spreadsheet or add people one by one." },
-      { "title": "Publish the first rota", "text": "Staff get a text with a link to their shifts." }
+      {
+        "title": "Send an enquiry",
+        "text": "Tell us about your organisation. We usually reply within one working day."
+      },
+      {
+        "title": "Discovery call",
+        "text": "We walk you through NexiHR, look at your headcount and statutory needs, and put together a plan."
+      },
+      {
+        "title": "Your workspace is set up",
+        "text": "Your own NexiHR address, with the basic setup already done."
+      },
+      {
+        "title": "Go live",
+        "text": "We train your HR team, import your employee data and you run payroll, usually in the same week."
+      }
     ],
     "faqs": [
       {
-        "q": "Do my staff need to install an app?",
-        "a": "No. Acme Rota opens in the phone's browser. Staff can add it to their home screen if they like."
+        "q": "Do we need our own server?",
+        "a": "No. NexiHR runs in the cloud. Each organisation gets its own private workspace, and there is nothing to install."
       },
       {
-        "q": "Can I try it before paying?",
-        "a": "Yes. The trial runs for 30 days with every feature switched on."
+        "q": "Can we bring our existing employee records?",
+        "a": "Yes. Importing your employee data is part of getting started, and we do it with you."
+      },
+      {
+        "q": "Which attendance devices does it work with?",
+        "a": "Biometric devices from ZKTeco and Hikvision. Staff can also clock in from their phones, with their location checked, or at a supervisor's terminal."
+      },
+      {
+        "q": "How much does it cost?",
+        "a": "We put a plan together after the discovery call, based on your headcount and the modules you need."
       }
     ]
   },
   {
-    "slug": "bookings",
-    "title": "Acme Bookings",
-    "category": "Online booking",
+    "slug": "nexypos",
+    "title": "NexyPOS",
+    "category": "Point of sale",
     "sortOrder": 20,
-    "tagline": "Online booking and reminders for salons, clinics and studios",
-    "summary": "Clients book a time on your website or by link, get a reminder the day before, and pay a deposit if you ask for one.",
-    "facts": ["Booking page included", "Text reminders", "M-Pesa deposits"],
-    "link": { "label": "Book a demo", "to": "/contact" },
+    "tagline": "Sales and stock for shops, pharmacies and salons",
+    "summary": "Sales, stock and expenses in one system for pharmacies, spare parts shops, phone repair stores, agrovets, salons and restaurants.",
+    "facts": ["14-day free trial", "Works offline", "10+ business types", "Available in 4 countries"],
+    "link": {
+      "label": "Start a free trial",
+      "to": "https://www.kinlydin.co.ke/NexyPos/"
+    },
     "preview": {
       "tabsLabel": "Business type",
       "screens": [
         {
+          "tab": "Pharmacy",
+          "title": "Today's overview",
+          "note": "Pharmacy · Main branch",
+          "figures": [
+            {
+              "label": "Revenue",
+              "value": "KES 45,800"
+            },
+            {
+              "label": "Sales",
+              "value": "23"
+            },
+            {
+              "label": "Expenses",
+              "value": "KES 8,200"
+            },
+            {
+              "label": "Stock value",
+              "value": "KES 320K"
+            }
+          ],
+          "rows": [
+            {
+              "label": "Paracetamol 500 mg",
+              "value": "18 sold"
+            },
+            {
+              "label": "ORS sachets",
+              "value": "11 sold"
+            },
+            {
+              "label": "Vitamin C",
+              "value": "9 sold"
+            }
+          ]
+        },
+        {
+          "tab": "Spare parts",
+          "title": "Today's overview",
+          "note": "Spare parts · Main branch",
+          "figures": [
+            {
+              "label": "Revenue",
+              "value": "KES 62,400"
+            },
+            {
+              "label": "Sales",
+              "value": "14"
+            },
+            {
+              "label": "Expenses",
+              "value": "KES 5,900"
+            },
+            {
+              "label": "Stock value",
+              "value": "KES 1.2M"
+            }
+          ],
+          "rows": [
+            {
+              "label": "Spark plugs",
+              "value": "12 sold"
+            },
+            {
+              "label": "Oil filters",
+              "value": "9 sold"
+            },
+            {
+              "label": "Brake pads",
+              "value": "6 sold"
+            }
+          ]
+        },
+        {
           "tab": "Salon",
-          "title": "Today",
-          "note": "Salon · 4 chairs",
+          "title": "Today's overview",
+          "note": "Salon · Main branch",
           "figures": [
-            { "label": "Bookings", "value": "18" },
-            { "label": "Deposits", "value": "KSh 9,000" }
+            {
+              "label": "Revenue",
+              "value": "KES 18,500"
+            },
+            {
+              "label": "Sales",
+              "value": "21"
+            },
+            {
+              "label": "Expenses",
+              "value": "KES 3,400"
+            },
+            {
+              "label": "Stock value",
+              "value": "KES 85K"
+            }
           ],
           "rows": [
-            { "label": "10:00 Braiding", "value": "Chair 2" },
-            { "label": "11:30 Manicure", "value": "Chair 4" },
-            { "label": "13:00 Hair treatment", "value": "Chair 1", "badge": "Paid" }
-          ]
-        },
-        {
-          "tab": "Clinic",
-          "title": "Today",
-          "note": "Clinic · 2 rooms",
-          "figures": [
-            { "label": "Appointments", "value": "24" },
-            { "label": "No-shows", "value": "1" }
-          ],
-          "rows": [
-            { "label": "09:00 Check-up", "value": "Room 1" },
-            { "label": "09:20 Follow-up", "value": "Room 2" },
-            { "label": "09:40 Vaccination", "value": "Room 1", "badge": "Reminded" }
-          ]
-        },
-        {
-          "tab": "Studio",
-          "title": "This week",
-          "note": "Yoga studio",
-          "figures": [
-            { "label": "Classes", "value": "12" },
-            { "label": "Places booked", "value": "164" }
-          ],
-          "rows": [
-            { "label": "Mon 07:00 Morning flow", "value": "14 of 16" },
-            { "label": "Wed 18:00 Beginners", "value": "16 of 16", "badge": "Full" }
+            {
+              "label": "Manicure",
+              "value": "9 sold"
+            },
+            {
+              "label": "Hair treatment",
+              "value": "5 sold"
+            },
+            {
+              "label": "Braiding",
+              "value": "4 sold"
+            }
           ]
         }
       ]
     },
-    "bodyHtml": "<p>Acme Bookings puts a booking page on your website and keeps the diary for you. Clients pick a service, a person and a time; you see the day at a glance and stop chasing confirmations on the phone.</p><p>Reminders go out the day before by text, which is where most missed appointments are saved.</p>",
+    "bodyHtml": "<p>NexyPOS runs the counter and the stockroom. Checkout is quick, with barcode search, several payment methods, held sales, receipts and invoices, and it keeps working when the internet drops.</p><p>Stock is tracked down to batch numbers, expiry dates and serial numbers, with alerts when an item runs low and transfers between branches. One account runs as many branches as you have, each with its own features, tax rates and currency.</p>",
     "features": [
-      { "title": "Booking page", "text": "On your website or as a link for WhatsApp and Instagram." },
-      { "title": "Reminders", "text": "A text the day before, with a link to change or cancel." },
-      { "title": "Deposits", "text": "Ask for a deposit on long or popular services, paid by M-Pesa." },
-      { "title": "Staff diaries", "text": "Each person's hours, breaks and days off, kept in one place." },
-      { "title": "Classes", "text": "Group sessions with a set number of places and a waiting list." },
-      { "title": "Client history", "text": "Past visits and notes, so the next appointment starts well." }
-    ],
-    "listTitle": "Suits",
-    "list": ["Salons", "Barbers", "Clinics", "Dentists", "Spas", "Fitness and yoga studios"],
-    "steps": [
-      { "title": "Book a demo", "text": "We show you the booking page with your own services in it." },
-      { "title": "Set your services and hours", "text": "We help you enter prices, durations and staff." },
-      { "title": "Share your link", "text": "Add it to your website, Google profile and social pages." }
-    ],
-    "faqs": [
       {
-        "q": "Can clients still book by phone?",
-        "a": "Yes. You add phone bookings to the same diary, so nothing is double-booked."
+        "title": "Point of sale",
+        "text": "Barcode search, several payment methods, held sales, receipts and invoices. Works offline."
       },
       {
-        "q": "What does a text reminder cost?",
-        "a": "Reminders are included in the monthly price up to a set number; we tell you the number before you start."
+        "title": "Stock",
+        "text": "Stock levels, batch numbers, expiry dates and serial numbers, with low-stock alerts and transfers between branches."
+      },
+      {
+        "title": "Reports",
+        "text": "Revenue, profit, expenses and cash flow as they happen, by branch, period or product."
+      },
+      {
+        "title": "Branches",
+        "text": "As many branches as you need in one account, each with its own features, tax rates and currency."
+      },
+      {
+        "title": "HR and payroll",
+        "text": "Employee records, leave, and payroll with statutory deductions built in."
+      },
+      {
+        "title": "Parts that fit",
+        "text": "For phone repair and vehicle spares: compatible models, brands, part types, IMEI and serial numbers."
+      }
+    ],
+    "listTitle": "Business types",
+    "list": [
+      "Pharmacy",
+      "Phone repair",
+      "Vehicle spares",
+      "Agrovet",
+      "Barbershop",
+      "Spa and massage",
+      "Nail salon",
+      "Laundry",
+      "Restaurant",
+      "General shop"
+    ],
+    "steps": [],
+    "faqs": [
+      {
+        "q": "Is there a free trial?",
+        "a": "Yes. 14 days with every feature included, and no card needed."
+      },
+      {
+        "q": "Does it work without internet?",
+        "a": "Yes. The point of sale works offline, so you can keep selling when the connection drops."
+      },
+      {
+        "q": "Can I run more than one branch?",
+        "a": "Yes. One account runs as many branches as you need, and each branch can have its own features, tax rates and currency."
+      },
+      {
+        "q": "Is help available when something goes wrong?",
+        "a": "Yes. Support is available 24 hours a day, 7 days a week."
       }
     ]
   }

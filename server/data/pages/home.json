@@ -63,6 +63,18 @@
       ]
     },
     {
+      "id": "home-products",
+      "type": "products",
+      "variant": "rows",
+      "eyebrow": "Products",
+      "heading": "Software we build and *sell ourselves*",
+      "text": "Ready to use, with support from the team that built them.",
+      "link": {
+        "label": "All products",
+        "to": "/products"
+      }
+    },
+    {
       "id": "home-features",
       "type": "features",
       "variant": "cards",
@@ -126,18 +138,6 @@
           }
         }
       ]
-    },
-    {
-      "id": "home-products",
-      "type": "products",
-      "variant": "rows",
-      "eyebrow": "Products",
-      "heading": "Software we build and run ourselves",
-      "text": "Ready to use, with support from the people who wrote it.",
-      "link": {
-        "label": "All products",
-        "to": "/products"
-      }
     },
     {
       "id": "home-stats",
