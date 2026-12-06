@@ -37,6 +37,8 @@ export function useContent(): ContentSource {
     getPost: defineCachedFunction(source.getPost, { ...opts('post'), getKey: (slug: string) => slug }),
     listCaseStudies: defineCachedFunction(source.listCaseStudies, { ...opts('case-studies'), getKey: () => 'all' }),
     getCaseStudy: defineCachedFunction(source.getCaseStudy, { ...opts('case-study'), getKey: (slug: string) => slug }),
+    listServices: defineCachedFunction(source.listServices, { ...opts('services'), getKey: () => 'all' }),
+    getService: defineCachedFunction(source.getService, { ...opts('service'), getKey: (slug: string) => slug }),
     listPages: defineCachedFunction(source.listPages, { ...opts('pages'), getKey: () => 'all' }),
     getRedirects: defineCachedFunction(source.getRedirects, { ...opts('redirects'), getKey: () => 'all' }),
     getForm: defineCachedFunction(source.getForm, { ...opts('form'), getKey: (id: string) => id }),

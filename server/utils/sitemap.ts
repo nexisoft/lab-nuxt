@@ -1,6 +1,6 @@
 // server/utils/sitemap.ts
 // sitemap.xml and robots.txt as pure functions (unit-tested). The routes in server/routes feed them.
-import type { PageSummary, Post } from './content/types'
+import type { PageSummary } from './content/types'
 
 export interface SitemapEntry {
   loc: string
@@ -10,28 +10,32 @@ export interface SitemapEntry {
 const xmlEscape = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]!)
 
-/** Every indexable page and post, as absolute URLs. Pages marked "Hide from Google" are left out. */
+type Item = { slug: string; publishedAt?: string; updatedAt?: string; seo?: { noindex?: boolean } }
+
+/**
+ * Every indexable page and item, as absolute URLs. Pages marked "Hide from Google" are left out.
+ * `sections` maps a path to its items: { blog: posts, work: caseStudies, services }.
+ */
 export function sitemapEntries(
   siteUrl: string,
   pages: PageSummary[],
-  posts: Pick<Post, 'slug' | 'publishedAt' | 'updatedAt' | 'seo'>[],
-  caseStudies: Pick<Post, 'slug' | 'publishedAt' | 'updatedAt' | 'seo'>[] = [],
+  sections: Record<string, Item[]> = {},
 ): SitemapEntry[] {
   const base = siteUrl.replace(/\/$/, '')
   const day = (iso?: string) => (iso && !Number.isNaN(Date.parse(iso)) ? iso.slice(0, 10) : undefined)
   const entries: SitemapEntry[] = pages
     .filter((p) => !p.noindex)
     .map((p) => ({ loc: p.slug === 'home' ? `${base}/` : `${base}/${p.slug}`, lastmod: day(p.updatedAt) }))
-  // A listing page (/blog, /work) and one entry per item; newest first, so [0] dates the listing.
-  const section = (path: string, items: typeof posts) => {
+  // A listing page (/blog, /work) and one entry per item. The listing is dated by its newest item,
+  // unless it is a CMS page already in the list (/services).
+  for (const [path, items] of Object.entries(sections)) {
     const visible = items.filter((p) => !p.seo?.noindex)
-    if (!visible.length) return
-    entries.push({ loc: `${base}/${path}`, lastmod: day(visible[0]?.updatedAt ?? visible[0]?.publishedAt) })
-    for (const p of visible)
-      entries.push({ loc: `${base}/${path}/${p.slug}`, lastmod: day(p.updatedAt ?? p.publishedAt) })
+    if (!visible.length) continue
+    const dates = visible.map((p) => day(p.updatedAt ?? p.publishedAt)).filter(Boolean) as string[]
+    const listing = `${base}/${path}`
+    if (!entries.some((e) => e.loc === listing)) entries.push({ loc: listing, lastmod: dates.sort().at(-1) })
+    for (const p of visible) entries.push({ loc: `${listing}/${p.slug}`, lastmod: day(p.updatedAt ?? p.publishedAt) })
   }
-  section('blog', posts)
-  section('work', caseStudies)
   return entries
 }
 

@@ -60,8 +60,8 @@ export function breadcrumbLd(siteUrl: string, path: string, title: string, homeN
   }
 }
 
-/** All FAQ blocks on a page as one FAQPage (Google allows one per page). */
-export function faqLd(blocks: FaqBlock[]): Thing | null {
+/** All FAQ blocks (or lists) on a page as one FAQPage (Google allows one per page). */
+export function faqLd(blocks: Pick<FaqBlock, 'items'>[]): Thing | null {
   const items = blocks.flatMap((b) => b.items)
   if (!items.length) return null
   return {
@@ -110,6 +110,26 @@ export function caseStudyLd(
     mainEntityOfPage: `${base}/work/${cs.slug}`,
     author: { '@id': `${base}/#organization` },
     publisher: { '@id': `${base}/#organization` },
+    ...(image ? { image: absoluteUrl(base, image.src) } : {}),
+  }
+}
+
+/** A service the business offers, provided by the organisation (see organizationLd). */
+export function serviceLd(
+  siteUrl: string,
+  service: { slug: string; title: string; summary: string; category?: string },
+  image?: Image,
+): Thing {
+  const base = siteUrl.replace(/\/$/, '')
+  const url = `${base}/services/${service.slug}`
+  return {
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: service.title,
+    description: service.summary,
+    url,
+    serviceType: service.category ?? service.title,
+    provider: { '@id': `${base}/#organization` },
     ...(image ? { image: absoluteUrl(base, image.src) } : {}),
   }
 }

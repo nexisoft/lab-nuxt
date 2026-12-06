@@ -8,6 +8,7 @@ import * as migration_20261204_124539_contact_hours_whatsapp from './20261204_12
 import * as migration_20261205_112429_nav_descriptions_columns from './20261205_112429_nav_descriptions_columns';
 import * as migration_20261205_115444_brand_app_icon from './20261205_115444_brand_app_icon';
 import * as migration_20261205_123645_case_studies from './20261205_123645_case_studies';
+import * as migration_20261206_194959_services from './20261206_194959_services';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261205_123645_case_studies.up,
     down: migration_20261205_123645_case_studies.down,
-    name: '20261205_123645_case_studies'
+    name: '20261205_123645_case_studies',
+  },
+  {
+    up: migration_20261206_194959_services.up,
+    down: migration_20261206_194959_services.down,
+    name: '20261206_194959_services'
   },
 ];

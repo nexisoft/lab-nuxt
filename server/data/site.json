@@ -20,17 +20,17 @@
       "children": [
         {
           "label": "Marketing websites",
-          "to": "/services#packages",
+          "to": "/services/marketing-websites",
           "description": "Websites for companies, products and campaigns"
         },
         {
           "label": "Web applications",
-          "to": "/services#packages",
+          "to": "/services/web-applications",
           "description": "Portals, dashboards and internal tools"
         },
         {
           "label": "APIs and integrations",
-          "to": "/services#packages",
+          "to": "/services/apis-and-integrations",
           "description": "Connect payments, ERPs and other systems"
         }
       ]

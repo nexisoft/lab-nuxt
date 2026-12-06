@@ -11,7 +11,15 @@ and no redeploys. Built only on free, open-source tools; the only costs are a se
 - **Theme engine**: 4 presets (Corporate, Creative, Hospitality, Community), colour pickers,
   fonts and button styles, with automatic WCAG contrast checks so editors can't pick unreadable colours.
 - **Page builder**: pages are stacks of blocks (hero, slider, features, stats, testimonials,
-  team, FAQ, CTA, countdown, forms, newsletter, contact, rich text), each with variants.
+  team, FAQ, CTA, countdown, forms, newsletter, contact, rich text, case studies, services), each
+  with variants.
+- **Service pages**: one page per service at `/services/<slug>` (what we do, what's included, how
+  it works, related work, questions and answers), with `Service`, breadcrumb and FAQ data for Google.
+- **Case studies**: `/work` with filters by industry and service, and one page per project.
+- **Menus and contact**: dropdown menus with columns and one-line descriptions, a collapsible phone
+  menu, opening hours as rows of days and times, and a WhatsApp button.
+- **Fast by default**: fonts served from the site itself (no Google Fonts request), and a web app
+  manifest so the site can be added to a phone's home screen with its own icon.
 - **Seasonal campaigns**: scheduled, yearly-repeating looks with their own colours, logo
   accessories, hero and banner. Signed preview links let editors check one before it goes live.
 - **SEO**: sitemap, robots.txt, canonical links, Open Graph, JSON-LD, redirects (added

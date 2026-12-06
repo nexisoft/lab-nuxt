@@ -19,4 +19,5 @@ export const blockRegistry = {
   form: defineAsyncComponent(() => import('./BlockForm.vue')),
   newsletter: defineAsyncComponent(() => import('./BlockNewsletter.vue')),
   caseStudies: defineAsyncComponent(() => import('./BlockCaseStudies.vue')),
+  services: defineAsyncComponent(() => import('./BlockServices.vue')),
 } satisfies Record<BlockType, Component>

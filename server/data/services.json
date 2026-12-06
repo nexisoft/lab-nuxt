@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "marketing-websites",
+    "title": "Marketing websites",
+    "category": "Websites",
+    "sortOrder": 10,
+    "summary": "Fast websites for companies, products and campaigns, with an admin panel so your team can change text, images and pages.",
+    "price": "From KSh 65,000",
+    "bodyHtml": "<p>We design and build websites that load quickly on phones, explain what you sell and make it easy to get in touch. Every site comes with an admin panel, so you change text, pictures and pages yourself.</p><p>We set up the basics Google needs from day one: page titles and descriptions, a sitemap, and structured data for your business.</p>",
+    "includes": [
+      { "title": "Design for phones first", "text": "Every page is checked at phone, tablet and desktop sizes." },
+      { "title": "Admin panel", "text": "Change text, images, pages and menus without a developer." },
+      { "title": "Search basics", "text": "Titles, descriptions, sitemap and business details for Google." },
+      { "title": "Contact forms", "text": "Enquiries arrive by email, with spam filtering." }
+    ],
+    "steps": [
+      { "title": "Discovery call", "text": "We agree the pages, the content and the launch date." },
+      { "title": "Design", "text": "You review the home page and one inner page before we build the rest." },
+      { "title": "Build and content", "text": "We build the site and load your content into the admin panel." },
+      { "title": "Launch", "text": "We connect your domain and show your team how to edit." }
+    ],
+    "faqs": [
+      {
+        "q": "How long does a website take?",
+        "a": "A marketing site usually takes two to four weeks from the discovery call to launch."
+      },
+      {
+        "q": "Can I update the website myself?",
+        "a": "Yes. Every site comes with an admin panel where you can change text, images, colours and pages without a developer."
+      }
+    ],
+    "workServices": ["Websites"]
+  },
+  {
+    "slug": "web-applications",
+    "title": "Web applications",
+    "category": "Software",
+    "sortOrder": 20,
+    "summary": "Portals, dashboards and internal tools that replace spreadsheets and paper, with a login for each person and role.",
+    "price": "From KSh 150,000",
+    "bodyHtml": "<p>We build web applications for the work spreadsheets and paper do badly: bookings, fees, stock, approvals and reports. Each person signs in and sees what their role allows.</p><p>We start with the one workflow that costs you most time, ship it, then add the next.</p>",
+    "includes": [
+      { "title": "Roles and permissions", "text": "Staff, managers and clients each see what they need." },
+      { "title": "Reports and exports", "text": "Totals on screen, with CSV and PDF downloads." },
+      { "title": "Payments", "text": "M-Pesa and card payments where the workflow needs them." },
+      { "title": "Hosting and backups", "text": "We host, monitor and back up the system." }
+    ],
+    "steps": [
+      { "title": "Map the workflow", "text": "We sit with the people who do the work today." },
+      { "title": "First version", "text": "The main workflow goes live first." },
+      { "title": "Improve", "text": "We add the next most useful part, based on how it is used." }
+    ],
+    "faqs": [
+      {
+        "q": "Do we own the system?",
+        "a": "Yes. You own your data and the code we write for you."
+      }
+    ],
+    "workServices": ["Web applications", "Custom software"]
+  },
+  {
+    "slug": "apis-and-integrations",
+    "title": "APIs and integrations",
+    "category": "Software",
+    "sortOrder": 30,
+    "summary": "Connect M-Pesa, your accounting system and other tools, so data moves between them without retyping.",
+    "price": "From KSh 85,000",
+    "bodyHtml": "<p>We connect the systems you already use, so a payment, an order or a new customer appears everywhere it should without anyone retyping it.</p>",
+    "includes": [
+      { "title": "M-Pesa", "text": "Payments, confirmations and statements through the Daraja API." },
+      { "title": "Accounting and ERP", "text": "Invoices and payments sent to your books." },
+      { "title": "Webhooks and APIs", "text": "Clean, documented endpoints for your own systems." }
+    ],
+    "steps": [
+      { "title": "List the systems", "text": "We agree what moves where, and when." },
+      { "title": "Build and test", "text": "We test with real sample data before going live." },
+      { "title": "Monitor", "text": "Failed transfers are logged and retried, and you are told." }
+    ],
+    "faqs": [],
+    "workServices": ["Payments"]
+  }
+]

@@ -70,6 +70,7 @@ export interface Config {
     pages: Page;
     posts: Post;
     'case-studies': CaseStudy;
+    services: Service;
     media: Media;
     campaigns: Campaign;
     presets: Preset;
@@ -89,6 +90,7 @@ export interface Config {
     pages: PagesSelect<false> | PagesSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     'case-studies': CaseStudiesSelect<false> | CaseStudiesSelect<true>;
+    services: ServicesSelect<false> | ServicesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     campaigns: CampaignsSelect<false> | CampaignsSelect<true>;
     presets: PresetsSelect<false> | PresetsSelect<true>;
@@ -686,6 +688,44 @@ export interface Page {
             blockName?: string | null;
             blockType: 'caseStudies';
           }
+        | {
+            /**
+             * Layout of this section.
+             */
+            variant: 'rows' | 'cards';
+            /**
+             * Small label above the heading (optional).
+             */
+            eyebrow?: string | null;
+            heading: string;
+            text?: string | null;
+            /**
+             * e.g. "Accounting & Tax". Leave empty for all services, under their group headings.
+             */
+            category?: string | null;
+            link?: {
+              label?: string | null;
+              /**
+               * A page path like /contact or /services#packages, or a full https:// URL.
+               */
+              to?: string | null;
+            };
+            /**
+             * Background, spacing and animation for this section.
+             */
+            settings?: {
+              background?: ('none' | 'surface' | 'primary') | null;
+              spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+              animation?: ('none' | 'fade-up' | 'fade-in' | 'slide-left' | 'slide-right' | 'zoom') | null;
+              /**
+               * Optional id for links like /about#team (letters, numbers, dashes).
+               */
+              anchor?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'services';
+          }
       )[]
     | null;
   /**
@@ -1098,6 +1138,116 @@ export interface CaseStudy {
    * Only if the system or site is public.
    */
   website?: string | null;
+  /**
+   * How this page appears in Google and when shared on WhatsApp, Facebook, LinkedIn or X.
+   */
+  seo?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Share image, 1200 × 630. Defaults to the first hero image.
+     */
+    image?: (number | null) | Media;
+    noindex?: boolean | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Each service gets its own page at /services/<slug>. Publish a service only when it has real content: thin pages hurt rankings.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services".
+ */
+export interface Service {
+  id: number;
+  /**
+   * The service as people search for it, e.g. "Tax compliance & advisory".
+   */
+  title: string;
+  /**
+   * Part of the URL. "home" is the home page.
+   */
+  slug: string;
+  /**
+   * Services with the same group are listed together, e.g. "Accounting & Tax".
+   */
+  category?: string | null;
+  /**
+   * Lower comes first. Groups follow the order of their first service. Use 10, 20, 30 … to leave gaps.
+   */
+  sortOrder?: number | null;
+  /**
+   * One or two lines for lists, cards and Google.
+   */
+  summary: string;
+  /**
+   * Optional, e.g. "From KSh 65,000". Leave empty to show no price.
+   */
+  price?: string | null;
+  /**
+   * Optional picture or screenshot under the heading.
+   */
+  cover?: (number | null) | Media;
+  body: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  bodyHtml?: string | null;
+  /**
+   * The parts of the service, e.g. "PAYE returns", with a line each. Up to 8.
+   */
+  includes?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * How a job runs, in 3 to 5 steps.
+   */
+  steps?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Real questions clients ask. Shown in Google as an FAQ.
+   */
+  faqs?:
+    | {
+        q: string;
+        a: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Case studies tagged with any of these services are shown. Leave empty to use this service’s title.
+   */
+  workServices?: string[] | null;
+  /**
+   * Default: "Ask about this service".
+   */
+  ctaHeading?: string | null;
+  /**
+   * The button opens the contact page with this service picked, if the form has an option with the same value as the slug.
+   */
+  ctaText?: string | null;
   /**
    * How this page appears in Google and when shared on WhatsApp, Facebook, LinkedIn or X.
    */
@@ -1577,6 +1727,10 @@ export interface PayloadLockedDocument {
         value: number | CaseStudy;
       } | null)
     | ({
+        relationTo: 'services';
+        value: number | Service;
+      } | null)
+    | ({
         relationTo: 'media';
         value: number | Media;
       } | null)
@@ -2023,6 +2177,31 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        services?:
+          | T
+          | {
+              variant?: T;
+              eyebrow?: T;
+              heading?: T;
+              text?: T;
+              category?: T;
+              link?:
+                | T
+                | {
+                    label?: T;
+                    to?: T;
+                  };
+              settings?:
+                | T
+                | {
+                    background?: T;
+                    spacing?: T;
+                    animation?: T;
+                    anchor?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
       };
   seo?:
     | T
@@ -2112,6 +2291,56 @@ export interface CaseStudiesSelect<T extends boolean = true> {
   role?: T;
   stack?: T;
   website?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        noindex?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services_select".
+ */
+export interface ServicesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  category?: T;
+  sortOrder?: T;
+  summary?: T;
+  price?: T;
+  cover?: T;
+  body?: T;
+  bodyHtml?: T;
+  includes?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  steps?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  faqs?:
+    | T
+    | {
+        q?: T;
+        a?: T;
+        id?: T;
+      };
+  workServices?: T;
+  ctaHeading?: T;
+  ctaText?: T;
   seo?:
     | T
     | {

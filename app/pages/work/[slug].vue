@@ -49,8 +49,8 @@ usePageSeo(() => {
 <template>
   <article v-if="cs">
     <!-- Header -->
-    <header class="container-site pt-12 sm:pt-16">
-      <NuxtLink to="/work" class="text-sm font-medium text-primary hover:underline">← All work</NuxtLink>
+    <header class="container-site pt-10 sm:pt-14">
+      <PageBreadcrumb :items="[{ label: 'Work', to: '/work' }, { label: cs.client }]" />
       <div class="mt-8 max-w-3xl">
         <p class="eyebrow">{{ cs.client }} · {{ cs.industry }}</p>
         <h1 class="mt-3 font-heading text-4xl leading-tight font-semibold tracking-tight text-fg sm:text-5xl">
@@ -106,16 +106,8 @@ usePageSeo(() => {
 
     <div class="container-site mt-16 grid gap-16 sm:mt-20">
       <!-- The challenge / What we built -->
-      <section class="grid gap-4 lg:grid-cols-12">
-        <h2 class="font-heading text-2xl font-semibold text-fg lg:col-span-4">The challenge</h2>
-        <!-- eslint-disable-next-line vue/no-v-html -- trusted HTML from the CMS editor -->
-        <div class="prose-site lg:col-span-8 [&>*:first-child]:mt-0" v-html="cs.challengeHtml" />
-      </section>
-      <section class="grid gap-4 lg:grid-cols-12">
-        <h2 class="font-heading text-2xl font-semibold text-fg lg:col-span-4">What we built</h2>
-        <!-- eslint-disable-next-line vue/no-v-html -- trusted HTML from the CMS editor -->
-        <div class="prose-site lg:col-span-8 [&>*:first-child]:mt-0" v-html="cs.solutionHtml" />
-      </section>
+      <ContentSection title="The challenge" :html="cs.challengeHtml" />
+      <ContentSection title="What we built" :html="cs.solutionHtml" />
 
       <!-- Screenshots -->
       <div v-if="cs.gallery.length" class="grid gap-8 sm:grid-cols-2">
@@ -135,42 +127,29 @@ usePageSeo(() => {
       </div>
 
       <!-- How it works -->
-      <section v-if="cs.steps.length" class="grid gap-6 lg:grid-cols-12">
-        <h2 class="font-heading text-2xl font-semibold text-fg lg:col-span-4">How it works</h2>
-        <ol class="grid gap-6 sm:grid-cols-2 lg:col-span-8">
-          <li v-for="(step, i) in cs.steps" :key="step.title" class="border-t-2 border-primary pt-4">
-            <span class="text-sm font-semibold text-primary">{{ String(i + 1).padStart(2, '0') }}</span>
-            <h3 class="mt-1 font-semibold text-fg">{{ step.title }}</h3>
-            <p v-if="step.text" class="mt-1 text-sm text-muted">{{ step.text }}</p>
-          </li>
-        </ol>
-      </section>
+      <ContentSection v-if="cs.steps.length" title="How it works">
+        <ContentSteps :steps="cs.steps" />
+      </ContentSection>
 
       <!-- The result -->
-      <section v-if="cs.resultHtml || cs.quote" class="grid gap-4 lg:grid-cols-12">
-        <h2 class="font-heading text-2xl font-semibold text-fg lg:col-span-4">The result</h2>
-        <div class="lg:col-span-8">
-          <!-- eslint-disable-next-line vue/no-v-html -- trusted HTML from the CMS editor -->
-          <div v-if="cs.resultHtml" class="prose-site [&>*:first-child]:mt-0" v-html="cs.resultHtml" />
-          <blockquote v-if="cs.quote" class="mt-8 border-l-4 border-primary pl-6">
-            <p class="font-heading text-xl leading-snug text-fg sm:text-2xl">“{{ cs.quote.text }}”</p>
-            <footer class="mt-3 text-sm text-muted">
-              {{ cs.quote.name }}<span v-if="cs.quote.role">, {{ cs.quote.role }}</span>
-            </footer>
-          </blockquote>
-        </div>
-      </section>
+      <ContentSection v-if="cs.resultHtml || cs.quote" title="The result">
+        <!-- eslint-disable-next-line vue/no-v-html -- trusted HTML from the CMS editor -->
+        <div v-if="cs.resultHtml" class="prose-site [&>*:first-child]:mt-0" v-html="cs.resultHtml" />
+        <blockquote v-if="cs.quote" class="mt-8 border-l-4 border-primary pl-6">
+          <p class="font-heading text-xl leading-snug text-fg sm:text-2xl">“{{ cs.quote.text }}”</p>
+          <footer class="mt-3 text-sm text-muted">
+            {{ cs.quote.name }}<span v-if="cs.quote.role">, {{ cs.quote.role }}</span>
+          </footer>
+        </blockquote>
+      </ContentSection>
 
       <!-- Behind the build -->
-      <section v-if="cs.role || cs.stack.length" class="grid gap-4 lg:grid-cols-12">
-        <h2 class="font-heading text-2xl font-semibold text-fg lg:col-span-4">Behind the build</h2>
-        <div class="lg:col-span-8">
-          <p v-if="cs.role" class="text-fg">{{ cs.role }}</p>
-          <ul v-if="cs.stack.length" class="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
-            <li v-for="t in cs.stack" :key="t" class="rounded-full bg-surface px-3 py-1 text-sm text-fg">{{ t }}</li>
-          </ul>
-        </div>
-      </section>
+      <ContentSection v-if="cs.role || cs.stack.length" title="Behind the build">
+        <p v-if="cs.role" class="text-fg">{{ cs.role }}</p>
+        <ul v-if="cs.stack.length" class="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
+          <li v-for="t in cs.stack" :key="t" class="rounded-full bg-surface px-3 py-1 text-sm text-fg">{{ t }}</li>
+        </ul>
+      </ContentSection>
     </div>
 
     <!-- Next step -->

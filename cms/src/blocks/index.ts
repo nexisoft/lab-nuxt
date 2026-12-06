@@ -416,6 +416,29 @@ export const CaseStudiesSection: Block = {
   ],
 }
 
+export const ServicesSection: Block = {
+  slug: 'services',
+  labels: { singular: 'Services', plural: 'Services' },
+  fields: [
+    variant(
+      [
+        ['rows', 'Rows split by lines'],
+        ['cards', 'Cards'],
+      ],
+      'rows',
+    ),
+    ...heading(),
+    {
+      name: 'category',
+      label: 'Only this group',
+      type: 'text',
+      admin: { description: 'e.g. "Accounting & Tax". Leave empty for all services, under their group headings.' },
+    },
+    link('link', 'Link under the list, e.g. "All services" → /services'),
+    blockSettings,
+  ],
+}
+
 export const pageBlocks: Block[] = [
   Hero,
   Features,
@@ -431,4 +454,5 @@ export const pageBlocks: Block[] = [
   FormSection,
   Newsletter,
   CaseStudiesSection,
+  ServicesSection,
 ]

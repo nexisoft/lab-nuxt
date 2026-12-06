@@ -11,10 +11,12 @@ import type {
   Page,
   Preset,
   Redirect,
+  Service,
   SiteForm,
   SiteSettings,
 } from '#shared/types/site'
 import { toCaseStudySummary } from '#shared/utils/caseStudies'
+import { sortServices, toServiceSummary } from '#shared/utils/services'
 import type { ContentSource, Post } from './types'
 
 type Doc = Record<string, unknown>
@@ -226,7 +228,42 @@ export function createPayloadMapper(publicUrl: string) {
     }
   }
 
-  return { normalize, toBlocks, toForm, toPreset, toSettings, toCampaign, toPage, toPost, toRedirect, toCaseStudy }
+  const toService = (d: Doc): Service => {
+    const c = normalize(d) as Doc
+    const rows = <T>(v: unknown) => (v as T[] | undefined) ?? []
+    return {
+      slug: String(c.slug),
+      title: String(c.title),
+      category: c.category as string | undefined,
+      sortOrder: typeof c.sortOrder === 'number' ? c.sortOrder : undefined,
+      summary: String(c.summary ?? ''),
+      price: c.price as string | undefined,
+      cover: c.cover as Service['cover'],
+      bodyHtml: String(c.bodyHtml ?? ''),
+      includes: rows<Service['includes'][number]>(c.includes),
+      steps: rows<Service['steps'][number]>(c.steps),
+      faqs: rows<Service['faqs'][number]>(c.faqs),
+      workServices: rows<string>(c.workServices),
+      ctaHeading: c.ctaHeading as string | undefined,
+      ctaText: c.ctaText as string | undefined,
+      updatedAt: typeof d.updatedAt === 'string' ? d.updatedAt : undefined,
+      seo: c.seo as Service['seo'],
+    }
+  }
+
+  return {
+    normalize,
+    toBlocks,
+    toForm,
+    toPreset,
+    toSettings,
+    toCampaign,
+    toPage,
+    toPost,
+    toRedirect,
+    toCaseStudy,
+    toService,
+  }
 }
 
 export function createPayloadSource(opts: { apiUrl: string; publicUrl: string; apiSecret?: string }): ContentSource {
@@ -285,6 +322,14 @@ export function createPayloadSource(opts: { apiUrl: string; publicUrl: string; a
     getCaseStudy: async (slug) => {
       const { docs } = await get<List>('/case-studies', { 'where[slug][equals]': slug, depth: 1, limit: 1 })
       return docs[0] ? map.toCaseStudy(docs[0]) : null
+    },
+    listServices: async () => {
+      const { docs } = await get<List>('/services', { limit: 200, depth: 1, sort: 'sortOrder' })
+      return sortServices(docs.map((d) => toServiceSummary(map.toService(d))))
+    },
+    getService: async (slug) => {
+      const { docs } = await get<List>('/services', { 'where[slug][equals]': slug, depth: 1, limit: 1 })
+      return docs[0] ? map.toService(docs[0]) : null
     },
     listPages: async () => {
       const { docs } = await get<List>('/pages', {

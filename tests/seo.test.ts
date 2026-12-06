@@ -20,7 +20,7 @@ describe('sitemap', () => {
   ]
 
   it('lists indexable pages and posts as absolute URLs, home as /', () => {
-    expect(sitemapEntries(SITE, pages, posts)).toEqual([
+    expect(sitemapEntries(SITE, pages, { blog: posts })).toEqual([
       { loc: 'https://acme.co.ke/', lastmod: '2026-11-30' },
       { loc: 'https://acme.co.ke/services', lastmod: undefined },
       { loc: 'https://acme.co.ke/blog', lastmod: '2026-11-25' },
@@ -30,14 +30,32 @@ describe('sitemap', () => {
 
   it('lists case studies under /work after the blog', () => {
     const work = [{ slug: 'yard', publishedAt: '2026-10-01T08:00:00Z' }]
-    expect(sitemapEntries(SITE, [], [], work)).toEqual([
+    expect(sitemapEntries(SITE, [], { blog: [], work })).toEqual([
       { loc: 'https://acme.co.ke/work', lastmod: '2026-10-01' },
       { loc: 'https://acme.co.ke/work/yard', lastmod: '2026-10-01' },
     ])
   })
 
+  it('adds service pages without listing /services twice when it is a CMS page', () => {
+    const services = [
+      { slug: 'websites', updatedAt: '2026-09-01T08:00:00Z' },
+      { slug: 'apis', updatedAt: '2026-12-02T08:00:00Z' },
+      { slug: 'draft-like', seo: { noindex: true } },
+    ]
+    expect(sitemapEntries(SITE, [{ slug: 'services' }], { services })).toEqual([
+      { loc: 'https://acme.co.ke/services', lastmod: undefined },
+      { loc: 'https://acme.co.ke/services/websites', lastmod: '2026-09-01' },
+      { loc: 'https://acme.co.ke/services/apis', lastmod: '2026-12-02' },
+    ])
+    // Without the CMS page, the listing is dated by its newest service.
+    expect(sitemapEntries(SITE, [], { services })[0]).toEqual({
+      loc: 'https://acme.co.ke/services',
+      lastmod: '2026-12-02',
+    })
+  })
+
   it('leaves out the blog when there are no posts', () => {
-    expect(sitemapEntries(SITE, [{ slug: 'home' }], []).map((e) => e.loc)).toEqual(['https://acme.co.ke/'])
+    expect(sitemapEntries(SITE, [{ slug: 'home' }], { blog: [] }).map((e) => e.loc)).toEqual(['https://acme.co.ke/'])
   })
 
   it('writes valid, escaped XML', () => {
