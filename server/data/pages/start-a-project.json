@@ -3,7 +3,7 @@
   "title": "Start a project",
   "seo": {
     "title": "Start a project",
-    "description": "Tell {{siteName}} about your project in three short steps: what you need, what it should do, and how to reach you."
+    "description": "Tell {{siteName}} what you need in three short steps: the kind of help, a few lines about it, and how to reach you."
   },
   "blocks": [
     {
@@ -12,7 +12,7 @@
       "variant": "card",
       "eyebrow": "Project planner",
       "heading": "Start a project",
-      "text": "Three short steps: what you need, what it should do, and how to reach you.",
+      "text": "Three short steps: what you need, a few lines about it, and how to reach you.",
       "form": "project-planner"
     }
   ]

@@ -31,24 +31,72 @@
         "width": 50,
         "options": [
           {
-            "label": "Marketing website",
-            "value": "marketing-websites"
+            "label": "NexiHR (HR and payroll software)",
+            "value": "nexihr"
           },
           {
-            "label": "Web application",
-            "value": "web-applications"
+            "label": "NexyPOS (business system)",
+            "value": "nexypos"
           },
           {
-            "label": "APIs and integrations",
-            "value": "apis-and-integrations"
+            "label": "Custom software & automation",
+            "value": "custom-software"
           },
           {
-            "label": "Website audit",
-            "value": "website-audit"
+            "label": "Websites & web apps",
+            "value": "websites"
           },
           {
-            "label": "December offer",
-            "value": "december-offer"
+            "label": "Cloud, networks & IT support",
+            "value": "cloud-networks-it-support"
+          },
+          {
+            "label": "Cybersecurity",
+            "value": "cybersecurity"
+          },
+          {
+            "label": "VoIP & communication",
+            "value": "voip-communication"
+          },
+          {
+            "label": "CCTV & access control",
+            "value": "cctv-access-control"
+          },
+          {
+            "label": "Solar energy",
+            "value": "solar"
+          },
+          {
+            "label": "Accounting & reporting",
+            "value": "accounting"
+          },
+          {
+            "label": "Tax compliance & advisory",
+            "value": "tax"
+          },
+          {
+            "label": "Statutory audit",
+            "value": "statutory-audit"
+          },
+          {
+            "label": "Systems audit & internal controls",
+            "value": "systems-audit"
+          },
+          {
+            "label": "HR & payroll",
+            "value": "hr-payroll"
+          },
+          {
+            "label": "Company secretarial",
+            "value": "company-secretarial"
+          },
+          {
+            "label": "Data protection & ODPC",
+            "value": "data-protection"
+          },
+          {
+            "label": "Business growth",
+            "value": "business-growth"
           },
           {
             "label": "Something else",
@@ -87,19 +135,39 @@
         "required": true,
         "options": [
           {
-            "label": "Marketing website",
-            "value": "marketing-websites",
-            "description": "A site for your company, a product or a campaign"
+            "label": "NexiHR",
+            "value": "nexihr",
+            "description": "Cloud HR and payroll that follows KRA rules"
           },
           {
-            "label": "Web application",
-            "value": "web-applications",
-            "description": "A portal, dashboard or internal tool"
+            "label": "NexyPOS",
+            "value": "nexypos",
+            "description": "Sales and stock for shops, pharmacies, salons and restaurants"
           },
           {
-            "label": "APIs and integrations",
-            "value": "apis-and-integrations",
-            "description": "Connect M-Pesa, your accounting system or other tools"
+            "label": "Custom software or a website",
+            "value": "software",
+            "description": "A system built around how you work, or a new website"
+          },
+          {
+            "label": "IT, networks and security",
+            "value": "it-security",
+            "description": "Cloud, networks, cybersecurity, VoIP, CCTV or solar"
+          },
+          {
+            "label": "Accounting and tax",
+            "value": "accounting-tax",
+            "description": "Bookkeeping, reports, PAYE, VAT and other returns"
+          },
+          {
+            "label": "Audit and assurance",
+            "value": "audit",
+            "description": "Statutory audit, systems audit and internal controls"
+          },
+          {
+            "label": "HR, data protection and company matters",
+            "value": "people-data",
+            "description": "HR and payroll, ODPC registration, company secretarial"
           },
           {
             "label": "Not sure yet",
@@ -111,12 +179,12 @@
       {
         "name": "step-2",
         "type": "step",
-        "label": "About the project",
-        "description": "Who will use it, and what should it help them do? A few lines is enough."
+        "label": "About it",
+        "description": "What should we help with, and who is it for? A few lines is enough."
       },
       {
         "name": "goal",
-        "label": "What should it do?",
+        "label": "What do you need help with?",
         "type": "textarea",
         "required": true
       },
@@ -146,21 +214,25 @@
       },
       {
         "name": "budget",
-        "label": "Budget (optional)",
+        "label": "Budget, if you have one",
         "type": "select",
         "width": 50,
         "options": [
           {
-            "label": "Under KSh 150,000",
-            "value": "under-150k"
+            "label": "Under KSh 100,000",
+            "value": "under-100k"
           },
           {
-            "label": "KSh 150,000 to 500,000",
-            "value": "150k-500k"
+            "label": "KSh 100,000 to 500,000",
+            "value": "100k-500k"
           },
           {
-            "label": "Over KSh 500,000",
-            "value": "over-500k"
+            "label": "KSh 500,000 to 2 million",
+            "value": "500k-2m"
+          },
+          {
+            "label": "Over KSh 2 million",
+            "value": "over-2m"
           },
           {
             "label": "Not sure yet",
@@ -189,20 +261,20 @@
       },
       {
         "name": "phone",
-        "label": "Phone (optional)",
+        "label": "Phone or WhatsApp (optional)",
         "type": "text",
         "width": 50
       },
       {
         "name": "company",
-        "label": "Company (optional)",
+        "label": "Organisation (optional)",
         "type": "text",
         "width": 50
       }
     ],
     "confirmation": {
       "type": "message",
-      "html": "<p><strong>Thank you, we have your project.</strong> We will read it and reply by email, with questions or a first plan.</p>"
+      "html": "<p><strong>Thank you, we have your request.</strong> We will read it and reply by email or phone, with questions or a first plan.</p>"
     }
   }
 ]

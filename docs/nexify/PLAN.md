@@ -343,7 +343,7 @@ N2, N3 and N4 can overlap. Launch needs the server work from the main plan (M8.2
 | N2.7  | Blog upgrades: categories, authors, reading time, contents list, code highlighting, related posts, RSS | Done   |
 | N2.8  | Responsive images and automatic share images                                                           | Done   |
 | N2.9  | Quick search (Ctrl/⌘ K)                                                                                | Done   |
-| N2.10 | Multi-step forms (the project planner)                                                                 |        |
+| N2.10 | Multi-step forms (the project planner)                                                                 | Done   |
 | N2.11 | Page transitions and lazy-loaded interactive blocks                                                    |        |
 
 ## 12. Source material and privacy
@@ -373,22 +373,23 @@ Nothing blocks N2 or N3. Later:
 
 ## 14. Decisions
 
-| Date       | Decision                                                                                                 |
-| ---------- | -------------------------------------------------------------------------------------------------------- |
-| 2026-12-04 | Order on the site: Software & Technology, then Accounting & Tax, then Audit, then People, Data & Growth  |
-| 2026-12-04 | Proof: case studies and an engineering blog. Look: light and clean, with dark mode                       |
-| 2026-12-04 | Keep HR, company secretarial and data protection                                                         |
-| 2026-12-04 | Redraw the logo as SVG (done in N0). Colours from the logo                                               |
-| 2026-12-04 | Team section: the two directors for now. Spelling: **Catherine** Mamba                                   |
-| 2026-12-04 | Office address from the profile: Ali Chakera Legal Mansion, Room G15, Nkrumah Road, Mombasa              |
-| 2026-12-04 | Advertise statutory audits: Nexify holds the certificate                                                 |
-| 2026-12-04 | NexyPOS links to `www.kinlydin.co.ke/NexyPos/`                                                           |
-| 2026-12-04 | Testimonials: a sliding strip of client logos for now; quotes can be added later                         |
-| 2026-12-04 | Case study format and drafts: [`content/case-studies.md`](content/case-studies.md)                       |
-| 2026-12-04 | Design: concept A (Editorial). Fraunces headings, Inter text, pill buttons                               |
-| 2026-12-04 | WhatsApp: +254 723 602 705                                                                               |
-| 2026-12-04 | Opening hours: Monday to Friday, 9 am to 5 pm. Closed on Saturdays; hours are a CMS setting              |
-| 2026-12-04 | All clients are OK to be named and shown. Full name: Dr Nadia Beauty Spa & FeNa Clinic                   |
-| 2026-12-04 | Products first; case studies shorter. Clean layouts, short pages, easy menus                             |
-| 2026-12-04 | A multi-page site. All content is seed data, editable in the CMS. Leader photos updated in the CMS later |
-| 2026-12-04 | No AI slop in copy or design: checklist in [`design-rules.md`](design-rules.md)                          |
+| Date       | Decision                                                                                                                                                                                                                                                                   |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-04 | Order on the site: Software & Technology, then Accounting & Tax, then Audit, then People, Data & Growth                                                                                                                                                                    |
+| 2026-12-04 | Proof: case studies and an engineering blog. Look: light and clean, with dark mode                                                                                                                                                                                         |
+| 2026-12-04 | Keep HR, company secretarial and data protection                                                                                                                                                                                                                           |
+| 2026-12-04 | Redraw the logo as SVG (done in N0). Colours from the logo                                                                                                                                                                                                                 |
+| 2026-12-04 | Team section: the two directors for now. Spelling: **Catherine** Mamba                                                                                                                                                                                                     |
+| 2026-12-04 | Office address from the profile: Ali Chakera Legal Mansion, Room G15, Nkrumah Road, Mombasa                                                                                                                                                                                |
+| 2026-12-04 | Advertise statutory audits: Nexify holds the certificate                                                                                                                                                                                                                   |
+| 2026-12-04 | NexyPOS links to `www.kinlydin.co.ke/NexyPos/`                                                                                                                                                                                                                             |
+| 2026-12-04 | Testimonials: a sliding strip of client logos for now; quotes can be added later                                                                                                                                                                                           |
+| 2026-12-04 | Case study format and drafts: [`content/case-studies.md`](content/case-studies.md)                                                                                                                                                                                         |
+| 2026-12-04 | Design: concept A (Editorial). Fraunces headings, Inter text, pill buttons                                                                                                                                                                                                 |
+| 2026-12-04 | WhatsApp: +254 723 602 705                                                                                                                                                                                                                                                 |
+| 2026-12-04 | Opening hours: Monday to Friday, 9 am to 5 pm. Closed on Saturdays; hours are a CMS setting                                                                                                                                                                                |
+| 2026-12-04 | All clients are OK to be named and shown. Full name: Dr Nadia Beauty Spa & FeNa Clinic                                                                                                                                                                                     |
+| 2026-12-04 | Products first; case studies shorter. Clean layouts, short pages, easy menus                                                                                                                                                                                               |
+| 2026-12-04 | A multi-page site. All content is seed data, editable in the CMS. Leader photos updated in the CMS later                                                                                                                                                                   |
+| 2026-12-04 | No AI slop in copy or design: checklist in [`design-rules.md`](design-rules.md)                                                                                                                                                                                            |
+| 2026-12-07 | Project planner at `/start-a-project` (3 steps). The header button stays on Contact, so service pages keep pre-filling the service; the planner is linked from the home page. Budget ranges in the planner are a question to the client, not our prices: please check them |
