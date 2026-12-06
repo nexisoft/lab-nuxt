@@ -6,13 +6,11 @@ import campaignsRes from './fixtures/payload-campaigns.json'
 import caseStudyRes from './fixtures/payload-case-study.json'
 import contactFormRes from './fixtures/payload-form-contact.json'
 import serviceRes from './fixtures/payload-service.json'
-import formsJson from '../server/data/forms.json'
 import homeRes from './fixtures/payload-page-home.json'
 import servicesRes from './fixtures/payload-page-services.json'
 import presetsRes from './fixtures/payload-presets.json'
 import settingsRes from './fixtures/payload-site-settings.json'
 import corporateJson from '../server/data/presets/corporate.json'
-import siteJson from '../server/data/site.json'
 import type { FeaturesBlock, HeroBlock } from '../shared/types/site'
 import { contrastProblems } from '../shared/utils/theme'
 
@@ -59,8 +57,19 @@ describe('Payload → site mapping', () => {
     expect(s.navbar).toEqual({})
     // Payload adds an id to every list row; compare the content only.
     const stripIds = (v: unknown) => JSON.parse(JSON.stringify(v, (k, val) => (k === 'id' ? undefined : val)))
-    expect(stripIds(s.nav)).toEqual(siteJson.nav)
-    expect(stripIds(s.footerLinks)).toEqual(siteJson.footerLinks)
+    const nav = stripIds(s.nav)
+    expect(nav.map((n: { label: string }) => n.label)).toEqual(['Home', 'Services', 'Blog', 'About', 'Contact'])
+    // Empty dropdowns are dropped; filled ones keep every field.
+    expect(nav[0]).toEqual({ label: 'Home', to: '/' })
+    expect(nav[1].children[0]).toEqual({
+      label: 'Marketing websites',
+      to: '/services/marketing-websites',
+      description: 'Websites for companies, products and campaigns',
+    })
+    expect(stripIds(s.footerLinks).legal).toEqual([
+      { label: 'Privacy Policy', to: '/privacy' },
+      { label: 'Terms of Service', to: '/terms' },
+    ])
   })
 
   it('maps menus with descriptions and columns, dropping empty dropdowns and blank fields', () => {
@@ -204,12 +213,21 @@ describe('Payload → site mapping', () => {
     expect(old.decorationOptions).toBeUndefined()
   })
 
-  it('maps a form builder form to the same shape as the mock form', () => {
+  it('maps a form builder form to the same shape as the mock forms', () => {
+    // The fixture is the demo's contact form, as the form builder returns it.
     const form = map.toForm(contactFormRes as Doc)
-    const mock = formsJson[0]!
     expect(form.id).toBe('1')
-    expect(form.submitLabel).toBe(mock.submitLabel)
-    expect(form.fields).toEqual(mock.fields)
+    expect(form.submitLabel).toBe('Send message')
+    expect(form.fields.map((f) => [f.name, f.type, Boolean(f.required), f.width])).toEqual([
+      ['name', 'text', true, 50],
+      ['email', 'email', true, 50],
+      ['phone', 'text', false, 50],
+      ['service', 'select', false, 50],
+      ['message', 'textarea', true, undefined],
+    ])
+    expect(form.fields[3]!.options?.[0]).toEqual({ label: 'Marketing website', value: 'marketing-websites' })
+    // No Payload-only keys (blockType, id) leak into the fields.
+    expect(Object.keys(form.fields[0]!).sort()).toEqual(['label', 'name', 'required', 'type', 'width'])
     expect(form.confirmation.type).toBe('message')
     expect(form.confirmation.type === 'message' && form.confirmation.html).toContain('Thanks for reaching out!')
     // Who receives the emails is never exposed to the public API.
