@@ -360,3 +360,42 @@ html[data-motion='none']::view-transition-new(*) {
     transition: none;
   }
 }
+
+/* ---------- Editorial typography (theme typography: editorial) ----------
+ * Outside the layers on purpose: these rules win over the utility classes on each heading, so the
+ * same components serve both styles. Sizes follow docs/nexify/design-rules.md (concept A).
+ */
+html[data-type='editorial'] :is(h1, h2, h3, h4, .font-heading) {
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+html[data-type='editorial'] .heading-hero {
+  font-size: clamp(2.75rem, 7.4vw, 6.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+html[data-type='editorial'] .heading-section {
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  line-height: 1.08;
+}
+html[data-type='editorial'] .lead {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  max-width: 62ch;
+}
+html[data-type='editorial'] .text-center .lead {
+  margin-inline: auto;
+}
+html[data-type='editorial'] .eyebrow {
+  font-family: var(--ds-font-label);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ds-accent);
+}
+/* *Starred words* in headings (HeadingText.vue). */
+html[data-type='editorial'] :is(h1, h2, h3) em {
+  font-style: italic;
+  color: var(--ds-primary);
+}
+p {
+  text-wrap: pretty;
+}

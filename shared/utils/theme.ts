@@ -3,7 +3,7 @@
 import type { ColorTokens, DeepPartial, RadiusScale, SpacingScale, ThemeTokens } from '../types/site'
 
 /** Fonts editors may pick. Self-hosted from the Fontsource packages (free, open licence). */
-export const APPROVED_FONTS: Record<string, { fallback: 'sans' | 'serif'; weights: string }> = {
+export const APPROVED_FONTS: Record<string, { fallback: 'sans' | 'serif' | 'mono'; weights: string }> = {
   Inter: { fallback: 'sans', weights: '400,500,600,700,800' },
   'DM Sans': { fallback: 'sans', weights: '400,500,700' },
   Poppins: { fallback: 'sans', weights: '400,500,600,700' },
@@ -14,15 +14,22 @@ export const APPROVED_FONTS: Record<string, { fallback: 'sans' | 'serif'; weight
   Merriweather: { fallback: 'serif', weights: '400,700,400i' },
   Lora: { fallback: 'serif', weights: '400,500,600,700,400i' },
   Fraunces: { fallback: 'serif', weights: '400,500,600,700,400i,500i' },
+  // Labels in editorial typography only; not offered as a heading or text font.
+  'JetBrains Mono': { fallback: 'mono', weights: '500' },
 }
+
+/** The small-label font of editorial typography. */
+export const LABEL_FONT = 'JetBrains Mono'
 
 const SANS = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif'
 const SERIF = 'ui-serif, Georgia, Cambria, serif'
+const MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'
+const FALLBACK = { sans: SANS, serif: SERIF, mono: MONO }
 
 export function fontStack(name: string): string {
   const font = APPROVED_FONTS[name]
   if (!font) return SANS
-  return `"${name}", ${font.fallback === 'serif' ? SERIF : SANS}`
+  return `"${name}", ${FALLBACK[font.fallback]}`
 }
 
 /**
@@ -75,8 +82,8 @@ export function fontFaces(
  * Stylesheets for the heading and body fonts, served by this site (modules/fonts.ts builds them),
  * so no page asks another server for fonts. Empty for system fonts.
  */
-export function fontStylesheets(fonts: ThemeTokens['fonts']): string[] {
-  return [...new Set([fonts.heading, fonts.body])]
+export function fontStylesheets(fonts: ThemeTokens['fonts'], typography?: ThemeTokens['typography']): string[] {
+  return [...new Set([fonts.heading, fonts.body, ...(typography === 'editorial' ? [LABEL_FONT] : [])])]
     .filter((name) => APPROVED_FONTS[name])
     .map((name) => `/fonts/css/${fontId(name)}.css`)
 }
@@ -111,6 +118,7 @@ export function themeToCss(theme: ThemeTokens): string {
     `:root{${colorVars(theme.colors.light)}` +
     `--ds-font-heading:${fontStack(theme.fonts.heading)};` +
     `--ds-font-body:${fontStack(theme.fonts.body)};` +
+    `--ds-font-label:${fontStack(LABEL_FONT)};` +
     `--ds-radius:${radius.card};--ds-radius-btn:${btnRadius};` +
     `--ds-section-y:${SECTION_Y[theme.spacing] ?? SECTION_Y.normal};` +
     `color-scheme:light}` +
@@ -161,11 +169,13 @@ export function contrastRatio(a: string, b: string): number {
 }
 
 /** Pairs that must stay readable. Used by the CMS validation hook in M4. */
-export function contrastProblems(colors: ColorTokens, min = 4.5): string[] {
+export function contrastProblems(colors: ColorTokens, min = 4.5, typography?: ThemeTokens['typography']): string[] {
   const pairs: [keyof ColorTokens, keyof ColorTokens][] = [
     ['fg', 'bg'],
     ['fg', 'surface'],
     ['primaryFg', 'primary'],
+    // Editorial labels are small text in the accent colour.
+    ...(typography === 'editorial' ? ([['accent', 'bg']] as [keyof ColorTokens, keyof ColorTokens][]) : []),
   ]
   return pairs
     .map(([fg, bg]) => ({ fg, bg, ratio: contrastRatio(colors[fg], colors[bg]) }))

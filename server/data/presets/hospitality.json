@@ -44,6 +44,7 @@
     "radius": "sm",
     "spacing": "airy",
     "buttonStyle": "outline",
-    "motion": "subtle"
+    "motion": "subtle",
+    "typography": "standard"
   }
 }

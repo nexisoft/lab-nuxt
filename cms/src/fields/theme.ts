@@ -77,4 +77,12 @@ export const themeFields = (required: boolean): Field[] => [
       select('motion', ['none', 'subtle', 'lively'], required, 'subtle'),
     ],
   },
+  {
+    ...select('typography', ['standard', 'editorial'], required, 'standard'),
+    admin: {
+      width: '50%',
+      description:
+        'Editorial: larger headings at medium weight, small monospace labels in the accent colour, and *words between stars* in a heading set in italic.',
+    },
+  } as Field,
 ]

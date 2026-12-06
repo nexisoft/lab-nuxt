@@ -30,7 +30,14 @@ export interface ThemeTokens {
   spacing: SpacingScale
   buttonStyle: ButtonStyle
   motion: MotionLevel
+  /**
+   * standard: the default sizes. editorial: larger headings at weight 500, small monospace labels in
+   * the accent colour, *words between stars* in headings set in italic brand colour.
+   */
+  typography?: Typography
 }
+
+export type Typography = 'standard' | 'editorial'
 
 export type HeaderVariant = 'simple' | 'centered' | 'split' | 'minimal'
 

@@ -11,9 +11,12 @@ withDefaults(defineProps<{ eyebrow?: string; heading?: string; text?: string; ce
 <template>
   <div v-if="heading || eyebrow" class="max-w-2xl" :class="center && 'mx-auto text-center'">
     <p v-if="eyebrow" class="eyebrow">{{ eyebrow }}</p>
-    <component :is="as" v-if="heading" class="mt-2 text-3xl font-bold tracking-tight text-fg sm:text-4xl">{{
-      heading
-    }}</component>
-    <p v-if="text" class="mt-3 text-base text-muted">{{ text }}</p>
+    <component
+      :is="as"
+      v-if="heading"
+      class="heading-section mt-2 text-3xl font-bold tracking-tight text-fg sm:text-4xl"
+      ><HeadingText :text="heading"
+    /></component>
+    <p v-if="text" class="lead mt-3 text-base text-muted">{{ text }}</p>
   </div>
 </template>
