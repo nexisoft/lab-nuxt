@@ -21,6 +21,9 @@ and no redeploys. Built only on free, open-source tools; the only costs are a se
   highlighted on the server (no script sent to visitors), related posts and an RSS feed (`/rss.xml`).
 - **Menus and contact**: dropdown menus with columns and one-line descriptions, a collapsible phone
   menu, opening hours as rows of days and times, and a WhatsApp button.
+- **Quick search**: a search button, or Ctrl K / ⌘K / "/", finds menu pages, services, case
+  studies and posts as you type. Its code loads on first use; `/search?q=` works without scripts.
+  Editors can turn it off per preset or in site settings.
 - **Fast by default**: fonts served from the site itself (no Google Fonts request), images in WebP
   at four widths so phones download the small one, and a web app manifest so the site can be added to
   a phone's home screen with its own icon.

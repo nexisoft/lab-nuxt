@@ -42,6 +42,8 @@ export interface NavbarOptions {
   mobileMenu: 'dropdown' | 'drawer' | 'fullscreen'
   /** Thin bar above the navbar with phone, email and socials. */
   topBar: boolean
+  /** Search button in the navbar; Ctrl K or "/" opens quick search (SiteSearch.vue). */
+  search: boolean
 }
 export type FooterVariant = 'columns' | 'minimal'
 export type Decoration = 'none' | 'flag-ribbon' | 'snow' | 'confetti'

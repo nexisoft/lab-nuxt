@@ -1552,6 +1552,7 @@ export interface Preset {
     sticky?: boolean | null;
     shrinkOnScroll?: boolean | null;
     topBar?: boolean | null;
+    search?: boolean | null;
     mobileMenu: 'dropdown' | 'drawer' | 'fullscreen';
   };
   theme: {
@@ -2713,6 +2714,7 @@ export interface PresetsSelect<T extends boolean = true> {
         sticky?: T;
         shrinkOnScroll?: T;
         topBar?: T;
+        search?: T;
         mobileMenu?: T;
       };
   theme?:
@@ -3210,6 +3212,7 @@ export interface SiteSetting {
     sticky?: ('preset' | 'on' | 'off') | null;
     shrinkOnScroll?: ('preset' | 'on' | 'off') | null;
     topBar?: ('preset' | 'on' | 'off') | null;
+    search?: ('preset' | 'on' | 'off') | null;
     mobileMenu?: ('preset' | 'dropdown' | 'drawer' | 'fullscreen') | null;
   };
   /**
@@ -3461,6 +3464,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         sticky?: T;
         shrinkOnScroll?: T;
         topBar?: T;
+        search?: T;
         mobileMenu?: T;
       };
   themeOverrides?:
