@@ -74,6 +74,14 @@ describe('Payload → site mapping', () => {
     expect(contrastProblems(corporate.theme.colors.light)).toEqual([])
   })
 
+  it('maps navbar overrides: "On" and "Off" win over the preset, "As preset" is left out', () => {
+    const doc = {
+      ...(settingsRes as Doc),
+      navbar: { search: 'off', topBar: 'on', sticky: 'preset', mobileMenu: 'preset' },
+    }
+    expect(map.toSettings(doc).navbar).toEqual({ search: false, topBar: true })
+  })
+
   it('maps site settings: preset key, "As preset" overrides removed, menus kept', () => {
     const s = map.toSettings(settingsRes as Doc)
     expect(s.preset).toBe('corporate')

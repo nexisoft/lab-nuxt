@@ -151,6 +151,7 @@ export function createPayloadMapper(publicUrl: string) {
         sticky: tri(navbar.sticky),
         shrinkOnScroll: tri(navbar.shrinkOnScroll),
         topBar: tri(navbar.topBar),
+        search: tri(navbar.search),
         mobileMenu: navbar.mobileMenu === 'preset' ? undefined : navbar.mobileMenu,
       }).filter(([, v]) => v !== undefined),
     )

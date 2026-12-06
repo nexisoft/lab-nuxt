@@ -11,6 +11,7 @@ import * as migration_20261205_123645_case_studies from './20261205_123645_case_
 import * as migration_20261206_194959_services from './20261206_194959_services';
 import * as migration_20261206_201712_blog_categories_authors from './20261206_201712_blog_categories_authors';
 import * as migration_20261206_203230_media_medium_size from './20261206_203230_media_medium_size';
+import * as migration_20261206_205043_navbar_search from './20261206_205043_navbar_search';
 
 export const migrations = [
   {
@@ -76,6 +77,11 @@ export const migrations = [
   {
     up: migration_20261206_203230_media_medium_size.up,
     down: migration_20261206_203230_media_medium_size.down,
-    name: '20261206_203230_media_medium_size'
+    name: '20261206_203230_media_medium_size',
+  },
+  {
+    up: migration_20261206_205043_navbar_search.up,
+    down: migration_20261206_205043_navbar_search.down,
+    name: '20261206_205043_navbar_search'
   },
 ];
