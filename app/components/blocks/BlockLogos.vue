@@ -48,7 +48,7 @@ const paused = ref(false)
           </ul>
         </div>
       </div>
-      <div class="pause-row mt-3 flex justify-end">
+      <div class="pause-row -mt-1 flex justify-end">
         <button
           type="button"
           class="grid size-9 place-items-center rounded-full text-muted transition-colors hover:bg-surface hover:text-fg"

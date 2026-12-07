@@ -51,7 +51,11 @@ const banner = computed(() => props.block.variant !== 'centered' && props.block.
       >
         <HeadingText :text="block.heading" />
       </component>
-      <p v-if="block.text" class="mx-auto mt-3 max-w-2xl text-muted" :class="block.variant === 'statement' && 'lead'">
+      <p
+        v-if="block.text"
+        class="mx-auto max-w-2xl text-muted"
+        :class="block.variant === 'statement' ? 'lead mt-6' : 'mt-3'"
+      >
         {{ block.text }}
       </p>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
