@@ -2,65 +2,25 @@
   "slug": "home",
   "title": "Home",
   "seo": {
-    "title": "Home",
-    "description": "We partner with ambitious brands to design, engineer, and scale high-converting web experiences."
+    "title": "Business software, accounting and audit in Mombasa",
+    "description": "Engineers, accountants and auditors in one Mombasa firm. We build business software, including our own HR and POS products, and provide accounting, tax and audit services."
   },
   "blocks": [
     {
       "id": "home-hero",
       "type": "hero",
-      "variant": "slider",
-      "height": "tall",
-      "overlay": 45,
-      "textPosition": "center",
-      "autoplaySeconds": 6,
-      "heading": "{{siteName}} highlights",
-      "slides": [
-        {
-          "id": "s-main",
-          "eyebrow": "{{siteName}} · Mombasa, Kenya",
-          "heading": "Building digital products that move the needle.",
-          "text": "We partner with ambitious brands to design, engineer, and scale high-converting web experiences.",
-          "cta": {
-            "label": "Start a Project",
-            "to": "/start-a-project"
-          },
-          "image": {
-            "src": "/samples/coast.svg",
-            "alt": ""
-          }
-        },
-        {
-          "id": "s-december",
-          "eyebrow": "December offer",
-          "heading": "Launch before the holidays: 15% off websites",
-          "text": "Book a discovery call before 24 December.",
-          "cta": {
-            "label": "Claim the offer",
-            "to": "/contact?service=december-offer"
-          },
-          "image": {
-            "src": "/samples/savanna.svg",
-            "alt": ""
-          },
-          "showFrom": "2026-12-01T00:00:00+03:00",
-          "showUntil": "2026-12-24T00:00:00+03:00"
-        },
-        {
-          "id": "s-apps",
-          "eyebrow": "Web applications",
-          "heading": "Dashboards and portals your team will enjoy using",
-          "text": "Fast, reliable tools built around your real workflow.",
-          "cta": {
-            "label": "See packages",
-            "to": "/services"
-          },
-          "image": {
-            "src": "/samples/city.svg",
-            "alt": ""
-          }
-        }
-      ]
+      "variant": "mark",
+      "eyebrow": "Nexify Solutions · Mombasa, Kenya",
+      "heading": "Software that runs your business. *Books that pass the audit.*",
+      "text": "Engineers, accountants and auditors in one Mombasa firm. We build business software, including our own HR and POS products, and provide accounting, tax and audit services.",
+      "primaryCta": {
+        "label": "See our products",
+        "to": "#products"
+      },
+      "secondaryCta": {
+        "label": "Plan a project",
+        "to": "/start-a-project"
+      }
     },
     {
       "id": "home-clients",
@@ -146,6 +106,9 @@
       "link": {
         "label": "All products",
         "to": "/products"
+      },
+      "settings": {
+        "anchor": "products"
       }
     },
     {
@@ -182,38 +145,10 @@
       }
     },
     {
-      "id": "home-stats",
-      "type": "stats",
-      "variant": "inline",
-      "settings": {
-        "background": "surface",
-        "spacing": "sm"
-      },
-      "items": [
-        {
-          "value": "45+",
-          "label": "Projects shipped"
-        },
-        {
-          "value": "96%",
-          "label": "Client retention"
-        },
-        {
-          "value": "98/100",
-          "label": "Avg. Lighthouse score"
-        },
-        {
-          "value": "< 24h",
-          "label": "Response turnaround"
-        }
-      ]
-    },
-    {
       "id": "home-work",
       "type": "caseStudies",
       "eyebrow": "Work",
-      "heading": "Recent projects",
-      "text": "A few of the systems and sites we have built.",
+      "heading": "Systems we have built for clients",
       "show": "featured",
       "limit": 3,
       "link": {
@@ -222,53 +157,17 @@
       }
     },
     {
-      "id": "home-testimonials",
-      "type": "testimonials",
-      "variant": "grid",
-      "eyebrow": "Client feedback",
-      "heading": "Trusted by teams building on the web",
-      "items": [
-        {
-          "quote": "They turned a clunky manual workflow into a fast, reliable web platform our team actually enjoys using every day.",
-          "author": "David Mwangi",
-          "role": "Operations Lead, Coastline Properties"
-        },
-        {
-          "quote": "Clean code, zero fluff, and every milestone landed on schedule. Our organic leads jumped within weeks of launch.",
-          "author": "Amina Hassan",
-          "role": "Founder, Kilindini Studio"
-        },
-        {
-          "quote": "One engineering partner handling both frontend polish and backend reliability saved us months of friction.",
-          "author": "Samuel Otieno",
-          "role": "Product Manager, RiftPay Systems"
-        }
-      ]
-    },
-    {
-      "id": "home-banner",
-      "type": "imageBanner",
-      "variant": "full",
-      "overlay": 45,
-      "image": {
-        "src": "/samples/city.svg",
-        "alt": ""
-      },
-      "heading": "Free website audit this month",
-      "text": "We will review speed, SEO and mobile experience and send you a short report.",
-      "link": {
-        "label": "Request an audit",
-        "to": "/contact?service=website-audit"
-      }
-    },
-    {
       "id": "home-posts",
       "type": "posts",
-      "heading": "From the blog",
+      "heading": "Guides and engineering notes",
       "limit": 3,
       "link": {
         "label": "All posts",
         "to": "/blog"
+      },
+      "eyebrow": "Blog",
+      "settings": {
+        "spacing": "sm"
       }
     },
     {

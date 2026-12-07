@@ -175,7 +175,7 @@ export interface Page {
             /**
              * Layout of this section.
              */
-            variant: 'centered' | 'split' | 'banner' | 'slider';
+            variant: 'centered' | 'split' | 'banner' | 'slider' | 'mark';
             /**
              * Small label above the heading (optional).
              */
@@ -3581,6 +3581,22 @@ export interface SiteSetting {
      */
     appIconMaskable?: (number | null) | Media;
     showName?: boolean | null;
+    /**
+     * Optional. The symbol from your logo as SVG paths, so the hero can draw it. Open the logo SVG in a text editor and copy the viewBox and each path’s d="…".
+     */
+    mark?: {
+      /**
+       * From the <svg> tag, e.g. "0 0 679.4 623".
+       */
+      viewBox?: string | null;
+      paths?:
+        | {
+            d: string;
+            tone?: ('primary' | 'accent') | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
   };
   contact: {
     email: string;
@@ -3948,6 +3964,18 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         appIcon?: T;
         appIconMaskable?: T;
         showName?: T;
+        mark?:
+          | T
+          | {
+              viewBox?: T;
+              paths?:
+                | T
+                | {
+                    d?: T;
+                    tone?: T;
+                    id?: T;
+                  };
+            };
       };
   contact?:
     | T

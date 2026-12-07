@@ -33,6 +33,7 @@ export const Hero: Block = {
         ['split', 'Text + image side by side'],
         ['banner', 'Full-width image with text on top'],
         ['slider', 'Slider (2–5 slides)'],
+        ['mark', 'Large text beside the brand mark, which draws itself (Site settings → Brand → Mark)'],
       ],
       'centered',
     ),

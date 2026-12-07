@@ -22,6 +22,7 @@ import type {
   SiteSettings,
 } from '#shared/types/site'
 import { toCaseStudySummary } from '#shared/utils/caseStudies'
+import { cleanMark } from '#shared/utils/mark'
 import { cleanPreview, sortProducts, toProductSummary } from '#shared/utils/products'
 import { sortServices, toServiceSummary } from '#shared/utils/services'
 import { preparePostHtml } from '../postHtml'
@@ -170,7 +171,12 @@ export function createPayloadMapper(publicUrl: string) {
     const brand = s.brand as SiteSettings['brand']
     return {
       // Names saved before the CMS tidied spaces ("Nexify  Solutions") still show tidily.
-      brand: { ...brand, name: tidySpaces(brand.name), tagline: tidySpaces(brand.tagline) },
+      brand: {
+        ...brand,
+        name: tidySpaces(brand.name),
+        tagline: tidySpaces(brand.tagline),
+        mark: cleanMark(brand.mark),
+      },
       preset: String((s.preset as Doc | undefined)?.key ?? 'corporate'),
       header: s.header === 'preset' ? undefined : (s.header as SiteSettings['header']),
       footer: s.footer === 'preset' ? undefined : (s.footer as SiteSettings['footer']),
