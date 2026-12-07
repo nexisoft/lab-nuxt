@@ -7,7 +7,7 @@ defineEmits<{ toggle: [] }>()
 <template>
   <button
     type="button"
-    class="inline-flex h-9 w-9 items-center justify-center rounded-btn border border-current/20"
+    class="inline-flex h-9 w-9 items-center pointer-coarse:h-11 pointer-coarse:w-11 justify-center rounded-btn border border-current/20"
     :aria-expanded="open"
     aria-controls="site-mobile-menu"
     :aria-label="open ? 'Close menu' : 'Open menu'"

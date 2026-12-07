@@ -51,7 +51,7 @@ const paused = ref(false)
       <div class="pause-row -mt-1 flex justify-end">
         <button
           type="button"
-          class="grid size-9 place-items-center rounded-full text-muted transition-colors hover:bg-surface hover:text-fg"
+          class="grid size-9 place-items-center rounded-full pointer-coarse:size-11 text-muted transition-colors hover:bg-surface hover:text-fg"
           @click="paused = !paused"
         >
           <span class="sr-only">{{ paused ? 'Move the logos' : 'Stop the logos' }}</span>

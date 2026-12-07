@@ -52,19 +52,21 @@ const rightLinks = computed(() => nav.value.slice(half.value))
         solid ? 'border-b border-border bg-bg/90 text-fg backdrop-blur-md' : 'border-b border-transparent text-white'
       "
     >
+      <!-- The full menu shows from 1024px; narrower screens (phones and tablets) use the menu button,
+           so a long menu never squeezes the logo or pushes the button off the edge. -->
       <!-- simple: logo | links | actions -->
       <div
         v-if="variant === 'simple'"
         class="container-site flex items-center justify-between gap-4 transition-[height]"
         :class="rowHeight"
       >
-        <NuxtLink to="/"><SiteBrand :inverted="!solid" /></NuxtLink>
-        <nav class="hidden md:block" aria-label="Main navigation"><SiteNavLinks :items="nav" /></nav>
+        <NuxtLink to="/" class="tap-target"><SiteBrand :inverted="!solid" /></NuxtLink>
+        <nav class="hidden lg:block" aria-label="Main navigation"><SiteNavLinks :items="nav" /></nav>
         <div class="flex items-center gap-2">
           <SiteSearchButton v-if="options.search" :class="!solid && '!border-white/30 !text-white'" />
           <SiteThemeToggle :class="!solid && '!border-white/30 !text-white'" />
           <NuxtLink :to="cta.to" class="btn btn-primary hidden !px-4 !py-2 sm:inline-flex">{{ cta.label }}</NuxtLink>
-          <SiteMenuButton class="md:hidden" :open="menuOpen" @toggle="menuOpen = !menuOpen" />
+          <SiteMenuButton class="lg:hidden" :open="menuOpen" @toggle="menuOpen = !menuOpen" />
         </div>
       </div>
 
@@ -74,19 +76,19 @@ const rightLinks = computed(() => nav.value.slice(half.value))
         class="container-site grid grid-cols-[1fr_auto_1fr] items-center gap-4 transition-[height]"
         :class="rowHeight"
       >
-        <nav class="hidden md:block" aria-label="Main navigation (left)">
+        <nav class="hidden lg:block" aria-label="Main navigation (left)">
           <SiteNavLinks :items="leftLinks" align="end" underline />
         </nav>
-        <span class="md:hidden" />
-        <NuxtLink to="/"><SiteBrand :inverted="!solid" /></NuxtLink>
+        <span class="lg:hidden" />
+        <NuxtLink to="/" class="tap-target"><SiteBrand :inverted="!solid" /></NuxtLink>
         <div class="flex items-center justify-end gap-6">
-          <nav class="hidden md:block" aria-label="Main navigation (right)">
+          <nav class="hidden lg:block" aria-label="Main navigation (right)">
             <SiteNavLinks :items="rightLinks" underline />
           </nav>
           <div class="flex items-center gap-2">
             <SiteSearchButton v-if="options.search" :class="!solid && '!border-white/30 !text-white'" />
             <SiteThemeToggle :class="!solid && '!border-white/30 !text-white'" />
-            <SiteMenuButton class="md:hidden" :open="menuOpen" @toggle="menuOpen = !menuOpen" />
+            <SiteMenuButton class="lg:hidden" :open="menuOpen" @toggle="menuOpen = !menuOpen" />
           </div>
         </div>
       </div>
@@ -97,7 +99,7 @@ const rightLinks = computed(() => nav.value.slice(half.value))
         class="container-site flex items-center justify-between gap-4 transition-[height]"
         :class="rowHeight"
       >
-        <NuxtLink to="/"><SiteBrand :inverted="!solid" /></NuxtLink>
+        <NuxtLink to="/" class="tap-target"><SiteBrand :inverted="!solid" /></NuxtLink>
         <div class="flex items-center gap-2">
           <NuxtLink :to="cta.to" class="btn btn-primary hidden !px-4 !py-2 sm:inline-flex">{{ cta.label }}</NuxtLink>
           <SiteSearchButton v-if="options.search" :class="!solid && '!border-white/30 !text-white'" />
@@ -109,14 +111,14 @@ const rightLinks = computed(() => nav.value.slice(half.value))
       <!-- centered: menu button | logo | search and toggle, links underneath -->
       <div v-else class="container-site">
         <div class="grid grid-cols-[1fr_auto_1fr] items-center transition-[height]" :class="rowHeight">
-          <SiteMenuButton class="justify-self-start md:invisible" :open="menuOpen" @toggle="menuOpen = !menuOpen" />
-          <NuxtLink to="/"><SiteBrand :inverted="!solid" /></NuxtLink>
+          <SiteMenuButton class="justify-self-start lg:invisible" :open="menuOpen" @toggle="menuOpen = !menuOpen" />
+          <NuxtLink to="/" class="tap-target"><SiteBrand :inverted="!solid" /></NuxtLink>
           <div class="flex items-center justify-end gap-2">
             <SiteSearchButton v-if="options.search" :class="!solid && '!border-white/30 !text-white'" />
             <SiteThemeToggle :class="!solid && '!border-white/30 !text-white'" />
           </div>
         </div>
-        <nav class="hidden items-center justify-center gap-8 pb-3 md:flex" aria-label="Main navigation">
+        <nav class="hidden items-center justify-center gap-8 pb-3 lg:flex" aria-label="Main navigation">
           <SiteNavLinks :items="nav" underline />
           <NuxtLink :to="cta.to" class="text-sm font-semibold" :class="solid ? 'text-primary' : ''"
             >{{ cta.label }} &rarr;</NuxtLink

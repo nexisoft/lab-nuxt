@@ -11,6 +11,16 @@
 @import 'tailwindcss';
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Touch screens: a small text link gets a 44px tall tap area without changing how it looks.
+ * With a mouse nothing changes. */
+@utility tap-target {
+  @media (pointer: coarse) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}
+
 @theme inline {
   --color-primary: var(--ds-primary);
   --color-primary-fg: var(--ds-primary-fg);

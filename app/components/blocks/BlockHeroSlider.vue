@@ -180,6 +180,12 @@ function onKey(e: KeyboardEvent) {
   background: color-mix(in oklab, black 35%, transparent);
   backdrop-filter: blur(4px);
 }
+@media (pointer: coarse) {
+  .slider-btn {
+    height: 2.75rem;
+    width: 2.75rem;
+  }
+}
 .slider-btn:hover {
   background: color-mix(in oklab, black 55%, transparent);
 }

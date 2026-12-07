@@ -35,7 +35,7 @@ const { active, tablist, select, onKey } = useTabs(() => screens.value.length)
           :aria-selected="i === active"
           :aria-controls="`${uid}-panel-${i}`"
           :tabindex="i === active ? 0 : -1"
-          class="min-h-9 rounded-full px-3 text-xs font-semibold transition-colors"
+          class="min-h-9 rounded-full px-3 text-xs font-semibold transition-colors pointer-coarse:min-h-11"
           :class="i === active ? 'bg-bg text-fg shadow-sm' : 'text-muted hover:text-fg'"
           @click="select(i)"
         >

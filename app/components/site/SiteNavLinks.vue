@@ -16,7 +16,11 @@ const keyOf = (item: NavItem) => item.to + item.label
 // Escape hides the open dropdown until the pointer or focus leaves the item.
 const dismissed = ref<string | null>(null)
 
-/** Wide dropdowns are centred under their item, then moved sideways to stay inside the window. */
+/**
+ * Wide dropdowns are centred under their item, then moved sideways to stay inside the window.
+ * Narrow ones open from the item's left edge, or its right edge for the last two items, so even a
+ * hidden dropdown never sticks out past the window (which would let the page scroll sideways).
+ */
 function place(e: Event) {
   const panel = (e.currentTarget as HTMLElement).querySelector<HTMLElement>('[data-dropdown]')
   if (!panel) return
@@ -44,7 +48,7 @@ const columns = (item: NavItem) => Math.min(item.children?.length ?? 1, 4)
     :class="[underline ? 'gap-7' : 'gap-1', { 'justify-center': align === 'center', 'justify-end': align === 'end' }]"
   >
     <li
-      v-for="item in items"
+      v-for="(item, i) in items"
       :key="keyOf(item)"
       class="group relative"
       @mouseenter="place"
@@ -95,7 +99,9 @@ const columns = (item: NavItem) => Math.min(item.children?.length ?? 1, 4)
         :style="
           dropdownLayout(item) === 'columns'
             ? { left: '50%', transform: 'translateX(calc(-50% + var(--shift, 0px)))' }
-            : { left: '0', transform: 'translateX(var(--shift, 0px))' }
+            : i >= items.length - 2
+              ? { right: '0', transform: 'translateX(var(--shift, 0px))' }
+              : { left: '0', transform: 'translateX(var(--shift, 0px))' }
         "
       >
         <div
