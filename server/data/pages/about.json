@@ -1,86 +1,110 @@
 {
   "slug": "about",
-  "title": "About Us",
+  "title": "About us",
   "seo": {
-    "title": "About Us",
-    "description": "Learn about {{siteName}}, our story, core values, and the team behind our work."
+    "title": "About Nexify Solutions",
+    "description": "A Mombasa business and technology firm, incorporated in January 2025: software, IT and security, accounting, tax, audit, HR and data protection. Our values, leaders and how we work."
   },
   "blocks": [
     {
       "id": "about-hero",
       "type": "hero",
-      "variant": "mark",
-      "eyebrow": "About {{siteName}}",
-      "heading": "Built to help ambitious teams ship better software",
-      "text": "{{siteName}} started with a straightforward goal: bridge the gap between a polished digital presence and dependable software engineering.",
-      "primaryCta": { "label": "Meet the team", "to": "#team" }
+      "variant": "centered",
+      "eyebrow": "About us",
+      "heading": "One firm for your systems, *your books and your compliance*",
+      "text": "Nexify Solutions started in Mombasa in January 2025. We work with businesses in Kenya and beyond on software, IT and security, accounting, tax, audit, HR and data protection."
+    },
+    {
+      "id": "about-story",
+      "type": "richText",
+      "variant": "narrow",
+      "heading": "Who we are",
+      "html": "<p>Most growing businesses deal with one company for their systems, another for their accounts and a third for compliance. We bring that work together, so the people who build your payroll system also understand the tax it has to follow.</p><p><strong>Our mission:</strong> business and technology services that keep organisations efficient, compliant and growing, at fair prices.</p><p><strong>Our vision:</strong> to be one of Kenya's most dependable providers of business and technology services.</p>"
     },
     {
       "id": "about-values",
       "type": "features",
       "variant": "letters",
-      "columns": 3,
-      "eyebrow": "How we work",
-      "heading": "Core values",
+      "columns": 5,
+      "eyebrow": "Our values",
+      "heading": "Five values that spell *PEACE*",
+      "text": "We believe peace is essential for a business to grow and perform. Each letter is a principle we work by.",
+      "settings": { "background": "surface" },
+      "items": [
+        { "title": "Performance", "text": "We aim for excellent work and results you can measure." },
+        { "title": "Ethics", "text": "We act with integrity, honesty and fairness in every decision." },
+        { "title": "Appreciation", "text": "We value our employees, clients and partners, and we listen to them." },
+        { "title": "Commitment", "text": "We keep our promises and deliver what we agreed." },
+        { "title": "Enhancement", "text": "We use modern technology and new ideas to create lasting value." }
+      ]
+    },
+    {
+      "id": "about-leaders",
+      "type": "team",
+      "variant": "grid",
+      "heading": "Our leaders",
+      "duotone": true,
+      "settings": { "anchor": "leaders" },
       "items": [
         {
-          "title": "Clarity over complexity",
-          "text": "We favour clean, maintainable solutions that teams can understand and extend without friction."
+          "name": "Catherine Mamba",
+          "role": "Director",
+          "initials": "CM",
+          "bio": "Leads accounting, tax and audit. Her work covers IFRS reporting, International Standards on Auditing, financial governance, tax compliance and advisory.",
+          "photo": { "src": "/team/catherine-mamba.webp", "alt": "Catherine Mamba", "width": 287, "height": 359 }
         },
         {
-          "title": "Ownership and accountability",
-          "text": "We treat every client product like our own, flagging trade-offs early and following through."
-        },
-        {
-          "title": "Speed with quality",
-          "text": "Fast iteration cycles backed by strong fundamentals, responsive layouts, and reliable APIs."
+          "name": "Antony Kilonzo",
+          "role": "Director",
+          "initials": "AK",
+          "bio": "Leads business and IT consulting: systems integration and digital transformation, CCTV, access control and electric fencing, and solar installations.",
+          "photo": { "src": "/team/antony-kilonzo.webp", "alt": "Antony Kilonzo", "width": 147, "height": 184 }
         }
       ]
+    },
+    {
+      "id": "about-industries",
+      "type": "richText",
+      "variant": "narrow",
+      "heading": "Industries we serve",
+      "html": "<p>Clearing and forwarding, transport, distribution, real estate, travel and tourism, construction, hospitality, health, fashion and non-profits.</p>"
     },
     {
       "id": "about-process",
       "type": "features",
       "variant": "steps",
       "columns": 4,
-      "eyebrow": "Process",
-      "heading": "How a project runs",
+      "eyebrow": "How we work",
+      "heading": "From the first call to support",
+      "settings": { "background": "surface" },
       "items": [
         {
-          "title": "Discovery call",
-          "text": "We learn what you sell, who you sell to and what the site or app must do."
+          "title": "We listen",
+          "text": "A call or a visit to understand how your business runs today and what needs to change."
         },
-        { "title": "Scope and quote", "text": "Pages, features, timeline and price, agreed before any work starts." },
-        { "title": "Design and build", "text": "You see progress every week on a private preview link." },
-        { "title": "Launch and support", "text": "We go live, train your team on the CMS and stay on call." }
+        {
+          "title": "A written proposal",
+          "text": "What we will do, how long it will take and what it will cost, before work starts."
+        },
+        {
+          "title": "The work",
+          "text": "Done by our own engineers, accountants or auditors, with regular updates as it goes."
+        },
+        {
+          "title": "Support",
+          "text": "We stay on after launch or filing, for questions, changes and the next piece of work."
+        }
       ]
     },
     {
-      "id": "about-team",
-      "type": "team",
-      "variant": "grid",
-      "settings": { "background": "surface", "anchor": "team" },
-      "heading": "Meet the team",
-      "text": "A lean, hands-on crew working directly with you from discovery to launch.",
-      "items": [
-        {
-          "name": "Brian Kilel",
-          "role": "Lead Full-Stack Engineer",
-          "bio": "Focuses on modern web applications, clean UI architecture, and reliable backend APIs.",
-          "initials": "BK"
-        },
-        {
-          "name": "Wanjiku Kamau",
-          "role": "Product & UI Designer",
-          "bio": "Designs intuitive interfaces, component systems, and clear user journeys across devices.",
-          "initials": "WK"
-        },
-        {
-          "name": "Tariq Omar",
-          "role": "Backend & Cloud Specialist",
-          "bio": "Builds resilient data layers, integrations, and automated deployment workflows.",
-          "initials": "TO"
-        }
-      ]
+      "id": "about-cta",
+      "type": "cta",
+      "variant": "centered",
+      "heading": "Tell us about *your business*",
+      "text": "Call, email or WhatsApp us, or visit the office on Nkrumah Road.",
+      "cta": { "label": "Contact us", "to": "/contact" },
+      "whatsapp": true,
+      "showContact": true
     }
   ]
 }

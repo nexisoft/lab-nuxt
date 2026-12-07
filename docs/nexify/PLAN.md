@@ -354,7 +354,7 @@ N2, N3 and N4 can overlap. Launch needs the server work from the main plan (M8.2
 | N3.2 | Products: collection, `/products`, `/products/<product>`, a Products block with a live preview              | Done   |
 | N3.3 | Client logo strip, services in tabs, closing call to action with phones, email and hours, swoosh line       | Done   |
 | N3.4 | Home page in 7 sections; the logo mark draws itself in the hero; menu with Products, Services and Resources | Done   |
-| N3.5 | About page: PEACE values, leaders, industries, how we work                                                  |        |
+| N3.5 | About page: PEACE values, leaders, industries, how we work                                                  | Done   |
 | N3.6 | Contact page                                                                                                |        |
 
 ## 12. Source material and privacy
@@ -410,3 +410,4 @@ Nothing blocks N2 or N3. Later:
 | 2026-12-07 | Second phone +254 704 225 285 shown next to +254 723 602 705 (closing section, contact block, footer). WhatsApp stays on +254 723 602 705                                                                                                                                                                                                                                    |
 | 2026-12-07 | For N6: the scroll-reveal effect shows every section after 3 seconds as a safety net, so sections lower on the page appear without animating. Revisit in the quality pass                                                                                                                                                                                                    |
 | 2026-12-07 | Menu: Products, Services, Work, About, Blog, with a "Contact us" button (Home and Contact left out: the logo and the button cover them). Blog becomes a Resources menu once the PAYE calculator and KRA deadlines exist (N4). The hero's second button opens the project planner. Footer: About us, Products, Services, Our work, Contact; Blog, Plan a project; legal pages |
+| 2026-12-07 | About page from the company profile: story (incorporated January 2025), mission and vision in plain words, the PEACE values, both directors with the profile photos (small, so shown small and tinted purple until better ones are uploaded in the CMS), industries. The four "How we work" steps are our own wording: please check them                                     |
