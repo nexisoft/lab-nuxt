@@ -13,7 +13,11 @@ const rows = computed(() => postsInCategory(posts.value, props.block.category).s
   <BlockSection v-if="rows.length" :settings="block.settings" :first="first">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <BlockHeading :eyebrow="block.eyebrow" :heading="block.heading" :text="block.text" :as="first ? 'h1' : 'h2'" />
-      <NuxtLink v-if="block.link?.to" :to="block.link.to" class="text-sm font-semibold text-primary hover:underline">
+      <NuxtLink
+        v-if="block.link?.to"
+        :to="block.link.to"
+        class="tap-target text-sm font-semibold text-primary hover:underline"
+      >
         {{ block.link.label }} →
       </NuxtLink>
     </div>

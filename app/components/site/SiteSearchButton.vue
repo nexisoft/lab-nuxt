@@ -10,7 +10,7 @@ const { show } = useQuickSearch()
     aria-label="Search"
     aria-keyshortcuts="Control+K Meta+K"
     title="Search (Ctrl K)"
-    class="flex h-9 w-9 items-center justify-center rounded-btn border border-border text-muted transition-colors hover:bg-surface hover:text-fg"
+    class="flex h-9 w-9 items-center pointer-coarse:h-11 pointer-coarse:w-11 justify-center rounded-btn border border-border text-muted transition-colors hover:bg-surface hover:text-fg"
     @click.prevent="show"
   >
     <svg

@@ -44,9 +44,9 @@ const columns = computed(() => [
         </div>
         <div v-for="col in columns" :key="col.title" class="lg:col-span-2">
           <h3 class="text-sm font-semibold tracking-wider text-fg uppercase">{{ col.title }}</h3>
-          <ul class="mt-4 space-y-2.5">
+          <ul class="mt-4 space-y-2.5 pointer-coarse:mt-2 pointer-coarse:space-y-0">
             <li v-for="link in col.links" :key="link.label">
-              <NuxtLink :to="link.to" class="text-sm text-muted transition hover:text-primary">{{
+              <NuxtLink :to="link.to" class="tap-target text-sm text-muted transition hover:text-primary">{{
                 link.label
               }}</NuxtLink>
             </li>
@@ -58,7 +58,9 @@ const columns = computed(() => [
       >
         <p>&copy; {{ year }} {{ siteName }}. All rights reserved.</p>
         <div class="flex flex-wrap gap-4">
-          <button v-if="needsConsent" type="button" class="hover:text-primary" @click="reopen">Cookie settings</button>
+          <button v-if="needsConsent" type="button" class="tap-target hover:text-primary" @click="reopen">
+            Cookie settings
+          </button>
           <a
             v-for="s in socials"
             :key="s.name"
@@ -78,17 +80,23 @@ const columns = computed(() => [
     >
       <p>&copy; {{ year }} {{ siteName }} · {{ contact.address }}</p>
       <div class="flex flex-wrap gap-5">
-        <button v-if="needsConsent" type="button" class="hover:text-primary" @click="reopen">Cookie settings</button>
-        <NuxtLink v-for="link in footerLinks.legal" :key="link.label" :to="link.to" class="hover:text-primary">{{
-          link.label
-        }}</NuxtLink>
+        <button v-if="needsConsent" type="button" class="tap-target hover:text-primary" @click="reopen">
+          Cookie settings
+        </button>
+        <NuxtLink
+          v-for="link in footerLinks.legal"
+          :key="link.label"
+          :to="link.to"
+          class="tap-target hover:text-primary"
+          >{{ link.label }}</NuxtLink
+        >
         <a
           v-for="s in socials"
           :key="s.name"
           :href="s.url"
           target="_blank"
           rel="noopener noreferrer"
-          class="hover:text-primary"
+          class="tap-target hover:text-primary"
           >{{ s.name }}</a
         >
       </div>

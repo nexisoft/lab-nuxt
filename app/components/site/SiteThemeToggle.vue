@@ -18,7 +18,7 @@ function toggle() {
   <button
     type="button"
     aria-label="Toggle colour theme"
-    class="flex h-9 w-9 items-center justify-center rounded-btn border border-border text-muted transition-colors hover:bg-surface hover:text-fg"
+    class="flex h-9 w-9 items-center pointer-coarse:h-11 pointer-coarse:w-11 justify-center rounded-btn border border-border text-muted transition-colors hover:bg-surface hover:text-fg"
     @click="toggle"
   >
     <ClientOnly>

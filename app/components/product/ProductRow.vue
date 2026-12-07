@@ -28,7 +28,7 @@ withDefaults(defineProps<{ product: ProductSummary; as?: 'h2' | 'h3'; flip?: boo
         <ProductButton v-if="product.link" :link="product.link" />
         <NuxtLink
           :to="`/products/${product.slug}`"
-          class="group inline-flex items-center gap-1.5 text-sm font-semibold text-primary"
+          class="group tap-target inline-flex items-center gap-1.5 text-sm font-semibold text-primary"
         >
           About {{ product.title }}
           <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
