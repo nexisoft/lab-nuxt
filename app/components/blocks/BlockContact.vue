@@ -30,12 +30,23 @@ const { contact, phones, hours, whatsapp } = useSite()
             <div v-if="whatsapp">
               <dt class="font-medium text-muted">WhatsApp</dt>
               <dd class="mt-1 font-semibold text-fg">
-                <a :href="whatsapp" target="_blank" rel="noopener" class="hover:text-primary">Chat with us</a>
+                <a :href="whatsapp" target="_blank" rel="noopener" class="hover:text-primary"
+                  >Chat with us <span class="sr-only">(opens in a new tab)</span></a
+                >
               </dd>
             </div>
             <div>
               <dt class="font-medium text-muted">Location</dt>
               <dd class="mt-1 text-fg">{{ contact.address }}</dd>
+              <dd class="mt-1">
+                <a
+                  :href="directionsUrl(contact.address)"
+                  target="_blank"
+                  rel="noopener"
+                  class="font-semibold text-primary hover:underline"
+                  >Get directions <span class="sr-only">(opens Google Maps in a new tab)</span> →</a
+                >
+              </dd>
             </div>
             <div v-if="hours">
               <dt class="font-medium text-muted">Business hours</dt>
