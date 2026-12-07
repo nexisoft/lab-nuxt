@@ -117,10 +117,12 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     'site-settings': SiteSetting;
+    'tax-tools': TaxTool;
     'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    'tax-tools': TaxToolsSelect<false> | TaxToolsSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
   locale: null;
@@ -896,6 +898,85 @@ export interface Page {
             id?: string | null;
             blockName?: string | null;
             blockType: 'divider';
+          }
+        | {
+            /**
+             * Layout of this section.
+             */
+            variant: 'standard';
+            /**
+             * Small label above the heading (optional).
+             */
+            eyebrow?: string | null;
+            heading?: string | null;
+            text?: string | null;
+            link?: {
+              label?: string | null;
+              /**
+               * A page path like /contact or /services#packages, or a full https:// URL.
+               */
+              to?: string | null;
+            };
+            secondLink?: {
+              label?: string | null;
+              /**
+               * A page path like /contact or /services#packages, or a full https:// URL.
+               */
+              to?: string | null;
+            };
+            /**
+             * Background, spacing and animation for this section.
+             */
+            settings?: {
+              background?: ('none' | 'surface' | 'primary') | null;
+              spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+              animation?: ('none' | 'fade-up' | 'fade-in' | 'slide-left' | 'slide-right' | 'zoom') | null;
+              /**
+               * Optional id for links like /about#team (letters, numbers, dashes).
+               */
+              anchor?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'payeCalculator';
+          }
+        | {
+            /**
+             * Layout of this section.
+             */
+            variant: 'standard';
+            /**
+             * Small label above the heading (optional).
+             */
+            eyebrow?: string | null;
+            heading?: string | null;
+            text?: string | null;
+            /**
+             * The rules are in Settings → Tax tools → Deadlines.
+             */
+            months?: number | null;
+            link?: {
+              label?: string | null;
+              /**
+               * A page path like /contact or /services#packages, or a full https:// URL.
+               */
+              to?: string | null;
+            };
+            /**
+             * Background, spacing and animation for this section.
+             */
+            settings?: {
+              background?: ('none' | 'surface' | 'primary') | null;
+              spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+              animation?: ('none' | 'fade-up' | 'fade-in' | 'slide-left' | 'slide-right' | 'zoom') | null;
+              /**
+               * Optional id for links like /about#team (letters, numbers, dashes).
+               */
+              anchor?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'taxDeadlines';
           }
       )[]
     | null;
@@ -2754,6 +2835,61 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        payeCalculator?:
+          | T
+          | {
+              variant?: T;
+              eyebrow?: T;
+              heading?: T;
+              text?: T;
+              link?:
+                | T
+                | {
+                    label?: T;
+                    to?: T;
+                  };
+              secondLink?:
+                | T
+                | {
+                    label?: T;
+                    to?: T;
+                  };
+              settings?:
+                | T
+                | {
+                    background?: T;
+                    spacing?: T;
+                    animation?: T;
+                    anchor?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        taxDeadlines?:
+          | T
+          | {
+              variant?: T;
+              eyebrow?: T;
+              heading?: T;
+              text?: T;
+              months?: T;
+              link?:
+                | T
+                | {
+                    label?: T;
+                    to?: T;
+                  };
+              settings?:
+                | T
+                | {
+                    background?: T;
+                    spacing?: T;
+                    animation?: T;
+                    anchor?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
       };
   seo?:
     | T
@@ -3943,6 +4079,111 @@ export interface SiteSetting {
   createdAt?: string | null;
 }
 /**
+ * Rates for the PAYE calculator and the rules for the tax deadlines calendar (Kenya).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tax-tools".
+ */
+export interface TaxTool {
+  id: number;
+  rates: {
+    /**
+     * Shown under the calculator.
+     */
+    effectiveFrom: string;
+    /**
+     * Taken off the tax.
+     */
+    personalRelief: number;
+    /**
+     * In order. Leave "Up to" empty on the last band only (everything above).
+     */
+    bands?:
+      | {
+          upTo?: number | null;
+          rate: number;
+          id?: string | null;
+        }[]
+      | null;
+    nssf: {
+      rate: number;
+      /**
+       * Tier I is on pay up to this.
+       */
+      lowerLimit: number;
+      /**
+       * Tier II is on pay between the two.
+       */
+      upperLimit: number;
+    };
+    shif: {
+      rate: number;
+      minimum: number;
+    };
+    housingLevy: {
+      rate: number;
+    };
+    deductBeforePaye?: {
+      nssf?: boolean | null;
+      shif?: boolean | null;
+      housingLevy?: boolean | null;
+    };
+    /**
+     * Shown under the calculator, e.g. "Finance Act 2026; NSSF Year 4".
+     */
+    note?: string | null;
+  };
+  /**
+   * Dates on a weekend or public holiday move to the working day before. Same-day deadlines show in this order.
+   */
+  deadlines?:
+    | {
+        /**
+         * e.g. "PAYE".
+         */
+        title: string;
+        rule: 'monthly' | 'monthlyWorkingDay' | 'yearly' | 'months';
+        /**
+         * Day of the month, or the working day number.
+         */
+        day: number;
+        month?: ('1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12') | null;
+        months?: ('1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12')[] | null;
+        /**
+         * Shows "for November" on the December date.
+         */
+        forPreviousMonth?: boolean | null;
+        /**
+         * One line about who it applies to.
+         */
+        text?: string | null;
+        link?: {
+          label?: string | null;
+          /**
+           * A page path like /contact or /services#packages, or a full https:// URL.
+           */
+          to?: string | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Fixed holidays, Good Friday and Easter Monday are built in. Add holidays that move each year once they are gazetted, e.g. Idd-ul-Fitr.
+   */
+  holidays?:
+    | {
+        /**
+         * YYYY-MM-DD
+         */
+        date: string;
+        name: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-jobs-stats".
  */
@@ -4149,6 +4390,79 @@ export interface SiteSettingsSelect<T extends boolean = true> {
               to?: T;
               id?: T;
             };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tax-tools_select".
+ */
+export interface TaxToolsSelect<T extends boolean = true> {
+  rates?:
+    | T
+    | {
+        effectiveFrom?: T;
+        personalRelief?: T;
+        bands?:
+          | T
+          | {
+              upTo?: T;
+              rate?: T;
+              id?: T;
+            };
+        nssf?:
+          | T
+          | {
+              rate?: T;
+              lowerLimit?: T;
+              upperLimit?: T;
+            };
+        shif?:
+          | T
+          | {
+              rate?: T;
+              minimum?: T;
+            };
+        housingLevy?:
+          | T
+          | {
+              rate?: T;
+            };
+        deductBeforePaye?:
+          | T
+          | {
+              nssf?: T;
+              shif?: T;
+              housingLevy?: T;
+            };
+        note?: T;
+      };
+  deadlines?:
+    | T
+    | {
+        title?: T;
+        rule?: T;
+        day?: T;
+        month?: T;
+        months?: T;
+        forPreviousMonth?: T;
+        text?: T;
+        link?:
+          | T
+          | {
+              label?: T;
+              to?: T;
+            };
+        id?: T;
+      };
+  holidays?:
+    | T
+    | {
+        date?: T;
+        name?: T;
+        id?: T;
       };
   updatedAt?: T;
   createdAt?: T;

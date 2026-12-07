@@ -1,0 +1,29 @@
+{
+  "slug": "paye-calculator",
+  "title": "PAYE calculator",
+  "seo": {
+    "title": "PAYE calculator for Kenya",
+    "description": "Work out PAYE, NSSF, SHIF, Housing Levy and take-home pay from a gross monthly salary, with each step shown. Rates from February 2026."
+  },
+  "blocks": [
+    {
+      "id": "paye-main",
+      "type": "payeCalculator",
+      "variant": "standard",
+      "eyebrow": "Payroll tool",
+      "heading": "PAYE and take-home pay, *worked out*",
+      "text": "Type a gross monthly salary. Every deduction and the tax on each PAYE band are shown, so you can check the figures against a payslip.",
+      "link": { "label": "Run payroll with NexiHR", "to": "/products/nexihr" },
+      "secondLink": { "label": "Payroll services", "to": "/services/hr-payroll" }
+    },
+    {
+      "id": "paye-cta",
+      "type": "cta",
+      "variant": "centered",
+      "heading": "Rather we run *payroll* for you?",
+      "text": "We work out PAYE, NSSF, SHIF and the Housing Levy, send payslips and file the returns every month.",
+      "cta": { "label": "Talk to us", "to": "/contact" },
+      "whatsapp": true
+    }
+  ]
+}

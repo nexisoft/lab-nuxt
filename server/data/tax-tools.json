@@ -1,0 +1,91 @@
+{
+  "rates": {
+    "effectiveFrom": "2026-02-01",
+    "bands": [
+      { "upTo": 24000, "rate": 10 },
+      { "upTo": 32333, "rate": 25 },
+      { "upTo": 500000, "rate": 30 },
+      { "upTo": 800000, "rate": 32.5 },
+      { "rate": 35 }
+    ],
+    "personalRelief": 2400,
+    "nssf": { "rate": 6, "lowerLimit": 9000, "upperLimit": 108000 },
+    "shif": { "rate": 2.75, "minimum": 300 },
+    "housingLevy": { "rate": 1.5 },
+    "deductBeforePaye": { "nssf": true, "shif": true, "housingLevy": true },
+    "note": "PAYE bands and relief unchanged by the Finance Act 2026. NSSF Year 4 limits from February 2026. SHIF and the Housing Levy come off pay before PAYE (Tax Laws (Amendment) Act 2024)."
+  },
+  "deadlines": [
+    {
+      "title": "PAYE",
+      "text": "Tax deducted from salaries in the month before. File and pay on iTax.",
+      "rule": "monthly",
+      "day": 9
+    },
+    {
+      "title": "NSSF",
+      "text": "Employee and employer contributions for the month before.",
+      "rule": "monthly",
+      "day": 9
+    },
+    {
+      "title": "SHIF",
+      "text": "Social Health Insurance Fund contributions, paid to SHA.",
+      "rule": "monthly",
+      "day": 9
+    },
+    {
+      "title": "Housing Levy",
+      "text": "Employee and employer shares, due by the 9th working day.",
+      "rule": "monthlyWorkingDay",
+      "day": 9
+    },
+    {
+      "title": "VAT",
+      "text": "VAT return and payment for the month before.",
+      "rule": "monthly",
+      "day": 20
+    },
+    {
+      "title": "Turnover tax",
+      "text": "For businesses registered for turnover tax.",
+      "rule": "monthly",
+      "day": 20
+    },
+    {
+      "title": "Monthly rental income tax",
+      "text": "For landlords on the monthly rental income regime.",
+      "rule": "monthly",
+      "day": 20
+    },
+    {
+      "title": "Company tax balance",
+      "text": "For a December year end: tax still owed for the year, by the end of the fourth month.",
+      "rule": "yearly",
+      "month": 4,
+      "day": 30
+    },
+    {
+      "title": "Individual income tax return",
+      "text": "Annual return for the year before. Moved from 30 June to 30 April by the Finance Act 2026.",
+      "rule": "yearly",
+      "month": 4,
+      "day": 30
+    },
+    {
+      "title": "Company income tax return",
+      "text": "For a December year end: the return is due by the end of the sixth month.",
+      "rule": "yearly",
+      "month": 6,
+      "day": 30
+    },
+    {
+      "title": "Instalment tax",
+      "text": "For a December year end: instalments in the 4th, 6th, 9th and 12th months.",
+      "rule": "months",
+      "months": [4, 6, 9, 12],
+      "day": 20
+    }
+  ],
+  "holidays": []
+}

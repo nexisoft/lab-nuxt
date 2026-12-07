@@ -26,6 +26,7 @@ import { cleanMark } from '#shared/utils/mark'
 import { cleanPreview, sortProducts, toProductSummary } from '#shared/utils/products'
 import { sortServices, toServiceSummary } from '#shared/utils/services'
 import { preparePostHtml } from '../postHtml'
+import { toTaxTools } from './taxTools'
 import type { ContentSource } from './types'
 
 type Doc = Record<string, unknown>
@@ -398,6 +399,7 @@ export function createPayloadSource(opts: { apiUrl: string; publicUrl: string; a
   return {
     name: 'payload',
     getSettings: async () => map.toSettings(await get<Doc>('/globals/site-settings', { depth: 1 })),
+    getTaxTools: async () => toTaxTools(map.normalize(await get<Doc>('/globals/tax-tools', { depth: 0 }))),
     getPresets: async () => {
       const { docs } = await get<List>('/presets', { limit: 100, depth: 0 })
       return Object.fromEntries(docs.map((d) => [String(d.key), map.toPreset(d)]))

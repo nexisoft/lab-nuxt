@@ -7,9 +7,9 @@ import type {
   CaseStudy,
   CaseStudySummary,
   Page,
+  Post,
   PostCategory,
   PostSummary,
-  Post,
   Preset,
   Product,
   ProductSummary,
@@ -18,6 +18,7 @@ import type {
   ServiceSummary,
   SiteForm,
   SiteSettings,
+  TaxTools,
 } from '#shared/types/site'
 import type { FormValue } from '#shared/utils/forms'
 
@@ -51,6 +52,8 @@ export interface ContentSource {
   listPages(): Promise<PageSummary[]>
   getRedirects(): Promise<Redirect[]>
   getForm(id: string): Promise<SiteForm | null>
+  /** Payroll rates and tax deadline rules (Kenya), or null when the rates can't be used. */
+  getTaxTools(): Promise<TaxTools | null>
   /** Values already validated against the form. */
   submitForm(id: string, values: { field: string; value: FormValue }[]): Promise<void>
   /** "pending" = a "please confirm" email went out; "confirmed" = confirmation is switched off. */

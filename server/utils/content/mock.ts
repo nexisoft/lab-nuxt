@@ -20,12 +20,14 @@ import { cleanMark } from '#shared/utils/mark'
 import { cleanPreview, sortProducts, toProductSummary } from '#shared/utils/products'
 import { sortServices, toServiceSummary } from '#shared/utils/services'
 import { preparePostHtml } from '../postHtml'
+import { toTaxTools } from './taxTools'
 import authorsJson from '../../data/authors.json'
 import campaigns from '../../data/campaigns.json'
 import categoriesJson from '../../data/categories.json'
 import caseStudiesJson from '../../data/case-studies.json'
 import { pages } from '../../data/pages'
 import { presets } from '../../data/presets'
+import taxToolsJson from '../../data/tax-tools.json'
 import forms from '../../data/forms.json'
 import postsJson from '../../data/posts.json'
 import productsJson from '../../data/products.json'
@@ -94,6 +96,7 @@ export const mockSource: ContentSource = {
   listServices: async () => services.map(toServiceSummary),
   getService: async (slug) => services.find((s) => s.slug === slug) ?? null,
   listProducts: async () => products.map(toProductSummary),
+  getTaxTools: async () => toTaxTools(taxToolsJson),
   getProduct: async (slug) => products.find((p) => p.slug === slug) ?? null,
   listPages: async () => Object.values(pages).map((p) => ({ slug: p.slug, noindex: p.seo?.noindex })),
   getRedirects: async () => redirects as Redirect[],

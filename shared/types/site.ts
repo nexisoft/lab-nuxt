@@ -517,6 +517,27 @@ export interface ProductsBlock extends BlockBase<'products', 'rows' | 'cards'> {
   link?: Link
 }
 
+/** The PAYE and net pay calculator. Rates come from the CMS (Tax tools → Payroll rates). */
+export interface PayeCalculatorBlock extends BlockBase<'payeCalculator', 'standard'> {
+  eyebrow?: string
+  heading?: string
+  text?: string
+  /** e.g. "Run payroll with NexiHR" → /products/nexihr */
+  link?: Link
+  /** e.g. "Our tax services" → /services/tax */
+  secondLink?: Link
+}
+
+/** Upcoming KRA and payroll deadlines, worked out from the rules in the CMS (Tax tools → Deadlines). */
+export interface TaxDeadlinesBlock extends BlockBase<'taxDeadlines', 'standard'> {
+  eyebrow?: string
+  heading?: string
+  text?: string
+  /** How many months ahead to list (default 12). */
+  months?: number
+  link?: Link
+}
+
 /** Client or partner logos: a slow moving strip, or a still row. */
 export interface LogosBlock extends BlockBase<'logos', 'marquee' | 'row'> {
   /** A short line above the logos, e.g. "Some of the businesses we work with". */
@@ -558,6 +579,8 @@ export type Block =
   | ProductsBlock
   | LogosBlock
   | DividerBlock
+  | PayeCalculatorBlock
+  | TaxDeadlinesBlock
 
 export type BlockType = Block['type']
 
@@ -789,3 +812,56 @@ export interface Post {
 
 /** What lists need: everything but the article itself. */
 export type PostSummary = Omit<Post, 'html' | 'toc'>
+
+// ---------- Tax tools (Kenya): rates and deadlines kept in the CMS ----------
+
+/** A PAYE band on monthly taxable pay. The last band has no upper limit. Rates in %. */
+export interface PayeBand {
+  upTo?: number
+  rate: number
+}
+
+export interface PayrollRates {
+  /** ISO date the rates apply from, shown under the calculator. */
+  effectiveFrom: string
+  bands: PayeBand[]
+  /** Monthly personal relief, taken off the tax. */
+  personalRelief: number
+  /** Employee share; the employer pays the same. Tier I up to the lower limit, Tier II up to the upper. */
+  nssf: { rate: number; lowerLimit: number; upperLimit: number }
+  shif: { rate: number; minimum: number }
+  /** Employee share; the employer pays the same. */
+  housingLevy: { rate: number }
+  /** Contributions taken off gross pay before PAYE is worked out. */
+  deductBeforePaye: { nssf: boolean; shif: boolean; housingLevy: boolean }
+  /** e.g. "Finance Act 2026; NSSF Year 4 from February 2026". */
+  note?: string
+}
+
+/**
+ * "monthly": that day of every month (moved to the working day before a weekend or holiday);
+ * "monthlyWorkingDay": the nth working day of every month; "yearly": a day in one month;
+ * "months": that day in the listed months (e.g. instalment tax).
+ */
+export type DeadlineRule = 'monthly' | 'monthlyWorkingDay' | 'yearly' | 'months'
+
+export interface TaxDeadline {
+  title: string
+  text?: string
+  rule: DeadlineRule
+  day: number
+  /** "yearly": 1–12. */
+  month?: number
+  /** "months": 1–12 each. */
+  months?: number[]
+  /** Monthly deadlines are for the month before ("PAYE for November"). */
+  forPreviousMonth?: boolean
+  link?: Link
+}
+
+export interface TaxTools {
+  rates: PayrollRates
+  deadlines: TaxDeadline[]
+  /** Public holidays the law doesn't fix, e.g. Idd-ul-Fitr once gazetted. ISO dates. */
+  holidays: { date: string; name: string }[]
+}

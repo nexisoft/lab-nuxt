@@ -25,6 +25,7 @@ import { listmonkEnabled } from './lib/listmonk'
 import { syncWithListmonk } from './lib/newsletterSync'
 import { Users } from './collections/Users'
 import { SiteSettings } from './globals/SiteSettings'
+import { TaxTools } from './globals/TaxTools'
 import { migrations } from './migrations'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -79,7 +80,7 @@ export default buildConfig({
     Subscribers,
     Users,
   ],
-  globals: [SiteSettings],
+  globals: [SiteSettings, TaxTools],
   editor: lexicalEditor(),
   secret: secret || 'dev-only-secret-change-me',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },

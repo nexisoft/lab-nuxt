@@ -28,6 +28,12 @@ and no redeploys. Built only on free, open-source tools; the only costs are a se
 - **Case studies**: `/work` with filters by industry and service, and one page per project.
 - **Blog**: categories with their own pages, authors, reading time, a contents list, code
   highlighted on the server (no script sent to visitors), related posts and an RSS feed (`/rss.xml`).
+- **Kenyan tax tools**: a PAYE calculator (`/paye-calculator`) that shows NSSF, SHIF, Housing Levy,
+  PAYE band by band and take-home pay as you type, with the working beside it (`?pay=` works
+  without scripts and makes a result shareable); and a tax deadlines calendar (`/tax-deadlines`)
+  with the next twelve months of KRA and payroll due dates, moved off weekends and public holidays,
+  plus an "Add to my calendar" file (`/tax-deadlines.ics`). Rates, deadline rules and extra
+  holidays are kept in Settings → Tax tools, so a Finance Act change is a CMS edit.
 - **Menus and contact**: dropdown menus with columns and one-line descriptions, a collapsible phone
   menu, one or two phone numbers, opening hours as rows of days and times, and a WhatsApp button.
 - **Quick search**: a search button, or Ctrl K / ⌘K / "/", finds menu pages, products, services,

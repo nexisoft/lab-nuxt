@@ -160,8 +160,25 @@
       "to": "/about"
     },
     {
-      "label": "Blog",
-      "to": "/blog"
+      "label": "Resources",
+      "to": "/blog",
+      "children": [
+        {
+          "label": "Blog",
+          "to": "/blog",
+          "description": "Guides and engineering notes"
+        },
+        {
+          "label": "PAYE calculator",
+          "to": "/paye-calculator",
+          "description": "Take-home pay, with the working shown"
+        },
+        {
+          "label": "KRA deadlines",
+          "to": "/tax-deadlines",
+          "description": "Due dates for the next twelve months"
+        }
+      ]
     }
   ],
   "footerLinks": {
@@ -191,6 +208,14 @@
       {
         "label": "Blog",
         "to": "/blog"
+      },
+      {
+        "label": "PAYE calculator",
+        "to": "/paye-calculator"
+      },
+      {
+        "label": "KRA deadlines",
+        "to": "/tax-deadlines"
       },
       {
         "label": "Plan a project",
