@@ -15,6 +15,7 @@ import * as migration_20261206_205043_navbar_search from './20261206_205043_navb
 import * as migration_20261206_210658_form_steps_cards from './20261206_210658_form_steps_cards';
 import * as migration_20261206_213103_theme_typography from './20261206_213103_theme_typography';
 import * as migration_20261206_214457_products from './20261206_214457_products';
+import * as migration_20261207_041131_logos_divider_cta_contact from './20261207_041131_logos_divider_cta_contact';
 
 export const migrations = [
   {
@@ -100,6 +101,11 @@ export const migrations = [
   {
     up: migration_20261206_214457_products.up,
     down: migration_20261206_214457_products.down,
-    name: '20261206_214457_products'
+    name: '20261206_214457_products',
+  },
+  {
+    up: migration_20261207_041131_logos_divider_cta_contact.up,
+    down: migration_20261207_041131_logos_divider_cta_contact.down,
+    name: '20261207_041131_logos_divider_cta_contact'
   },
 ];

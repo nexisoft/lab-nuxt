@@ -10,28 +10,8 @@ import type { ProductPreview } from '#shared/types/site'
 const props = defineProps<{ name: string; preview: ProductPreview }>()
 
 const uid = useId()
-const active = ref(0)
 const screens = computed(() => props.preview.screens)
-const tablist = ref<HTMLElement>()
-
-function select(i: number, focus = false) {
-  const n = screens.value.length
-  active.value = (i + n) % n
-  if (focus) tablist.value?.querySelectorAll<HTMLElement>('[role="tab"]')[active.value]?.focus()
-}
-
-function onKey(e: KeyboardEvent) {
-  const moves: Record<string, number> = {
-    ArrowRight: active.value + 1,
-    ArrowLeft: active.value - 1,
-    Home: 0,
-    End: screens.value.length - 1,
-  }
-  const to = moves[e.key]
-  if (to === undefined) return
-  e.preventDefault()
-  select(to, true)
-}
+const { active, tablist, select, onKey } = useTabs(() => screens.value.length)
 </script>
 
 <template>

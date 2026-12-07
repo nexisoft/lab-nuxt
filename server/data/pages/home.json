@@ -63,6 +63,75 @@
       ]
     },
     {
+      "id": "home-logos",
+      "type": "logos",
+      "variant": "marquee",
+      "heading": "Some of the teams we have built for",
+      "tone": "mono",
+      "items": [
+        {
+          "name": "Northwind",
+          "image": {
+            "src": "/demo/logos/northwind.svg",
+            "alt": "Northwind",
+            "width": 180,
+            "height": 40
+          },
+          "size": "medium"
+        },
+        {
+          "name": "Bluepeak",
+          "image": {
+            "src": "/demo/logos/bluepeak.svg",
+            "alt": "Bluepeak",
+            "width": 160,
+            "height": 40
+          },
+          "size": "medium"
+        },
+        {
+          "name": "Kijani Farms",
+          "image": {
+            "src": "/demo/logos/kijani.svg",
+            "alt": "Kijani Farms",
+            "width": 170,
+            "height": 40
+          },
+          "size": "medium"
+        },
+        {
+          "name": "Harbor & Co",
+          "image": {
+            "src": "/demo/logos/harbor.svg",
+            "alt": "Harbor & Co",
+            "width": 150,
+            "height": 40
+          },
+          "size": "medium"
+        },
+        {
+          "name": "Mto Logistics",
+          "image": {
+            "src": "/demo/logos/mto.svg",
+            "alt": "Mto Logistics",
+            "width": 190,
+            "height": 40
+          },
+          "size": "medium"
+        },
+        {
+          "name": "Summit Clinics",
+          "image": {
+            "src": "/demo/logos/summit.svg",
+            "alt": "Summit Clinics",
+            "width": 180,
+            "height": 40
+          },
+          "size": "medium"
+        }
+      ]
+    },
+    {
       "id": "home-features",
       "type": "features",
       "variant": "cards",
@@ -137,6 +206,28 @@
       "link": {
         "label": "All products",
         "to": "/products"
+      }
+    },
+    {
+      "id": "home-services",
+      "type": "services",
+      "variant": "tabs",
+      "eyebrow": "Services",
+      "heading": "What we do",
+      "text": "Most clients start with one service and add another later.",
+      "groupLines": [
+        {
+          "group": "Software",
+          "text": "Systems built around how your business already works."
+        },
+        {
+          "group": "Websites",
+          "text": "Fast sites your team can edit without calling us."
+        }
+      ],
+      "link": {
+        "label": "All services",
+        "to": "/services"
       }
     },
     {
@@ -230,6 +321,11 @@
       }
     },
     {
+      "id": "home-divider",
+      "type": "divider",
+      "variant": "swoosh"
+    },
+    {
       "id": "home-cta",
       "type": "cta",
       "variant": "banner",
@@ -241,7 +337,8 @@
       "cta": {
         "label": "Book a Discovery Call",
         "to": "/contact"
-      }
+      },
+      "showContact": true
     }
   ]
 }

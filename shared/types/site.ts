@@ -189,6 +189,8 @@ export interface SiteSettings {
   contact: {
     email: string
     phone: string
+    /** A second number, shown next to the first on the contact page, in the footer and in contact lines. */
+    phone2?: string
     address: string
     /** Opening times; days in no row show as closed. */
     openingHours?: OpeningHours[]
@@ -388,10 +390,15 @@ export interface TestimonialsBlock extends BlockBase<'testimonials', 'grid' | 's
   items: { quote: string; author: string; role?: string }[]
 }
 
-export interface CtaBlock extends BlockBase<'cta', 'banner' | 'centered'> {
+/** "statement": a very large centred heading, for the end of a page. */
+export interface CtaBlock extends BlockBase<'cta', 'banner' | 'centered' | 'statement'> {
   heading: string
   text?: string
   cta: Link
+  /** Add a WhatsApp button next to the main one (needs a WhatsApp number in Site settings). */
+  whatsapp?: boolean
+  /** Show the phone numbers, email and opening hours from Site settings under the buttons. */
+  showContact?: boolean
 }
 
 export interface RichTextBlock extends BlockBase<'richText', 'narrow' | 'wide'> {
@@ -473,12 +480,15 @@ export interface PostsBlock extends BlockBase<'posts', 'rows'> {
 }
 
 /** Service rows or cards on any page (the /services page, the home page). Items come from /api/services. */
-export interface ServicesBlock extends BlockBase<'services', 'rows' | 'cards'> {
+/** "tabs": one group at a time, with a line about the group beside its services. */
+export interface ServicesBlock extends BlockBase<'services', 'rows' | 'cards' | 'tabs'> {
   eyebrow?: string
   heading: string
   text?: string
   /** Only the services in this group; empty = all, under their group headings. */
   category?: string
+  /** "tabs" only: a line shown beside each group's services, matched by group name. */
+  groupLines?: { group: string; text: string }[]
   /** e.g. "All services" → /services */
   link?: Link
 }
@@ -493,6 +503,27 @@ export interface ProductsBlock extends BlockBase<'products', 'rows' | 'cards'> {
   /** e.g. "All products" → /products */
   link?: Link
 }
+
+/** Client or partner logos: a slow moving strip, or a still row. */
+export interface LogosBlock extends BlockBase<'logos', 'marquee' | 'row'> {
+  /** A short line above the logos, e.g. "Some of the businesses we work with". */
+  heading?: string
+  /** "mono": every logo in the text colour (needs logos with a see-through background); "original": their own colours. */
+  tone?: 'mono' | 'original'
+  items: LogoItem[]
+}
+
+export interface LogoItem {
+  name: string
+  image: Image
+  /** Optional web address the logo links to. */
+  url?: string
+  /** Wide wordmarks look right smaller, square marks larger. Default medium. */
+  size?: 'small' | 'medium' | 'large'
+}
+
+/** A thin line between sections. "swoosh" and "wave" draw themselves when scrolled to. */
+export type DividerBlock = BlockBase<'divider', 'swoosh' | 'wave' | 'line'>
 
 export type Block =
   | HeroBlock
@@ -512,6 +543,8 @@ export type Block =
   | ServicesBlock
   | PostsBlock
   | ProductsBlock
+  | LogosBlock
+  | DividerBlock
 
 export type BlockType = Block['type']
 

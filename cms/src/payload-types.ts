@@ -372,7 +372,10 @@ export interface Page {
             /**
              * Layout of this section.
              */
-            variant: 'banner' | 'centered';
+            variant: 'banner' | 'centered' | 'statement';
+            /**
+             * Put *stars* around words to set them in italics, e.g. "Tell us what *you need.*"
+             */
             heading: string;
             text?: string | null;
             cta: {
@@ -382,6 +385,14 @@ export interface Page {
                */
               to: string;
             };
+            /**
+             * Needs a WhatsApp number in Site settings → Contact.
+             */
+            whatsapp?: boolean | null;
+            /**
+             * From Site settings → Contact, under the buttons.
+             */
+            showContact?: boolean | null;
             /**
              * Background, spacing and animation for this section.
              */
@@ -698,7 +709,7 @@ export interface Page {
             /**
              * Layout of this section.
              */
-            variant: 'rows' | 'cards';
+            variant: 'rows' | 'cards' | 'tabs';
             /**
              * Small label above the heading (optional).
              */
@@ -709,6 +720,22 @@ export interface Page {
              * e.g. "Accounting & Tax". Leave empty for all services, under their group headings.
              */
             category?: string | null;
+            /**
+             * Shown beside the group’s services. Without a line, the group’s name is shown.
+             */
+            groupLines?:
+              | {
+                  /**
+                   * The group’s name, exactly as on the services.
+                   */
+                  group: string;
+                  /**
+                   * One sentence.
+                   */
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
             link?: {
               label?: string | null;
               /**
@@ -804,6 +831,60 @@ export interface Page {
             id?: string | null;
             blockName?: string | null;
             blockType: 'products';
+          }
+        | {
+            /**
+             * Layout of this section.
+             */
+            variant: 'marquee' | 'row';
+            /**
+             * e.g. "Some of the businesses we work with".
+             */
+            heading?: string | null;
+            tone?: ('mono' | 'original') | null;
+            items: {
+              /**
+               * Read out by screen readers.
+               */
+              name: string;
+              /**
+               * Wide wordmarks look right smaller, square marks larger.
+               */
+              size?: ('small' | 'medium' | 'large') | null;
+              /**
+               * PNG or SVG with a see-through background, trimmed close to the logo.
+               */
+              image: number | Media;
+              /**
+               * Opens in a new tab.
+               */
+              url?: string | null;
+              id?: string | null;
+            }[];
+            /**
+             * Background, spacing and animation for this section.
+             */
+            settings?: {
+              background?: ('none' | 'surface' | 'primary') | null;
+              spacing?: ('none' | 'sm' | 'md' | 'lg') | null;
+              animation?: ('none' | 'fade-up' | 'fade-in' | 'slide-left' | 'slide-right' | 'zoom') | null;
+              /**
+               * Optional id for links like /about#team (letters, numbers, dashes).
+               */
+              anchor?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'logos';
+          }
+        | {
+            /**
+             * Layout of this section.
+             */
+            variant: 'swoosh' | 'wave' | 'line';
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'divider';
           }
       )[]
     | null;
@@ -2331,6 +2412,8 @@ export interface PagesSelect<T extends boolean = true> {
                     label?: T;
                     to?: T;
                   };
+              whatsapp?: T;
+              showContact?: T;
               settings?:
                 | T
                 | {
@@ -2551,6 +2634,13 @@ export interface PagesSelect<T extends boolean = true> {
               heading?: T;
               text?: T;
               category?: T;
+              groupLines?:
+                | T
+                | {
+                    group?: T;
+                    text?: T;
+                    id?: T;
+                  };
               link?:
                 | T
                 | {
@@ -2615,6 +2705,39 @@ export interface PagesSelect<T extends boolean = true> {
                     animation?: T;
                     anchor?: T;
                   };
+              id?: T;
+              blockName?: T;
+            };
+        logos?:
+          | T
+          | {
+              variant?: T;
+              heading?: T;
+              tone?: T;
+              items?:
+                | T
+                | {
+                    name?: T;
+                    size?: T;
+                    image?: T;
+                    url?: T;
+                    id?: T;
+                  };
+              settings?:
+                | T
+                | {
+                    background?: T;
+                    spacing?: T;
+                    animation?: T;
+                    anchor?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        divider?:
+          | T
+          | {
+              variant?: T;
               id?: T;
               blockName?: T;
             };
@@ -3462,6 +3585,10 @@ export interface SiteSetting {
   contact: {
     email: string;
     phone: string;
+    /**
+     * Optional. Shown next to the first number.
+     */
+    phone2?: string | null;
     address: string;
     /**
      * One row for each set of days with the same times, e.g. Monday to Friday, 9:00 am to 5:00 pm. Days in no row show as closed. Add a row to open on Saturdays.
@@ -3827,6 +3954,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
     | {
         email?: T;
         phone?: T;
+        phone2?: T;
         address?: T;
         openingHours?:
           | T

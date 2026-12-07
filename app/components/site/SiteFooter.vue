@@ -1,7 +1,7 @@
 <!-- app/components/site/SiteFooter.vue -->
 <script setup lang="ts">
 // Two layouts chosen in the CMS: "columns" (full footer) and "minimal" (one line).
-const { site, settings, brand, siteName, footerLinks, contact, socials } = useSite()
+const { site, settings, brand, siteName, footerLinks, contact, phones, socials } = useSite()
 const newsletter = computed(() => (settings.value.newsletter?.footerSignup ? settings.value.newsletter : null))
 // "Cookie settings" only exists when the site uses tracking that needs consent.
 const { needsConsent, reopen } = useConsent()
@@ -35,8 +35,10 @@ const columns = computed(() => [
             <p>{{ contact.address }}</p>
             <p>
               <a :href="`mailto:${contact.email}`" class="hover:text-primary">{{ contact.email }}</a>
-              ·
-              <a :href="`tel:${contact.phone.replace(/\s/g, '')}`" class="hover:text-primary">{{ contact.phone }}</a>
+              <template v-for="phone in phones" :key="phone">
+                ·
+                <a :href="telUrl(phone)" class="whitespace-nowrap hover:text-primary">{{ phone }}</a>
+              </template>
             </p>
           </div>
         </div>

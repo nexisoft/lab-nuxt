@@ -9,12 +9,13 @@ import plannerFormRes from './fixtures/payload-form-planner.json'
 import productRes from './fixtures/payload-product.json'
 import serviceRes from './fixtures/payload-service.json'
 import homeRes from './fixtures/payload-page-home.json'
+import homeN33Res from './fixtures/payload-page-home-n33.json'
 import servicesRes from './fixtures/payload-page-services.json'
 import postRes from './fixtures/payload-post.json'
 import presetsRes from './fixtures/payload-presets.json'
 import settingsRes from './fixtures/payload-site-settings.json'
 import corporateJson from '../server/data/presets/corporate.json'
-import type { FeaturesBlock, HeroBlock } from '../shared/types/site'
+import type { CtaBlock, DividerBlock, FeaturesBlock, HeroBlock, LogosBlock, ServicesBlock } from '../shared/types/site'
 import { contrastProblems } from '../shared/utils/theme'
 
 const map = createPayloadMapper('https://cms.example.co.ke/')
@@ -384,6 +385,31 @@ describe('Payload → site mapping', () => {
     expect(form.confirmation.type === 'message' && form.confirmation.html).toContain('Thanks for reaching out!')
     // Who receives the emails is never exposed to the public API.
     expect((contactFormRes as Doc).emails).toEqual([])
+  })
+
+  it('maps logos, services in tabs, the swoosh line and a call to action with contact details', () => {
+    const blocks = map.toPage(homeN33Res.docs[0] as Doc).blocks
+    expect(blocks.map((b) => b.type)).toEqual(['logos', 'services', 'divider', 'cta'])
+    const [logos, services, divider, cta] = blocks as [LogosBlock, ServicesBlock, DividerBlock, CtaBlock]
+    expect(logos.variant).toBe('marquee')
+    expect(logos.tone).toBe('mono')
+    expect(logos.items).toHaveLength(6)
+    const first = logos.items[0]!
+    expect(first.name).toBe('Northwind')
+    expect(first.size).toBe('medium')
+    // An SVG keeps its size, so the logo can be drawn at the right width before it loads.
+    expect(first.image).toMatchObject({ alt: 'Northwind', width: 180, height: 40 })
+    expect(first.image.src).toMatch(/^https:\/\/cms\.example\.co\.ke\/api\/media\/file\/northwind\.svg$/)
+    expect(first.url).toBeUndefined()
+    expect(services.variant).toBe('tabs')
+    expect(services.groupLines?.map(({ group, text }) => ({ group, text }))).toEqual([
+      { group: 'Software', text: 'Systems built around how your business already works.' },
+      { group: 'Websites', text: 'Fast sites your team can edit without calling us.' },
+    ])
+    expect(divider.variant).toBe('swoosh')
+    expect(cta.showContact).toBe(true)
+    // An unticked box comes back empty and is left out.
+    expect(cta.whatsapp).toBeUndefined()
   })
 
   it('treats a half-filled link as no link, but keeps other label-only objects', () => {

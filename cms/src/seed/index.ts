@@ -140,6 +140,7 @@ function toPayloadBlock(block: Doc, media: Record<string, number>, forms: Record
   if (type === 'hero' && block.slides) {
     out.slides = block.slides.map(({ id: _sid, ...s }: Doc) => ({ ...s, image: image(s.image) }))
   }
+  if (type === 'logos') out.items = block.items.map((i: Doc) => ({ ...i, image: image(i.image) }))
   if (type === 'features') {
     out.columns = String(block.columns ?? 3)
     out.items = block.items.map((i: Doc) => ({ ...i, bullets: i.bullets?.map((t: string) => ({ text: t })) }))
@@ -219,6 +220,13 @@ async function run() {
   for (const file of pageFiles) {
     const p = readJson<Doc>(`server/data/pages/${file}`)
     const slug = p.slug as string
+    // Logo files in public/ become uploads first, so the block can point at them.
+    for (const b of p.blocks as Doc[])
+      if (b.type === 'logos')
+        for (const item of b.items as Doc[]) {
+          const id = media[item.image.src] ?? (await upload(payload, item.image))
+          if (id !== undefined) media[item.image.src] = id as number
+        }
     await upsert(
       payload,
       'pages',

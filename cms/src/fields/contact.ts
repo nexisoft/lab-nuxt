@@ -37,6 +37,12 @@ export const contactField: Field = {
       fields: [
         { name: 'email', type: 'email', required: true },
         { name: 'phone', type: 'text', required: true },
+        {
+          name: 'phone2',
+          label: 'Second phone',
+          type: 'text',
+          admin: { description: 'Optional. Shown next to the first number.' },
+        },
       ],
     },
     { name: 'address', type: 'text', required: true },
