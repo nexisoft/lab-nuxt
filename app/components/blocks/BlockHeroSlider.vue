@@ -126,17 +126,22 @@ function onKey(e: KeyboardEvent) {
     <div v-if="count > 1" class="absolute inset-x-0 bottom-6 z-20">
       <div class="container-site flex items-center justify-center gap-3">
         <button type="button" class="slider-btn" aria-label="Previous slide" @click="prev">&#8249;</button>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center">
+          <!-- A 24px button around a small dot: big enough to tap, still a dot to look at. -->
           <button
             v-for="(slide, i) in slides"
             :key="slide.id"
             type="button"
-            class="h-2.5 rounded-full bg-white transition-all"
-            :class="i === index ? 'w-7 opacity-100' : 'w-2.5 opacity-50 hover:opacity-80'"
+            class="group grid h-6 min-w-6 place-items-center px-1"
             :aria-label="`Show slide ${i + 1}`"
             :aria-current="i === index ? 'true' : undefined"
             @click="go(i)"
-          />
+          >
+            <span
+              class="block h-2.5 rounded-full bg-white transition-all"
+              :class="i === index ? 'w-7 opacity-100' : 'w-2.5 opacity-50 group-hover:opacity-80'"
+            />
+          </button>
         </div>
         <button type="button" class="slider-btn" aria-label="Next slide" @click="next">&#8250;</button>
         <button

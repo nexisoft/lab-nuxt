@@ -21,6 +21,22 @@ export default defineNuxtConfig({
   // Off with "reduce motion" (Nuxt) and when the theme's motion is "none" (main.css).
   experimental: { viewTransition: true },
 
+  // Scripts, styles, fonts and icons are stored gzip- and brotli-compressed at build time and
+  // served that way, so no CPU or memory is spent compressing them for each visitor.
+  nitro: { compressPublicAssets: { gzip: true, brotli: true } },
+
+  hooks: {
+    // Less to download on mobile data. Blocks start their scripts only when scrolled near
+    // (blocks/registry.ts), so their code is fetched then instead of with the page; and code for
+    // other pages is fetched when it is needed, not guessed in advance on every page load.
+    'build:manifest'(manifest) {
+      for (const [key, chunk] of Object.entries(manifest)) {
+        if (/components\/blocks\/Block\w+\.vue$/.test(key)) chunk.preload = false
+        chunk.prefetch = false
+      }
+    },
+  },
+
   runtimeConfig: {
     apiBaseUrl: 'http://vuelab-api:4000',
     // Unlocks ?preset= / ?campaign= / ?at= previews in production. Empty = previews off.

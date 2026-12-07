@@ -58,7 +58,7 @@ const rightLinks = computed(() => nav.value.slice(half.value))
         class="container-site flex items-center justify-between gap-4 transition-[height]"
         :class="rowHeight"
       >
-        <NuxtLink to="/" aria-label="Home"><SiteBrand :inverted="!solid" /></NuxtLink>
+        <NuxtLink to="/"><SiteBrand :inverted="!solid" /></NuxtLink>
         <nav class="hidden md:block" aria-label="Main navigation"><SiteNavLinks :items="nav" /></nav>
         <div class="flex items-center gap-2">
           <SiteSearchButton v-if="options.search" :class="!solid && '!border-white/30 !text-white'" />
@@ -78,7 +78,7 @@ const rightLinks = computed(() => nav.value.slice(half.value))
           <SiteNavLinks :items="leftLinks" align="end" underline />
         </nav>
         <span class="md:hidden" />
-        <NuxtLink to="/" aria-label="Home"><SiteBrand :inverted="!solid" /></NuxtLink>
+        <NuxtLink to="/"><SiteBrand :inverted="!solid" /></NuxtLink>
         <div class="flex items-center justify-end gap-6">
           <nav class="hidden md:block" aria-label="Main navigation (right)">
             <SiteNavLinks :items="rightLinks" underline />
@@ -97,7 +97,7 @@ const rightLinks = computed(() => nav.value.slice(half.value))
         class="container-site flex items-center justify-between gap-4 transition-[height]"
         :class="rowHeight"
       >
-        <NuxtLink to="/" aria-label="Home"><SiteBrand :inverted="!solid" /></NuxtLink>
+        <NuxtLink to="/"><SiteBrand :inverted="!solid" /></NuxtLink>
         <div class="flex items-center gap-2">
           <NuxtLink :to="cta.to" class="btn btn-primary hidden !px-4 !py-2 sm:inline-flex">{{ cta.label }}</NuxtLink>
           <SiteSearchButton v-if="options.search" :class="!solid && '!border-white/30 !text-white'" />
@@ -110,7 +110,7 @@ const rightLinks = computed(() => nav.value.slice(half.value))
       <div v-else class="container-site">
         <div class="grid grid-cols-[1fr_auto_1fr] items-center transition-[height]" :class="rowHeight">
           <SiteMenuButton class="justify-self-start md:invisible" :open="menuOpen" @toggle="menuOpen = !menuOpen" />
-          <NuxtLink to="/" aria-label="Home"><SiteBrand :inverted="!solid" /></NuxtLink>
+          <NuxtLink to="/"><SiteBrand :inverted="!solid" /></NuxtLink>
           <div class="flex items-center justify-end gap-2">
             <SiteSearchButton v-if="options.search" :class="!solid && '!border-white/30 !text-white'" />
             <SiteThemeToggle :class="!solid && '!border-white/30 !text-white'" />

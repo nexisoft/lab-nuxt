@@ -29,7 +29,7 @@ const columns = computed(() => [
     <div v-if="variant === 'columns'" class="container-site py-14">
       <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
         <div class="lg:col-span-5">
-          <NuxtLink to="/" aria-label="Home"><SiteBrand size="sm" /></NuxtLink>
+          <NuxtLink to="/"><SiteBrand size="sm" /></NuxtLink>
           <p class="mt-4 max-w-sm text-sm leading-relaxed text-muted">{{ brand.description }}</p>
           <div class="mt-5 space-y-1.5 text-sm text-muted">
             <p>{{ contact.address }}</p>

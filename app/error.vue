@@ -35,7 +35,7 @@ const go = (to: string) => clearError({ redirect: to })
   <div class="flex min-h-screen flex-col bg-bg text-fg">
     <header class="border-b border-border">
       <div class="container-site flex h-16 items-center justify-between">
-        <button type="button" aria-label="Home" @click="go('/')"><SiteBrand /></button>
+        <button type="button" @click="go('/')"><SiteBrand /></button>
         <button type="button" class="btn btn-secondary !px-3.5 !py-1.5 text-xs" @click="go('/contact')">
           Contact support
         </button>
