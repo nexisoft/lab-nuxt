@@ -1,7 +1,8 @@
 <!-- app/components/blocks/BlockPayeCalculator.vue -->
 <!-- Kenyan PAYE and take-home pay for a gross monthly salary, with the working shown beside it.
-     Rates come from Settings → Tax tools. The figures update as you type; without scripts the
-     form reloads the page with ?pay=…, which also makes a result shareable. -->
+     Rates come from Settings → Tax tools. The figures update as you type and the salary stays on
+     the page (it is not put in the address, so analytics and history never see it). Without
+     scripts the form reloads the page with ?pay=… instead. -->
 <script setup lang="ts">
 import type { PayeCalculatorBlock } from '#shared/types/site'
 import { formatDay } from '#shared/utils/deadlines'
@@ -9,7 +10,6 @@ import { calculatePaye, kes, sortBands } from '#shared/utils/paye'
 
 const props = defineProps<{ block: PayeCalculatorBlock; first?: boolean }>()
 const route = useRoute()
-const router = useRouter()
 const { data: tools } = await useFetch('/api/tax-tools', { key: 'tax-tools' })
 
 const fromQuery = Number(String(route.query.pay ?? '').replace(/[^\d.]/g, ''))
@@ -23,10 +23,9 @@ const result = computed(() => (rates.value ? calculatePaye(amount.value, rates.v
 const bands = computed(() => (rates.value ? sortBands(rates.value.bands) : []))
 const uid = useId()
 
-// With scripts: keep the address in step, so the result can be shared, without reloading.
-function share() {
-  router.replace({ query: { ...route.query, pay: amount.value ? String(Math.round(amount.value)) : undefined } })
-}
+// With scripts the figures are already up to date: the button just takes focus to the result.
+const total = ref<HTMLElement>()
+const showResult = () => total.value?.focus()
 const heading = computed(() => props.block.heading || 'PAYE and take-home pay calculator')
 const pct = (n: number) => `${String(n).replace(/\.0+$/, '')}%`
 </script>
@@ -38,7 +37,7 @@ const pct = (n: number) => `${String(n).replace(/\.0+$/, '')}%`
     <div class="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-16">
       <!-- The calculator -->
       <div class="card self-start p-6 sm:p-8">
-        <form :action="route.path" method="get" @submit.prevent="share">
+        <form :action="route.path" method="get" @submit.prevent="showResult">
           <label :for="`${uid}-pay`" class="block font-semibold text-fg">Gross monthly pay (KES)</label>
           <div class="mt-2 flex gap-3">
             <input
@@ -54,7 +53,9 @@ const pct = (n: number) => `${String(n).replace(/\.0+$/, '')}%`
             />
             <button type="submit" class="btn btn-primary shrink-0">Work it out</button>
           </div>
-          <p :id="`${uid}-help`" class="mt-2 text-sm text-muted">Basic pay plus allowances, before deductions.</p>
+          <p :id="`${uid}-help`" class="mt-2 text-sm text-muted">
+            Basic pay plus allowances, before deductions. Worked out on this page; the figure is not saved.
+          </p>
         </form>
 
         <dl class="mt-8 text-sm tabular-nums">
@@ -80,7 +81,7 @@ const pct = (n: number) => `${String(n).replace(/\.0+$/, '')}%`
             </dt>
             <dd>− {{ kes(result.paye) }}</dd>
           </div>
-          <div class="row total" aria-live="polite">
+          <div ref="total" class="row total" tabindex="-1" aria-live="polite">
             <dt>Take-home pay</dt>
             <dd>{{ kes(result.net) }}</dd>
           </div>
@@ -207,6 +208,13 @@ const pct = (n: number) => `${String(n).replace(/\.0+$/, '')}%`
   .total {
     font-size: 1.25rem;
   }
+}
+.total:focus {
+  outline: none;
+}
+.total:focus-visible {
+  outline: 2px solid var(--ds-primary);
+  outline-offset: 4px;
 }
 .total dt {
   color: var(--ds-fg);

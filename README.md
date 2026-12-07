@@ -29,8 +29,8 @@ and no redeploys. Built only on free, open-source tools; the only costs are a se
 - **Blog**: categories with their own pages, authors, reading time, a contents list, code
   highlighted on the server (no script sent to visitors), related posts and an RSS feed (`/rss.xml`).
 - **Kenyan tax tools**: a PAYE calculator (`/paye-calculator`) that shows NSSF, SHIF, Housing Levy,
-  PAYE band by band and take-home pay as you type, with the working beside it (`?pay=` works
-  without scripts and makes a result shareable); and a tax deadlines calendar (`/tax-deadlines`)
+  PAYE band by band and take-home pay as you type, with the working beside it (the salary is not
+  put in the address or saved; the form also works without scripts); and a tax deadlines calendar (`/tax-deadlines`)
   with the next twelve months of KRA and payroll due dates, moved off weekends and public holidays,
   plus an "Add to my calendar" file (`/tax-deadlines.ics`). Rates, deadline rules and extra
   holidays are kept in Settings → Tax tools, so a Finance Act change is a CMS edit.
