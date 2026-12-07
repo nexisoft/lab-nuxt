@@ -56,8 +56,12 @@ const email = process.env.SMTP_HOST
 
 export default buildConfig({
   serverURL: process.env.PAYLOAD_PUBLIC_URL || 'http://localhost:3200',
-  // The Nuxt site may call the API from the browser (e.g. previews); allow it explicitly.
-  cors: [process.env.SITE_URL || 'http://localhost:3000'].filter(Boolean),
+  // Pages of the site load some CMS files with CORS (the CSS masks of one-colour client logos,
+  // previews), so the site's public address is allowed as well as the internal one. Without it the
+  // logo strip is empty in production, where the two differ.
+  cors: [process.env.SITE_URL || 'http://localhost:3000', process.env.SITE_PUBLIC_URL]
+    .filter((origin): origin is string => Boolean(origin))
+    .map((origin) => origin.replace(/\/+$/, '')),
   admin: {
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
