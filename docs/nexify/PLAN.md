@@ -355,7 +355,7 @@ N2, N3 and N4 can overlap. Launch needs the server work from the main plan (M8.2
 | N3.3 | Client logo strip, services in tabs, closing call to action with phones, email and hours, swoosh line       | Done   |
 | N3.4 | Home page in 7 sections; the logo mark draws itself in the hero; menu with Products, Services and Resources | Done   |
 | N3.5 | About page: PEACE values, leaders, industries, how we work                                                  | Done   |
-| N3.6 | Contact page                                                                                                |        |
+| N3.6 | Contact page                                                                                                | Done   |
 
 ## 12. Source material and privacy
 

@@ -1,9 +1,9 @@
 {
   "slug": "contact",
-  "title": "Contact",
+  "title": "Contact us",
   "seo": {
-    "title": "Contact",
-    "description": "Get in touch with {{siteName}} for web development, design, and project inquiries."
+    "title": "Contact us",
+    "description": "Call +254 723 602 705, WhatsApp or email info@nexify.co.ke, or visit Ali Chakera Legal Mansion, Room G15, Nkrumah Road, Mombasa. Monday to Friday, 9 am to 5 pm."
   },
   "blocks": [
     {
@@ -11,8 +11,8 @@
       "type": "contact",
       "variant": "split",
       "eyebrow": "Contact",
-      "heading": "Let's talk about your project",
-      "text": "Send a message using the form or reach out directly via email, phone, or our office.",
+      "heading": "Tell us what *you need*",
+      "text": "Send a message with the form, or call, email or WhatsApp us. You can also visit the office on Nkrumah Road, Monday to Friday.",
       "form": "contact"
     }
   ]
