@@ -1,6 +1,8 @@
 <!-- app/components/blocks/BlockServices.vue -->
 <!-- Services on any page, linking to their own pages. "rows": hairline rows under group headings;
-     "cards": a grid. With a group picked, only that group's services are shown. -->
+     "cards": a grid; "tabs": one group at a time, a line about the group beside its services
+     (ARIA tabs; without scripts the first group shows). With a group picked, only that group's
+     services are shown. -->
 <script setup lang="ts">
 import type { ServicesBlock } from '#shared/types/site'
 import { groupServices } from '#shared/utils/services'
@@ -14,6 +16,12 @@ const groups = computed(() => {
 })
 // One group (or none named): no group headings needed.
 const showGroupHeadings = computed(() => groups.value.length > 1)
+
+// Tabs layout
+const uid = useId()
+const { active, tablist, select, onKey } = useTabs(() => groups.value.length)
+// The line beside a group's services: the one written for it, else the group's name.
+const lineFor = (group: string) => props.block.groupLines?.find((l) => l.group === group)?.text || group
 </script>
 
 <template>
@@ -25,7 +33,61 @@ const showGroupHeadings = computed(() => groups.value.length > 1)
       </NuxtLink>
     </div>
 
-    <div class="mt-10 grid gap-12">
+    <div v-if="block.variant === 'tabs'" class="mt-10">
+      <div
+        v-if="groups.length > 1"
+        ref="tablist"
+        role="tablist"
+        :aria-label="block.heading"
+        class="mb-8 flex flex-wrap gap-2"
+        @keydown="onKey"
+      >
+        <button
+          v-for="(g, i) in groups"
+          :id="`${uid}-tab-${i}`"
+          :key="g.category"
+          type="button"
+          role="tab"
+          :aria-selected="i === active"
+          :aria-controls="`${uid}-panel-${i}`"
+          :tabindex="i === active ? 0 : -1"
+          class="min-h-11 rounded-full border px-4 text-sm font-medium transition-colors"
+          :class="
+            i === active
+              ? 'border-primary bg-primary text-primary-fg'
+              : 'border-border bg-bg text-fg hover:border-primary'
+          "
+          @click="select(i)"
+        >
+          {{ g.category || 'Other services' }}
+        </button>
+      </div>
+      <div
+        v-for="(g, i) in groups"
+        v-show="i === active"
+        :id="`${uid}-panel-${i}`"
+        :key="g.category"
+        :role="groups.length > 1 ? 'tabpanel' : undefined"
+        :aria-labelledby="groups.length > 1 ? `${uid}-tab-${i}` : undefined"
+        class="svc-panel grid gap-x-16 gap-y-6 border-t border-border pt-8"
+        :class="lineFor(g.category) && 'lg:grid-cols-2'"
+      >
+        <p v-if="lineFor(g.category)" class="svc-line font-heading text-fg">{{ lineFor(g.category) }}</p>
+        <ul>
+          <li v-for="s in g.services" :key="s.slug">
+            <NuxtLink
+              :to="`/services/${s.slug}`"
+              class="svc-link flex items-center justify-between gap-4 border-b border-border py-3.5 font-medium text-fg hover:text-primary"
+            >
+              {{ s.title }}
+              <span aria-hidden="true" class="text-muted">→</span>
+            </NuxtLink>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div v-else class="mt-10 grid gap-12">
       <div v-for="g in groups" :key="g.category">
         <component :is="first ? 'h2' : 'h3'" v-if="showGroupHeadings && g.category" class="eyebrow mb-4">
           {{ g.category }}
@@ -67,3 +129,31 @@ const showGroupHeadings = computed(() => groups.value.length > 1)
     </div>
   </BlockSection>
 </template>
+
+<style scoped>
+.svc-line {
+  max-width: 24ch;
+  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.svc-link {
+  transition:
+    color 0.2s,
+    padding 0.3s ease-out;
+}
+.svc-link:hover {
+  padding-left: 0.4rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .svc-panel {
+    animation: panel-in 0.35s ease-out;
+  }
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+</style>

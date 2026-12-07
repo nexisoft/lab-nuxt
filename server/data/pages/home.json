@@ -63,6 +63,80 @@
       ]
     },
     {
+      "id": "home-clients",
+      "type": "logos",
+      "variant": "marquee",
+      "heading": "Some of the businesses we work with",
+      "tone": "mono",
+      "items": [
+        {
+          "name": "Strobell Africa Limited",
+          "image": {
+            "src": "/clients/strobell.png",
+            "alt": "Strobell Africa Limited",
+            "width": 350,
+            "height": 120
+          },
+          "size": "large"
+        },
+        {
+          "name": "Stonefield Network Ltd",
+          "image": {
+            "src": "/clients/stonefield.png",
+            "alt": "Stonefield Network Ltd",
+            "width": 1066,
+            "height": 120
+          },
+          "size": "medium"
+        },
+        {
+          "name": "Last Moran General Agencies",
+          "image": {
+            "src": "/clients/lastmoran.png",
+            "alt": "Last Moran General Agencies",
+            "width": 235,
+            "height": 120
+          },
+          "size": "large"
+        },
+        {
+          "name": "Tileland",
+          "image": {
+            "src": "/clients/tileland.png",
+            "alt": "Tileland",
+            "width": 907,
+            "height": 120
+          },
+          "size": "small"
+        },
+        {
+          "name": "Nairobi Homes Nursing Homes",
+          "image": {
+            "src": "/clients/nairobihomes.png",
+            "alt": "Nairobi Homes Nursing Homes",
+            "width": 744,
+            "height": 120
+          },
+          "size": "medium"
+        },
+        {
+          "name": "Dr Nadia Beauty Spa & FeNa Clinic",
+          "image": {
+            "src": "/clients/drnadia.png",
+            "alt": "Dr Nadia Beauty Spa & FeNa Clinic",
+            "width": 120,
+            "height": 120
+          },
+          "size": "large"
+        }
+      ]
+    },
+    {
+      "id": "home-swoosh",
+      "type": "divider",
+      "variant": "swoosh"
+    },
+    {
       "id": "home-products",
       "type": "products",
       "variant": "rows",
@@ -75,69 +149,37 @@
       }
     },
     {
-      "id": "home-features",
-      "type": "features",
-      "variant": "cards",
-      "columns": 3,
-      "eyebrow": "What we do",
-      "heading": "Everything needed to launch and scale",
-      "text": "Practical engineering and sharp design focused on real business outcomes.",
-      "items": [
+      "id": "home-services",
+      "type": "services",
+      "variant": "tabs",
+      "eyebrow": "Services",
+      "heading": "What we do",
+      "text": "Most clients start with one service and add another later. By then we already know the business.",
+      "groupLines": [
         {
-          "tag": "Engineering",
-          "title": "Full-Stack Web Engineering",
-          "text": "Fast, resilient web apps and SaaS platforms engineered with clean architecture and modern TypeScript.",
-          "link": {
-            "label": "Learn more",
-            "to": "/services"
-          }
+          "group": "Software & Technology",
+          "text": "Custom systems, the infrastructure they run on, and the security around them."
         },
         {
-          "tag": "Design",
-          "title": "Conversion-Focused UI/UX",
-          "text": "Interfaces crafted for clarity, speed, and intuitive user flows across desktop and mobile.",
-          "link": {
-            "label": "Learn more",
-            "to": "/services"
-          }
+          "group": "Accounting & Tax",
+          "text": "Accurate books, reports you can act on, and every filing on time."
         },
         {
-          "tag": "Backend",
-          "title": "API & Backend Architecture",
-          "text": "Structured server endpoints, reliable relational databases, and smooth third-party integrations.",
-          "link": {
-            "label": "Learn more",
-            "to": "/services"
-          }
+          "group": "Audit & Assurance",
+          "text": "Independent assurance on your numbers, your systems and your controls."
         },
         {
-          "tag": "Growth",
-          "title": "SEO & Performance Tuning",
-          "text": "Server-rendered pages, semantic markup, and Core Web Vitals optimisation built for organic discovery.",
-          "link": {
-            "label": "Learn more",
-            "to": "/services"
-          }
-        },
-        {
-          "tag": "Infrastructure",
-          "title": "Cloud & Deployment Pipelines",
-          "text": "Repeatable builds, environment-driven configs, and dependable hosting setups that scale smoothly.",
-          "link": {
-            "label": "Learn more",
-            "to": "/services"
-          }
-        },
-        {
-          "tag": "Partnership",
-          "title": "Ongoing Product Iteration",
-          "text": "Clear roadmaps, rapid feature delivery, and practical technical support after launch.",
-          "link": {
-            "label": "Learn more",
-            "to": "/services"
-          }
+          "group": "People, Data & Growth",
+          "text": "The people, compliance and strategy side of a growing business."
         }
-      ]
+      ],
+      "link": {
+        "label": "All services",
+        "to": "/services"
+      },
+      "settings": {
+        "background": "surface"
+      }
     },
     {
       "id": "home-stats",
@@ -230,17 +272,24 @@
       }
     },
     {
+      "id": "home-wave",
+      "type": "divider",
+      "variant": "wave"
+    },
+    {
       "id": "home-cta",
       "type": "cta",
-      "variant": "banner",
-      "settings": {
-        "spacing": "sm"
-      },
-      "heading": "Ready to ship something sharp and dependable?",
-      "text": "Tell us what you are building and get a clear scope, timeline, and next steps.",
+      "variant": "statement",
+      "heading": "Tell us what *you need.*",
+      "text": "Email, call or WhatsApp us, or visit the office on Nkrumah Road.",
       "cta": {
-        "label": "Book a Discovery Call",
+        "label": "Contact us",
         "to": "/contact"
+      },
+      "whatsapp": true,
+      "showContact": true,
+      "settings": {
+        "spacing": "lg"
       }
     }
   ]

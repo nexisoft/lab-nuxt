@@ -12,7 +12,11 @@ and no redeploys. Built only on free, open-source tools; the only costs are a se
   fonts and button styles, with automatic WCAG contrast checks so editors can't pick unreadable colours.
 - **Page builder**: pages are stacks of blocks (hero, slider, features, stats, testimonials,
   team, FAQ, CTA, countdown, forms, newsletter, contact, rich text, case studies, services,
-  products, latest posts), each with variants.
+  products, latest posts, client logos, a line between sections), each with variants. Some of
+  them: a logo strip that moves slowly (it stops on hover or focus, has a pause button, and stands
+  still for "reduce motion"); services one group at a time in tabs; a curved line that draws
+  itself when scrolled to; a closing call to action with a WhatsApp button and the site's phone
+  numbers, email and hours.
 - **Products**: `/products` and one page per product at `/products/<slug>` (features, a list of
   modules or business types, how to start, questions and answers), with `SoftwareApplication` data
   for Google. Each product has a live preview built from CMS text, not a screenshot: tabs, figures
@@ -23,7 +27,7 @@ and no redeploys. Built only on free, open-source tools; the only costs are a se
 - **Blog**: categories with their own pages, authors, reading time, a contents list, code
   highlighted on the server (no script sent to visitors), related posts and an RSS feed (`/rss.xml`).
 - **Menus and contact**: dropdown menus with columns and one-line descriptions, a collapsible phone
-  menu, opening hours as rows of days and times, and a WhatsApp button.
+  menu, one or two phone numbers, opening hours as rows of days and times, and a WhatsApp button.
 - **Quick search**: a search button, or Ctrl K / ⌘K / "/", finds menu pages, products, services,
   case studies and posts as you type. Its code loads on first use; `/search?q=` works without scripts.
   Editors can turn it off per preset or in site settings.

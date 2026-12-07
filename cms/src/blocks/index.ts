@@ -196,12 +196,35 @@ export const Cta: Block = {
       [
         ['banner', 'Banner'],
         ['centered', 'Centered'],
+        ['statement', 'Very large heading (for the end of a page)'],
       ],
       'banner',
     ),
-    { name: 'heading', type: 'text', required: true },
+    {
+      name: 'heading',
+      type: 'text',
+      required: true,
+      admin: { description: 'Put *stars* around words to set them in italics, e.g. "Tell us what *you need.*"' },
+    },
     { name: 'text', type: 'textarea' },
     link('cta', 'Button', true),
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'whatsapp',
+          label: 'Add a WhatsApp button',
+          type: 'checkbox',
+          admin: { description: 'Needs a WhatsApp number in Site settings → Contact.' },
+        },
+        {
+          name: 'showContact',
+          label: 'Show phone, email and hours',
+          type: 'checkbox',
+          admin: { description: 'From Site settings → Contact, under the buttons.' },
+        },
+      ],
+    },
     blockSettings,
   ],
 }
@@ -424,6 +447,7 @@ export const ServicesSection: Block = {
       [
         ['rows', 'Rows split by lines'],
         ['cards', 'Cards'],
+        ['tabs', 'One group at a time, in tabs'],
       ],
       'rows',
     ),
@@ -433,6 +457,29 @@ export const ServicesSection: Block = {
       label: 'Only this group',
       type: 'text',
       admin: { description: 'e.g. "Accounting & Tax". Leave empty for all services, under their group headings.' },
+    },
+    {
+      name: 'groupLines',
+      label: 'A line about each group',
+      type: 'array',
+      admin: {
+        condition: (_, s) => s?.variant === 'tabs',
+        description: 'Shown beside the group’s services. Without a line, the group’s name is shown.',
+      },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'group',
+              type: 'text',
+              required: true,
+              admin: { description: 'The group’s name, exactly as on the services.' },
+            },
+            { name: 'text', type: 'text', required: true, admin: { description: 'One sentence.' } },
+          ],
+        },
+      ],
     },
     link('link', 'Link under the list, e.g. "All services" → /services'),
     blockSettings,
@@ -486,6 +533,77 @@ export const PostsSection: Block = {
   ],
 }
 
+export const Logos: Block = {
+  slug: 'logos',
+  labels: { singular: 'Logos', plural: 'Logos' },
+  fields: [
+    variant(
+      [
+        ['marquee', 'Moving strip'],
+        ['row', 'Still row'],
+      ],
+      'marquee',
+    ),
+    {
+      name: 'heading',
+      label: 'Line above the logos',
+      type: 'text',
+      admin: { description: 'e.g. "Some of the businesses we work with".' },
+    },
+    {
+      name: 'tone',
+      type: 'select',
+      defaultValue: 'mono',
+      options: [
+        { value: 'mono', label: 'All in one colour (logos need a see-through background)' },
+        { value: 'original', label: 'Their own colours' },
+      ],
+    },
+    {
+      name: 'items',
+      label: 'Logos',
+      type: 'array',
+      required: true,
+      minRows: 1,
+      maxRows: 24,
+      labels: { singular: 'Logo', plural: 'Logos' },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'name', type: 'text', required: true, admin: { description: 'Read out by screen readers.' } },
+            {
+              name: 'size',
+              type: 'select',
+              defaultValue: 'medium',
+              options: ['small', 'medium', 'large'],
+              admin: { description: 'Wide wordmarks look right smaller, square marks larger.' },
+            },
+          ],
+        },
+        image('image', true, 'PNG or SVG with a see-through background, trimmed close to the logo.'),
+        { name: 'url', label: 'Web address (optional)', type: 'text', admin: { description: 'Opens in a new tab.' } },
+      ],
+    },
+    blockSettings,
+  ],
+}
+
+export const Divider: Block = {
+  slug: 'divider',
+  labels: { singular: 'Line between sections', plural: 'Lines between sections' },
+  fields: [
+    variant(
+      [
+        ['swoosh', 'Curved line that draws itself'],
+        ['wave', 'Second curve that draws itself'],
+        ['line', 'Straight hairline'],
+      ],
+      'swoosh',
+    ),
+  ],
+}
+
 export const pageBlocks: Block[] = [
   Hero,
   Features,
@@ -504,4 +622,6 @@ export const pageBlocks: Block[] = [
   ServicesSection,
   PostsSection,
   ProductsSection,
+  Logos,
+  Divider,
 ]

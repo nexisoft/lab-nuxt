@@ -8,7 +8,7 @@ const { contact, socials, hours } = useSite()
   <div class="border-b border-border bg-surface text-xs text-muted">
     <div class="container-site flex h-9 items-center justify-between gap-4">
       <div class="flex min-w-0 items-center gap-4">
-        <a :href="`tel:${contact.phone.replace(/\s/g, '')}`" class="shrink-0 hover:text-primary">{{ contact.phone }}</a>
+        <a :href="telUrl(contact.phone)" class="shrink-0 hover:text-primary">{{ contact.phone }}</a>
         <a :href="`mailto:${contact.email}`" class="hidden truncate hover:text-primary sm:inline">{{
           contact.email
         }}</a>
