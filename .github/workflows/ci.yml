@@ -1,11 +1,11 @@
 # .github/workflows/ci.yml
-# Runs on every pull request and on pushes to main/demo. All steps must pass before merging.
+# Runs on every pull request and on pushes to main, demo and nexify (the Nexify site; its images are tagged nexify). All steps must pass before merging.
 name: CI
 
 on:
   pull_request:
   push:
-    branches: [main, demo]
+    branches: [main, demo, nexify]
     # A release tag (v1.2.0) builds the production images (M8).
     tags: ['v*']
 

@@ -105,6 +105,7 @@ app/        Nuxt pages, components (blocks, site chrome, forms), composables
 server/     API routes, content layer (mock JSON or Payload), SEO routes, health check
 shared/     Types and logic used by both the site and the server (theme, SEO, forms)
 cms/        Payload CMS: collections, globals, blocks, hooks, migrations
+deploy/     Running a site on a server: compose file, settings templates, secrets and backup scripts
 docs/       Decision records (adr/) and deployment guide
 ```
 
