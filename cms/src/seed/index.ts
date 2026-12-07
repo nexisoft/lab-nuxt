@@ -141,6 +141,7 @@ function toPayloadBlock(block: Doc, media: Record<string, number>, forms: Record
     out.slides = block.slides.map(({ id: _sid, ...s }: Doc) => ({ ...s, image: image(s.image) }))
   }
   if (type === 'logos') out.items = block.items.map((i: Doc) => ({ ...i, image: image(i.image) }))
+  if (type === 'team') out.items = block.items.map((i: Doc) => ({ ...i, photo: image(i.photo) }))
   if (type === 'features') {
     out.columns = String(block.columns ?? 3)
     out.items = block.items.map((i: Doc) => ({ ...i, bullets: i.bullets?.map((t: string) => ({ text: t })) }))
@@ -220,13 +221,18 @@ async function run() {
   for (const file of pageFiles) {
     const p = readJson<Doc>(`server/data/pages/${file}`)
     const slug = p.slug as string
-    // Logo files in public/ become uploads first, so the block can point at them.
-    for (const b of p.blocks as Doc[])
-      if (b.type === 'logos')
-        for (const item of b.items as Doc[]) {
-          const id = media[item.image.src] ?? (await upload(payload, item.image))
-          if (id !== undefined) media[item.image.src] = id as number
-        }
+    // Logos and team photos in public/ become uploads first, so the blocks can point at them.
+    const files = (p.blocks as Doc[]).flatMap((b: Doc) =>
+      b.type === 'logos'
+        ? (b.items as Doc[]).map((i) => i.image)
+        : b.type === 'team'
+          ? (b.items as Doc[]).map((i) => i.photo).filter(Boolean)
+          : [],
+    )
+    for (const img of files) {
+      const id = media[img.src] ?? (await upload(payload, img))
+      if (id !== undefined) media[img.src] = id as number
+    }
     await upsert(
       payload,
       'pages',

@@ -260,14 +260,14 @@ export interface Page {
             /**
              * Layout of this section.
              */
-            variant: 'cards' | 'minimal';
+            variant: 'cards' | 'minimal' | 'letters' | 'steps';
             /**
              * Small label above the heading (optional).
              */
             eyebrow?: string | null;
             heading: string;
             text?: string | null;
-            columns?: ('2' | '3' | '4') | null;
+            columns?: ('2' | '3' | '4' | '5') | null;
             items?:
               | {
                   title: string;
@@ -454,12 +454,23 @@ export interface Page {
             variant: 'grid';
             heading: string;
             text?: string | null;
+            /**
+             * Makes photos taken in different places look like one set.
+             */
+            duotone?: boolean | null;
             items?:
               | {
                   name: string;
                   role: string;
+                  /**
+                   * Shown when there is no photo.
+                   */
                   initials: string;
                   bio?: string | null;
+                  /**
+                   * Optional. A portrait, at least 400 px wide.
+                   */
+                  photo?: (number | null) | Media;
                   id?: string | null;
                 }[]
               | null;
@@ -2449,6 +2460,7 @@ export interface PagesSelect<T extends boolean = true> {
               variant?: T;
               heading?: T;
               text?: T;
+              duotone?: T;
               items?:
                 | T
                 | {
@@ -2456,6 +2468,7 @@ export interface PagesSelect<T extends boolean = true> {
                     role?: T;
                     initials?: T;
                     bio?: T;
+                    photo?: T;
                     id?: T;
                   };
               settings?:
