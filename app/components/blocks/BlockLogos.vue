@@ -76,8 +76,9 @@ const paused = ref(false)
   --gap: clamp(2.5rem, 5vw, 4rem);
   overflow: hidden;
   padding-block: 0.5rem;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  /* The mask uses only the alpha channel; "black" means fully shown. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
 }
 .marquee-track {
   display: flex;
