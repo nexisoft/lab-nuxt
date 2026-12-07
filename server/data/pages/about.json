@@ -18,7 +18,7 @@
     {
       "id": "about-values",
       "type": "features",
-      "variant": "minimal",
+      "variant": "letters",
       "columns": 3,
       "eyebrow": "How we work",
       "heading": "Core values",
@@ -35,6 +35,23 @@
           "title": "Speed with quality",
           "text": "Fast iteration cycles backed by strong fundamentals, responsive layouts, and reliable APIs."
         }
+      ]
+    },
+    {
+      "id": "about-process",
+      "type": "features",
+      "variant": "steps",
+      "columns": 4,
+      "eyebrow": "Process",
+      "heading": "How a project runs",
+      "items": [
+        {
+          "title": "Discovery call",
+          "text": "We learn what you sell, who you sell to and what the site or app must do."
+        },
+        { "title": "Scope and quote", "text": "Pages, features, timeline and price, agreed before any work starts." },
+        { "title": "Design and build", "text": "You see progress every week on a private preview link." },
+        { "title": "Launch and support", "text": "We go live, train your team on the CMS and stay on call." }
       ]
     },
     {

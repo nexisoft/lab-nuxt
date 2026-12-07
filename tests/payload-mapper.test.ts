@@ -428,6 +428,53 @@ describe('Payload → site mapping', () => {
     expect(map.toSettings(settingsRes as Doc).brand.mark).toBeUndefined()
   })
 
+  it('maps team photos (a missing photo left out) and five columns of large letters', () => {
+    const photo = {
+      id: 3,
+      alt: 'Catherine Mamba',
+      url: '/api/media/file/catherine.webp',
+      mimeType: 'image/webp',
+      width: 287,
+      height: 359,
+    }
+    const page = map.toPage({
+      slug: 'about',
+      title: 'About',
+      blocks: [
+        {
+          id: 'v',
+          blockType: 'features',
+          variant: 'letters',
+          columns: '5',
+          heading: 'Values',
+          items: [{ id: 'x', title: 'Performance', text: 'Results.', bullets: [] }],
+        },
+        {
+          id: 't',
+          blockType: 'team',
+          variant: 'grid',
+          heading: 'Our leaders',
+          duotone: true,
+          items: [
+            { id: 'a', name: 'Catherine Mamba', role: 'Director', initials: 'CM', bio: null, photo },
+            { id: 'b', name: 'Antony Kilonzo', role: 'Director', initials: 'AK', bio: null, photo: null },
+          ],
+        },
+      ],
+    } as Doc)
+    const [values, team] = page.blocks as [FeaturesBlock, TeamBlock]
+    expect(values.variant).toBe('letters')
+    expect(values.columns).toBe(5)
+    expect(team.duotone).toBe(true)
+    expect(team.items[0]!.photo).toEqual({
+      src: 'https://cms.example.co.ke/api/media/file/catherine.webp',
+      alt: 'Catherine Mamba',
+      width: 287,
+      height: 359,
+    })
+    expect(team.items[1]).toEqual({ id: 'b', name: 'Antony Kilonzo', role: 'Director', initials: 'AK' })
+  })
+
   it('treats a half-filled link as no link, but keeps other label-only objects', () => {
     expect(map.normalize({ cta: { label: 'Go', to: null } })).toBeUndefined()
     expect(map.normalize({ value: '45+', label: 'Projects' })).toEqual({ value: '45+', label: 'Projects' })

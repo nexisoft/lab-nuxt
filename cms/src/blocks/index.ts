@@ -102,11 +102,13 @@ export const Features: Block = {
       [
         ['cards', 'Cards'],
         ['minimal', 'Minimal'],
+        ['letters', 'Large first letter (for values that spell a word)'],
+        ['steps', 'Numbered steps'],
       ],
       'cards',
     ),
     ...heading(),
-    { name: 'columns', type: 'select', defaultValue: '3', options: ['2', '3', '4'] },
+    { name: 'columns', type: 'select', defaultValue: '3', options: ['2', '3', '4', '5'] },
     {
       name: 'items',
       type: 'array',
@@ -254,6 +256,12 @@ export const Team: Block = {
     { name: 'heading', type: 'text', required: true },
     { name: 'text', type: 'textarea' },
     {
+      name: 'duotone',
+      label: 'Tint photos in the brand colour',
+      type: 'checkbox',
+      admin: { description: 'Makes photos taken in different places look like one set.' },
+    },
+    {
       name: 'items',
       type: 'array',
       fields: [
@@ -262,10 +270,17 @@ export const Team: Block = {
           fields: [
             { name: 'name', type: 'text', required: true },
             { name: 'role', type: 'text', required: true },
-            { name: 'initials', type: 'text', required: true, maxLength: 3 },
+            {
+              name: 'initials',
+              type: 'text',
+              required: true,
+              maxLength: 3,
+              admin: { description: 'Shown when there is no photo.' },
+            },
           ],
         },
         { name: 'bio', type: 'textarea' },
+        image('photo', false, 'Optional. A portrait, at least 400 px wide.'),
       ],
     },
     blockSettings,

@@ -16,7 +16,8 @@ and no redeploys. Built only on free, open-source tools; the only costs are a se
   them: a logo strip that moves slowly (it stops on hover or focus, has a pause button, and stands
   still for "reduce motion"); services one group at a time in tabs; a curved line that draws
   itself when scrolled to; a hero whose brand mark (SVG paths kept in Site settings) traces itself
-  and fills in on load; a closing call to action with a WhatsApp button and the site's phone
+  and fills in on load; values with a large first letter (for values that spell a word); numbered
+  steps; team portraits tinted in the brand colour; a closing call to action with a WhatsApp button and the site's phone
   numbers, email and hours.
 - **Products**: `/products` and one page per product at `/products/<slug>` (features, a list of
   modules or business types, how to start, questions and answers), with `SoftwareApplication` data

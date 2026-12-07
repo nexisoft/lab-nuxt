@@ -382,11 +382,12 @@ export interface ImageBannerBlock extends BlockBase<'imageBanner', 'full' | 'con
   overlay?: number
 }
 
-export interface FeaturesBlock extends BlockBase<'features', 'cards' | 'minimal'> {
+/** "letters": a large first letter on each item (values that spell a word); "steps": numbered. */
+export interface FeaturesBlock extends BlockBase<'features', 'cards' | 'minimal' | 'letters' | 'steps'> {
   eyebrow?: string
   heading: string
   text?: string
-  columns?: 2 | 3 | 4
+  columns?: 2 | 3 | 4 | 5
   items: { title: string; text: string; tag?: string; meta?: string; link?: Link; bullets?: string[] }[]
 }
 
@@ -420,7 +421,9 @@ export interface RichTextBlock extends BlockBase<'richText', 'narrow' | 'wide'> 
 export interface TeamBlock extends BlockBase<'team', 'grid'> {
   heading: string
   text?: string
-  items: { name: string; role: string; bio?: string; initials: string }[]
+  /** Tint the photos in the brand colour, so photos taken in different places look like one set. */
+  duotone?: boolean
+  items: { name: string; role: string; bio?: string; initials: string; photo?: Image }[]
 }
 
 export interface FaqBlock extends BlockBase<'faq', 'accordion' | 'two-column'> {
