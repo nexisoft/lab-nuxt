@@ -289,12 +289,16 @@
 
 /* ---------- Scroll reveal (v-reveal) ----------
  * Content is only hidden when JS is running (html.js) and motion is allowed.
- * A fallback animation shows everything after 3s in case JS breaks.
+ * A fallback animation shows everything after 3s in case JS breaks; the reveal plugin switches
+ * it off (html.reveal-ready) once the app has started in time.
  */
-html.js:not([data-motion='none']) [data-reveal]:not(.is-revealed) {
+html.js:not([data-motion='none']) [data-reveal]:not([data-revealed]) {
   opacity: 0;
   transform: var(--reveal-from, translateY(var(--reveal-distance, 16px)));
   animation: reveal-fallback 0s 3s forwards;
+}
+html.js.reveal-ready:not([data-motion='none']) [data-reveal]:not([data-revealed]) {
+  animation: none;
 }
 [data-reveal] {
   transition:
@@ -351,7 +355,7 @@ html[data-motion='none']::view-transition-new(*) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.js [data-reveal]:not(.is-revealed) {
+  html.js [data-reveal]:not([data-revealed]) {
     opacity: 1;
     transform: none;
     animation: none;

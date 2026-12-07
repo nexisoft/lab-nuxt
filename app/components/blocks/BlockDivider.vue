@@ -42,10 +42,10 @@ const path = computed(() => (props.block.variant === 'line' ? null : PATHS[props
 /* Hidden until scrolled to, only when scripts run and motion is allowed (see v-reveal). No
    fallback timer like other sections have: if scripts break, a missing decorative line is harmless,
    and a timer would draw lines lower down the page before anyone sees them. */
-html.js:not([data-motion='none']) .swoosh[data-reveal]:not(.is-revealed) path {
+html.js:not([data-motion='none']) .swoosh[data-reveal]:not([data-revealed]) path {
   stroke-dashoffset: 1;
 }
-.swoosh.is-revealed path {
+.swoosh[data-revealed] path {
   transition: stroke-dashoffset 2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (prefers-reduced-motion: reduce) {
