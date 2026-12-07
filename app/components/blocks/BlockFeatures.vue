@@ -28,7 +28,9 @@ const lined = computed(() => props.block.variant !== 'cards' && props.block.vari
         v-for="(item, i) in block.items"
         :key="item.title"
         class="flex flex-col"
-        :class="lined ? 'border-t-2 border-primary pt-5' : 'card p-6 transition hover:border-primary/50 hover:shadow-md'"
+        :class="
+          lined ? 'border-t-2 border-primary pt-5' : 'card p-6 transition hover:border-primary/50 hover:shadow-md'
+        "
       >
         <span v-if="block.variant === 'letters'" aria-hidden="true" class="letter font-heading text-primary">
           {{ item.title.trim().charAt(0) }}
