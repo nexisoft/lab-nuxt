@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import type { Block, LogosBlock, Page } from '../shared/types/site'
-import { phoneNumbers, telUrl } from '../shared/utils/phone'
+import { directionsUrl, phoneNumbers, telUrl } from '../shared/utils/phone'
 
 const ROOT = path.resolve(__dirname, '..')
 const pages = readdirSync(path.join(ROOT, 'server/data/pages'))
@@ -16,6 +16,12 @@ describe('phone links', () => {
   it('dials the number without spaces or brackets', () => {
     expect(telUrl('+254 723 602 705')).toBe('tel:+254723602705')
     expect(telUrl('+44 (0)20 7946-0000')).toBe('tel:+4402079460000')
+  })
+
+  it('links the address to a map search', () => {
+    expect(directionsUrl(' Room G15, Nkrumah Road, Mombasa ')).toBe(
+      'https://www.google.com/maps/search/?api=1&query=Room%20G15%2C%20Nkrumah%20Road%2C%20Mombasa',
+    )
   })
 
   it('lists one or two numbers, without blanks or repeats', () => {
