@@ -1,11 +1,11 @@
 # Deployment
 
-How a client site runs in production. M8.1 (images) is done; M8.2–M8.3 automate the steps below
-with `deploy/` scripts and GitHub Actions. Until then they can be run by hand.
+How a client site runs in production. M8.1 (images) is done. The files for one site are in
+`deploy/site/` (step 4); M8.3 will run the same steps from GitHub Actions. Until then they are run by hand.
 
 ## 1. The images
 
-CI builds two images after every check passes, on pushes to `demo` / `main` and on release tags:
+CI builds two images after every check passes, on pushes to `demo`, `main` and `nexify` and on release tags:
 
 | Image                           | What               | Size    | RAM in use | Limit  |
 | ------------------------------- | ------------------ | ------- | ---------- | ------ |
@@ -18,7 +18,7 @@ Node's heap below their limit (`NODE_OPTIONS`), and report their health to Docke
 Tags:
 
 - `sha-1a2b3c4`: exactly one commit. Deploy these, so a rollback is "start the previous tag".
-- `demo`, `main`: the latest build of that branch (staging follows `demo`).
+- `demo`, `main`, `nexify`: the latest build of that branch (staging follows `demo`).
 - `1.2.0`: a release, built from the git tag `v1.2.0` (production).
 
 **One pair of images serves every client.** A site is the images + its settings file + its database
@@ -47,44 +47,85 @@ Website (`web.env`): `NUXT_PUBLIC_SITE_URL=https://client.co.ke`, `NUXT_CONTENT_
 Generate each secret with `openssl rand -hex 32`. Settings files live only on the server (mode 600),
 never in git.
 
-## 4. Running a site by hand (until M8.3)
+## 4. Installing a site by hand (until M8.3)
 
-```yaml
-# /srv/sites/<client>/compose.yml
-services:
-  cms:
-    image: ghcr.io/nexisoft/lab-nuxt-cms:sha-1a2b3c4
-    env_file: cms.env
-    volumes: [media:/app/media]
-    mem_limit: 512m
-    restart: unless-stopped
-    networks: [shared]
-  web:
-    image: ghcr.io/nexisoft/lab-nuxt-web:sha-1a2b3c4
-    env_file: web.env
-    mem_limit: 256m
-    restart: unless-stopped
-    depends_on: [cms]
-    networks: [shared]
-volumes:
-  media:
-networks:
-  shared:
-    external: true # the network Nginx Proxy Manager, Postgres and Redis are on
-```
+The files are in [`deploy/site/`](../deploy/site/). They expect PostgreSQL and Nginx Proxy Manager
+to be running already, on one Docker network. Nothing is published on the host's ports.
+
+**Pull access.** The images are private. Log in once on the server with a GitHub token that can only
+read packages (GitHub → Settings → Developer settings → Personal access tokens (classic), scope
+`read:packages`):
 
 ```bash
-docker compose pull && docker compose up -d   # the CMS applies database migrations on startup
-docker compose ps                              # both should become "healthy" within a minute
-curl -s https://client.co.ke/api/health        # {"status":"ok","version":"sha-1a2b3c4",...}
+docker login ghcr.io -u <github-user>      # paste the token as the password
+```
+
+**1. Database.** Make a user and a database for the site (a password of letters and digits:
+`openssl rand -hex 24`):
+
+```bash
+docker exec -it <postgres-container> psql -U postgres \
+  -c "CREATE USER client WITH PASSWORD '<password>';" \
+  -c "CREATE DATABASE client OWNER client;"
+```
+
+**2. Settings.** Copy `deploy/site/` to `/srv/sites/<client>/`, then:
+
+```bash
+cp .env.example .env && cp cms.env.example cms.env && cp web.env.example web.env
+docker network inspect <network> --format '{{range .Containers}}{{.IPv4Address}} {{.Name}}{{println}}{{end}}'
+nano .env cms.env web.env      # network, two free addresses, domains, database, email
+sh make-secrets.sh             # fills the secrets, copies the shared ones, chmod 600
+```
+
+**3. Content (optional).** Without this step the CMS starts empty: it creates its tables on first
+start and asks for the first admin user at `https://cms.<domain>/admin`. To start with the content
+of a branch (`server/data/`, `public/`), make it on a development machine: seed an empty database
+(`npx payload migrate`, then `npm run seed`, both with `NODE_ENV=production`), delete the seed's
+admin user, `pg_dump --no-owner --no-privileges` it and pack `cms/media/`. On the server, load both
+**before the first start**:
+
+```bash
+gunzip -c content.sql.gz | docker exec -i <postgres-container> psql -q -U client -d client
+docker compose run --rm --no-deps -v "$PWD/media.tar.gz:/tmp/media.tar.gz:ro" \
+  --entrypoint tar cms -xzf /tmp/media.tar.gz -C /app/media
+```
+
+**4. Start.**
+
+```bash
+docker compose pull && docker compose up -d
+docker compose ps                    # both "healthy" within a minute
+docker compose logs --tail 30 cms    # errors would show here
+```
+
+**5. Domains** in Nginx Proxy Manager. It must be on the same network (if not:
+`docker network connect <network> <npm-container>`).
+
+| Domain             | Forward to                     |
+| ------------------ | ------------------------------ |
+| `client.co.ke`     | `http://<WEB_IP>:3000`         |
+| `cms.client.co.ke` | `http://<CMS_IP>:3200`         |
+| `www.client.co.ke` | Redirection host to the domain |
+
+Turn on SSL (Let's Encrypt), Force SSL and HTTP/2. Pages must reach visitors compressed:
+`curl -sI -H 'Accept-Encoding: gzip' https://client.co.ke | grep -i content-encoding` should say
+`gzip`. If it doesn't, add `gzip on;` in the proxy host's Advanced tab.
+
+```bash
+curl -s https://client.co.ke/api/health   # {"status":"ok","version":"sha-1a2b3c4",...}
 curl -s https://cms.client.co.ke/health
 ```
 
-First time only: create the database, then `npm run seed` is **not** used in production. Create the
-first admin user at `https://cms.client.co.ke/admin` (Payload asks for one on first visit).
+**Update**: put the new tag in `IMAGE_TAG` in `.env`, then `docker compose pull && docker compose up -d`.
+The CMS applies new database migrations on start.
 
-**Roll back**: put the previous tag back in `compose.yml` and run `docker compose up -d` again.
-Database migrations only add things, so the previous version keeps working.
+**Roll back**: put the previous tag back and run the same command. Migrations only add things, so the
+previous version keeps working.
+
+**Backups**: `backup.sh` dumps the database and packs the uploads into `backups/`, keeping 14 days.
+Run it daily from cron (the line is at the top of the script) and copy `backups/` off the server now
+and then. To restore, load the files as in step 3.
 
 ## 5. Health checks (for the server's uptime monitor)
 
