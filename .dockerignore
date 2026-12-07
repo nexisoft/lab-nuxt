@@ -10,6 +10,7 @@ dist
 # The CMS has its own image (cms/Dockerfile)
 cms
 # Not needed to build the website
+deploy
 tests
 docs
 coverage
