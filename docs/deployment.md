@@ -86,7 +86,8 @@ admin user, `pg_dump --no-owner --no-privileges` it and pack `cms/media/`. On th
 **before the first start**:
 
 ```bash
-gunzip -c content.sql.gz | docker exec -i <postgres-container> psql -q -U client -d client
+gunzip -c content.sql.gz | docker exec -i -e PGPASSWORD='<password>' <postgres-container> \
+  psql -q -h 127.0.0.1 -U client -d client
 docker compose run --rm --no-deps -v "$PWD/media.tar.gz:/tmp/media.tar.gz:ro" \
   --entrypoint tar cms -xzf /tmp/media.tar.gz -C /app/media
 ```
