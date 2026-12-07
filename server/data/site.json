@@ -94,6 +94,14 @@
       {
         "label": "Pricing",
         "to": "/services"
+      },
+      {
+        "label": "PAYE calculator",
+        "to": "/paye-calculator"
+      },
+      {
+        "label": "Tax deadlines",
+        "to": "/tax-deadlines"
       }
     ],
     "legal": [

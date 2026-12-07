@@ -45,6 +45,7 @@ export function useContent(): ContentSource {
     listPages: defineCachedFunction(source.listPages, { ...opts('pages'), getKey: () => 'all' }),
     getRedirects: defineCachedFunction(source.getRedirects, { ...opts('redirects'), getKey: () => 'all' }),
     getForm: defineCachedFunction(source.getForm, { ...opts('form'), getKey: (id: string) => id }),
+    getTaxTools: defineCachedFunction(source.getTaxTools, { ...opts('tax-tools'), getKey: () => 'all' }),
   }
   return cached
 }

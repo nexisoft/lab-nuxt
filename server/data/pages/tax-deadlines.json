@@ -1,0 +1,20 @@
+{
+  "slug": "tax-deadlines",
+  "title": "Tax deadlines",
+  "seo": {
+    "title": "KRA tax deadlines",
+    "description": "The next PAYE, NSSF, SHIF, Housing Levy, VAT and income tax due dates in Kenya, adjusted for weekends and public holidays."
+  },
+  "blocks": [
+    {
+      "id": "deadlines-main",
+      "type": "taxDeadlines",
+      "variant": "standard",
+      "eyebrow": "Free tool",
+      "heading": "KRA and payroll *deadlines*",
+      "text": "The dates for the next twelve months, moved to the working day before when they fall on a weekend or public holiday.",
+      "months": 12,
+      "link": { "label": "PAYE calculator", "to": "/paye-calculator" }
+    }
+  ]
+}

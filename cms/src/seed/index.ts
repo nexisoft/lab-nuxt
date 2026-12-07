@@ -5,6 +5,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Payload } from 'payload'
+import type { TaxTool } from '../payload-types'
 import { getPayload } from 'payload'
 import sharp from 'sharp'
 import config from '../payload.config'
@@ -204,6 +205,21 @@ async function run() {
   await payload.updateGlobal({
     slug: 'site-settings',
     data: { ...s, preset: presetIds[s.preset], header: 'preset', footer: 'preset' },
+  })
+
+  // Tax tools: payroll rates and deadline rules (months are stored as "1"–"12")
+  type Month = NonNullable<NonNullable<TaxTool['deadlines']>[number]['month']>
+  const tax = readJson<Doc>('server/data/tax-tools.json')
+  await payload.updateGlobal({
+    slug: 'tax-tools',
+    data: {
+      ...tax,
+      deadlines: (tax.deadlines as Doc[]).map((d) => ({
+        ...d,
+        ...(d.month ? { month: String(d.month) as Month } : {}),
+        ...(d.months ? { months: (d.months as number[]).map((m) => String(m) as Month) } : {}),
+      })),
+    },
   })
 
   // Redirects

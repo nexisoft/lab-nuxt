@@ -1,0 +1,20 @@
+{
+  "slug": "paye-calculator",
+  "title": "PAYE calculator",
+  "seo": {
+    "title": "PAYE calculator for Kenya",
+    "description": "Work out PAYE, NSSF, SHIF, Housing Levy and take-home pay from a gross monthly salary, with the working shown."
+  },
+  "blocks": [
+    {
+      "id": "paye-main",
+      "type": "payeCalculator",
+      "variant": "standard",
+      "eyebrow": "Free tool",
+      "heading": "PAYE and *take-home pay*",
+      "text": "Enter a gross monthly salary to see each deduction and what lands in the bank. The rates are kept up to date in the CMS.",
+      "link": { "label": "Talk to us about payroll", "to": "/contact" },
+      "secondLink": { "label": "Tax deadlines", "to": "/tax-deadlines" }
+    }
+  ]
+}

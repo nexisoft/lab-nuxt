@@ -620,6 +620,45 @@ export const Divider: Block = {
   ],
 }
 
+export const PayeCalculator: Block = {
+  slug: 'payeCalculator',
+  labels: { singular: 'PAYE calculator', plural: 'PAYE calculators' },
+  admin: { group: 'Tools' },
+  fields: [
+    variant([['standard', 'Calculator with the working beside it']], 'standard'),
+    ...heading(false),
+    {
+      type: 'row',
+      fields: [
+        link('link', 'Main button, e.g. "Run payroll with NexiHR"'),
+        link('secondLink', 'Second button, e.g. "Our tax services"'),
+      ],
+    },
+    blockSettings,
+  ],
+}
+
+export const TaxDeadlines: Block = {
+  slug: 'taxDeadlines',
+  labels: { singular: 'Tax deadlines', plural: 'Tax deadlines' },
+  admin: { group: 'Tools' },
+  fields: [
+    variant([['standard', 'Next deadline, then month by month']], 'standard'),
+    ...heading(false),
+    {
+      name: 'months',
+      label: 'Months ahead',
+      type: 'number',
+      min: 1,
+      max: 24,
+      defaultValue: 12,
+      admin: { description: 'The rules are in Settings → Tax tools → Deadlines.' },
+    },
+    link('link', 'Link under the list, e.g. "Our tax services"'),
+    blockSettings,
+  ],
+}
+
 export const pageBlocks: Block[] = [
   Hero,
   Features,
@@ -640,4 +679,6 @@ export const pageBlocks: Block[] = [
   ProductsSection,
   Logos,
   Divider,
+  PayeCalculator,
+  TaxDeadlines,
 ]

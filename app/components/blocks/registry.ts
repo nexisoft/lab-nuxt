@@ -33,4 +33,6 @@ export const blockRegistry = {
   products: block(() => import('./BlockProducts.vue')),
   logos: block(() => import('./BlockLogos.vue')),
   divider: block(() => import('./BlockDivider.vue')),
+  payeCalculator: block(() => import('./BlockPayeCalculator.vue')),
+  taxDeadlines: block(() => import('./BlockTaxDeadlines.vue')),
 } satisfies Record<BlockType, Component>
