@@ -412,6 +412,22 @@ describe('Payload → site mapping', () => {
     expect(cta.whatsapp).toBeUndefined()
   })
 
+  it('keeps the brand mark as plain paths: Payload row ids dropped, anything else left out', () => {
+    const brand = {
+      ...((settingsRes as Doc).brand as Doc),
+      mark: {
+        viewBox: '0 0 10 10',
+        paths: [
+          { id: 'a1', d: 'M0 0H10V10Z', tone: 'accent' },
+          { id: 'a2', d: 'M0 0" onload="alert(1)', tone: 'primary' },
+        ],
+      },
+    }
+    const s = map.toSettings({ ...settingsRes, brand } as Doc)
+    expect(s.brand.mark).toEqual({ viewBox: '0 0 10 10', paths: [{ d: 'M0 0H10V10Z', tone: 'accent' }] })
+    expect(map.toSettings(settingsRes as Doc).brand.mark).toBeUndefined()
+  })
+
   it('treats a half-filled link as no link, but keeps other label-only objects', () => {
     expect(map.normalize({ cta: { label: 'Go', to: null } })).toBeUndefined()
     expect(map.normalize({ value: '45+', label: 'Projects' })).toEqual({ value: '45+', label: 'Projects' })

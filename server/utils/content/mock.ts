@@ -16,6 +16,7 @@ import type {
   SiteSettings,
 } from '#shared/types/site'
 import { toCaseStudySummary } from '#shared/utils/caseStudies'
+import { cleanMark } from '#shared/utils/mark'
 import { cleanPreview, sortProducts, toProductSummary } from '#shared/utils/products'
 import { sortServices, toServiceSummary } from '#shared/utils/services'
 import { preparePostHtml } from '../postHtml'
@@ -78,7 +79,10 @@ const subscribers = new Map<string, { email: string; status: 'pending' | 'confir
 
 export const mockSource: ContentSource = {
   name: 'mock',
-  getSettings: async () => settings as SiteSettings,
+  getSettings: async () => {
+    const site = settings as SiteSettings
+    return { ...site, brand: { ...site.brand, mark: cleanMark(site.brand.mark) } }
+  },
   getPresets: async () => presets,
   getCampaigns: async () => campaigns as Campaign[],
   getPage: async (slug) => (pages[slug] ? withForms(pages[slug]) : null),

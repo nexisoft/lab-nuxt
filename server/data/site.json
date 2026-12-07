@@ -2,7 +2,14 @@
   "brand": {
     "name": "Acme Digital",
     "tagline": "Building digital products that move the needle.",
-    "description": "We partner with ambitious brands to design, engineer, and scale high-converting web experiences."
+    "description": "We partner with ambitious brands to design, engineer, and scale high-converting web experiences.",
+    "mark": {
+      "viewBox": "0 0 120 120",
+      "paths": [
+        { "d": "M60 8 112 112H88L60 52 32 112H8Z", "tone": "primary" },
+        { "d": "M44 84H76L70 72H50Z", "tone": "accent" }
+      ]
+    }
   },
   "preset": "corporate",
   "cta": {

@@ -5,6 +5,7 @@ import { link, linkFields } from '../fields/link'
 import { contactField } from '../fields/contact'
 import { navbarFields } from '../fields/navbar'
 import { image } from '../fields/image'
+import { markField } from '../fields/mark'
 import { themeFields } from '../fields/theme'
 import { readableSiteSettings } from '../hooks/readableTheme'
 import { revalidateGlobal } from '../hooks/revalidate'
@@ -60,6 +61,7 @@ export const SiteSettings: GlobalConfig = {
                   type: 'checkbox',
                   defaultValue: true,
                 },
+                markField,
               ],
             },
             contactField,

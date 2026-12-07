@@ -9,7 +9,7 @@
     {
       "id": "about-hero",
       "type": "hero",
-      "variant": "split",
+      "variant": "mark",
       "eyebrow": "About {{siteName}}",
       "heading": "Built to help ambitious teams ship better software",
       "text": "{{siteName}} started with a straightforward goal: bridge the gap between a polished digital presence and dependable software engineering.",

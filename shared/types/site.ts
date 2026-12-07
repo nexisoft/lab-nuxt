@@ -162,6 +162,13 @@ export interface Campaign {
   accessory?: LogoAccessory
 }
 
+/** A logo symbol as SVG paths, coloured from the theme so it follows light and dark mode. */
+export interface BrandMark {
+  /** e.g. "0 0 679.4 623" */
+  viewBox: string
+  paths: { d: string; tone?: 'primary' | 'accent' }[]
+}
+
 export interface SiteSettings {
   brand: {
     name: string
@@ -171,6 +178,8 @@ export interface SiteSettings {
     logoOnDark?: Image
     /** Show the name next to an uploaded logo (default true). */
     showName?: boolean
+    /** The logo's symbol as SVG path data, so it can be drawn line by line (hero "mark" layout). */
+    mark?: BrandMark
     favicon?: Image
     /** Square PNG, 512 × 512: the icon when the site is added to a phone's home screen. */
     appIcon?: Image
@@ -345,7 +354,8 @@ export interface HeroSlide {
   showUntil?: string
 }
 
-export interface HeroBlock extends BlockBase<'hero', 'centered' | 'split' | 'banner' | 'slider'> {
+/** "mark": text beside the brand mark from Site settings, which draws itself on load. */
+export interface HeroBlock extends BlockBase<'hero', 'centered' | 'split' | 'banner' | 'slider' | 'mark'> {
   eyebrow?: string
   heading: string
   text?: string
