@@ -11,6 +11,9 @@ const { site, siteName } = useSite()
 const logo = computed(() => site.value.logo)
 const markHeight = computed(() => (props.size === 'sm' ? 32 : 36))
 const showName = computed(() => !logo.value.image || logo.value.showName)
+// The logo links home and takes its name from here: the image says the name only when the name
+// is not also written next to it.
+const alt = computed(() => (showName.value ? '' : siteName.value))
 </script>
 
 <template>
@@ -21,13 +24,13 @@ const showName = computed(() => !logo.value.image || logo.value.showName)
         <img
           v-if="inverted && logo.imageOnDark"
           :src="logo.imageOnDark.src"
-          :alt="siteName"
+          :alt="alt"
           class="h-full w-auto max-w-44 object-contain"
         />
         <template v-else>
           <img
             :src="logo.image.src"
-            :alt="siteName"
+            :alt="alt"
             class="h-full w-auto max-w-44 object-contain"
             :class="logo.imageOnDark && 'dark:hidden'"
           />
