@@ -1,6 +1,10 @@
 [
   {
     "slug": "nexihr",
+    "seo": {
+      "title": "NexiHR: HR and payroll software",
+      "description": "Cloud HR and payroll for Kenyan and East African organisations. Payroll follows KRA rules, and every employee gets a self-service portal."
+    },
     "title": "NexiHR",
     "category": "HR & payroll",
     "sortOrder": 10,
@@ -191,6 +195,10 @@
   },
   {
     "slug": "nexypos",
+    "seo": {
+      "title": "NexyPOS: point of sale and stock software",
+      "description": "Sales, stock and expenses in one system for pharmacies, spare parts shops, phone repair stores, agrovets, salons and restaurants."
+    },
     "title": "NexyPOS",
     "category": "Point of sale",
     "sortOrder": 20,

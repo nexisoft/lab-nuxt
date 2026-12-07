@@ -1,14 +1,17 @@
 {
   "slug": "terms",
-  "title": "Terms of Service",
-  "seo": { "title": "Terms of Service", "description": "The terms that apply when you use the {{siteName}} website." },
+  "title": "Terms of use",
+  "seo": {
+    "title": "Terms of use",
+    "description": "The terms for using the {{siteName}} website, including our free PAYE calculator and tax deadlines calendar, which are guides and not tax advice."
+  },
   "blocks": [
     {
       "id": "terms-body",
       "type": "richText",
       "variant": "narrow",
-      "heading": "Terms of Service",
-      "html": "<p>By using this website you agree to use it lawfully and not to misuse its forms or content.</p><p>This is a starter template. Replace it with terms reviewed for your organisation.</p>"
+      "heading": "Terms of use",
+      "html": "<p><em>Last updated 7 December 2026.</em></p>\n<p>These terms apply when you use the {{siteName}} website. By using it, you agree to them. Work we do for clients is covered by a separate written agreement, not by these terms.</p>\n<h2>Using this website</h2>\n<p>You may read, share and link to the pages on this website. Please do not misuse it: no attempts to break into it or overload it, no automated form submissions, and no false information in our forms.</p>\n<h2>Information and free tools</h2>\n<p>Our articles, the PAYE calculator and the tax deadlines calendar are general guides. We keep the rates and dates up to date, but tax rules change and every business is different, so they are not tax, accounting or legal advice. Check your own figures and deadlines on iTax or with a qualified adviser before you rely on them. We are not responsible for losses, penalties or interest that come from relying on them alone.</p>\n<h2>Products and services</h2>\n<p>Descriptions of NexiHR, NexyPOS and our services explain what they do. Prices, delivery and support are agreed in writing before any work starts. Screens marked “Demo data” show made-up figures.</p>\n<h2>Our content</h2>\n<p>The text, design, logos and images on this website belong to {{siteName}} or are used with permission. Client names and logos are shown with their agreement and remain theirs. Do not copy large parts of the website or use our name or logo in a way that suggests we endorse you.</p>\n<h2>Links to other websites</h2>\n<p>We link to other websites, such as KRA, NSSF and our product sites. We are not responsible for their content or their privacy practices.</p>\n<h2>Availability</h2>\n<p>We try to keep the website available and accurate, but we cannot promise it will always be online or free of errors.</p>\n<h2>Personal data</h2>\n<p>How we handle the information you send us is explained in our <a href=\"/privacy\">privacy policy</a>.</p>\n<h2>Law</h2>\n<p>These terms are governed by the laws of Kenya, and the courts of Kenya deal with any dispute about them.</p>\n<h2>Changes and questions</h2>\n<p>If we change these terms, we will update this page and the date at the top. Questions: <a href=\"mailto:{{email}}\">{{email}}</a> or {{phone}}.</p>"
     }
   ]
 }

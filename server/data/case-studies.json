@@ -1,6 +1,10 @@
 [
   {
     "slug": "strobell360",
+    "seo": {
+      "title": "Strobell360: projects, lab and billing",
+      "description": "Strobell Africa's projects, materials-testing lab, procurement and billing in one system, with every lab sample tracked from intake to result."
+    },
     "title": "One system for projects, lab testing and billing",
     "client": "Strobell Africa",
     "industry": "Construction",
@@ -28,6 +32,10 @@
   },
   {
     "slug": "container-yard-management",
+    "seo": {
+      "title": "Container yard management system",
+      "description": "Gate in and out, container surveys, stock by shipping line and storage billing in one system, so the yard knows what is on the ground."
+    },
     "title": "Every container, gate move and storage bill in one system",
     "client": "A Mombasa container yard",
     "industry": "Logistics",
@@ -54,6 +62,10 @@
   },
   {
     "slug": "repair-shop-management",
+    "seo": {
+      "title": "Repair shop and point of sale system",
+      "description": "Jobs logged at the front desk, tracked through the workshop and handed over with a sale, with stock and technicians in view."
+    },
     "title": "Repairs and point of sale, from front desk to pickup",
     "client": "A repair shop",
     "industry": "Retail",
