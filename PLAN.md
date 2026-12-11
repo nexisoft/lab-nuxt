@@ -119,7 +119,8 @@ Try it: `/?preset=creative`, `/?preset=hospitality`, `/?campaign=jamhuri-day`,
     template (web 256 MB, CMS 512 MB, Listmonk 64 MB if used), settings template, add-a-site script.
     Secrets only on the server. Domains: site, `cms.` and `news.` via Nginx Proxy Manager.
     Staging at `demo.<domain>` from the `demo` branch, password-protected and not indexable.
-  - M8.3 `deploy.sh <site> <version>`: pull, start, wait for health checks, automatic rollback.
+  - M8.3 (built and tested with broken releases on 11 December 2026; waits for the first server
+    install) `deploy.sh <version>`: back up, pull, start, wait for health checks, automatic rollback.
     GitHub Actions over SSH (deploy-only key): staging on every push to `demo`, production on a
     `v*` tag. One deploy at a time. Proven with a deliberately broken deploy.
   - M8.4 Operations: log size limits, firewall (22/80/443 only), automatic security updates,
