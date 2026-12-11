@@ -120,8 +120,9 @@ curl -s https://cms.client.co.ke/health
 
 **Update**: `./deploy.sh sha-1a2b3c4`. It backs up, downloads the release, starts it and waits until
 both containers are healthy and the site can read the CMS. If not, it starts the previous release
-again and ends with an error. The CMS applies new database migrations on start. Visitors can see a few
-seconds of downtime while the containers are replaced.
+again, ends with an error and keeps the failed release's log in `deploy-failed.log`. The CMS applies
+new database migrations on start. Visitors can see a few seconds of downtime while the containers are
+replaced.
 
 **Roll back**: the same command with the older tag. Migrations only add things, so the previous
 version keeps working.
@@ -152,7 +153,12 @@ repository variable `DEPLOY_HOST` exists. A push changes the **code** on the ser
 
 ```bash
 ssh-keygen -t ed25519 -N '' -C github-deploy -f ~/github-deploy
-echo "restrict,command=\"/srv/sites/<client>/deploy.sh\" $(cat ~/github-deploy.pub)" >> ~/.ssh/authorized_keys
+printf '\n%s\n' "restrict,command=\"/srv/sites/<client>/deploy.sh\" $(cat ~/github-deploy.pub)" >> ~/.ssh/authorized_keys
+
+# try the key the way GitHub will use it, with the release that is live now: must end with "LIVE: …"
+ssh -i ~/github-deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new \
+  "$USER@127.0.0.1" "$(grep '^IMAGE_TAG=' /srv/sites/<client>/.env | cut -d= -f2)" < /dev/null
+
 cat ~/github-deploy                            # the private key: copy it to GitHub (below)
 rm ~/github-deploy ~/github-deploy.pub         # then remove both files
 ```
