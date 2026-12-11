@@ -58,29 +58,39 @@ const pct = (n: number) => `${String(n).replace(/\.0+$/, '')}%`
           </p>
         </form>
 
+        <!-- Laid out like a payslip: deductions are plain amounts under their own heading, then a total. -->
         <dl class="mt-8 text-sm tabular-nums">
-          <div class="row">
+          <div class="row font-semibold">
             <dt>Gross pay</dt>
             <dd>{{ kes(result.gross) }}</dd>
           </div>
+        </dl>
+        <p :id="`${uid}-off`" class="mt-5 mb-1 text-xs font-semibold tracking-wider text-muted uppercase">Deductions</p>
+        <dl :aria-labelledby="`${uid}-off`" class="text-sm tabular-nums">
           <div class="row">
             <dt>NSSF</dt>
-            <dd>− {{ kes(result.nssf) }}</dd>
+            <dd>{{ kes(result.nssf) }}</dd>
           </div>
           <div class="row">
             <dt>SHIF</dt>
-            <dd>− {{ kes(result.shif) }}</dd>
+            <dd>{{ kes(result.shif) }}</dd>
           </div>
           <div class="row">
             <dt>Housing Levy</dt>
-            <dd>− {{ kes(result.housingLevy) }}</dd>
+            <dd>{{ kes(result.housingLevy) }}</dd>
           </div>
           <div class="row">
             <dt>
               PAYE <span class="text-muted">(after {{ kes(rates.personalRelief) }} relief)</span>
             </dt>
-            <dd>− {{ kes(result.paye) }}</dd>
+            <dd>{{ kes(result.paye) }}</dd>
           </div>
+          <div class="row font-semibold">
+            <dt>Total deductions</dt>
+            <dd>{{ kes(result.gross - result.net) }}</dd>
+          </div>
+        </dl>
+        <dl class="text-sm tabular-nums">
           <div ref="total" class="row total" tabindex="-1" aria-live="polite">
             <dt>Take-home pay</dt>
             <dd>{{ kes(result.net) }}</dd>
@@ -160,7 +170,7 @@ const pct = (n: number) => `${String(n).replace(/\.0+$/, '')}%`
             </tr>
             <tr class="border-t border-border">
               <td colspan="2" class="py-2 text-fg">Less personal relief</td>
-              <td class="py-2 text-right text-fg">− {{ kes(result.relief) }}</td>
+              <td class="py-2 text-right text-fg">{{ kes(result.relief) }}</td>
             </tr>
             <tr class="border-t-2 border-fg/20 font-semibold">
               <td colspan="2" class="py-2 text-fg">PAYE</td>
