@@ -179,8 +179,11 @@ jobs:
           DEPLOY_USER: ${{ vars.DEPLOY_USER }}
           DEPLOY_PORT: ${{ vars.DEPLOY_PORT || '22' }}
         run: |
+          # A space or line break pasted along with a value on GitHub would break the login.
+          clean() { printf '%s' "$1" | tr -d '[:space:]'; }
+          host=$(clean "$DEPLOY_HOST"); user=$(clean "$DEPLOY_USER"); port=$(clean "$DEPLOY_PORT")
           install -m 700 -d ~/.ssh
-          (umask 077; printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy)
-          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
-          ssh -i ~/.ssh/deploy -p "$DEPLOY_PORT" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
-            -o ServerAliveInterval=15 "$DEPLOY_USER@$DEPLOY_HOST" "sha-${GITHUB_SHA::7}" < /dev/null
+          (umask 077; printf '%s\n' "$DEPLOY_SSH_KEY" | tr -d '\r' > ~/.ssh/deploy)
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy -p "$port" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o ServerAliveInterval=15 "$user@$host" "sha-${GITHUB_SHA::7}" < /dev/null
