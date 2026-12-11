@@ -11,7 +11,9 @@ on:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # A newer push replaces the run of an older one, except on nexify: that run may be in the middle
+  # of a deploy, so the newer one waits.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/nexify' }}
 
 jobs:
   check:
@@ -102,7 +104,7 @@ jobs:
   # Publishes the two images to GitHub's container registry (free for public repos) once every check
   # passed. Never on pull requests. One pair of images serves every client site.
   #   ghcr.io/nexisoft/lab-nuxt-web  ghcr.io/nexisoft/lab-nuxt-cms
-  #   tags: sha-<commit>, the branch name (demo / main), and the version for release tags (1.2.0)
+  #   tags: sha-<commit>, the branch name (demo / main / nexify), and the version for release tags (1.2.0)
   images:
     needs: [check, cms]
     if: github.event_name == 'push'
@@ -139,6 +141,10 @@ jobs:
             type=ref,event=branch
             type=semver,pattern={{version}}
 
+      - name: Version
+        id: sha
+        run: echo "tag=sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
       - name: Build and push
         uses: docker/build-push-action@v6
         with:
@@ -146,7 +152,35 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          build-args: APP_VERSION=${{ steps.meta.outputs.version }}
+          # /api/health shows this: the version on a release tag, otherwise the same sha-… as the image.
+          build-args: APP_VERSION=${{ github.ref_type == 'tag' && steps.meta.outputs.version || steps.sha.outputs.tag }}
           # Reuse layers between runs: a push that changes only content-free files builds in seconds.
           cache-from: type=gha,scope=${{ matrix.name }}
           cache-to: type=gha,mode=max,scope=${{ matrix.name }}
+
+  # Puts the new release live on nexify.co.ke after every green push to nexify. Off until the
+  # repository variable DEPLOY_HOST exists (docs/deployment.md, step 6). The key can only run
+  # deploy.sh on the server; that script backs up, checks the new release and rolls back by itself.
+  deploy:
+    needs: images
+    if: github.event_name == 'push' && github.ref == 'refs/heads/nexify' && vars.DEPLOY_HOST != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions: {}
+    environment:
+      name: production
+      url: https://nexify.co.ke
+    steps:
+      - name: Deploy over SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+          DEPLOY_PORT: ${{ vars.DEPLOY_PORT || '22' }}
+        run: |
+          install -m 700 -d ~/.ssh
+          (umask 077; printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy)
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy -p "$DEPLOY_PORT" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o ServerAliveInterval=15 "$DEPLOY_USER@$DEPLOY_HOST" "sha-${GITHUB_SHA::7}" < /dev/null

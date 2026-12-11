@@ -1,7 +1,7 @@
 # Deployment
 
 How a client site runs in production. M8.1 (images) is done. The files for one site are in
-`deploy/site/` (step 4); M8.3 will run the same steps from GitHub Actions. Until then they are run by hand.
+`deploy/site/`. The first install is by hand (section 4); after that every push can deploy itself (section 6).
 
 ## 1. The images
 
@@ -47,7 +47,7 @@ Website (`web.env`): `NUXT_PUBLIC_SITE_URL=https://client.co.ke`, `NUXT_CONTENT_
 Generate each secret with `openssl rand -hex 32`. Settings files live only on the server (mode 600),
 never in git.
 
-## 4. Installing a site by hand (until M8.3)
+## 4. Installing a site (once, by hand)
 
 The files are in [`deploy/site/`](../deploy/site/). They expect PostgreSQL and Nginx Proxy Manager
 to be running already, on one Docker network. Nothing is published on the host's ports.
@@ -118,11 +118,13 @@ curl -s https://client.co.ke/api/health   # {"status":"ok","version":"sha-1a2b3c
 curl -s https://cms.client.co.ke/health
 ```
 
-**Update**: put the new tag in `IMAGE_TAG` in `.env`, then `docker compose pull && docker compose up -d`.
-The CMS applies new database migrations on start.
+**Update**: `./deploy.sh sha-1a2b3c4`. It backs up, downloads the release, starts it and waits until
+both containers are healthy and the site can read the CMS. If not, it starts the previous release
+again and ends with an error. The CMS applies new database migrations on start. Visitors can see a few
+seconds of downtime while the containers are replaced.
 
-**Roll back**: put the previous tag back and run the same command. Migrations only add things, so the
-previous version keeps working.
+**Roll back**: the same command with the older tag. Migrations only add things, so the previous
+version keeps working.
 
 **Backups**: `backup.sh` dumps the database and packs the uploads into `backups/`, keeping 14 days.
 Run it daily from cron (the line is at the top of the script) and copy `backups/` off the server now
@@ -137,3 +139,34 @@ and then. To restore, load the files as in step 3.
 | `/health` (CMS)         | The CMS container is up.                                    |
 
 Each answers with the running `version`, so a monitor (or you) can see which release is live.
+
+## 6. Deploy on every push
+
+`git push` → GitHub runs all checks → builds the two images → logs in to the server → `deploy.sh`.
+The `deploy` job in `.github/workflows/ci.yml` does this for the `nexify` branch. It is off until the
+repository variable `DEPLOY_HOST` exists. A push changes the **code** on the server, never the
+**content**: that lives in the site's database and is edited in the CMS.
+
+**On the server**, as the user who owns the site's folder and may use Docker, make a key that can run
+`deploy.sh` and nothing else:
+
+```bash
+ssh-keygen -t ed25519 -N '' -C github-deploy -f ~/github-deploy
+echo "restrict,command=\"/srv/sites/<client>/deploy.sh\" $(cat ~/github-deploy.pub)" >> ~/.ssh/authorized_keys
+cat ~/github-deploy                            # the private key: copy it to GitHub (below)
+rm ~/github-deploy ~/github-deploy.pub         # then remove both files
+```
+
+**On GitHub**, in the repository's Settings:
+
+| Where                                      | Name                 | Value                                                   |
+| ------------------------------------------ | -------------------- | ------------------------------------------------------- |
+| Environments → `production` → secret       | `DEPLOY_SSH_KEY`     | The private key                                         |
+| Environments → `production`                | Deployment branches  | Only `nexify`, so no other branch can use the key       |
+| Secrets and variables → Actions → variable | `DEPLOY_USER`        | The user on the server                                  |
+| Same                                       | `DEPLOY_KNOWN_HOSTS` | The output of `ssh-keyscan -t ed25519 <server address>` |
+| Same                                       | `DEPLOY_PORT`        | Only if SSH isn't on port 22                            |
+| Same, last                                 | `DEPLOY_HOST`        | The server's address. This switches deploys on          |
+
+Delete `DEPLOY_HOST` to switch them off. `deploy.sh` and `compose.yml` on the server don't update
+themselves: after a change to `deploy/site/`, copy them over again.
