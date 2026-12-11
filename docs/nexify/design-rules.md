@@ -132,7 +132,9 @@ designed for Nexify, not generated. Every page is checked against this list befo
 
 - No gradient blobs, glows, glass effects, neon, or gradient text.
 - No emoji or sparkle icons. Icons are simple 2 px line icons, used sparingly.
-- No stock photos, AI images or 3D illustrations: real screenshots, real people, the logo.
+- No stock photos, AI images or 3D illustrations: real screenshots, real people, the logo. Since 11
+  December 2026 also flat pictures drawn for Nexify from its own products and services, in the brand
+  colours, with figures marked "Demo data" or "Example" (feedback: the site looked plain).
 - No fake window dots, "online" dots or fake terminals.
 - No grid of identical icon cards. The layout follows the content (rows, a sentence, letters).
 - Every animation shows something real: the logo, a line, a chart filling with data.
