@@ -10,7 +10,7 @@ const bg = computed(() => {
     case 'surface':
       return 'bg-surface'
     case 'primary':
-      return 'on-primary bg-primary text-primary-fg'
+      return 'section-primary'
     default:
       return ''
   }
