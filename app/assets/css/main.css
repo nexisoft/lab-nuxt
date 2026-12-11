@@ -183,6 +183,27 @@
     border-color: transparent;
   }
 
+  /* A whole section on the brand colour (block setting "Background: primary"). The colours swap
+     inside it, so text, lines, links, buttons and cards of any block stay readable. Two steps,
+     because a variable cannot be redefined from itself. */
+  .section-primary {
+    --sec-brand: var(--ds-primary);
+    --sec-on: var(--ds-primary-fg);
+    --sec-accent: var(--ds-accent);
+    background: var(--sec-brand);
+    color: var(--sec-on);
+  }
+  .section-primary > * {
+    --ds-primary: var(--sec-on);
+    --ds-primary-fg: var(--sec-brand);
+    --ds-bg: var(--sec-brand);
+    --ds-surface: color-mix(in oklab, var(--sec-on) 9%, var(--sec-brand));
+    --ds-fg: var(--sec-on);
+    --ds-muted: color-mix(in oklab, var(--sec-on) 80%, var(--sec-brand));
+    --ds-border: color-mix(in oklab, var(--sec-on) 24%, var(--sec-brand));
+    --ds-accent: color-mix(in oklab, var(--sec-accent) 20%, var(--sec-on));
+  }
+
   /* On photos (banner, slider, image banner) outline/soft buttons would vanish: always solid. */
   .on-image .btn-primary,
   [data-btn] .on-image .btn-primary {
@@ -387,6 +408,11 @@ html[data-type='editorial'] .heading-hero {
   font-size: clamp(2.75rem, 7.4vw, 6.6rem);
   line-height: 0.98;
   letter-spacing: -0.025em;
+}
+/* Beside an image the column is half as wide. */
+html[data-type='editorial'] .heading-hero.is-beside {
+  font-size: clamp(2.75rem, 4.8vw, 4.4rem);
+  line-height: 1.02;
 }
 html[data-type='editorial'] .heading-section {
   font-size: clamp(2rem, 4.4vw, 3.4rem);

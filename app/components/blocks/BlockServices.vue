@@ -1,10 +1,11 @@
 <!-- app/components/blocks/BlockServices.vue -->
 <!-- Services on any page, linking to their own pages. "rows": hairline rows under group headings;
      "cards": a grid; "tabs": one group at a time, a line about the group beside its services
-     (ARIA tabs; without scripts the first group shows). With a group picked, only that group's
+     (ARIA tabs; without scripts the first group shows), and the picture of the first service in
+     the group that has one. With a group picked, only that group's
      services are shown. -->
 <script setup lang="ts">
-import type { ServicesBlock } from '#shared/types/site'
+import type { ServicesBlock, ServiceSummary } from '#shared/types/site'
 import { groupServices } from '#shared/utils/services'
 
 const props = defineProps<{ block: ServicesBlock; first?: boolean }>()
@@ -22,6 +23,7 @@ const uid = useId()
 const { active, tablist, select, onKey } = useTabs(() => groups.value.length)
 // The line beside a group's services: the one written for it, else the group's name.
 const lineFor = (group: string) => props.block.groupLines?.find((l) => l.group === group)?.text || group
+const coverFor = (services: ServiceSummary[]) => services.find((s) => s.cover)?.cover
 </script>
 
 <template>
@@ -74,9 +76,19 @@ const lineFor = (group: string) => props.block.groupLines?.find((l) => l.group =
         :role="groups.length > 1 ? 'tabpanel' : undefined"
         :aria-labelledby="groups.length > 1 ? `${uid}-tab-${i}` : undefined"
         class="svc-panel grid gap-x-16 gap-y-6 border-t border-border pt-8"
-        :class="lineFor(g.category) && 'lg:grid-cols-2'"
+        :class="(lineFor(g.category) || coverFor(g.services)) && 'lg:grid-cols-2'"
       >
-        <p v-if="lineFor(g.category)" class="svc-line font-heading text-fg">{{ lineFor(g.category) }}</p>
+        <div v-if="lineFor(g.category) || coverFor(g.services)" class="grid content-start gap-6">
+          <p v-if="lineFor(g.category)" class="svc-line font-heading text-fg">{{ lineFor(g.category) }}</p>
+          <SiteImage
+            v-if="coverFor(g.services)"
+            :image="coverFor(g.services)!"
+            alt=""
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            loading="lazy"
+            class="aspect-[16/7] w-full rounded-card object-cover"
+          />
+        </div>
         <ul>
           <li v-for="s in g.services" :key="s.slug">
             <NuxtLink
@@ -101,8 +113,16 @@ const lineFor = (group: string) => props.block.groupLines?.find((l) => l.group =
           <li v-for="s in g.services" :key="s.slug">
             <NuxtLink
               :to="`/services/${s.slug}`"
-              class="group flex h-full flex-col rounded-card border border-border bg-bg p-6 transition hover:border-primary hover:shadow-lg"
+              class="group flex h-full flex-col overflow-hidden rounded-card border border-border bg-bg p-6 transition hover:border-primary hover:shadow-lg"
             >
+              <SiteImage
+                v-if="s.cover"
+                :image="s.cover"
+                alt=""
+                sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
+                loading="lazy"
+                class="-mx-6 -mt-6 mb-5 aspect-[16/7] w-[calc(100%+3rem)] max-w-none object-cover"
+              />
               <span class="font-heading text-xl font-semibold text-fg group-hover:text-primary">{{ s.title }}</span>
               <span class="mt-2 flex-1 text-sm text-muted">{{ s.summary }}</span>
               <span v-if="s.price" class="mt-4 text-sm font-semibold text-fg">{{ s.price }}</span>

@@ -68,12 +68,12 @@ const { brand } = useSite()
     </div>
 
     <!-- split: text left, image (or a token-coloured panel) right -->
-    <div v-else class="grid items-center gap-12 lg:grid-cols-2">
+    <div v-else class="hero-split grid items-center gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14">
       <div>
         <p v-if="block.eyebrow" class="eyebrow">{{ block.eyebrow }}</p>
         <component
           :is="first ? 'h1' : 'h2'"
-          class="heading-hero mt-3 text-4xl font-extrabold tracking-tight text-fg sm:text-5xl"
+          class="heading-hero is-beside mt-3 text-4xl font-extrabold tracking-tight text-fg sm:text-5xl"
         >
           <HeadingText :text="block.heading" />
         </component>
@@ -91,6 +91,7 @@ const { brand } = useSite()
         v-if="block.image"
         :image="block.image"
         sizes="(min-width: 1024px) 50vw, 100vw"
+        :fetchpriority="first ? 'high' : undefined"
         class="aspect-[4/3] w-full rounded-card object-cover"
       />
       <div v-else class="relative aspect-[4/3] overflow-hidden rounded-card bg-primary" aria-hidden="true">
@@ -105,7 +106,9 @@ const { brand } = useSite()
 <style scoped>
 /* The starred words get a soft highlighter line under them. */
 .hero-mark :deep(h1 em),
-.hero-mark :deep(h2 em) {
+.hero-mark :deep(h2 em),
+.hero-split :deep(h1 em),
+.hero-split :deep(h2 em) {
   background: linear-gradient(transparent 82%, color-mix(in oklab, var(--ds-accent) 22%, transparent) 82%);
 }
 </style>
