@@ -43,8 +43,10 @@ if ! docker compose pull -q; then
 fi
 
 if ! start; then
-  echo "FAILED: $tag is not healthy. Its last log lines:" >&2
-  docker compose logs --tail 40 >&2 || true
+  # Logs can hold visitors' details, and GitHub shows this script's output to everyone when the
+  # repository is public. So they stay on the server.
+  (umask 077; docker compose logs --no-color --tail 200 > deploy-failed.log 2>&1) || true
+  echo "FAILED: $tag is not healthy. Its log is on the server: $PWD/deploy-failed.log" >&2
   use "$previous"
   if start; then
     echo "ROLLED BACK: $previous is live again." >&2
