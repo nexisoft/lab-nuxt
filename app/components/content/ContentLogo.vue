@@ -7,7 +7,8 @@
 <script setup lang="ts">
 import type { LogoItem } from '#shared/types/site'
 
-const props = defineProps<{ item: LogoItem; tone?: 'mono' | 'original'; hidden?: boolean }>()
+// quiet: a name drawn as softly as the logos around it.
+const props = defineProps<{ item: LogoItem; tone?: 'mono' | 'original'; hidden?: boolean; quiet?: boolean }>()
 
 const HEIGHTS = { small: 24, medium: 34, large: 44 } as const
 const NAME_SIZES = { small: 'text-base', medium: 'text-xl', large: 'text-2xl' } as const
@@ -34,7 +35,7 @@ const label = computed(() => (props.hidden ? undefined : props.item.name))
     <span
       v-if="!item.image"
       class="name block font-heading font-semibold whitespace-nowrap text-fg"
-      :class="NAME_SIZES[item.size ?? 'medium']"
+      :class="[NAME_SIZES[item.size ?? 'medium'], { quiet }]"
       >{{ item.name }}</span
     >
     <span
@@ -70,9 +71,15 @@ const label = computed(() => (props.hidden ? undefined : props.item.name))
     color 0.25s;
 }
 .name {
-  transition: color 0.25s;
+  transition:
+    opacity 0.25s,
+    color 0.25s;
+}
+.name.quiet {
+  opacity: 0.62;
 }
 .logo:is(:hover, :focus-visible) .name {
+  opacity: 1;
   color: var(--ds-primary);
 }
 .logo:is(:hover, :focus-visible) .stencil {
