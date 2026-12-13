@@ -121,8 +121,13 @@ curl -s https://cms.client.co.ke/health
 **Update**: `./deploy.sh sha-1a2b3c4`. It backs up, downloads the release, starts it and waits until
 both containers are healthy and the site can read the CMS. If not, it starts the previous release
 again, ends with an error and keeps the failed release's log in `deploy-failed.log`. The CMS applies
-new database migrations on start. Visitors can see a few seconds of downtime while the containers are
-replaced.
+new database migrations as soon as it starts, and reports healthy only when they have finished, so the
+deploy waits for them (up to about two minutes) and rolls back if one fails. Visitors can see a few
+seconds of downtime while the containers are replaced.
+
+**Content changes in a release**: a change to a live site's content (new products, a menu, pictures)
+can ship as a one-time content update instead of being typed into the CMS: see
+`cms/content-updates/README.md`.
 
 **Roll back**: the same command with the older tag. Migrations only add things, so the previous
 version keeps working.
@@ -137,7 +142,7 @@ and then. To restore, load the files as in step 3.
 | ----------------------- | ----------------------------------------------------------- |
 | `/api/health` (website) | The web container is up. Cheap, safe to check every minute. |
 | `/api/health?deep=1`    | Also checks it can read the CMS. 503 if not.                |
-| `/health` (CMS)         | The CMS container is up.                                    |
+| `/health` (CMS)         | The CMS is up and its migrations have run. 503 until then.  |
 
 Each answers with the running `version`, so a monitor (or you) can see which release is live.
 
