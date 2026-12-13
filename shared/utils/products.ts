@@ -1,6 +1,6 @@
 // shared/utils/products.ts
-// Product lists and the preview: sort order, list fields, outside links and the screens worth
-// drawing. Pure (unit-tested).
+// Product lists and the preview: sort order, list fields (with the screen picture), outside links
+// and the screens worth drawing. Pure (unit-tested).
 import type { Product, ProductPreview, ProductSummary } from '../types/site'
 
 /** By sort order (products without one go last), then by name. */
@@ -34,6 +34,7 @@ export function toProductSummary(p: Product): ProductSummary {
     ...(p.sortOrder !== undefined ? { sortOrder: p.sortOrder } : {}),
     ...(p.logo ? { logo: p.logo } : {}),
     ...(p.link ? { link: p.link } : {}),
+    ...(p.screenshot ? { screenshot: p.screenshot } : {}),
     ...(p.preview ? { preview: p.preview } : {}),
     ...(p.updatedAt ? { updatedAt: p.updatedAt } : {}),
     ...(p.seo ? { seo: p.seo } : {}),

@@ -21,8 +21,8 @@ and no redeploys. Built only on free, open-source tools; the only costs are a se
   numbers, email and hours.
 - **Products**: `/products` and one page per product at `/products/<slug>` (features, a list of
   modules or business types, how to start, questions and answers), with `SoftwareApplication` data
-  for Google. Each product has a live preview built from CMS text, not a screenshot: tabs, figures
-  and rows, labelled "Demo data", sharp at any size and in dark mode.
+  for Google. Each product shows a picture of its screen, or, without one, a live preview built
+  from CMS text: tabs, figures and rows, labelled "Demo data", sharp at any size and in dark mode.
 - **Service pages**: one page per service at `/services/<slug>` (what we do, what's included, how
   it works, related work, questions and answers), with `Service`, breadcrumb and FAQ data for Google.
 - **Case studies**: `/work` with filters by industry and service, and one page per project.

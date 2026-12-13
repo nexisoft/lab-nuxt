@@ -49,6 +49,7 @@ describe('products', () => {
       ...item('hr', 10),
       category: 'HR & payroll',
       link: { label: 'Request a demo', to: 'https://hr.example.com' },
+      screenshot: { src: '/shots/hr.jpg', alt: 'The payroll screen', width: 1600, height: 1000 },
       preview: { screens: [screen('Payroll')] },
       bodyHtml: '<p>Long</p>',
       features: [{ title: 'Payroll' }],
@@ -66,6 +67,7 @@ describe('products', () => {
       category: 'HR & payroll',
       sortOrder: 10,
       link: { label: 'Request a demo', to: 'https://hr.example.com' },
+      screenshot: { src: '/shots/hr.jpg', alt: 'The payroll screen', width: 1600, height: 1000 },
       preview: { screens: [screen('Payroll')] },
     })
   })
@@ -101,6 +103,17 @@ describe('products', () => {
     expect(
       productLd('https://example.co.ke', { slug: 'x', title: 'X', summary: '', link: { to: '/contact' } }),
     ).not.toHaveProperty('sameAs')
+  })
+
+  it('gives search engines the screen picture as the product screenshot', () => {
+    const ld = productLd('https://example.co.ke', {
+      slug: 'hr',
+      title: 'NexiHR',
+      summary: '',
+      screenshot: { src: '/media/hr-screen.jpg', alt: '' },
+    })
+    expect(ld.screenshot).toBe('https://example.co.ke/media/hr-screen.jpg')
+    expect(productLd('https://example.co.ke', { slug: 'x', title: 'X', summary: '' })).not.toHaveProperty('screenshot')
   })
 
   it('finds products in quick search by name, tagline or fact; on a tie, before services', () => {

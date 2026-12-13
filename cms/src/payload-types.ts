@@ -1661,6 +1661,10 @@ export interface Product {
     to?: string | null;
   };
   /**
+   * Optional. A picture of the product on screen, about 16:10, with made-up figures (never real client data). When there is one, it shows instead of the live preview below.
+   */
+  screenshot?: (number | null) | Media;
+  /**
    * A small working picture of the product, drawn from this text and labelled "Demo data". Each screen is a tab. Use made-up figures, never real client data.
    */
   preview?: {
@@ -3088,6 +3092,7 @@ export interface ProductsSelect<T extends boolean = true> {
         label?: T;
         to?: T;
       };
+  screenshot?: T;
   preview?:
     | T
     | {

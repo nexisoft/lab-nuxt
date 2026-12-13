@@ -308,6 +308,7 @@ async function run() {
       {
         ...product,
         logo: await upload(payload, product.logo),
+        screenshot: await upload(payload, product.screenshot),
         body: lexical(product.bodyHtml as string),
         _status: 'published',
       },
