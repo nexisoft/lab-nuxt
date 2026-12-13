@@ -1,7 +1,7 @@
 <!-- app/pages/products/[slug].vue -->
-<!-- One product: name, summary and main button beside the live preview, then what it does, the
-     features, a list (modules or business types), how to start, questions and answers, a contact
-     prompt and the other products. Sections with nothing in them are left out. -->
+<!-- One product: name, summary and main button beside its screen picture or live preview, then
+     what it does, the features, a list (modules or business types), how to start, questions and
+     answers, a contact prompt and the other products. Sections with nothing in them are left out. -->
 <script setup lang="ts">
 import { otherProducts } from '#shared/utils/products'
 import { enquiryLink } from '#shared/utils/services'
@@ -43,7 +43,10 @@ usePageSeo(() => {
     <!-- Header, with the preview beside it on wide screens -->
     <header class="container-site pt-10 sm:pt-14">
       <PageBreadcrumb :items="[{ label: 'Products', to: '/products' }, { label: product.title }]" />
-      <div class="mt-8 grid items-center gap-12" :class="product.preview && 'lg:grid-cols-[1fr_1.1fr] lg:gap-16'">
+      <div
+        class="mt-8 grid items-center gap-12"
+        :class="(product.screenshot || product.preview) && 'lg:grid-cols-[1fr_1.1fr] lg:gap-16'"
+      >
         <div class="max-w-3xl">
           <p v-if="product.category" class="eyebrow">{{ product.category }}</p>
           <h1 class="heading-hero mt-3 font-heading text-5xl leading-none font-bold tracking-tight text-fg sm:text-6xl">
@@ -66,7 +69,7 @@ usePageSeo(() => {
             </NuxtLink>
           </div>
         </div>
-        <ProductPreview v-if="product.preview" :name="product.title" :preview="product.preview" />
+        <ProductVisual :product="product" eager />
       </div>
     </header>
 

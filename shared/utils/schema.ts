@@ -177,7 +177,14 @@ export function serviceLd(
  */
 export function productLd(
   siteUrl: string,
-  product: { slug: string; title: string; summary: string; category?: string; link?: { to: string } },
+  product: {
+    slug: string
+    title: string
+    summary: string
+    category?: string
+    link?: { to: string }
+    screenshot?: Image
+  },
   image?: Image,
 ): Thing {
   const base = siteUrl.replace(/\/$/, '')
@@ -195,6 +202,7 @@ export function productLd(
     publisher: { '@id': `${base}/#organization` },
     ...(outside ? { sameAs: outside } : {}),
     ...(image ? { image: absoluteUrl(base, image.src) } : {}),
+    ...(product.screenshot ? { screenshot: absoluteUrl(base, product.screenshot.src) } : {}),
   }
 }
 

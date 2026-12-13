@@ -340,6 +340,7 @@ export function createPayloadMapper(publicUrl: string) {
       logo: c.logo as Product['logo'],
       facts: rows<string>(c.facts),
       link: link?.label && link.to ? link : undefined,
+      screenshot: c.screenshot as Product['screenshot'],
       preview: cleanPreview({ tabsLabel: preview?.tabsLabel as string | undefined, screens }),
       bodyHtml: String(c.bodyHtml ?? ''),
       features: rows<Product['features'][number]>(c.features),

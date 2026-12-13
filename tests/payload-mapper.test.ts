@@ -219,7 +219,16 @@ describe('Payload → site mapping', () => {
     expect(p.steps).toHaveLength(3)
     expect(p.faqs[0]).toEqual(expect.objectContaining({ q: 'Do my staff need to install an app?' }))
     expect(p.logo).toBeUndefined()
+    expect(p.screenshot).toBeUndefined()
     expect(p.seo).toBeUndefined()
+  })
+
+  it('maps a product screen picture like any other upload', () => {
+    // Borrow a real upload from the case study fixture.
+    const upload = (caseStudyRes as Doc).cover
+    const p = map.toProduct({ ...(productRes as Doc), screenshot: upload })
+    expect(p.screenshot?.src).toBe('https://cms.example.co.ke/api/media/file/coast.svg')
+    expect(map.toProduct({ ...(productRes as Doc), screenshot: null }).screenshot).toBeUndefined()
   })
 
   it('treats a product with a half-filled link and empty preview as having neither', () => {

@@ -19,6 +19,7 @@ import * as migration_20261207_041131_logos_divider_cta_contact from './20261207
 import * as migration_20261207_042803_brand_mark_hero from './20261207_042803_brand_mark_hero';
 import * as migration_20261207_043808_features_letters_team_photos from './20261207_043808_features_letters_team_photos';
 import * as migration_20261207_045811_tax_tools from './20261207_045811_tax_tools';
+import * as migration_20261213_150000_product_screenshot from './20261213_150000_product_screenshot';
 import * as migration_20261213_160000_nexify_content_round_2 from './20261213_160000_nexify_content_round_2';
 import * as migration_20261213_200000_nexify_stopgap_covers from './20261213_200000_nexify_stopgap_covers';
 
@@ -126,7 +127,12 @@ export const migrations = [
   {
     up: migration_20261207_045811_tax_tools.up,
     down: migration_20261207_045811_tax_tools.down,
-    name: '20261207_045811_tax_tools'
+    name: '20261207_045811_tax_tools',
+  },
+  {
+    up: migration_20261213_150000_product_screenshot.up,
+    down: migration_20261213_150000_product_screenshot.down,
+    name: '20261213_150000_product_screenshot'
   },
   {
     up: migration_20261213_160000_nexify_content_round_2.up,

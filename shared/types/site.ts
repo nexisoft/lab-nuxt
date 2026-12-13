@@ -733,6 +733,8 @@ export interface Product {
   facts: string[]
   /** The main button, e.g. "Request a demo". Links that leave the site open in a new tab. */
   link?: Link
+  /** A picture of the product's screen. When there is one, it shows instead of the preview. */
+  screenshot?: Image
   preview?: ProductPreview
   /** "What it does". Trusted HTML from the CMS editor. */
   bodyHtml: string
@@ -762,6 +764,7 @@ export type ProductSummary = Pick<
   | 'logo'
   | 'facts'
   | 'link'
+  | 'screenshot'
   | 'preview'
   | 'updatedAt'
   | 'seo'

@@ -75,6 +75,12 @@ export const Products: CollectionConfig = {
     },
     // e.g. "Request a demo" → https://… ; addresses outside the site open in a new tab.
     link('link', 'Main button'),
+    image(
+      'screenshot',
+      false,
+      'Optional. A picture of the product on screen, about 16:10, with made-up figures (never real client data). When there is one, it shows instead of the live preview below.',
+      'Screen picture',
+    ),
     {
       name: 'preview',
       label: 'Live preview',

@@ -1,6 +1,7 @@
 <!-- app/components/product/ProductRow.vue -->
-<!-- One product beside its live preview: kind, name, summary, facts, the main button and a link
-     to its page. Used by the Products block ("rows"); every second row puts the preview first. -->
+<!-- One product beside its screen picture or live preview: kind, name, summary, facts, the main
+     button and a link to its page. Used by the Products block ("rows"); every second row puts the
+     picture first. -->
 <script setup lang="ts">
 import type { ProductSummary } from '#shared/types/site'
 
@@ -35,6 +36,6 @@ withDefaults(defineProps<{ product: ProductSummary; as?: 'h2' | 'h3'; flip?: boo
         </NuxtLink>
       </div>
     </div>
-    <ProductPreview v-if="product.preview" :name="product.title" :preview="product.preview" />
+    <ProductVisual :product="product" />
   </article>
 </template>
