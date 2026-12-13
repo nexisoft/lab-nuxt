@@ -851,7 +851,7 @@ export interface Page {
              */
             variant: 'marquee' | 'row';
             /**
-             * e.g. "Some of the businesses we work with".
+             * e.g. "Some of the businesses we work with" or "Industries we serve".
              */
             heading?: string | null;
             tone?: ('mono' | 'original') | null;
@@ -865,9 +865,9 @@ export interface Page {
                */
               size?: ('small' | 'medium' | 'large') | null;
               /**
-               * PNG or SVG with a see-through background, trimmed close to the logo.
+               * PNG or SVG with a see-through background, trimmed close to the logo. Leave empty to show the name in bold instead.
                */
-              image: number | Media;
+              image?: (number | null) | Media;
               /**
                * Opens in a new tab.
                */

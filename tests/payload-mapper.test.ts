@@ -399,7 +399,7 @@ describe('Payload → site mapping', () => {
     expect(first.size).toBe('medium')
     // An SVG keeps its size, so the logo can be drawn at the right width before it loads.
     expect(first.image).toMatchObject({ alt: 'Northwind', width: 180, height: 40 })
-    expect(first.image.src).toMatch(/^https:\/\/cms\.example\.co\.ke\/api\/media\/file\/northwind\.svg$/)
+    expect(first.image?.src).toMatch(/^https:\/\/cms\.example\.co\.ke\/api\/media\/file\/northwind\.svg$/)
     expect(first.url).toBeUndefined()
     expect(services.variant).toBe('tabs')
     expect(services.groupLines?.map(({ group, text }) => ({ group, text }))).toEqual([
@@ -410,6 +410,16 @@ describe('Payload → site mapping', () => {
     expect(cta.showContact).toBe(true)
     // An unticked box comes back empty and is left out.
     expect(cta.whatsapp).toBeUndefined()
+  })
+
+  it('keeps a logo strip entry without a picture as a name only', () => {
+    const doc = structuredClone(homeN33Res.docs[0]) as Doc
+    const strip = (doc.blocks as Doc[]).find((b) => b.blockType === 'logos') as Doc
+    ;(strip.items as Doc[])[1]!.image = null
+    const logos = map.toPage(doc).blocks[0] as LogosBlock
+    expect(logos.items).toHaveLength(6)
+    expect(logos.items[1]!.name).toBeTruthy()
+    expect(logos.items[1]!.image).toBeUndefined()
   })
 
   it('keeps the brand mark as plain paths: Payload row ids dropped, anything else left out', () => {

@@ -538,7 +538,7 @@ export interface TaxDeadlinesBlock extends BlockBase<'taxDeadlines', 'standard'>
   link?: Link
 }
 
-/** Client or partner logos: a slow moving strip, or a still row. */
+/** Client or partner logos (or names in bold where there is no logo): a slow moving strip, or a still row. */
 export interface LogosBlock extends BlockBase<'logos', 'marquee' | 'row'> {
   /** A short line above the logos, e.g. "Some of the businesses we work with". */
   heading?: string
@@ -549,7 +549,8 @@ export interface LogosBlock extends BlockBase<'logos', 'marquee' | 'row'> {
 
 export interface LogoItem {
   name: string
-  image: Image
+  /** Without one, the name is shown in bold instead (a client with no logo yet, or a word strip). */
+  image?: Image
   /** Optional web address the logo links to. */
   url?: string
   /** Wide wordmarks look right smaller, square marks larger. Default medium. */

@@ -42,9 +42,11 @@ describe('logo strip data', () => {
     expect(logos.length).toBeGreaterThan(0)
   })
 
-  it('points every logo at a file in public/, with a name and its size', () => {
+  it('gives every entry a name, and points every logo at a file in public/ with its size', () => {
     for (const item of logos.flatMap((b) => b.items)) {
       expect(item.name.trim()).not.toBe('')
+      // No picture: the name is shown in bold instead.
+      if (!item.image) continue
       expect(existsSync(path.join(ROOT, 'public', item.image.src)), item.image.src).toBe(true)
       expect(item.image.width).toBeGreaterThan(0)
       expect(item.image.height).toBeGreaterThan(0)

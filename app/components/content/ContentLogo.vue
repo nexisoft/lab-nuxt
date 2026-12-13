@@ -2,16 +2,18 @@
 <!-- One client or partner logo, at a set height. "mono" draws the logo in the text colour (the
      upload is used as a stencil, so it needs a see-through background) and turns it the brand
      colour on hover; "original" keeps its colours, softened until hovered. `hidden` is for the
-     repeated copies in a moving strip: not read out and not reachable with Tab. -->
+     repeated copies in a moving strip: not read out and not reachable with Tab. With no picture, the
+     name is shown in bold, at the same three sizes (a client without a logo yet, or a strip of words). -->
 <script setup lang="ts">
 import type { LogoItem } from '#shared/types/site'
 
 const props = defineProps<{ item: LogoItem; tone?: 'mono' | 'original'; hidden?: boolean }>()
 
 const HEIGHTS = { small: 24, medium: 34, large: 44 } as const
+const NAME_SIZES = { small: 'text-base', medium: 'text-xl', large: 'text-2xl' } as const
 const height = computed(() => HEIGHTS[props.item.size ?? 'medium'])
 const width = computed(() => {
-  const { width: w, height: h } = props.item.image
+  const { width: w, height: h } = props.item.image ?? {}
   return w && h ? Math.round((height.value * w) / h) : undefined
 })
 // The stencil needs a known width; without one the logo is drawn as a picture instead.
@@ -30,7 +32,13 @@ const label = computed(() => (props.hidden ? undefined : props.item.name))
     class="logo block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
   >
     <span
-      v-if="stencil"
+      v-if="!item.image"
+      class="name block font-heading font-semibold whitespace-nowrap text-fg"
+      :class="NAME_SIZES[item.size ?? 'medium']"
+      >{{ item.name }}</span
+    >
+    <span
+      v-else-if="stencil"
       :role="item.url || hidden ? undefined : 'img'"
       :aria-label="item.url ? undefined : label"
       class="stencil block text-fg"
@@ -60,6 +68,12 @@ const label = computed(() => (props.hidden ? undefined : props.item.name))
   transition:
     opacity 0.25s,
     color 0.25s;
+}
+.name {
+  transition: color 0.25s;
+}
+.logo:is(:hover, :focus-visible) .name {
+  color: var(--ds-primary);
 }
 .logo:is(:hover, :focus-visible) .stencil {
   opacity: 1;

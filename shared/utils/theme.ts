@@ -15,7 +15,7 @@ export const APPROVED_FONTS: Record<string, { fallback: 'sans' | 'serif' | 'mono
   Lora: { fallback: 'serif', weights: '400,500,600,700,400i' },
   Fraunces: { fallback: 'serif', weights: '400,500,600,700,400i,500i' },
   // Labels in editorial typography only; not offered as a heading or text font.
-  'JetBrains Mono': { fallback: 'mono', weights: '500' },
+  'JetBrains Mono': { fallback: 'mono', weights: '500,700' },
 }
 
 /** The small-label font of editorial typography. */
