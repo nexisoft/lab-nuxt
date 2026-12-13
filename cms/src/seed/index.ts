@@ -240,7 +240,7 @@ async function run() {
     // Logos and team photos in public/ become uploads first, so the blocks can point at them.
     const files = (p.blocks as Doc[]).flatMap((b: Doc) =>
       b.type === 'logos'
-        ? (b.items as Doc[]).map((i) => i.image)
+        ? (b.items as Doc[]).map((i) => i.image).filter(Boolean)
         : b.type === 'team'
           ? (b.items as Doc[]).map((i) => i.photo).filter(Boolean)
           : [],
