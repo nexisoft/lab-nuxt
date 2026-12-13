@@ -384,5 +384,689 @@
         "a": "Yes. Support is available 24 hours a day, 7 days a week."
       }
     ]
+  },
+  {
+    "slug": "hotel-management",
+    "seo": {
+      "title": "Hotel management system: rooms and billing",
+      "description": "Reservations, front desk, housekeeping, restaurant and bar sales, stock and guest bills in one system for hotels, lodges and cottages."
+    },
+    "title": "Hotel management system",
+    "category": "ERP",
+    "sortOrder": 30,
+    "tagline": "Rooms, restaurant and billing for hotels and lodges",
+    "summary": "Reservations, front desk, housekeeping, restaurant and bar sales, stock and guest bills in one system for hotels, lodges and cottages.",
+    "facts": ["One bill per guest", "Room status for housekeeping", "Daily figures for the owner"],
+    "preview": {
+      "tabsLabel": "Screen",
+      "screens": [
+        {
+          "tab": "Front desk",
+          "title": "Tonight",
+          "note": "Main property",
+          "figures": [
+            {
+              "label": "Occupied",
+              "value": "26 of 32"
+            },
+            {
+              "label": "Arrivals",
+              "value": "7"
+            },
+            {
+              "label": "Departures",
+              "value": "5"
+            },
+            {
+              "label": "Revenue today",
+              "value": "KES 214,600"
+            }
+          ],
+          "rows": [
+            {
+              "label": "Room 104, deluxe",
+              "value": "Checked in"
+            },
+            {
+              "label": "Room 211, twin",
+              "value": "Due out 11:00"
+            },
+            {
+              "label": "Cottage 3",
+              "value": "Being cleaned"
+            }
+          ]
+        },
+        {
+          "tab": "Restaurant",
+          "title": "Today's orders",
+          "note": "Restaurant and bar",
+          "figures": [
+            {
+              "label": "Orders",
+              "value": "48"
+            },
+            {
+              "label": "Charged to rooms",
+              "value": "17"
+            },
+            {
+              "label": "Sales",
+              "value": "KES 86,300"
+            },
+            {
+              "label": "Low stock",
+              "value": "3"
+            }
+          ],
+          "rows": [
+            {
+              "label": "Table 6",
+              "value": "KES 4,250"
+            },
+            {
+              "label": "Room 211, room service",
+              "value": "On the room bill"
+            },
+            {
+              "label": "Bar",
+              "value": "KES 12,900"
+            }
+          ]
+        },
+        {
+          "tab": "Guest bill",
+          "title": "Room 211",
+          "note": "2 nights, twin",
+          "figures": [
+            {
+              "label": "Room",
+              "value": "KES 18,000"
+            },
+            {
+              "label": "Food and drinks",
+              "value": "KES 6,450"
+            },
+            {
+              "label": "Paid",
+              "value": "KES 20,000"
+            },
+            {
+              "label": "Balance",
+              "value": "KES 4,450"
+            }
+          ],
+          "rows": [
+            {
+              "label": "2 nights, twin",
+              "value": "KES 18,000"
+            },
+            {
+              "label": "Dinner, 2 guests",
+              "value": "KES 3,900"
+            },
+            {
+              "label": "Room service",
+              "value": "KES 2,550"
+            }
+          ]
+        }
+      ]
+    },
+    "bodyHtml": "<p>The front desk sees every room on one screen: who is in, who arrives today and which rooms are ready. Bookings go straight onto the room chart, and housekeeping marks a room ready when it is cleaned.</p><p>Restaurant and bar orders are paid on the spot or charged to the guest's room, so the bill at check-out already has everything on it. Kitchen and bar stock goes down as items sell, and the owner sees the day's figures without waiting for a count.</p>",
+    "features": [
+      {
+        "title": "Bookings and front desk",
+        "text": "A room chart for the weeks ahead, check-in and check-out, deposits and guest records."
+      },
+      {
+        "title": "Housekeeping",
+        "text": "Room status after every check-out, so reception knows which rooms are ready."
+      },
+      {
+        "title": "Restaurant and bar",
+        "text": "Orders by table or room, receipts, and sales charged to a guest's bill."
+      },
+      {
+        "title": "Guest bills",
+        "text": "One bill per guest with the room, food and extras, paid in parts or in full."
+      },
+      {
+        "title": "Stock and purchases",
+        "text": "Kitchen and bar stock reduced as items sell, with purchases and low-stock alerts."
+      },
+      {
+        "title": "Reports",
+        "text": "Occupancy, revenue by room and by outlet, and daily sales for the owner."
+      }
+    ],
+    "listTitle": "Made for",
+    "list": ["Hotels", "Lodges", "Cottages", "Guest houses", "Restaurants and cafés"],
+    "steps": [],
+    "faqs": [
+      {
+        "q": "Can we see it before we decide?",
+        "a": "Yes. We show you the system with sample data and go through how your property runs today."
+      },
+      {
+        "q": "Who sets it up?",
+        "a": "We do: rooms, rates, menu items and staff accounts. Then we train the people who will use it."
+      }
+    ]
+  },
+  {
+    "slug": "hospital-management",
+    "seo": {
+      "title": "Hospital and clinic management system",
+      "description": "Patient records, appointments, consultations, lab, pharmacy and billing in one system for hospitals, clinics and medical centres."
+    },
+    "title": "Hospital management system",
+    "category": "ERP",
+    "sortOrder": 40,
+    "tagline": "Patients, pharmacy and billing for hospitals and clinics",
+    "summary": "Patient records, appointments, consultations, lab, pharmacy and billing in one system for hospitals, clinics and medical centres.",
+    "facts": ["One record per patient", "Pharmacy stock by batch and expiry", "Cash and insurance bills kept apart"],
+    "preview": {
+      "tabsLabel": "Screen",
+      "screens": [
+        {
+          "tab": "Reception",
+          "title": "Today's patients",
+          "note": "Outpatient",
+          "figures": [
+            {
+              "label": "Seen",
+              "value": "38"
+            },
+            {
+              "label": "Waiting",
+              "value": "6"
+            },
+            {
+              "label": "With a doctor",
+              "value": "3"
+            },
+            {
+              "label": "Revenue",
+              "value": "KES 96,300"
+            }
+          ],
+          "rows": [
+            {
+              "label": "Ticket 041, triage",
+              "value": "Waiting"
+            },
+            {
+              "label": "Ticket 039, room 2",
+              "value": "In consultation"
+            },
+            {
+              "label": "Ticket 036, lab",
+              "value": "Results ready"
+            }
+          ]
+        },
+        {
+          "tab": "Pharmacy",
+          "title": "Dispensing",
+          "note": "Main pharmacy",
+          "figures": [
+            {
+              "label": "Prescriptions",
+              "value": "52"
+            },
+            {
+              "label": "Dispensed",
+              "value": "47"
+            },
+            {
+              "label": "Stock value",
+              "value": "KES 1.8M"
+            },
+            {
+              "label": "Expiring in 90 days",
+              "value": "9"
+            }
+          ],
+          "rows": [
+            {
+              "label": "Amoxicillin 500 mg",
+              "value": "120 left"
+            },
+            {
+              "label": "Paracetamol 500 mg",
+              "value": "Reorder"
+            },
+            {
+              "label": "ORS sachets",
+              "value": "Expires 03/2027"
+            }
+          ]
+        },
+        {
+          "tab": "Billing",
+          "title": "Today's bills",
+          "note": "Cash and insurance",
+          "figures": [
+            {
+              "label": "Billed",
+              "value": "KES 312,500"
+            },
+            {
+              "label": "Cash",
+              "value": "KES 96,300"
+            },
+            {
+              "label": "Insurance",
+              "value": "KES 216,200"
+            },
+            {
+              "label": "Claims to send",
+              "value": "14"
+            }
+          ],
+          "rows": [
+            {
+              "label": "Outpatient, cash",
+              "value": "Paid"
+            },
+            {
+              "label": "Inpatient, insurance",
+              "value": "Claim ready"
+            },
+            {
+              "label": "Lab, company account",
+              "value": "Invoiced"
+            }
+          ]
+        }
+      ]
+    },
+    "bodyHtml": "<p>Every patient has one record, from registration and triage to consultation, lab results and prescriptions. Each department sees its own queue and passes the patient on when it is done.</p><p>The pharmacy dispenses against the prescription and stock goes down by batch, with a warning before medicines expire. Bills collect the charges from every department, and insurance and company bills are kept apart from cash, so claims are ready to send.</p>",
+    "features": [
+      {
+        "title": "Registration and records",
+        "text": "One record per patient with visits, diagnoses, results and prescriptions."
+      },
+      {
+        "title": "Appointments and queues",
+        "text": "Bookings and walk-ins, and a queue for triage, doctors, lab and pharmacy."
+      },
+      {
+        "title": "Consultation",
+        "text": "Notes, diagnoses, lab requests and prescriptions from the consultation room."
+      },
+      {
+        "title": "Laboratory",
+        "text": "Test requests from the doctor, results entered once and seen in the patient's record."
+      },
+      {
+        "title": "Pharmacy",
+        "text": "Dispensing against prescriptions, stock by batch and expiry date, and reorder levels."
+      },
+      {
+        "title": "Billing",
+        "text": "Charges from every department on one bill, for cash, insurance and company accounts."
+      },
+      {
+        "title": "Reports",
+        "text": "Patients seen, revenue by department, pharmacy sales and claims outstanding."
+      }
+    ],
+    "listTitle": "Made for",
+    "list": ["Hospitals", "Clinics", "Medical centres", "Dental clinics"],
+    "steps": [],
+    "faqs": [
+      {
+        "q": "Can we see it before we decide?",
+        "a": "Yes. We show you the system with sample data and go through how your facility runs today."
+      },
+      {
+        "q": "Who sets it up?",
+        "a": "We do: departments, services and prices, medicines and staff accounts. Then we train the people who will use it."
+      }
+    ]
+  },
+  {
+    "slug": "school-management",
+    "seo": {
+      "title": "School management system: fees and exams",
+      "description": "Admissions, student records, fees, exams, report forms and attendance in one system for schools and colleges."
+    },
+    "title": "School management system",
+    "category": "ERP",
+    "sortOrder": 50,
+    "tagline": "Students, fees and exams for schools and colleges",
+    "summary": "Admissions, student records, fees, exams, report forms and attendance in one system for schools and colleges.",
+    "facts": [
+      "A fee balance for every student",
+      "Report forms from marks entered once",
+      "Records from admission to leaving"
+    ],
+    "preview": {
+      "tabsLabel": "Screen",
+      "screens": [
+        {
+          "tab": "Fees",
+          "title": "Term 1, 2027",
+          "note": "Whole school",
+          "figures": [
+            {
+              "label": "Billed",
+              "value": "KES 8.4M"
+            },
+            {
+              "label": "Collected",
+              "value": "KES 6.9M"
+            },
+            {
+              "label": "Balance",
+              "value": "KES 1.5M"
+            },
+            {
+              "label": "Students",
+              "value": "412"
+            }
+          ],
+          "rows": [
+            {
+              "label": "Grade 7 East",
+              "value": "92% paid"
+            },
+            {
+              "label": "Grade 8 West",
+              "value": "81% paid"
+            },
+            {
+              "label": "Grade 9 North",
+              "value": "76% paid"
+            }
+          ]
+        },
+        {
+          "tab": "Exams",
+          "title": "End of term exams",
+          "note": "Grade 8",
+          "figures": [
+            {
+              "label": "Students",
+              "value": "68"
+            },
+            {
+              "label": "Marks entered",
+              "value": "94%"
+            },
+            {
+              "label": "Mean score",
+              "value": "61%"
+            },
+            {
+              "label": "Report forms",
+              "value": "Ready"
+            }
+          ],
+          "rows": [
+            {
+              "label": "Mathematics",
+              "value": "Mean 58%"
+            },
+            {
+              "label": "English",
+              "value": "Mean 66%"
+            },
+            {
+              "label": "Integrated Science",
+              "value": "Mean 60%"
+            }
+          ]
+        },
+        {
+          "tab": "Attendance",
+          "title": "Today",
+          "note": "Whole school",
+          "figures": [
+            {
+              "label": "Present",
+              "value": "398"
+            },
+            {
+              "label": "Absent",
+              "value": "14"
+            },
+            {
+              "label": "Late",
+              "value": "9"
+            },
+            {
+              "label": "Staff in",
+              "value": "31"
+            }
+          ],
+          "rows": [
+            {
+              "label": "Grade 7 East",
+              "value": "All present"
+            },
+            {
+              "label": "Grade 9 North",
+              "value": "3 absent"
+            },
+            {
+              "label": "Grade 8 West",
+              "value": "1 late"
+            }
+          ]
+        }
+      ]
+    },
+    "bodyHtml": "<p>A student is admitted once and the record follows them through every class: contacts, fees, marks and attendance. The bursar sees who has paid and who has a balance, and a receipt is printed as each payment comes in.</p><p>Teachers enter marks for their own subject, and report forms are made from those marks with class positions and comments, ready to print.</p>",
+    "features": [
+      {
+        "title": "Admissions and records",
+        "text": "Student details, guardians and class history from admission to leaving."
+      },
+      {
+        "title": "Fees and receipts",
+        "text": "Fee structures by class and term, payments, receipts and balances."
+      },
+      {
+        "title": "Exams and report forms",
+        "text": "Marks by subject, class positions, comments and printable report forms."
+      },
+      {
+        "title": "Attendance",
+        "text": "Daily registers by class, with absences and late arrivals."
+      },
+      {
+        "title": "Reports",
+        "text": "Fee collection, balances by class, exam results and attendance."
+      }
+    ],
+    "listTitle": "Made for",
+    "list": ["Primary schools", "Junior schools", "Secondary schools", "Colleges"],
+    "steps": [],
+    "faqs": [
+      {
+        "q": "Can we see it before we decide?",
+        "a": "Yes. We show you the system with sample data and go through how your school runs today."
+      },
+      {
+        "q": "Who sets it up?",
+        "a": "We do: classes, subjects, fee structures and staff accounts. Then we train the bursar and the teachers."
+      }
+    ]
+  },
+  {
+    "slug": "rental-management",
+    "seo": {
+      "title": "Rental management system: rent and tenants",
+      "description": "Properties, units, tenants, rent, receipts, arrears and landlord statements in one system for property managers and landlords."
+    },
+    "title": "Rental management system",
+    "category": "Property management",
+    "sortOrder": 60,
+    "tagline": "Rent, tenants and statements for property managers",
+    "summary": "Properties, units, tenants, rent, receipts, arrears and landlord statements in one system for property managers and landlords.",
+    "facts": ["A rent roll for every property", "Arrears at a glance", "Monthly statements for landlords"],
+    "preview": {
+      "tabsLabel": "Screen",
+      "screens": [
+        {
+          "tab": "Rent roll",
+          "title": "December 2026",
+          "note": "All properties",
+          "figures": [
+            {
+              "label": "Units",
+              "value": "120"
+            },
+            {
+              "label": "Occupied",
+              "value": "112"
+            },
+            {
+              "label": "Rent due",
+              "value": "KES 2.16M"
+            },
+            {
+              "label": "Collected",
+              "value": "KES 1.94M"
+            }
+          ],
+          "rows": [
+            {
+              "label": "Block A, unit 4",
+              "value": "Paid"
+            },
+            {
+              "label": "Block B, unit 12",
+              "value": "KES 18,000 due"
+            },
+            {
+              "label": "Shop 3",
+              "value": "Paid in part"
+            }
+          ]
+        },
+        {
+          "tab": "Tenants",
+          "title": "This month",
+          "note": "All properties",
+          "figures": [
+            {
+              "label": "Moving in",
+              "value": "4"
+            },
+            {
+              "label": "Moving out",
+              "value": "2"
+            },
+            {
+              "label": "Deposits held",
+              "value": "KES 1.3M"
+            },
+            {
+              "label": "Leases ending soon",
+              "value": "6"
+            }
+          ],
+          "rows": [
+            {
+              "label": "Block A, unit 9",
+              "value": "Moves in 1 Jan"
+            },
+            {
+              "label": "Block C, unit 2",
+              "value": "Moves out 31 Dec"
+            },
+            {
+              "label": "Shop 1",
+              "value": "Lease ends Feb"
+            }
+          ]
+        },
+        {
+          "tab": "Landlords",
+          "title": "Landlord statement",
+          "note": "Riverside Court",
+          "figures": [
+            {
+              "label": "Rent collected",
+              "value": "KES 486,000"
+            },
+            {
+              "label": "Repairs",
+              "value": "KES 22,500"
+            },
+            {
+              "label": "Management fee",
+              "value": "KES 48,600"
+            },
+            {
+              "label": "To the landlord",
+              "value": "KES 414,900"
+            }
+          ],
+          "rows": [
+            {
+              "label": "Unit A1",
+              "value": "KES 35,000"
+            },
+            {
+              "label": "Unit A2",
+              "value": "KES 35,000"
+            },
+            {
+              "label": "Plumbing, unit B3",
+              "value": "KES 6,500"
+            }
+          ]
+        }
+      ]
+    },
+    "bodyHtml": "<p>Each property is set up with its units and tenants, and rent is invoiced every month. Payments are matched to the tenant, a receipt is issued and the arrears list stays up to date.</p><p>Deposits, lease dates and repairs are kept with the unit. At the end of the month each landlord gets a statement of rent collected, repairs, fees and what is due to them. Tebek Properties Ltd and Greenhouse Property Ltd run their rentals on it.</p>",
+    "features": [
+      {
+        "title": "Properties and units",
+        "text": "Buildings, units and shops, with rent, deposit and status for each."
+      },
+      {
+        "title": "Tenants and leases",
+        "text": "Tenant details, lease dates and documents, kept with the unit."
+      },
+      {
+        "title": "Rent and receipts",
+        "text": "Monthly rent invoices, payments matched to the tenant, and receipts."
+      },
+      {
+        "title": "Arrears",
+        "text": "Who owes what and for how long, by property."
+      },
+      {
+        "title": "Deposits",
+        "text": "Deposits held, deductions and refunds when a tenant moves out."
+      },
+      {
+        "title": "Repairs",
+        "text": "Repair requests and their cost, charged to the right property."
+      },
+      {
+        "title": "Landlord statements",
+        "text": "Rent collected, repairs, fees and the balance due to each landlord."
+      }
+    ],
+    "listTitle": "Made for",
+    "list": ["Property management companies", "Landlords", "Estate agents"],
+    "steps": [],
+    "faqs": [
+      {
+        "q": "Can we see it before we decide?",
+        "a": "Yes. We show you the system with sample data and go through how your portfolio runs today."
+      },
+      {
+        "q": "Who sets it up?",
+        "a": "We do: properties, units, tenants and opening balances. Then we train the people who will use it."
+      }
+    ]
   }
 ]

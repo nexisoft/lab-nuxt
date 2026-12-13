@@ -119,10 +119,46 @@
     }
   },
   {
+    "slug": "cctv-access-control",
+    "title": "CCTV & access control",
+    "category": "Security & Communication",
+    "sortOrder": 40,
+    "summary": "CCTV, access control and biometric systems, electric fencing and alarms for offices, warehouses, shops and homes.",
+    "bodyHtml": "<p>We design and install security systems that protect your premises and control who goes where. Cameras can be viewed from your phone, and door access is logged, so you know who came in and when.</p>",
+    "includes": [
+      { "title": "CCTV", "text": "Cameras, recorders and viewing on your phone." },
+      { "title": "Access control and biometrics", "text": "Cards, PINs or fingerprints, with a log of every entry." },
+      { "title": "Electric fencing", "text": "Supply, installation and maintenance." },
+      { "title": "Alarm systems", "text": "Intruder alarms with alerts to your phone." },
+      { "title": "Maintenance", "text": "Checks and repairs to keep everything recording." }
+    ],
+    "steps": [
+      { "title": "Site survey", "text": "We walk the site and mark camera, door and fence positions." },
+      { "title": "Quote", "text": "Equipment and installation, itemised." },
+      { "title": "Install and test", "text": "We install, test every camera and door, and set up the apps." },
+      { "title": "Hand over", "text": "We show your team how to view, export footage and add users." }
+    ],
+    "faqs": [
+      {
+        "q": "Can I watch the cameras from my phone?",
+        "a": "Yes. We set up the app and show you how to view live and recorded footage."
+      },
+      {
+        "q": "Can access control link to attendance?",
+        "a": "Yes. Fingerprint and card readers can record clock-in and clock-out times for attendance reports."
+      }
+    ],
+    "workServices": [],
+    "seo": {
+      "title": "CCTV installation in Mombasa",
+      "description": "CCTV, access control, biometrics, electric fencing and alarm systems installed and maintained in Mombasa and the Coast by Nexify Solutions."
+    }
+  },
+  {
     "slug": "cybersecurity",
     "title": "Cybersecurity",
-    "category": "Software & Technology",
-    "sortOrder": 40,
+    "category": "Security & Communication",
+    "sortOrder": 50,
     "summary": "Security audits and vulnerability scans, protection for computers, accounts and email, data loss prevention and monitoring.",
     "bodyHtml": "<p>We find the weak points in your systems before someone else does, fix them, and keep watching. Many attacks on small and medium businesses start with an email or a weak password, so we start there.</p>",
     "includes": [
@@ -161,8 +197,8 @@
   {
     "slug": "voip-communication",
     "title": "VoIP & communication",
-    "category": "Software & Technology",
-    "sortOrder": 50,
+    "category": "Security & Communication",
+    "sortOrder": 60,
     "summary": "Office phone systems over the internet, video conferencing and contact centre set-ups.",
     "bodyHtml": "<p>We set up phone systems that run over your internet connection, so calls can be answered at the office, at home or on a mobile, and moved between people. We also set up video conferencing rooms and contact centres.</p>",
     "includes": [
@@ -189,45 +225,9 @@
     }
   },
   {
-    "slug": "cctv-access-control",
-    "title": "CCTV & access control",
-    "category": "Software & Technology",
-    "sortOrder": 60,
-    "summary": "CCTV, access control and biometric systems, electric fencing and alarms for offices, warehouses, shops and homes.",
-    "bodyHtml": "<p>We design and install security systems that protect your premises and control who goes where. Cameras can be viewed from your phone, and door access is logged, so you know who came in and when.</p>",
-    "includes": [
-      { "title": "CCTV", "text": "Cameras, recorders and viewing on your phone." },
-      { "title": "Access control and biometrics", "text": "Cards, PINs or fingerprints, with a log of every entry." },
-      { "title": "Electric fencing", "text": "Supply, installation and maintenance." },
-      { "title": "Alarm systems", "text": "Intruder alarms with alerts to your phone." },
-      { "title": "Maintenance", "text": "Checks and repairs to keep everything recording." }
-    ],
-    "steps": [
-      { "title": "Site survey", "text": "We walk the site and mark camera, door and fence positions." },
-      { "title": "Quote", "text": "Equipment and installation, itemised." },
-      { "title": "Install and test", "text": "We install, test every camera and door, and set up the apps." },
-      { "title": "Hand over", "text": "We show your team how to view, export footage and add users." }
-    ],
-    "faqs": [
-      {
-        "q": "Can I watch the cameras from my phone?",
-        "a": "Yes. We set up the app and show you how to view live and recorded footage."
-      },
-      {
-        "q": "Can access control link to attendance?",
-        "a": "Yes. Fingerprint and card readers can record clock-in and clock-out times for attendance reports."
-      }
-    ],
-    "workServices": [],
-    "seo": {
-      "title": "CCTV installation in Mombasa",
-      "description": "CCTV, access control, biometrics, electric fencing and alarm systems installed and maintained in Mombasa and the Coast by Nexify Solutions."
-    }
-  },
-  {
     "slug": "solar",
     "title": "Solar energy",
-    "category": "Software & Technology",
+    "category": "Green Energy",
     "sortOrder": 70,
     "summary": "Solar panels, inverters and batteries, solar water heating, and maintenance and upgrades for existing systems.",
     "bodyHtml": "<p>We size and install solar systems for homes and businesses, based on what you use. A system that is too small leaves you on the grid; one that is too large costs more than it saves.</p>",

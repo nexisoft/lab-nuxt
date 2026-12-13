@@ -57,8 +57,29 @@
           "label": "NexyPOS",
           "to": "/products/nexypos",
           "description": "Sales and stock for shops, pharmacies and salons"
+        },
+        {
+          "label": "Hotel management system",
+          "to": "/products/hotel-management",
+          "description": "Rooms, restaurant and billing for hotels and lodges"
+        },
+        {
+          "label": "Hospital management system",
+          "to": "/products/hospital-management",
+          "description": "Patients, pharmacy and billing for hospitals and clinics"
+        },
+        {
+          "label": "School management system",
+          "to": "/products/school-management",
+          "description": "Students, fees and exams for schools and colleges"
+        },
+        {
+          "label": "Rental management system",
+          "to": "/products/rental-management",
+          "description": "Rent, tenants and statements for property managers"
         }
-      ]
+      ],
+      "allLabel": "All products"
     },
     {
       "label": "Services",
@@ -79,6 +100,16 @@
             {
               "label": "Cloud, networks & IT support",
               "to": "/services/cloud-networks-it-support"
+            }
+          ]
+        },
+        {
+          "label": "Security & Communication",
+          "to": "/services",
+          "links": [
+            {
+              "label": "CCTV & access control",
+              "to": "/services/cctv-access-control"
             },
             {
               "label": "Cybersecurity",
@@ -87,11 +118,13 @@
             {
               "label": "VoIP & communication",
               "to": "/services/voip-communication"
-            },
-            {
-              "label": "CCTV & access control",
-              "to": "/services/cctv-access-control"
-            },
+            }
+          ]
+        },
+        {
+          "label": "Green Energy",
+          "to": "/services",
+          "links": [
             {
               "label": "Solar energy",
               "to": "/services/solar"

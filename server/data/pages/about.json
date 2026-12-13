@@ -64,10 +64,21 @@
     },
     {
       "id": "about-industries",
-      "type": "richText",
-      "variant": "narrow",
+      "type": "logos",
+      "variant": "marquee",
       "heading": "Industries we serve",
-      "html": "<p>Clearing and forwarding, transport, distribution, real estate, travel and tourism, construction, hospitality, health, fashion and non-profits.</p>"
+      "items": [
+        { "name": "Clearing and forwarding", "size": "large" },
+        { "name": "Transport", "size": "large" },
+        { "name": "Distribution", "size": "large" },
+        { "name": "Real estate", "size": "large" },
+        { "name": "Travel and tourism", "size": "large" },
+        { "name": "Construction", "size": "large" },
+        { "name": "Hospitality", "size": "large" },
+        { "name": "Health", "size": "large" },
+        { "name": "Fashion", "size": "large" },
+        { "name": "Non-profits", "size": "large" }
+      ]
     },
     {
       "id": "about-process",
