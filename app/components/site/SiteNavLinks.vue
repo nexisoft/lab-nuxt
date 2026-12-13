@@ -39,7 +39,11 @@ function onFocusout(e: FocusEvent) {
   if (!(e.currentTarget as HTMLElement).contains(e.relatedTarget as Node | null)) dismissed.value = null
 }
 
-const columns = (item: NavItem) => Math.min(item.children?.length ?? 1, 4)
+// Up to 4 groups sit in one row; more wrap into two even rows (6 → 3 + 3), at most 4 across.
+const columns = (item: NavItem) => {
+  const n = item.children?.length ?? 1
+  return Math.min(n > 4 ? Math.ceil(n / 2) : n, 4)
+}
 </script>
 
 <template>

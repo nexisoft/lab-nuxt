@@ -70,10 +70,10 @@ export default defineNuxtConfig({
       script: [
         {
           // Runs before first paint on every page, including error pages:
-          // applies the saved/system colour scheme (no flash) and marks JS as available
+          // light unless the visitor picked dark with the toggle (no flash), and marks JS as available
           // so scroll-reveal animations may hide content below the fold.
           tagPosition: 'head',
-          innerHTML: `(function(){try{var d=document.documentElement;d.classList.add('js');var s=localStorage.getItem('theme');var p=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;d.classList.toggle('dark',s==='dark'||(!s&&p));}catch(e){}})();`,
+          innerHTML: `(function(){try{var d=document.documentElement;d.classList.add('js');d.classList.toggle('dark',localStorage.getItem('theme')==='dark');}catch(e){}})();`,
         },
       ],
     },

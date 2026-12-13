@@ -551,7 +551,7 @@ export const PostsSection: Block = {
 
 export const Logos: Block = {
   slug: 'logos',
-  labels: { singular: 'Logos', plural: 'Logos' },
+  labels: { singular: 'Logos or names', plural: 'Logos or names' },
   fields: [
     variant(
       [
@@ -564,7 +564,7 @@ export const Logos: Block = {
       name: 'heading',
       label: 'Line above the logos',
       type: 'text',
-      admin: { description: 'e.g. "Some of the businesses we work with".' },
+      admin: { description: 'e.g. "Some of the businesses we work with" or "Industries we serve".' },
     },
     {
       name: 'tone',
@@ -597,7 +597,11 @@ export const Logos: Block = {
             },
           ],
         },
-        image('image', true, 'PNG or SVG with a see-through background, trimmed close to the logo.'),
+        image(
+          'image',
+          false,
+          'PNG or SVG with a see-through background, trimmed close to the logo. Leave empty to show the name in bold instead.',
+        ),
         { name: 'url', label: 'Web address (optional)', type: 'text', admin: { description: 'Opens in a new tab.' } },
       ],
     },
