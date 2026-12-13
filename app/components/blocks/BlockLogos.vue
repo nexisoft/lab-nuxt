@@ -9,6 +9,8 @@ const props = defineProps<{ block: LogosBlock; first?: boolean }>()
 
 const items = computed(() => props.block.items ?? [])
 const moving = computed(() => props.block.variant !== 'row' && items.value.length > 2)
+// Names stand in for missing logos: grey like the logos beside them, full strength when every entry is a name.
+const quiet = computed(() => items.value.some((i) => i.image))
 
 // Each half of the strip holds at least 8 logos, so a short list still fills a wide screen.
 // Only the first copy is read out; the repeats are hidden from screen readers and Tab.
@@ -40,11 +42,13 @@ const paused = ref(false)
         <div class="marquee-track">
           <ul class="marquee-list">
             <li v-for="l in half" :key="l.key" :aria-hidden="l.hidden || undefined">
-              <ContentLogo :item="l.item" :tone="block.tone" :hidden="l.hidden" />
+              <ContentLogo :item="l.item" :tone="block.tone" :hidden="l.hidden" :quiet="quiet" />
             </li>
           </ul>
           <ul class="marquee-list" aria-hidden="true">
-            <li v-for="l in half" :key="l.key"><ContentLogo :item="l.item" :tone="block.tone" hidden /></li>
+            <li v-for="l in half" :key="l.key">
+              <ContentLogo :item="l.item" :tone="block.tone" hidden :quiet="quiet" />
+            </li>
           </ul>
         </div>
       </div>
@@ -66,7 +70,7 @@ const paused = ref(false)
     </template>
 
     <ul v-else class="mt-6 flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
-      <li v-for="(item, i) in items" :key="i"><ContentLogo :item="item" :tone="block.tone" /></li>
+      <li v-for="(item, i) in items" :key="i"><ContentLogo :item="item" :tone="block.tone" :quiet="quiet" /></li>
     </ul>
   </BlockSection>
 </template>
