@@ -1,0 +1,28 @@
+{
+  "screens": {
+    "nexihr": {
+      "file": "product-nexihr.jpg",
+      "alt": "NexiHR's payroll screen: gross and net pay for December 2026, each employee's PAYE and net pay, and the statutory deductions. Demo data."
+    },
+    "nexypos": {
+      "file": "product-nexypos.jpg",
+      "alt": "NexyPOS at a pharmacy till: products with prices and stock, the current sale and the M-Pesa, cash and card buttons. Demo data."
+    },
+    "hotel-management": {
+      "file": "product-hotel.jpg",
+      "alt": "The hotel system's front desk: rooms occupied tonight, arrivals, departures and a week's room chart with bookings. Demo data."
+    },
+    "hospital-management": {
+      "file": "product-hospital.jpg",
+      "alt": "The hospital system's outpatient queue: patients by ticket and where each one is, a patient's triage readings and the doctors on duty. Demo data."
+    },
+    "school-management": {
+      "file": "product-school.jpg",
+      "alt": "The school system's fees screen: billed, collected and balance for the term, how much each class has paid and the latest payments. Demo data."
+    },
+    "rental-management": {
+      "file": "product-rental.jpg",
+      "alt": "The rental system's rent roll: rent due and collected for the month, each unit's balance and collection by property. Demo data."
+    }
+  }
+}

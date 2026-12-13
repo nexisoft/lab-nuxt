@@ -22,6 +22,7 @@ import * as migration_20261207_045811_tax_tools from './20261207_045811_tax_tool
 import * as migration_20261213_150000_product_screenshot from './20261213_150000_product_screenshot';
 import * as migration_20261213_160000_nexify_content_round_2 from './20261213_160000_nexify_content_round_2';
 import * as migration_20261213_200000_nexify_stopgap_covers from './20261213_200000_nexify_stopgap_covers';
+import * as migration_20261213_210000_nexify_product_screens from './20261213_210000_nexify_product_screens';
 
 export const migrations = [
   {
@@ -143,5 +144,10 @@ export const migrations = [
     up: migration_20261213_200000_nexify_stopgap_covers.up,
     down: migration_20261213_200000_nexify_stopgap_covers.down,
     name: '20261213_200000_nexify_stopgap_covers',
+  },
+  {
+    up: migration_20261213_210000_nexify_product_screens.up,
+    down: migration_20261213_210000_nexify_product_screens.down,
+    name: '20261213_210000_nexify_product_screens',
   },
 ];
