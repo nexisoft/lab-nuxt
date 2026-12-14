@@ -51,7 +51,9 @@ and no redeploys. Built only on free, open-source tools; the only costs are a se
 - **Seasonal campaigns**: scheduled, yearly-repeating looks with their own colours, logo
   accessories, hero and banner. Signed preview links let editors check one before it goes live.
 - **SEO**: sitemap, robots.txt, canonical links, Open Graph, JSON-LD, redirects (added
-  automatically when a page's address changes), staging kept out of search engines. Posts, case
+  automatically when a page's address changes; old addresses like `/about.php` work too), staging
+  kept out of search engines. The CMS address lets search engines fetch uploaded images only, and
+  browsers keep those images for a day. Posts, case
   studies, services and products get a share image with their title in the site's colours and fonts
   (`/og/<kind>/<slug>.png`, drawn on the server) unless an editor uploads one.
 - **Forms and newsletter**: forms built in the CMS with email notifications, steps (Back and Next
