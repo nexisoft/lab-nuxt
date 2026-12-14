@@ -5,6 +5,19 @@ import { anyone, isAuthor } from '../access'
 
 const WEBP = { format: 'webp' as const, options: { quality: 80 } }
 
+/**
+ * Browsers (and a CDN, if one is put in front) keep an image for a day, then show the kept copy for
+ * up to a week while fetching a fresh one. Not "immutable": a file replaced under the same name
+ * shows up within a day.
+ */
+export const MEDIA_CACHE_CONTROL = 'public, max-age=86400, stale-while-revalidate=604800'
+
+/** Adds MEDIA_CACHE_CONTROL to file responses (they carry a Content-Type), not to error responses. */
+export const mediaResponseHeaders = ({ headers }: { headers: Headers }): Headers => {
+  if (headers.has('Content-Type')) headers.set('Cache-Control', MEDIA_CACHE_CONTROL)
+  return headers
+}
+
 export const Media: CollectionConfig = {
   slug: 'media',
   admin: { group: 'Content' },
@@ -22,6 +35,7 @@ export const Media: CollectionConfig = {
       { name: 'hero', width: 1920, formatOptions: WEBP },
     ],
     adminThumbnail: 'thumbnail',
+    modifyResponseHeaders: mediaResponseHeaders,
   },
   fields: [
     {

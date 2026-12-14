@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import siteJson from '../server/data/site.json'
-import { matchRedirect, normalizePath } from '../server/utils/redirects'
+import { isAssetPath, matchRedirect, normalizePath } from '../server/utils/redirects'
 import { robotsTxt, sitemapEntries, sitemapXml } from '../server/utils/sitemap'
 import type { Block, FaqBlock, Redirect, SiteSettings } from '../shared/types/site'
 import { articleLd, breadcrumbLd, faqLd, jsonLdScript, organizationLd } from '../shared/utils/schema'
@@ -107,6 +107,22 @@ describe('redirects', () => {
   it('normalizes paths', () => {
     expect(normalizePath('/')).toBe('/')
     expect(normalizePath('/A/B/?x=1#top')).toBe('/a/b')
+  })
+
+  it('looks up old page addresses with an extension, not scripts, styles, images or fonts', () => {
+    for (const p of ['/sitemap.php', '/about.html', '/index.php?id=3', '/files/profile.pdf', '/old-page']) {
+      expect(isAssetPath(p), p).toBe(false)
+    }
+    for (const p of [
+      '/_nuxt/app.js',
+      '/api/health',
+      '/favicon.ico',
+      '/og/blog/x.png?v=1',
+      '/sitemap.xml',
+      '/fonts/a.woff2',
+    ]) {
+      expect(isAssetPath(p), p).toBe(true)
+    }
   })
 })
 
