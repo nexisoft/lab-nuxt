@@ -213,6 +213,10 @@ export interface Page {
              */
             autoplaySeconds?: number | null;
             /**
+             * It becomes the main heading of the page.
+             */
+            showHeading?: boolean | null;
+            /**
              * Shown in this order.
              */
             slides?:
@@ -223,6 +227,10 @@ export interface Page {
                   eyebrow?: string | null;
                   heading: string;
                   text?: string | null;
+                  /**
+                   * e.g. "Audit". Leave empty on all slides to show dots.
+                   */
+                  label?: string | null;
                   cta?: {
                     label?: string | null;
                     /**
@@ -231,6 +239,10 @@ export interface Page {
                     to?: string | null;
                   };
                   image: number | Media;
+                  /**
+                   * Optional. Shown above the text on phones and tablets, best 4:3. Without it the image above sits behind the text.
+                   */
+                  imageMobile?: (number | null) | Media;
                   /**
                    * Optional
                    */
@@ -279,9 +291,26 @@ export interface Page {
                    */
                   meta?: string | null;
                   text: string;
+                  /**
+                   * Optional picture at the top of the card ("Cards" layout).
+                   */
+                  image?: (number | null) | Media;
                   bullets?:
                     | {
                         text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  /**
+                   * Optional list of pages inside the card.
+                   */
+                  links?:
+                    | {
+                        label: string;
+                        /**
+                         * A page path like /contact or /services#packages, or a full https:// URL.
+                         */
+                        to: string;
                         id?: string | null;
                       }[]
                     | null;
@@ -386,6 +415,7 @@ export interface Page {
                * A page path like /contact or /services#packages, or a full https:// URL.
                */
               to: string;
+              id?: string | null;
             };
             /**
              * Needs a WhatsApp number in Site settings → Contact.
@@ -1807,6 +1837,10 @@ export interface Campaign {
    * Animated extra on every page. Hidden for visitors who ask their device for less motion.
    */
   decoration?: ('none' | 'flag-ribbon' | 'snow' | 'confetti') | null;
+  /**
+   * Twinkling bulbs hanging from the menu on every page. Works with any decoration.
+   */
+  lights?: boolean | null;
   decorationOptions?: {
     /**
      * Up to 5. Leave empty to use the theme colours.
@@ -1849,6 +1883,10 @@ export interface Campaign {
      * Optional. Without one, the first slide's image is reused.
      */
     image?: (number | null) | Media;
+    /**
+     * Optional. On a slider, shown above the text on phones, best 4:3.
+     */
+    imageMobile?: (number | null) | Media;
     cta?: {
       label?: string | null;
       /**
@@ -2381,12 +2419,14 @@ export interface PagesSelect<T extends boolean = true> {
               textPosition?: T;
               height?: T;
               autoplaySeconds?: T;
+              showHeading?: T;
               slides?:
                 | T
                 | {
                     eyebrow?: T;
                     heading?: T;
                     text?: T;
+                    label?: T;
                     cta?:
                       | T
                       | {
@@ -2394,6 +2434,7 @@ export interface PagesSelect<T extends boolean = true> {
                           to?: T;
                         };
                     image?: T;
+                    imageMobile?: T;
                     showFrom?: T;
                     showUntil?: T;
                     id?: T;
@@ -2424,10 +2465,18 @@ export interface PagesSelect<T extends boolean = true> {
                     tag?: T;
                     meta?: T;
                     text?: T;
+                    image?: T;
                     bullets?:
                       | T
                       | {
                           text?: T;
+                          id?: T;
+                        };
+                    links?:
+                      | T
+                      | {
+                          label?: T;
+                          to?: T;
                           id?: T;
                         };
                     link?:
@@ -2507,6 +2556,7 @@ export interface PagesSelect<T extends boolean = true> {
                 | {
                     label?: T;
                     to?: T;
+                    id?: T;
                   };
               whatsapp?: T;
               showContact?: T;
@@ -3234,6 +3284,7 @@ export interface CampaignsSelect<T extends boolean = true> {
   endsAt?: T;
   recurringYearly?: T;
   decoration?: T;
+  lights?: T;
   decorationOptions?:
     | T
     | {
@@ -3269,6 +3320,7 @@ export interface CampaignsSelect<T extends boolean = true> {
         heading?: T;
         text?: T;
         image?: T;
+        imageMobile?: T;
         cta?:
           | T
           | {
@@ -4003,6 +4055,7 @@ export interface SiteSetting {
      * A page path like /contact or /services#packages, or a full https:// URL.
      */
     to: string;
+    id?: string | null;
   };
   /**
    * Keep it to about five items. Dropdowns lay themselves out: a list, a list with descriptions, or columns when an entry has links of its own.
@@ -4014,6 +4067,7 @@ export interface SiteSetting {
          * A page path like /contact or /services#packages, or a full https:// URL.
          */
         to: string;
+        id?: string | null;
         children?:
           | {
               label: string;
@@ -4021,6 +4075,7 @@ export interface SiteSetting {
                * A page path like /contact or /services#packages, or a full https:// URL.
                */
               to: string;
+              id?: string | null;
               /**
                * Optional one line under the link, e.g. "HR and payroll software".
                */
@@ -4038,14 +4093,12 @@ export interface SiteSetting {
                     id?: string | null;
                   }[]
                 | null;
-              id?: string | null;
             }[]
           | null;
         /**
          * Optional, e.g. "All products". It links to this menu item’s own page.
          */
         allLabel?: string | null;
-        id?: string | null;
       }[]
     | null;
   footerLinks?: {
@@ -4347,17 +4400,20 @@ export interface SiteSettingsSelect<T extends boolean = true> {
     | {
         label?: T;
         to?: T;
+        id?: T;
       };
   nav?:
     | T
     | {
         label?: T;
         to?: T;
+        id?: T;
         children?:
           | T
           | {
               label?: T;
               to?: T;
+              id?: T;
               description?: T;
               links?:
                 | T
@@ -4366,10 +4422,8 @@ export interface SiteSettingsSelect<T extends boolean = true> {
                     to?: T;
                     id?: T;
                   };
-              id?: T;
             };
         allLabel?: T;
-        id?: T;
       };
   footerLinks?:
     | T

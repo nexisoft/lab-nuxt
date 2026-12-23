@@ -47,6 +47,9 @@ const blocks = computed(() => {
     const campaignSlide = {
       id: `campaign-${site.value.campaign!.id}`,
       image: copy.image ?? base.image,
+      // A campaign picture without a phone version is used on phones too.
+      imageMobile: copy.imageMobile ?? (copy.image ? undefined : base.imageMobile),
+      label: base.label ? site.value.campaign!.name : undefined,
       cta: cta ?? base.cta,
       heading: copy.heading ?? base.heading,
       eyebrow: copy.eyebrow ?? site.value.campaign!.name,

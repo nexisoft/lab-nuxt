@@ -132,6 +132,8 @@ const rightLinks = computed(() => nav.value.slice(half.value))
         :variant="options.mobileMenu"
         @close="menuOpen = false"
       />
+      <!-- A campaign's string lights hang from the menu, and give way to the open menu. -->
+      <LazyStringLights v-if="site.lights && !menuOpen" />
     </div>
   </header>
 </template>

@@ -6,7 +6,7 @@
      services are shown. -->
 <script setup lang="ts">
 import type { ServicesBlock, ServiceSummary } from '#shared/types/site'
-import { groupServices } from '#shared/utils/services'
+import { groupAnchor, groupServices } from '#shared/utils/services'
 
 const props = defineProps<{ block: ServicesBlock; first?: boolean }>()
 const { data: list } = await useFetch('/api/services', { key: 'services', default: () => [] })
@@ -24,6 +24,19 @@ const { active, tablist, select, onKey } = useTabs(() => groups.value.length)
 // The line beside a group's services: the one written for it, else the group's name.
 const lineFor = (group: string) => props.block.groupLines?.find((l) => l.group === group)?.text || group
 const coverFor = (services: ServiceSummary[]) => services.find((s) => s.cover)?.cover
+
+// "/services#audit-assurance" opens that group's tab. (Without tabs the browser scrolls there.)
+const route = useRoute()
+const root = useTemplateRef<HTMLElement>('root')
+function openFromAddress() {
+  if (props.block.variant !== 'tabs' || !route.hash) return
+  const i = groups.value.findIndex((g) => `#${groupAnchor(g.category)}` === route.hash)
+  if (i < 0) return
+  select(i)
+  nextTick(() => root.value?.scrollIntoView())
+}
+onMounted(openFromAddress)
+watch(() => route.hash, openFromAddress)
 </script>
 
 <template>
@@ -39,7 +52,7 @@ const coverFor = (services: ServiceSummary[]) => services.find((s) => s.cover)?.
       </NuxtLink>
     </div>
 
-    <div v-if="block.variant === 'tabs'" class="mt-10">
+    <div v-if="block.variant === 'tabs'" ref="root" class="mt-10 scroll-mt-28">
       <div
         v-if="groups.length > 1"
         ref="tablist"
@@ -104,7 +117,7 @@ const coverFor = (services: ServiceSummary[]) => services.find((s) => s.cover)?.
     </div>
 
     <div v-else class="mt-10 grid gap-12">
-      <div v-for="g in groups" :key="g.category">
+      <div v-for="g in groups" :id="groupAnchor(g.category) || undefined" :key="g.category" class="scroll-mt-28">
         <component :is="first ? 'h2' : 'h3'" v-if="showGroupHeadings && g.category" class="eyebrow mb-4">
           {{ g.category }}
         </component>

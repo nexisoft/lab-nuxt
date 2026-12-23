@@ -7,6 +7,11 @@
     there (WCAG 2.2.2); no autoplay when the visitor prefers reduced motion.
   - Arrow keys, swipe, dots and prev/next buttons. Hidden slides are inert for screen readers.
   - If every slide is out of its date window, falls back to a single banner.
+  - Slides with a short name get named buttons instead of dots.
+  - "showHeading" keeps the block's heading on screen above every slide (the page's main heading).
+  - A slide with a picture for phones shows it above its text below 1024px; wider screens show the
+    main image behind the text. Such slides are stacked in one grid cell there, so the banner is as
+    tall as its longest slide and nothing jumps.
 -->
 <script setup lang="ts">
 import type { HeroBlock } from '#shared/types/site'
@@ -20,12 +25,25 @@ const playing = ref(false) // turned on after mount (never during SSR)
 const held = ref(false) // temporary pause: hover or focus inside
 const seconds = computed(() => props.block.autoplaySeconds ?? 6)
 
-const height = computed(
-  () =>
-    ({ medium: 'h-[60svh] min-h-[26rem]', tall: 'h-[80svh] min-h-[30rem]', full: 'h-svh min-h-[32rem]' })[
-      props.block.height ?? 'tall'
-    ],
-)
+const stacked = computed(() => slides.value.some((s) => s.imageMobile))
+const labelled = computed(() => slides.value.some((s) => s.label))
+const pinned = computed(() => Boolean(props.block.showHeading && props.block.heading))
+
+// "full" is the screen less the header and a banner above it, so the buttons stay in view.
+const height = computed(() => {
+  const name = props.block.height ?? 'tall'
+  return stacked.value
+    ? {
+        medium: 'lg:h-[60svh] lg:min-h-[30rem]',
+        tall: 'lg:h-[80svh] lg:min-h-[34rem]',
+        full: 'lg:h-[calc(100svh-6.5rem)] lg:min-h-[36rem]',
+      }[name]
+    : {
+        medium: 'h-[60svh] min-h-[26rem]',
+        tall: 'h-[80svh] min-h-[30rem]',
+        full: 'h-[calc(100svh-6.5rem)] min-h-[32rem]',
+      }[name]
+})
 const overlay = computed(() => Math.min(80, Math.max(0, props.block.overlay ?? 45)) / 100)
 const centered = computed(() => (props.block.textPosition ?? 'center') === 'center')
 
@@ -76,7 +94,7 @@ function onKey(e: KeyboardEvent) {
     aria-roledescription="carousel"
     :aria-label="block.heading || 'Highlights'"
     class="on-image relative isolate overflow-hidden bg-secondary text-white"
-    :class="height"
+    :class="[height, stacked && 'grid grid-rows-[auto_1fr] lg:block']"
     @mouseenter="held = true"
     @mouseleave="held = false"
     @focusin="held = true"
@@ -85,6 +103,15 @@ function onKey(e: KeyboardEvent) {
     @pointerup="onPointerUp"
     @keydown="onKey"
   >
+    <!-- Stays put while the slides change. -->
+    <div v-if="pinned" class="z-20" :class="stacked ? 'lg:absolute lg:inset-x-0 lg:top-8' : 'absolute inset-x-0 top-8'">
+      <div class="container-site pt-5 pb-4 lg:py-0" :class="centered && 'text-center'">
+        <component :is="first ? 'h1' : 'p'" class="pinned text-sm font-semibold tracking-widest uppercase">
+          {{ block.heading }}
+        </component>
+      </div>
+    </div>
+
     <div
       v-for="(slide, i) in slides"
       :key="slide.id"
@@ -93,10 +120,28 @@ function onKey(e: KeyboardEvent) {
       :aria-label="`${i + 1} of ${count}`"
       :aria-hidden="i !== index"
       :inert="i !== index ? true : undefined"
-      class="absolute inset-0 flex transition-opacity duration-700 motion-reduce:transition-none"
-      :class="i === index ? 'z-10 opacity-100' : 'opacity-0'"
+      class="flex transition-opacity duration-700 motion-reduce:transition-none"
+      :class="[
+        i === index ? 'z-10 opacity-100' : 'opacity-0',
+        stacked ? 'relative [grid-area:2/1] flex-col lg:absolute lg:inset-0 lg:flex-row' : 'absolute inset-0',
+      ]"
     >
+      <picture v-if="slide.imageMobile" class="block w-full lg:contents">
+        <source media="(min-width: 1024px)" :srcset="slide.image.srcset || slide.image.src" sizes="100vw" />
+        <img
+          :src="slide.imageMobile.src"
+          :srcset="slide.imageMobile.srcset"
+          :sizes="slide.imageMobile.srcset ? '100vw' : undefined"
+          :alt="slide.imageMobile.alt"
+          decoding="async"
+          class="aspect-[4/3] max-h-[55svh] w-full object-cover lg:absolute lg:inset-0 lg:-z-10 lg:aspect-auto lg:h-full lg:max-h-none"
+          :loading="i === 0 && first ? 'eager' : 'lazy'"
+          :fetchpriority="i === 0 && first ? 'high' : undefined"
+          draggable="false"
+        />
+      </picture>
       <SiteImage
+        v-else
         :image="slide.image"
         sizes="100vw"
         class="absolute inset-0 -z-10 h-full w-full object-cover"
@@ -105,14 +150,21 @@ function onKey(e: KeyboardEvent) {
         draggable="false"
       />
       <div class="absolute inset-0 -z-10 bg-black" :style="{ opacity: overlay }" aria-hidden="true" />
-      <div class="container-site flex items-center pt-24 pb-24" :class="centered && 'justify-center text-center'">
-        <div class="max-w-3xl">
+      <div
+        class="container-site flex pb-24"
+        :class="[
+          centered && 'justify-center text-center',
+          slide.imageMobile ? 'items-start pt-6 lg:items-center lg:pt-24' : 'items-center pt-24',
+        ]"
+      >
+        <div class="max-w-3xl" :class="!centered && slide.imageMobile && 'lg:max-w-[46%]'">
           <p v-if="slide.eyebrow" class="text-sm font-semibold tracking-widest uppercase opacity-90">
             {{ slide.eyebrow }}
           </p>
           <component
-            :is="first && i === 0 ? 'h1' : 'h2'"
+            :is="first && i === 0 && !pinned ? 'h1' : 'h2'"
             class="heading-hero mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl"
+            :class="!centered && slide.imageMobile && 'is-beside'"
           >
             <HeadingText :text="slide.heading" />
           </component>
@@ -124,30 +176,56 @@ function onKey(e: KeyboardEvent) {
 
     <!-- Controls -->
     <div v-if="count > 1" class="absolute inset-x-0 bottom-6 z-20">
-      <div class="container-site flex items-center justify-center gap-3">
-        <button type="button" class="slider-btn" aria-label="Previous slide" @click="prev">&#8249;</button>
-        <div class="flex items-center">
-          <!-- A 24px button around a small dot: big enough to tap, still a dot to look at. -->
-          <button
-            v-for="(slide, i) in slides"
-            :key="slide.id"
-            type="button"
-            class="group grid h-6 min-w-6 place-items-center px-1"
-            :aria-label="`Show slide ${i + 1}`"
-            :aria-current="i === index ? 'true' : undefined"
-            @click="go(i)"
-          >
-            <span
-              class="block h-2.5 rounded-full bg-white transition-all"
-              :class="i === index ? 'w-7 opacity-100' : 'w-2.5 opacity-50 group-hover:opacity-80'"
-            />
-          </button>
+      <div class="container-site flex items-center justify-center gap-2 sm:gap-3">
+        <button
+          type="button"
+          class="slider-btn"
+          :class="labelled && '!hidden sm:!inline-flex'"
+          aria-label="Previous slide"
+          @click="prev"
+        >
+          &#8249;
+        </button>
+        <div class="flex flex-wrap items-center justify-center" :class="labelled && 'gap-1.5 sm:gap-2'">
+          <template v-for="(slide, i) in slides" :key="slide.id">
+            <button
+              v-if="labelled"
+              type="button"
+              class="slider-tab"
+              :aria-current="i === index ? 'true' : undefined"
+              @click="go(i)"
+            >
+              {{ slide.label || i + 1 }}
+            </button>
+            <!-- A 24px button around a small dot: big enough to tap, still a dot to look at. -->
+            <button
+              v-else
+              type="button"
+              class="group grid h-6 min-w-6 place-items-center px-1"
+              :aria-label="`Show slide ${i + 1}`"
+              :aria-current="i === index ? 'true' : undefined"
+              @click="go(i)"
+            >
+              <span
+                class="block h-2.5 rounded-full bg-white transition-all"
+                :class="i === index ? 'w-7 opacity-100' : 'w-2.5 opacity-50 group-hover:opacity-80'"
+              />
+            </button>
+          </template>
         </div>
-        <button type="button" class="slider-btn" aria-label="Next slide" @click="next">&#8250;</button>
+        <button
+          type="button"
+          class="slider-btn"
+          :class="labelled && '!hidden sm:!inline-flex'"
+          aria-label="Next slide"
+          @click="next"
+        >
+          &#8250;
+        </button>
         <button
           v-if="seconds > 0"
           type="button"
-          class="slider-btn ml-2"
+          class="slider-btn shrink-0 sm:ml-2"
           :aria-label="playing ? 'Pause slideshow' : 'Play slideshow'"
           @click="playing = !playing"
         >
@@ -184,6 +262,47 @@ function onKey(e: KeyboardEvent) {
   .slider-btn {
     height: 2.75rem;
     width: 2.75rem;
+  }
+}
+.pinned {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.text-center .pinned {
+  justify-content: center;
+}
+/* A short line in the brand's accent before the heading that stays. */
+.pinned::before {
+  content: '';
+  flex: none;
+  width: 2rem;
+  height: 2px;
+  background: var(--ds-accent);
+}
+.slider-tab {
+  min-height: 2.25rem;
+  padding: 0 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  background: color-mix(in oklab, black 40%, transparent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: white;
+  backdrop-filter: blur(4px);
+}
+.slider-tab[aria-current] {
+  border-color: white;
+  background: white;
+  color: black;
+}
+.slider-tab:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .slider-tab {
+    min-height: 2.75rem;
   }
 }
 .slider-btn:hover {

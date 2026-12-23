@@ -81,6 +81,7 @@
     "recurringYearly": true,
     "priority": 10,
     "decoration": "snow",
+    "lights": true,
     "accessory": {
       "kind": "santa-hat",
       "corner": "top-left",

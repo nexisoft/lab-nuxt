@@ -20,6 +20,9 @@ import * as migration_20261207_042803_brand_mark_hero from './20261207_042803_br
 import * as migration_20261207_043808_features_letters_team_photos from './20261207_043808_features_letters_team_photos';
 import * as migration_20261207_045811_tax_tools from './20261207_045811_tax_tools';
 import * as migration_20261213_150000_product_screenshot from './20261213_150000_product_screenshot';
+import * as migration_20261213_151000_campaign_lights from './20261213_151000_campaign_lights';
+import * as migration_20261213_152000_hero_slider_labels from './20261213_152000_hero_slider_labels';
+import * as migration_20261213_153000_feature_card_pictures from './20261213_153000_feature_card_pictures';
 import * as migration_20261213_160000_nexify_content_round_2 from './20261213_160000_nexify_content_round_2';
 import * as migration_20261213_200000_nexify_stopgap_covers from './20261213_200000_nexify_stopgap_covers';
 import * as migration_20261213_210000_nexify_product_screens from './20261213_210000_nexify_product_screens';
@@ -134,7 +137,22 @@ export const migrations = [
   {
     up: migration_20261213_150000_product_screenshot.up,
     down: migration_20261213_150000_product_screenshot.down,
-    name: '20261213_150000_product_screenshot'
+    name: '20261213_150000_product_screenshot',
+  },
+  {
+    up: migration_20261213_151000_campaign_lights.up,
+    down: migration_20261213_151000_campaign_lights.down,
+    name: '20261213_151000_campaign_lights',
+  },
+  {
+    up: migration_20261213_152000_hero_slider_labels.up,
+    down: migration_20261213_152000_hero_slider_labels.down,
+    name: '20261213_152000_hero_slider_labels',
+  },
+  {
+    up: migration_20261213_153000_feature_card_pictures.up,
+    down: migration_20261213_153000_feature_card_pictures.down,
+    name: '20261213_153000_feature_card_pictures'
   },
   {
     up: migration_20261213_160000_nexify_content_round_2.up,
