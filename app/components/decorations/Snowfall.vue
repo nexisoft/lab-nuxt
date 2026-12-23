@@ -48,7 +48,9 @@ const flakes = computed(() => {
   position: absolute;
   top: -12px;
   border-radius: 9999px;
-  opacity: 0.9;
+  opacity: 0.95;
+  /* A soft edge, so white flakes still show on a white page. */
+  box-shadow: 0 0 3px 1px rgb(40 60 90 / 0.22);
   animation: fall linear infinite;
 }
 @keyframes fall {

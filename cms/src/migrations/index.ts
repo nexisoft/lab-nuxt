@@ -20,6 +20,7 @@ import * as migration_20261207_042803_brand_mark_hero from './20261207_042803_br
 import * as migration_20261207_043808_features_letters_team_photos from './20261207_043808_features_letters_team_photos';
 import * as migration_20261207_045811_tax_tools from './20261207_045811_tax_tools';
 import * as migration_20261213_150000_product_screenshot from './20261213_150000_product_screenshot';
+import * as migration_20261223_190935_campaign_lights from './20261223_190935_campaign_lights';
 
 export const migrations = [
   {
@@ -130,6 +131,11 @@ export const migrations = [
   {
     up: migration_20261213_150000_product_screenshot.up,
     down: migration_20261213_150000_product_screenshot.down,
-    name: '20261213_150000_product_screenshot'
+    name: '20261213_150000_product_screenshot',
+  },
+  {
+    up: migration_20261223_190935_campaign_lights.up,
+    down: migration_20261223_190935_campaign_lights.down,
+    name: '20261223_190935_campaign_lights'
   },
 ];

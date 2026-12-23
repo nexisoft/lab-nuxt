@@ -150,6 +150,8 @@ export interface Campaign {
   announcement?: Announcement
   decoration?: Decoration
   decorationOptions?: DecorationOptions
+  /** A string of bulbs under the menu, on top of any decoration. */
+  lights?: boolean
   /**
    * Home page hero while live: a slider gets this as an extra first slide, other heroes
    * get this copy (and image) instead of their own.
@@ -307,6 +309,7 @@ export interface ResolvedSite {
   announcement: (Announcement & { id: string }) | null
   decoration: Decoration
   decorationOptions: DecorationOptions
+  lights: boolean
   logo: ResolvedLogo
   /** True when preview params changed the result; the page must not be indexed. */
   preview: boolean

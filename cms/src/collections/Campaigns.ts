@@ -93,6 +93,12 @@ export const Campaigns: CollectionConfig = {
           },
         },
         {
+          name: 'lights',
+          type: 'checkbox',
+          label: 'String lights under the menu',
+          admin: { description: 'Twinkling bulbs hanging from the menu on every page. Works with any decoration.' },
+        },
+        {
           name: 'decorationOptions',
           label: false,
           type: 'group',

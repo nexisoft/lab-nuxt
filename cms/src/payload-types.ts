@@ -1807,6 +1807,10 @@ export interface Campaign {
    * Animated extra on every page. Hidden for visitors who ask their device for less motion.
    */
   decoration?: ('none' | 'flag-ribbon' | 'snow' | 'confetti') | null;
+  /**
+   * Twinkling bulbs hanging from the menu on every page. Works with any decoration.
+   */
+  lights?: boolean | null;
   decorationOptions?: {
     /**
      * Up to 5. Leave empty to use the theme colours.
@@ -3234,6 +3238,7 @@ export interface CampaignsSelect<T extends boolean = true> {
   endsAt?: T;
   recurringYearly?: T;
   decoration?: T;
+  lights?: T;
   decorationOptions?:
     | T
     | {

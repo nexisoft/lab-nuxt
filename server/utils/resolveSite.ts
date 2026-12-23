@@ -48,6 +48,7 @@ export function resolveSite(input: ResolveSiteInput): ResolvedSite {
     announcement: withBanner?.announcement ? { id: withBanner.id, ...withBanner.announcement } : null,
     decoration: withDecoration?.decoration ?? 'none',
     decorationOptions: withDecoration?.decorationOptions ?? {},
+    lights: active.some((c) => c.lights),
     logo: resolveLogo(settings, byPriority),
     preview: Boolean(input.preview),
     cacheSeconds: input.preview ? 0 : cacheSecondsUntil(resolution.nextBoundary, now),

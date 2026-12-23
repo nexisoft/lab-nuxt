@@ -69,3 +69,22 @@ describe('resolved logo', () => {
     expect(resolve([], noLogo).image).toBeUndefined()
   })
 })
+
+describe('string lights', () => {
+  const lights = (campaigns: Campaign[]) =>
+    resolveSite({
+      settings,
+      presets: { corporate: corporate as Preset },
+      campaigns,
+      now: Date.parse('2026-12-24T12:00:00+03:00'),
+    }).lights
+
+  it('are on when any live campaign asks for them', () => {
+    expect(lights([campaign({ lights: true }), campaign({ id: 'b', priority: 20 })])).toBe(true)
+  })
+
+  it('are off with no live campaign, or one that has not started', () => {
+    expect(lights([])).toBe(false)
+    expect(lights([campaign({ lights: true, startsAt: '2026-12-25T00:00:00+03:00' })])).toBe(false)
+  })
+})
