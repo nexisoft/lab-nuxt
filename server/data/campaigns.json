@@ -76,7 +76,7 @@
     "id": "christmas",
     "name": "Christmas",
     "status": "published",
-    "startsAt": "2026-12-20T00:00:00+03:00",
+    "startsAt": "2026-12-23T00:00:00+03:00",
     "endsAt": "2026-12-27T00:00:00+03:00",
     "recurringYearly": true,
     "priority": 10,
@@ -91,11 +91,15 @@
       "offsetY": 2
     },
     "announcement": {
-      "text": "Season's greetings! Our office is closed on 25 and 26 December."
+      "text": "Season's greetings! Our office is closed on 25 and 26 December.",
+      "link": { "label": "WhatsApp us", "to": "https://wa.me/254704225285" },
+      "background": "#14532d"
     },
     "hero": {
       "eyebrow": "Season's greetings",
-      "heading": "Wishing you a joyful Christmas and a bold new year."
+      "heading": "Wishing you a joyful Christmas and a bold new year.",
+      "text": "From all of us in software, accounting and audit. Our office is closed on 25 and 26 December; leave us a message and we will reply when we are back.",
+      "cta": { "label": "Send us a message", "to": "/contact" }
     },
     "theme": {
       "colors": {
@@ -112,7 +116,8 @@
       }
     },
     "decorationOptions": {
-      "amount": "normal",
+      "colors": ["#f2b632", "#ffffff", "#cfe3f5"],
+      "amount": "lots",
       "speed": "slow",
       "size": "md"
     }
