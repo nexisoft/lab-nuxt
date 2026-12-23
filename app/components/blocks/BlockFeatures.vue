@@ -38,7 +38,7 @@ const lined = computed(() => props.block.variant !== 'cards' && props.block.vari
           alt=""
           sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw"
           loading="lazy"
-          class="-mx-6 -mt-6 mb-5 aspect-[16/10] w-[calc(100%+3rem)] max-w-none rounded-t-card object-cover"
+          class="-mx-6 -mt-6 mb-5 aspect-[2/1] w-[calc(100%+3rem)] max-w-none rounded-t-card object-cover"
         />
         <span v-if="block.variant === 'letters'" aria-hidden="true" class="letter font-heading text-primary">
           {{ item.title.trim().charAt(0) }}

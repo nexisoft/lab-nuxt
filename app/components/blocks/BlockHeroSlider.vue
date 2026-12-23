@@ -29,19 +29,20 @@ const stacked = computed(() => slides.value.some((s) => s.imageMobile))
 const labelled = computed(() => slides.value.some((s) => s.label))
 const pinned = computed(() => Boolean(props.block.showHeading && props.block.heading))
 
-// "full" is the screen less the header and a banner above it, so the buttons stay in view.
+// "full" is the screen less the header and a banner above it, so the buttons stay in view. These are
+// minimums: a slide with more words than fit makes the banner taller instead of overlapping.
 const height = computed(() => {
   const name = props.block.height ?? 'tall'
   return stacked.value
     ? {
-        medium: 'lg:h-[60svh] lg:min-h-[30rem]',
-        tall: 'lg:h-[80svh] lg:min-h-[34rem]',
-        full: 'lg:h-[calc(100svh-6.5rem)] lg:min-h-[36rem]',
+        medium: 'lg:min-h-[max(30rem,60svh)]',
+        tall: 'lg:min-h-[max(34rem,80svh)]',
+        full: 'lg:min-h-[max(34rem,calc(100svh-6.5rem))]',
       }[name]
     : {
-        medium: 'h-[60svh] min-h-[26rem]',
-        tall: 'h-[80svh] min-h-[30rem]',
-        full: 'h-[calc(100svh-6.5rem)] min-h-[32rem]',
+        medium: 'min-h-[max(26rem,60svh)]',
+        tall: 'min-h-[max(30rem,80svh)]',
+        full: 'min-h-[max(32rem,calc(100svh-6.5rem))]',
       }[name]
 })
 const overlay = computed(() => Math.min(80, Math.max(0, props.block.overlay ?? 45)) / 100)
@@ -93,8 +94,8 @@ function onKey(e: KeyboardEvent) {
     :id="block.settings?.anchor"
     aria-roledescription="carousel"
     :aria-label="block.heading || 'Highlights'"
-    class="on-image relative isolate overflow-hidden bg-secondary text-white"
-    :class="[height, stacked && 'grid grid-rows-[auto_1fr] lg:block']"
+    class="on-image relative isolate grid grid-cols-1 grid-rows-[auto_1fr] overflow-hidden bg-secondary text-white"
+    :class="height"
     @mouseenter="held = true"
     @mouseleave="held = false"
     @focusin="held = true"
@@ -120,11 +121,8 @@ function onKey(e: KeyboardEvent) {
       :aria-label="`${i + 1} of ${count}`"
       :aria-hidden="i !== index"
       :inert="i !== index ? true : undefined"
-      class="flex transition-opacity duration-700 motion-reduce:transition-none"
-      :class="[
-        i === index ? 'z-10 opacity-100' : 'opacity-0',
-        stacked ? 'relative [grid-area:2/1] flex-col lg:absolute lg:inset-0 lg:flex-row' : 'absolute inset-0',
-      ]"
+      class="relative flex transition-opacity duration-700 [grid-area:2/1] motion-reduce:transition-none"
+      :class="[i === index ? 'z-10 opacity-100' : 'opacity-0', stacked && 'flex-col lg:flex-row']"
     >
       <picture v-if="slide.imageMobile" class="block w-full lg:contents">
         <source media="(min-width: 1024px)" :srcset="slide.image.srcset || slide.image.src" sizes="100vw" />
@@ -151,8 +149,10 @@ function onKey(e: KeyboardEvent) {
       />
       <div class="absolute inset-0 -z-10 bg-black" :style="{ opacity: overlay }" aria-hidden="true" />
       <div
-        class="container-site flex pb-24"
+        class="slide-body container-site flex"
         :class="[
+          // Named buttons take two rows on a phone.
+          labelled ? 'pb-32 sm:pb-24' : 'pb-24',
           centered && 'justify-center text-center',
           slide.imageMobile ? 'items-start pt-6 lg:items-center lg:pt-24' : 'items-center pt-24',
         ]"
@@ -168,7 +168,9 @@ function onKey(e: KeyboardEvent) {
           >
             <HeadingText :text="slide.heading" />
           </component>
-          <p v-if="slide.text" class="mt-6 text-lg leading-relaxed opacity-90 sm:text-xl">{{ slide.text }}</p>
+          <p v-if="slide.text" class="slide-text mt-6 text-lg leading-relaxed opacity-90 sm:text-xl">
+            {{ slide.text }}
+          </p>
           <NuxtLink v-if="slide.cta" :to="slide.cta.to" class="btn btn-primary mt-9">{{ slide.cta.label }}</NuxtLink>
         </div>
       </div>
@@ -272,6 +274,21 @@ function onKey(e: KeyboardEvent) {
 .text-center .pinned {
   justify-content: center;
 }
+/* Short laptop screens: tighter spacing, so the words and the buttons fit without scrolling. */
+@media (min-width: 1024px) and (max-height: 760px) {
+  .slide-body {
+    padding-top: 4.75rem;
+    padding-bottom: 5.5rem;
+  }
+  .slide-body .slide-text {
+    margin-top: 1rem;
+    font-size: 1.0625rem;
+  }
+  .slide-body .btn {
+    margin-top: 1.5rem;
+  }
+}
+
 /* A short line in the brand's accent before the heading that stays. */
 .pinned::before {
   content: '';
