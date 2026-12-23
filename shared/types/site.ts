@@ -397,7 +397,17 @@ export interface FeaturesBlock extends BlockBase<'features', 'cards' | 'minimal'
   heading: string
   text?: string
   columns?: 2 | 3 | 4 | 5
-  items: { title: string; text: string; tag?: string; meta?: string; link?: Link; bullets?: string[] }[]
+  items: {
+    title: string
+    text: string
+    tag?: string
+    meta?: string
+    link?: Link
+    bullets?: string[]
+    /** "cards" only. */
+    image?: Image
+    links?: Link[]
+  }[]
 }
 
 export interface StatsBlock extends BlockBase<'stats', 'inline' | 'cards'> {

@@ -5,7 +5,7 @@
 import type { Block, Field } from 'payload'
 import { blockSettings } from '../fields/blockSettings'
 import { image } from '../fields/image'
-import { link } from '../fields/link'
+import { link, linkFields } from '../fields/link'
 import { richTextWithHtml } from '../fields/richText'
 
 const variant = (options: [string, string][], defaultValue: string): Field => ({
@@ -144,7 +144,15 @@ export const Features: Block = {
           ],
         },
         { name: 'text', type: 'textarea', required: true },
+        image('image', false, 'Optional picture at the top of the card ("Cards" layout).'),
         { name: 'bullets', type: 'array', fields: [{ name: 'text', type: 'text', required: true }] },
+        {
+          name: 'links',
+          type: 'array',
+          maxRows: 6,
+          fields: linkFields,
+          admin: { description: 'Optional list of pages inside the card.' },
+        },
         link('link', 'Link'),
       ],
     },

@@ -8,6 +8,7 @@ import {
   siblingServices,
   sortServices,
   toServiceSummary,
+  groupAnchor,
 } from '../shared/utils/services'
 
 const svc = (slug: string, category?: string, sortOrder?: number) =>
@@ -98,5 +99,13 @@ describe('services', () => {
       provider: { '@id': 'https://acme.co.ke/#organization' },
     })
     expect(faqLd([{ items: [] }])).toBeNull()
+  })
+})
+
+describe('group anchors', () => {
+  it('turns a group name into an address part', () => {
+    expect(groupAnchor('Accounting & Tax')).toBe('accounting-tax')
+    expect(groupAnchor('People, Data & Growth')).toBe('people-data-growth')
+    expect(groupAnchor('')).toBe('')
   })
 })

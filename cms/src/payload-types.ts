@@ -291,9 +291,26 @@ export interface Page {
                    */
                   meta?: string | null;
                   text: string;
+                  /**
+                   * Optional picture at the top of the card ("Cards" layout).
+                   */
+                  image?: (number | null) | Media;
                   bullets?:
                     | {
                         text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  /**
+                   * Optional list of pages inside the card.
+                   */
+                  links?:
+                    | {
+                        label: string;
+                        /**
+                         * A page path like /contact or /services#packages, or a full https:// URL.
+                         */
+                        to: string;
                         id?: string | null;
                       }[]
                     | null;
@@ -398,6 +415,7 @@ export interface Page {
                * A page path like /contact or /services#packages, or a full https:// URL.
                */
               to: string;
+              id?: string | null;
             };
             /**
              * Needs a WhatsApp number in Site settings → Contact.
@@ -2447,10 +2465,18 @@ export interface PagesSelect<T extends boolean = true> {
                     tag?: T;
                     meta?: T;
                     text?: T;
+                    image?: T;
                     bullets?:
                       | T
                       | {
                           text?: T;
+                          id?: T;
+                        };
+                    links?:
+                      | T
+                      | {
+                          label?: T;
+                          to?: T;
                           id?: T;
                         };
                     link?:
@@ -2530,6 +2556,7 @@ export interface PagesSelect<T extends boolean = true> {
                 | {
                     label?: T;
                     to?: T;
+                    id?: T;
                   };
               whatsapp?: T;
               showContact?: T;
@@ -4028,6 +4055,7 @@ export interface SiteSetting {
      * A page path like /contact or /services#packages, or a full https:// URL.
      */
     to: string;
+    id?: string | null;
   };
   /**
    * Keep it to about five items. Dropdowns lay themselves out: a list, a list with descriptions, or columns when an entry has links of its own.
@@ -4039,6 +4067,7 @@ export interface SiteSetting {
          * A page path like /contact or /services#packages, or a full https:// URL.
          */
         to: string;
+        id?: string | null;
         children?:
           | {
               label: string;
@@ -4046,6 +4075,7 @@ export interface SiteSetting {
                * A page path like /contact or /services#packages, or a full https:// URL.
                */
               to: string;
+              id?: string | null;
               /**
                * Optional one line under the link, e.g. "HR and payroll software".
                */
@@ -4063,14 +4093,12 @@ export interface SiteSetting {
                     id?: string | null;
                   }[]
                 | null;
-              id?: string | null;
             }[]
           | null;
         /**
          * Optional, e.g. "All products". It links to this menu item’s own page.
          */
         allLabel?: string | null;
-        id?: string | null;
       }[]
     | null;
   footerLinks?: {
@@ -4372,17 +4400,20 @@ export interface SiteSettingsSelect<T extends boolean = true> {
     | {
         label?: T;
         to?: T;
+        id?: T;
       };
   nav?:
     | T
     | {
         label?: T;
         to?: T;
+        id?: T;
         children?:
           | T
           | {
               label?: T;
               to?: T;
+              id?: T;
               description?: T;
               links?:
                 | T
@@ -4391,10 +4422,8 @@ export interface SiteSettingsSelect<T extends boolean = true> {
                     to?: T;
                     id?: T;
                   };
-              id?: T;
             };
         allLabel?: T;
-        id?: T;
       };
   footerLinks?:
     | T

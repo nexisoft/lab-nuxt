@@ -22,6 +22,7 @@ import * as migration_20261207_045811_tax_tools from './20261207_045811_tax_tool
 import * as migration_20261213_150000_product_screenshot from './20261213_150000_product_screenshot';
 import * as migration_20261223_190935_campaign_lights from './20261223_190935_campaign_lights';
 import * as migration_20261223_191250_hero_slider_labels from './20261223_191250_hero_slider_labels';
+import * as migration_20261223_191646_feature_card_pictures from './20261223_191646_feature_card_pictures';
 
 export const migrations = [
   {
@@ -142,6 +143,11 @@ export const migrations = [
   {
     up: migration_20261223_191250_hero_slider_labels.up,
     down: migration_20261223_191250_hero_slider_labels.down,
-    name: '20261223_191250_hero_slider_labels'
+    name: '20261223_191250_hero_slider_labels',
+  },
+  {
+    up: migration_20261223_191646_feature_card_pictures.up,
+    down: migration_20261223_191646_feature_card_pictures.down,
+    name: '20261223_191646_feature_card_pictures'
   },
 ];

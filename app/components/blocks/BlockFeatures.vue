@@ -32,6 +32,14 @@ const lined = computed(() => props.block.variant !== 'cards' && props.block.vari
           lined ? 'border-t-2 border-primary pt-5' : 'card p-6 transition hover:border-primary/50 hover:shadow-md'
         "
       >
+        <SiteImage
+          v-if="item.image && !lined"
+          :image="item.image"
+          alt=""
+          sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw"
+          loading="lazy"
+          class="-mx-6 -mt-6 mb-5 aspect-[16/10] w-[calc(100%+3rem)] max-w-none rounded-t-card object-cover"
+        />
         <span v-if="block.variant === 'letters'" aria-hidden="true" class="letter font-heading text-primary">
           {{ item.title.trim().charAt(0) }}
         </span>
@@ -48,6 +56,13 @@ const lined = computed(() => props.block.variant !== 'cards' && props.block.vari
         <p class="mt-2 text-sm leading-relaxed text-muted">{{ item.text }}</p>
         <ul v-if="item.bullets?.length" class="mt-4 space-y-1.5 text-sm text-muted">
           <li v-for="b in item.bullets" :key="b" class="flex gap-2"><span class="text-primary">✓</span>{{ b }}</li>
+        </ul>
+        <ul v-if="item.links?.length" class="mt-4 text-sm">
+          <li v-for="l in item.links" :key="l.to" class="border-t border-border">
+            <NuxtLink :to="l.to" class="tap-target flex justify-between gap-3 py-2 text-fg hover:text-primary">
+              {{ l.label }} <span aria-hidden="true" class="text-muted">→</span>
+            </NuxtLink>
+          </li>
         </ul>
         <NuxtLink
           v-if="item.link"

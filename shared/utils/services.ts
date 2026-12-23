@@ -70,3 +70,10 @@ export function enquiryLink(contactPath: string, slug: string): string {
   const sep = path!.includes('?') ? '&' : '?'
   return `${path}${sep}service=${encodeURIComponent(slug)}${hash ? `#${hash}` : ''}`
 }
+
+/** The address of a group on a page: "Accounting & Tax" → "accounting-tax". */
+export const groupAnchor = (group: string) =>
+  group
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
