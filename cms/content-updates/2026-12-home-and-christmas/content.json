@@ -1,0 +1,102 @@
+{
+  "pictures": {
+    "29-home-technology.jpg": "A business system on a laptop and a phone, with a network, a security camera and a solar panel around it",
+    "29-home-technology-phone.jpg": "A business system on a laptop and a phone, with a network, a security camera and a solar panel around it",
+    "30-home-accounting.jpg": "A profit and loss statement, a filed VAT return, a calendar marking the 9th and 20th and an eTIMS invoice, with demo figures",
+    "30-home-accounting-phone.jpg": "A profit and loss statement, a filed VAT return, a calendar marking the 9th and 20th and an eTIMS invoice, with demo figures",
+    "31-home-audit.jpg": "A trial balance ticked line by line, a magnifying glass over one figure and an independent auditor's report, with demo figures",
+    "31-home-audit-phone.jpg": "A trial balance ticked line by line, a magnifying glass over one figure and an independent auditor's report, with demo figures",
+    "32-christmas.jpg": "A Christmas tree hung with baubles naming software, accounts, tax, audit, security, solar and people, with gifts below",
+    "32-christmas-phone.jpg": "A Christmas tree hung with baubles naming software, accounts, tax, audit, security, solar and people, with gifts below"
+  },
+  "home": {
+    "replaces": "01-home-top.jpg",
+    "heading": "Software, accounting and audit in Mombasa",
+    "slides": [
+      {
+        "label": "Technology",
+        "eyebrow": "Software & Technology",
+        "heading": "Software that runs *your business.*",
+        "text": "Custom systems and websites, the networks they run on, CCTV, office phones and solar, plus our own HR, point of sale and management systems.",
+        "cta": { "label": "Technology services", "to": "/services#software-technology" },
+        "image": "29-home-technology.jpg",
+        "imageMobile": "29-home-technology-phone.jpg"
+      },
+      {
+        "label": "Accounting",
+        "eyebrow": "Accounting & Tax",
+        "heading": "Books kept right. *Every KRA filing on time.*",
+        "text": "Bookkeeping, monthly management reports, and PAYE, VAT and corporation tax filings with eTIMS, from accountants who get to know your business.",
+        "cta": { "label": "Accounting and tax services", "to": "/services#accounting-tax" },
+        "image": "30-home-accounting.jpg",
+        "imageMobile": "30-home-accounting-phone.jpg"
+      },
+      {
+        "label": "Audit",
+        "eyebrow": "Audit & Assurance",
+        "heading": "An independent audit *you can rely on.*",
+        "text": "Statutory audits under International Standards on Auditing, and audits of your systems and controls. Nexify holds the practising certificate.",
+        "cta": { "label": "Audit services", "to": "/services#audit-assurance" },
+        "image": "31-home-audit.jpg",
+        "imageMobile": "31-home-audit-phone.jpg"
+      }
+    ],
+    "practices": {
+      "anchor": "practices",
+      "eyebrow": "Our practices",
+      "heading": "Three practices, *one firm*",
+      "text": "One team for your systems, your books and your audit.",
+      "items": [
+        {
+          "title": "Software & Technology",
+          "text": "Systems and websites built for how your business works, and the networks, cameras and power behind them.",
+          "image": "13-service-custom-software.jpg",
+          "links": [
+            { "label": "Custom software", "to": "/services/custom-software" },
+            { "label": "Websites and web apps", "to": "/services/websites" },
+            { "label": "Networks and IT support", "to": "/services/cloud-networks-it-support" },
+            { "label": "CCTV and access control", "to": "/services/cctv-access-control" },
+            { "label": "Solar energy", "to": "/services/solar" }
+          ],
+          "link": { "label": "Technology services", "to": "/services#software-technology" }
+        },
+        {
+          "title": "Accounting & Tax",
+          "text": "Accurate books, reports you can act on, and every filing on time.",
+          "image": "06-service-accounting.jpg",
+          "links": [
+            { "label": "Accounting and reporting", "to": "/services/accounting" },
+            { "label": "Tax compliance and advice", "to": "/services/tax" },
+            { "label": "HR and payroll", "to": "/services/hr-payroll" },
+            { "label": "Company secretarial", "to": "/services/company-secretarial" },
+            { "label": "PAYE calculator", "to": "/paye-calculator" }
+          ],
+          "link": { "label": "Accounting and tax services", "to": "/services#accounting-tax" }
+        },
+        {
+          "title": "Audit & Assurance",
+          "text": "Independent assurance on your numbers, your systems and your controls.",
+          "image": "07-service-audit.jpg",
+          "links": [
+            { "label": "Statutory audit", "to": "/services/statutory-audit" },
+            { "label": "Systems audit and internal controls", "to": "/services/systems-audit" },
+            { "label": "Data protection and ODPC", "to": "/services/data-protection" }
+          ],
+          "link": { "label": "Audit services", "to": "/services#audit-assurance" }
+        }
+      ]
+    }
+  },
+  "christmas": {
+    "campaign": "Christmas",
+    "startsAt": "2026-12-23T00:00:00+03:00",
+    "replacesStart": "2026-12-25T00:00:00+03:00",
+    "snowColors": ["#f2b632", "#ffffff", "#cfe3f5"],
+    "announcementBackground": "#14532d",
+    "announcementLink": { "label": "WhatsApp us", "to": "https://wa.me/254704225285" },
+    "text": "From all of us in software, accounting and audit. Our office is closed on 25 and 26 December; leave us a message and we will reply when we are back.",
+    "cta": { "label": "Send us a message", "to": "/contact" },
+    "image": "32-christmas.jpg",
+    "imageMobile": "32-christmas-phone.jpg"
+  }
+}

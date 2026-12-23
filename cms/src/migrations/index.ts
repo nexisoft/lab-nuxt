@@ -27,6 +27,7 @@ import * as migration_20261213_160000_nexify_content_round_2 from './20261213_16
 import * as migration_20261213_200000_nexify_stopgap_covers from './20261213_200000_nexify_stopgap_covers';
 import * as migration_20261213_210000_nexify_product_screens from './20261213_210000_nexify_product_screens';
 import * as migration_20261214_090000_nexify_old_site_redirects from './20261214_090000_nexify_old_site_redirects';
+import * as migration_20261223_200000_nexify_home_three_practices from './20261223_200000_nexify_home_three_practices';
 
 export const migrations = [
   {
@@ -173,5 +174,10 @@ export const migrations = [
     up: migration_20261214_090000_nexify_old_site_redirects.up,
     down: migration_20261214_090000_nexify_old_site_redirects.down,
     name: '20261214_090000_nexify_old_site_redirects',
+  },
+  {
+    up: migration_20261223_200000_nexify_home_three_practices.up,
+    down: migration_20261223_200000_nexify_home_three_practices.down,
+    name: '20261223_200000_nexify_home_three_practices',
   },
 ];
