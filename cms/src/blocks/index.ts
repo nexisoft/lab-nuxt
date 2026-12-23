@@ -65,6 +65,15 @@ export const Hero: Block = {
       ],
     },
     {
+      name: 'showHeading',
+      type: 'checkbox',
+      label: 'Keep the heading on screen above every slide',
+      admin: {
+        condition: (_, s) => s?.variant === 'slider',
+        description: 'It becomes the main heading of the page.',
+      },
+    },
+    {
       name: 'slides',
       type: 'array',
       minRows: 1,
@@ -72,8 +81,20 @@ export const Hero: Block = {
       admin: { condition: (_, s) => s?.variant === 'slider', description: 'Shown in this order.' },
       fields: [
         ...heading(),
+        {
+          name: 'label',
+          type: 'text',
+          label: 'Short name for its button',
+          admin: { description: 'e.g. "Audit". Leave empty on all slides to show dots.' },
+        },
         link('cta', 'Button'),
         image('image', true),
+        image(
+          'imageMobile',
+          false,
+          'Optional. Shown above the text on phones and tablets, best 4:3. Without it the image above sits behind the text.',
+          'Picture for phones',
+        ),
         {
           type: 'row',
           fields: [

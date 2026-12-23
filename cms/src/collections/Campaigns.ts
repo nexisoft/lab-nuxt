@@ -205,6 +205,12 @@ export const Campaigns: CollectionConfig = {
         { name: 'heading', type: 'text' },
         { name: 'text', type: 'textarea' },
         image('image', false, "Optional. Without one, the first slide's image is reused."),
+        image(
+          'imageMobile',
+          false,
+          'Optional. On a slider, shown above the text on phones, best 4:3.',
+          'Picture for phones',
+        ),
         link('cta', 'Button'),
       ],
     },

@@ -213,6 +213,10 @@ export interface Page {
              */
             autoplaySeconds?: number | null;
             /**
+             * It becomes the main heading of the page.
+             */
+            showHeading?: boolean | null;
+            /**
              * Shown in this order.
              */
             slides?:
@@ -223,6 +227,10 @@ export interface Page {
                   eyebrow?: string | null;
                   heading: string;
                   text?: string | null;
+                  /**
+                   * e.g. "Audit". Leave empty on all slides to show dots.
+                   */
+                  label?: string | null;
                   cta?: {
                     label?: string | null;
                     /**
@@ -231,6 +239,10 @@ export interface Page {
                     to?: string | null;
                   };
                   image: number | Media;
+                  /**
+                   * Optional. Shown above the text on phones and tablets, best 4:3. Without it the image above sits behind the text.
+                   */
+                  imageMobile?: (number | null) | Media;
                   /**
                    * Optional
                    */
@@ -1853,6 +1865,10 @@ export interface Campaign {
      * Optional. Without one, the first slide's image is reused.
      */
     image?: (number | null) | Media;
+    /**
+     * Optional. On a slider, shown above the text on phones, best 4:3.
+     */
+    imageMobile?: (number | null) | Media;
     cta?: {
       label?: string | null;
       /**
@@ -2385,12 +2401,14 @@ export interface PagesSelect<T extends boolean = true> {
               textPosition?: T;
               height?: T;
               autoplaySeconds?: T;
+              showHeading?: T;
               slides?:
                 | T
                 | {
                     eyebrow?: T;
                     heading?: T;
                     text?: T;
+                    label?: T;
                     cta?:
                       | T
                       | {
@@ -2398,6 +2416,7 @@ export interface PagesSelect<T extends boolean = true> {
                           to?: T;
                         };
                     image?: T;
+                    imageMobile?: T;
                     showFrom?: T;
                     showUntil?: T;
                     id?: T;
@@ -3274,6 +3293,7 @@ export interface CampaignsSelect<T extends boolean = true> {
         heading?: T;
         text?: T;
         image?: T;
+        imageMobile?: T;
         cta?:
           | T
           | {

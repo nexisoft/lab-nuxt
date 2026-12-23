@@ -156,7 +156,7 @@ export interface Campaign {
    * Home page hero while live: a slider gets this as an extra first slide, other heroes
    * get this copy (and image) instead of their own.
    */
-  hero?: { eyebrow?: string; heading?: string; text?: string; image?: Image; cta?: Link }
+  hero?: { eyebrow?: string; heading?: string; text?: string; image?: Image; imageMobile?: Image; cta?: Link }
   /** Seasonal logo and favicon, replacing the normal ones while live. */
   logo?: Image
   logoOnDark?: Image
@@ -352,6 +352,10 @@ export interface HeroSlide {
   text?: string
   cta?: Link
   image: Image
+  /** Shown above the text below 1024px, instead of `image` behind it. */
+  imageMobile?: Image
+  /** Short name for the slide's button ("Audit"). Without any, the slider shows dots. */
+  label?: string
   /** ISO date-times; the slide only shows between them. */
   showFrom?: string
   showUntil?: string
@@ -375,6 +379,8 @@ export interface HeroBlock extends BlockBase<'hero', 'centered' | 'split' | 'ban
   slides?: HeroSlide[]
   /** slider only: seconds per slide, 0 = no autoplay. */
   autoplaySeconds?: number
+  /** slider only: keep `heading` on screen above every slide, as the page's main heading. */
+  showHeading?: boolean
 }
 
 export interface ImageBannerBlock extends BlockBase<'imageBanner', 'full' | 'contained'> {
